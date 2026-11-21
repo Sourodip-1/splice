@@ -147,19 +147,37 @@ try {
   return { error: err.message };
 }`;
       } else {
-        // Default: List user repositories
-        sampleScript = `// Fetch user repositories
+        // Fetch ALL user repositories with full Code Mode auto-pagination
+        sampleScript = `// Real Code Mode Superpower: In-Sandbox Auto-Pagination
 try {
-  const repos = await client['repos/list-for-authenticated-user']({ visibility: "all", sort: "updated", per_page: 10 });
+  let allRepos = [];
+  let page = 1;
+
+  // Code Mode loops inside the sandbox without wasting LLM round-trips!
+  while (true) {
+    const batch = await client['repos/list-for-authenticated-user']({
+      visibility: "all",
+      affiliation: "owner,collaborator,organization_member",
+      sort: "updated",
+      per_page: 100,
+      page: page
+    });
+
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    allRepos = allRepos.concat(batch);
+    if (batch.length < 100) break;
+    page++;
+  }
+
   return {
     status: "success",
-    authenticatedAs: "Authorized User",
-    totalReposFound: repos.length,
-    repositories: repos.slice(0, 5).map(r => ({
+    totalRepositories: allRepos.length,
+    repositories: allRepos.map(r => ({
       name: r.name,
       private: r.private,
       stars: r.stargazers_count,
-      url: r.html_url
+      url: r.html_url,
+      updated_at: r.updated_at
     }))
   };
 } catch (err) {
