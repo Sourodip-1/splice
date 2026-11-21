@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none" role="img" aria-label="Splice by Postpipe">
+  <style>
+    .sp-bindu {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sp-bindu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+    }
+    .sp-loop-1 {
+      stroke-dasharray: 111;
+      stroke-dashoffset: 111;
+      stroke-linecap: round;
+      animation: sp-draw 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+    .sp-loop-2 {
+      stroke-dasharray: 111;
+      stroke-dashoffset: 111;
+      stroke-linecap: round;
+      animation: sp-draw 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.31s both;
+    }
+    .sp-divider {
+      transform-origin: 82px 16px;
+      animation: sp-divider-in 0.40s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+    }
+    .sp-wordmark {
+      animation: sp-word-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.00s both;
+    }
+    .sp-sublabel {
+      animation: sp-sub-in 0.50s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+    }
+
+    @keyframes sp-bindu-in {
+      0%   { opacity: 0; transform: scale(0) rotate(45deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes sp-draw {
+      0%   { stroke-dashoffset: 111; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes sp-divider-in {
+      0%   { transform: scaleY(0); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 0.22; }
+    }
+    @keyframes sp-word-up {
+      0%   { transform: translateY(26px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes sp-sub-in {
+      0%   { transform: translateY(8px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 0.55; }
+    }
+  </style>
+  <defs>
+    <!-- Loop 1 (+45deg): OVER at top/bottom, UNDER at left/right -->
+    <mask id="jali-splash-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="white" />
+      <circle cx="17.86" cy="32" r="4.4" fill="black" />
+      <circle cx="46.14" cy="32" r="4.4" fill="black" />
+    </mask>
+    <!-- Loop 2 (-45deg): OVER at left/right, UNDER at top/bottom -->
+    <mask id="jali-splash-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="white" />
+      <circle cx="32" cy="17.86" r="4.4" fill="black" />
+      <circle cx="32" cy="46.14" r="4.4" fill="black" />
+    </mask>
+    <!-- Wordmark Rise Clipping Window -->
+    <clipPath id="splice-word-clip">
+      <rect x="94" y="12" width="180" height="38" />
+    </clipPath>
+  </defs>
+
+  <!-- Jali Splice Mark (centered vertically inside 280x80 at x=8, y=8) -->
+  <g transform="translate(8, 8)">
+    <g mask="url(#jali-splash-m1)">
+      <rect class="sp-loop-1" x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.6" />
+    </g>
+    <g mask="url(#jali-splash-m2)">
+      <rect class="sp-loop-2" x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.6" />
+    </g>
+    <path class="sp-bindu" d="M 32 26.5 L 37.5 32 L 32 37.5 L 26.5 32 Z" fill="#E85D2A" />
+  </g>
+
+  <!-- Crisp 1px Vertical Hairline Divider at x=82 -->
+  <line class="sp-divider" x1="82" y1="16" x2="82" y2="64" stroke="currentColor" stroke-width="1" />
+
+  <!-- Lowercase Geometric Sans Wordmark rising out of clipPath -->
+  <g clip-path="url(#splice-word-clip)">
+    <text
+      class="sp-wordmark"
+      x="98"
+      y="44"
+      fill="currentColor"
+      font-family="Inter, system-ui, -apple-system, sans-serif"
+      font-size="34"
+      font-weight="600"
+      letter-spacing="-0.035em"
+    >splice</text>
+  </g>
+
+  <!-- Monospace Sub-label -->
+  <text
+    class="sp-sublabel"
+    x="99.5"
+    y="61"
+    fill="currentColor"
+    font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="10.5"
+    font-weight="500"
+    letter-spacing="0.11em"
+  >BY POSTPIPE</text>
+</svg>
