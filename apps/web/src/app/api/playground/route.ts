@@ -61,7 +61,11 @@ export async function POST(req: NextRequest) {
     if (bundle.name === 'github' && apiKey) {
       sampleScript = `// Real authenticated GitHub API call
 try {
-  const repos = await client.listUserRepos({ visibility: "all" });
+  const fetchFn = client['repos/list-for-authenticated-user'] || client.listUserRepos || client.repos_list_for_authenticated_user;
+  const repos = await fetchFn({ visibility: "all" });
+  if (!Array.isArray(repos)) {
+    return { status: "response_received", data: repos };
+  }
   return {
     status: "success",
     authenticatedAs: "Authorized User",

@@ -157,7 +157,7 @@ export class SpliceRuntime {
     // Build an ergonomic client object for the sandbox
     const client: Record<string, any> = {};
     for (const ep of this.bundle.endpoints) {
-      client[ep.id] = async (params: any = {}, body?: any) => {
+      const endpointHandler = async (params: any = {}, body?: any) => {
         let finalPath = ep.path;
         const queryParams = new URLSearchParams();
 
@@ -178,6 +178,7 @@ export class SpliceRuntime {
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
+            'User-Agent': 'Splice-MCP/1.0',
             ...authHeaders,
           },
         };
@@ -193,7 +194,49 @@ export class SpliceRuntime {
         }
         return res.json().catch(() => ({ status: res.status, ok: true }));
       };
+
+      // Register raw operationId
+      client[ep.id] = endpointHandler;
+
+      // Register sanitized snake_case e.g. repos_list_for_authenticated_user
+      const cleanSnake = ep.id.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+      client[cleanSnake] = endpointHandler;
+
+      // Register camelCase e.g. reposListForAuthenticatedUser
+      const cleanCamel = cleanSnake.replace(/_([a-z0-9])/gi, (_, l) => l.toUpperCase());
+      client[cleanCamel] = endpointHandler;
+
+      // Path-based aliases for common developer queries (e.g. /user/repos -> listUserRepos)
+      if (ep.path === '/user/repos' && ep.method === 'get') {
+        client['listUserRepos'] = endpointHandler;
+        client['getUserRepos'] = endpointHandler;
+      }
     }
+
+    // Wrap in a smart Proxy so close approximations / fuzzy method calls don't crash
+    const clientProxy = new Proxy(client, {
+      get(target, prop: string) {
+        if (prop in target) return target[prop];
+
+        // Fuzzy match: ignore case and punctuation
+        const normalizedProp = String(prop).toLowerCase().replace(/[^a-z0-9]/g, '');
+        for (const [key, fn] of Object.entries(target)) {
+          if (key.toLowerCase().replace(/[^a-z0-9]/g, '') === normalizedProp) {
+            return fn;
+          }
+        }
+
+        // Return a helpful error function instead of undefined
+        return async () => {
+          const suggestions = Object.keys(target)
+            .filter((k) => k.toLowerCase().includes(normalizedProp.slice(0, 4)))
+            .slice(0, 5);
+          throw new Error(
+            `Method '${String(prop)}' not found on client.${suggestions.length > 0 ? ` Did you mean: ${suggestions.join(', ')}?` : ''}`
+          );
+        };
+      },
+    });
 
     try {
       // Async execution wrapper
@@ -204,7 +247,7 @@ export class SpliceRuntime {
       `);
 
       const timeoutMs = ctx?.timeoutMs || 10000;
-      const executionPromise = runner(client, fetch, baseUrl);
+      const executionPromise = runner(clientProxy, fetch, baseUrl);
 
       const timeoutPromise = new Promise((_, reject) =>
         setTimeout(() => reject(new Error(`Execution timed out after ${timeoutMs}ms`)), timeoutMs)
