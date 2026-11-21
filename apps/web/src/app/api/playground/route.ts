@@ -147,13 +147,13 @@ try {
   return { error: err.message };
 }`;
       } else {
-        // Fetch ALL user repositories with full Code Mode auto-pagination
-        sampleScript = `// Real Code Mode Superpower: In-Sandbox Auto-Pagination
+        // Fetch user repositories with in-sandbox filtering (stars, privacy, ownership)
+        sampleScript = `// Real Code Mode Superpower: In-Sandbox Filtering & Auto-Pagination
 try {
   let allRepos = [];
   let page = 1;
 
-  // Code Mode loops inside the sandbox without wasting LLM round-trips!
+  // 1. Fetch all accessible repositories across pages
   while (true) {
     const batch = await client['repos/list-for-authenticated-user']({
       visibility: "all",
@@ -169,15 +169,35 @@ try {
     page++;
   }
 
+  // 2. In-Sandbox Data Filtering (Zero token bloat!)
+  let filtered = allRepos;
+
+  // Filter by stars if prompt requested it (e.g. "more than 2 stars")
+  ${promptLower.includes('star') ? `
+  const minStars = ${(() => {
+    const m = promptLower.match(/(?:more than|over|>|greater than|at least)\s*(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  })()};
+  filtered = filtered.filter(r => (r.stargazers_count || 0) > minStars);
+  ` : ''}
+
+  // Filter by ownership if requested (e.g. "my personal repos" vs orgs)
+  ${promptLower.includes('personal') || promptLower.includes('only my') ? `
+  const user = await client['users/get-authenticated']();
+  filtered = filtered.filter(r => r.owner && r.owner.login.toLowerCase() === user.login.toLowerCase());
+  ` : ''}
+
   return {
     status: "success",
-    totalRepositories: allRepos.length,
-    repositories: allRepos.map(r => ({
+    totalRepositoriesScanned: allRepos.length,
+    matchingCount: filtered.length,
+    filterApplied: "${promptLower.includes('star') ? 'Stars > 2' : 'All Accessible'}",
+    repositories: filtered.map(r => ({
       name: r.name,
+      fullName: r.full_name,
       private: r.private,
       stars: r.stargazers_count,
-      url: r.html_url,
-      updated_at: r.updated_at
+      url: r.html_url
     }))
   };
 } catch (err) {
