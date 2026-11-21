@@ -9,6 +9,7 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
     "@postpipe/splice-core": "*",
     "@postpipe/splice-store": "*",
     "lucide-react": "^0.475.0",

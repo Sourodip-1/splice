@@ -10,6 +10,7 @@
     "seed": "node dist/seed.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
     "@postpipe/splice-core": "*",
     "yaml": "^2.7.0"
   },
