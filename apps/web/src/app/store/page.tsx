@@ -1,9 +1,12 @@
-import { listSpliceBundles } from '@postpipe/splice-store';
+import { listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
 import { Layers } from 'lucide-react';
 import StoreCatalog from './StoreCatalog';
 
 export default async function StorePage() {
-  const bundles = await listSpliceBundles();
+  const [bundles, communityMcps] = await Promise.all([
+    listSpliceBundles(),
+    listCommunityMcps(),
+  ]);
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
@@ -12,21 +15,26 @@ export default async function StorePage() {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-400">
             <Layers className="h-4 w-4" />
-            <span>Public Registry</span>
+            <span>Unified MCP Registry & Engine</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white mt-1">Thin MCP Store</h1>
+          <h1 className="text-3xl font-extrabold text-white mt-1">MCP Store & Registry</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Pre-compiled, token-optimized Code Mode MCP servers guaranteed under 1,500 tokens.
+            Browse 100+ Model Context Protocol servers — featuring ultra-thin 380-token Splice Code Mode engines alongside the open community ecosystem.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-300 font-mono">
-          <span>Seeded in Neon DB:</span> <strong className="text-indigo-400">{bundles.length} APIs</strong>
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-300 font-mono">
+            <span>⚡ Thin Splices:</span> <strong className="text-indigo-400">{bundles.length}</strong>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-300 font-mono">
+            <span>🌐 Community:</span> <strong className="text-emerald-400">{communityMcps.length}</strong>
+          </div>
         </div>
       </div>
 
       {/* Interactive Catalog */}
-      <StoreCatalog bundles={bundles} />
+      <StoreCatalog bundles={bundles} communityMcps={communityMcps} />
     </div>
   );
 }

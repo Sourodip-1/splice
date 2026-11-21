@@ -57,3 +57,17 @@ export interface McpCallResult {
   isError?: boolean;
 }
 
+export interface CommunityMcp {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  githubUrl?: string;
+  installCmd?: string;
+  category?: string;
+  source?: string;
+  stars?: number;
+  createdAt?: string;
+}
+
+

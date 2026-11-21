@@ -48,6 +48,30 @@ export async function initDb(): Promise<boolean> {
       CREATE INDEX IF NOT EXISTS idx_splices_name ON splices(name);
     `;
 
+    await sql`
+      CREATE TABLE IF NOT EXISTS community_mcps (
+        id TEXT PRIMARY KEY,
+        slug TEXT UNIQUE NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT,
+        github_url TEXT,
+        install_cmd TEXT,
+        category TEXT,
+        source TEXT DEFAULT 'mcpmarket',
+        stars INTEGER DEFAULT 0,
+        created_at TIMESTAMPTZ DEFAULT NOW(),
+        updated_at TIMESTAMPTZ DEFAULT NOW()
+      );
+    `;
+
+    await sql`
+      CREATE INDEX IF NOT EXISTS idx_community_mcps_slug ON community_mcps(slug);
+    `;
+
+    await sql`
+      CREATE INDEX IF NOT EXISTS idx_community_mcps_category ON community_mcps(category);
+    `;
+
     console.log('✅ [Splice Neon] Database tables initialized successfully.');
     return true;
   } catch (err: any) {
@@ -195,4 +219,84 @@ export async function syncBundlesToDb(): Promise<number> {
 
   return synced;
 }
+
+/**
+ * Save or update a CommunityMcp in Neon Postgres
+ */
+export async function saveCommunityMcp(mcp: {
+  slug: string;
+  title: string;
+  description?: string;
+  githubUrl?: string;
+  installCmd?: string;
+  category?: string;
+  source?: string;
+  stars?: number;
+}): Promise<boolean> {
+  const sql = getDb();
+  if (!sql) return false;
+
+  try {
+    const id = `comm_${mcp.slug.replace(/[^a-z0-9_-]/gi, '_')}`;
+    await sql`
+      INSERT INTO community_mcps (
+        id, slug, title, description, github_url, install_cmd, category, source, stars, updated_at
+      ) VALUES (
+        ${id},
+        ${mcp.slug},
+        ${mcp.title},
+        ${mcp.description || ''},
+        ${mcp.githubUrl || ''},
+        ${mcp.installCmd || ''},
+        ${mcp.category || 'General'},
+        ${mcp.source || 'mcpmarket'},
+        ${mcp.stars || 0},
+        NOW()
+      )
+      ON CONFLICT (slug) DO UPDATE SET
+        title = EXCLUDED.title,
+        description = EXCLUDED.description,
+        github_url = EXCLUDED.github_url,
+        install_cmd = EXCLUDED.install_cmd,
+        category = EXCLUDED.category,
+        stars = EXCLUDED.stars,
+        updated_at = NOW();
+    `;
+    return true;
+  } catch (err: any) {
+    console.error(`[Splice Neon] Failed to save community MCP '${mcp.slug}':`, err.message);
+    return false;
+  }
+}
+
+/**
+ * List all Community MCPs from Neon Postgres
+ */
+export async function listCommunityMcps(): Promise<any[]> {
+  const sql = getDb();
+  if (!sql) return [];
+
+  try {
+    const rows = await sql`
+      SELECT
+        id,
+        slug,
+        title,
+        description,
+        github_url as "githubUrl",
+        install_cmd as "installCmd",
+        category,
+        source,
+        stars,
+        created_at as "createdAt"
+      FROM community_mcps
+      ORDER BY stars DESC, title ASC;
+    `;
+    return rows;
+  } catch (err: any) {
+    console.warn('[Splice Neon] Error listing community MCPs from DB:', err.message);
+    return [];
+  }
+}
+
 
