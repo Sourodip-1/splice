@@ -1,0 +1,1310 @@
+{
+  "name": "httpbin",
+  "version": "0.9.2",
+  "title": "httpbin.org",
+  "description": "A simple HTTP Request & Response Service.<br/> <br/> <b>Run locally: </b> <code>$ docker run -p 80:80 kennethreitz/httpbin</code>",
+  "baseUrl": "https://httpbin.org",
+  "endpoints": [
+    {
+      "id": "get_absolute_redirect_n",
+      "method": "get",
+      "path": "/absolute-redirect/{n}",
+      "summary": "Absolutely 302 Redirects n times.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_anything",
+      "method": "get",
+      "path": "/anything",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_anything",
+      "method": "post",
+      "path": "/anything",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_anything",
+      "method": "put",
+      "path": "/anything",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_anything",
+      "method": "delete",
+      "path": "/anything",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_anything",
+      "method": "patch",
+      "path": "/anything",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_anything_anything",
+      "method": "get",
+      "path": "/anything/{anything}",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [
+        {
+          "name": "anything",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_anything_anything",
+      "method": "post",
+      "path": "/anything/{anything}",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [
+        {
+          "name": "anything",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_anything_anything",
+      "method": "put",
+      "path": "/anything/{anything}",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [
+        {
+          "name": "anything",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_anything_anything",
+      "method": "delete",
+      "path": "/anything/{anything}",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [
+        {
+          "name": "anything",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_anything_anything",
+      "method": "patch",
+      "path": "/anything/{anything}",
+      "summary": "Returns anything passed in request data.",
+      "tags": [
+        "Anything"
+      ],
+      "parameters": [
+        {
+          "name": "anything",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_base64_value",
+      "method": "get",
+      "path": "/base64/{value}",
+      "summary": "Decodes base64url-encoded string.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "value",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_basic_auth_user_passwd",
+      "method": "get",
+      "path": "/basic-auth/{user}/{passwd}",
+      "summary": "Prompts the user for authorization using HTTP Basic Auth.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_bearer",
+      "method": "get",
+      "path": "/bearer",
+      "summary": "Prompts the user for authorization using bearer authentication.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_brotli",
+      "method": "get",
+      "path": "/brotli",
+      "summary": "Returns Brotli-encoded data.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_bytes_n",
+      "method": "get",
+      "path": "/bytes/{n}",
+      "summary": "Returns n random bytes generated with given seed",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cache",
+      "method": "get",
+      "path": "/cache",
+      "summary": "Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise.",
+      "tags": [
+        "Response inspection"
+      ],
+      "parameters": [
+        {
+          "name": "If-Modified-Since",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "If-None-Match",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cache_value",
+      "method": "get",
+      "path": "/cache/{value}",
+      "summary": "Sets a Cache-Control header for n seconds.",
+      "tags": [
+        "Response inspection"
+      ],
+      "parameters": [
+        {
+          "name": "value",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cookies",
+      "method": "get",
+      "path": "/cookies",
+      "summary": "Returns cookie data.",
+      "tags": [
+        "Cookies"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cookies_delete",
+      "method": "get",
+      "path": "/cookies/delete",
+      "summary": "Deletes cookie(s) as provided by the query string and redirects to cookie list.",
+      "tags": [
+        "Cookies"
+      ],
+      "parameters": [
+        {
+          "name": "freeform",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cookies_set",
+      "method": "get",
+      "path": "/cookies/set",
+      "summary": "Sets cookie(s) as provided by the query string and redirects to cookie list.",
+      "tags": [
+        "Cookies"
+      ],
+      "parameters": [
+        {
+          "name": "freeform",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_cookies_set_name_value",
+      "method": "get",
+      "path": "/cookies/set/{name}/{value}",
+      "summary": "Sets a cookie and redirects to cookie list.",
+      "tags": [
+        "Cookies"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_deflate",
+      "method": "get",
+      "path": "/deflate",
+      "summary": "Returns Deflate-encoded data.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_delay_delay",
+      "method": "get",
+      "path": "/delay/{delay}",
+      "summary": "Returns a delayed response (max of 10 seconds).",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "delay",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_delay_delay",
+      "method": "post",
+      "path": "/delay/{delay}",
+      "summary": "Returns a delayed response (max of 10 seconds).",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "delay",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_delay_delay",
+      "method": "put",
+      "path": "/delay/{delay}",
+      "summary": "Returns a delayed response (max of 10 seconds).",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "delay",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_delay_delay",
+      "method": "delete",
+      "path": "/delay/{delay}",
+      "summary": "Returns a delayed response (max of 10 seconds).",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "delay",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_delay_delay",
+      "method": "patch",
+      "path": "/delay/{delay}",
+      "summary": "Returns a delayed response (max of 10 seconds).",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "delay",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_delete",
+      "method": "delete",
+      "path": "/delete",
+      "summary": "The request's DELETE parameters.",
+      "tags": [
+        "HTTP Methods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_deny",
+      "method": "get",
+      "path": "/deny",
+      "summary": "Returns page denied by robots.txt rules.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_digest_auth_qop_user_passwd",
+      "method": "get",
+      "path": "/digest-auth/{qop}/{user}/{passwd}",
+      "summary": "Prompts the user for authorization using Digest Auth.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "auth or auth-int"
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_digest_auth_qop_user_passwd_algorithm",
+      "method": "get",
+      "path": "/digest-auth/{qop}/{user}/{passwd}/{algorithm}",
+      "summary": "Prompts the user for authorization using Digest Auth + Algorithm.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "auth or auth-int"
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "MD5, SHA-256, SHA-512"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_digest_auth_qop_user_passwd_algorithm_stale_after",
+      "method": "get",
+      "path": "/digest-auth/{qop}/{user}/{passwd}/{algorithm}/{stale_after}",
+      "summary": "Prompts the user for authorization using Digest Auth + Algorithm.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "qop",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "auth or auth-int"
+        },
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "MD5, SHA-256, SHA-512"
+        },
+        {
+          "name": "stale_after",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_drip",
+      "method": "get",
+      "path": "/drip",
+      "summary": "Drips data over a duration after an optional initial delay.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "duration",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The amount of time (in seconds) over which to drip each byte"
+        },
+        {
+          "name": "numbytes",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of bytes to respond with"
+        },
+        {
+          "name": "code",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The response code that will be returned"
+        },
+        {
+          "name": "delay",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The amount of time (in seconds) to delay before responding"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_encoding_utf8",
+      "method": "get",
+      "path": "/encoding/utf8",
+      "summary": "Returns a UTF-8 encoded body.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_etag_etag",
+      "method": "get",
+      "path": "/etag/{etag}",
+      "summary": "Assumes the resource has the given etag and responds to If-None-Match and If-Match headers appropriately.",
+      "tags": [
+        "Response inspection"
+      ],
+      "parameters": [
+        {
+          "name": "If-None-Match",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "If-Match",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "etag",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_get",
+      "method": "get",
+      "path": "/get",
+      "summary": "The request's query parameters.",
+      "tags": [
+        "HTTP Methods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_gzip",
+      "method": "get",
+      "path": "/gzip",
+      "summary": "Returns GZip-encoded data.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_headers",
+      "method": "get",
+      "path": "/headers",
+      "summary": "Return the incoming request's HTTP headers.",
+      "tags": [
+        "Request inspection"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_hidden_basic_auth_user_passwd",
+      "method": "get",
+      "path": "/hidden-basic-auth/{user}/{passwd}",
+      "summary": "Prompts the user for authorization using HTTP Basic Auth.",
+      "tags": [
+        "Auth"
+      ],
+      "parameters": [
+        {
+          "name": "user",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passwd",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_html",
+      "method": "get",
+      "path": "/html",
+      "summary": "Returns a simple HTML document.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image",
+      "method": "get",
+      "path": "/image",
+      "summary": "Returns a simple image of the type suggest by the Accept header.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_jpeg",
+      "method": "get",
+      "path": "/image/jpeg",
+      "summary": "Returns a simple JPEG image.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_png",
+      "method": "get",
+      "path": "/image/png",
+      "summary": "Returns a simple PNG image.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_svg",
+      "method": "get",
+      "path": "/image/svg",
+      "summary": "Returns a simple SVG image.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_webp",
+      "method": "get",
+      "path": "/image/webp",
+      "summary": "Returns a simple WEBP image.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_ip",
+      "method": "get",
+      "path": "/ip",
+      "summary": "Returns the requester's IP Address.",
+      "tags": [
+        "Request inspection"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_json",
+      "method": "get",
+      "path": "/json",
+      "summary": "Returns a simple JSON document.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_links_n_offset",
+      "method": "get",
+      "path": "/links/{n}/{offset}",
+      "summary": "Generate a page containing n links to other pages which do the same.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_patch",
+      "method": "patch",
+      "path": "/patch",
+      "summary": "The request's PATCH parameters.",
+      "tags": [
+        "HTTP Methods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_post",
+      "method": "post",
+      "path": "/post",
+      "summary": "The request's POST parameters.",
+      "tags": [
+        "HTTP Methods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_put",
+      "method": "put",
+      "path": "/put",
+      "summary": "The request's PUT parameters.",
+      "tags": [
+        "HTTP Methods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_range_numbytes",
+      "method": "get",
+      "path": "/range/{numbytes}",
+      "summary": "Streams n random bytes generated with given seed, at given chunk size per packet.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "numbytes",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_redirect_to",
+      "method": "get",
+      "path": "/redirect-to",
+      "summary": "302/3XX Redirects to the given URL.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "status_code",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_redirect_to",
+      "method": "post",
+      "path": "/redirect-to",
+      "summary": "302/3XX Redirects to the given URL.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_redirect_to",
+      "method": "put",
+      "path": "/redirect-to",
+      "summary": "302/3XX Redirects to the given URL.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_redirect_to",
+      "method": "delete",
+      "path": "/redirect-to",
+      "summary": "302/3XX Redirects to the given URL.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_redirect_to",
+      "method": "patch",
+      "path": "/redirect-to",
+      "summary": "302/3XX Redirects to the given URL.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_redirect_n",
+      "method": "get",
+      "path": "/redirect/{n}",
+      "summary": "302 Redirects n times.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_relative_redirect_n",
+      "method": "get",
+      "path": "/relative-redirect/{n}",
+      "summary": "Relatively 302 Redirects n times.",
+      "tags": [
+        "Redirects"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_response_headers",
+      "method": "get",
+      "path": "/response-headers",
+      "summary": "Returns a set of response headers from the query string.",
+      "tags": [
+        "Response inspection"
+      ],
+      "parameters": [
+        {
+          "name": "freeform",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_response_headers",
+      "method": "post",
+      "path": "/response-headers",
+      "summary": "Returns a set of response headers from the query string.",
+      "tags": [
+        "Response inspection"
+      ],
+      "parameters": [
+        {
+          "name": "freeform",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_robots_txt",
+      "method": "get",
+      "path": "/robots.txt",
+      "summary": "Returns some robots.txt rules.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_status_codes",
+      "method": "get",
+      "path": "/status/{codes}",
+      "summary": "Return status code or random status code if more than one are given",
+      "tags": [
+        "Status codes"
+      ],
+      "parameters": [
+        {
+          "name": "codes",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_status_codes",
+      "method": "post",
+      "path": "/status/{codes}",
+      "summary": "Return status code or random status code if more than one are given",
+      "tags": [
+        "Status codes"
+      ],
+      "parameters": [
+        {
+          "name": "codes",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_status_codes",
+      "method": "put",
+      "path": "/status/{codes}",
+      "summary": "Return status code or random status code if more than one are given",
+      "tags": [
+        "Status codes"
+      ],
+      "parameters": [
+        {
+          "name": "codes",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_status_codes",
+      "method": "delete",
+      "path": "/status/{codes}",
+      "summary": "Return status code or random status code if more than one are given",
+      "tags": [
+        "Status codes"
+      ],
+      "parameters": [
+        {
+          "name": "codes",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_status_codes",
+      "method": "patch",
+      "path": "/status/{codes}",
+      "summary": "Return status code or random status code if more than one are given",
+      "tags": [
+        "Status codes"
+      ],
+      "parameters": [
+        {
+          "name": "codes",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_stream_bytes_n",
+      "method": "get",
+      "path": "/stream-bytes/{n}",
+      "summary": "Streams n random bytes generated with given seed, at given chunk size per packet.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_stream_n",
+      "method": "get",
+      "path": "/stream/{n}",
+      "summary": "Stream n JSON responses",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [
+        {
+          "name": "n",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_user_agent",
+      "method": "get",
+      "path": "/user-agent",
+      "summary": "Return the incoming requests's User-Agent header.",
+      "tags": [
+        "Request inspection"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_uuid",
+      "method": "get",
+      "path": "/uuid",
+      "summary": "Return a UUID4.",
+      "tags": [
+        "Dynamic data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_xml",
+      "method": "get",
+      "path": "/xml",
+      "summary": "Returns a simple XML document.",
+      "tags": [
+        "Response formats"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_absolute_redirect_n": "/** Absolutely 302 Redirects n times. */\nfunction get_absolute_redirect_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_anything": "/** Returns anything passed in request data. */\nfunction get_anything(params: void): Promise<any>;",
+    "post_anything": "/** Returns anything passed in request data. */\nfunction post_anything(params: void): Promise<any>;",
+    "put_anything": "/** Returns anything passed in request data. */\nfunction put_anything(params: void): Promise<any>;",
+    "delete_anything": "/** Returns anything passed in request data. */\nfunction delete_anything(params: void): Promise<any>;",
+    "patch_anything": "/** Returns anything passed in request data. */\nfunction patch_anything(params: void): Promise<any>;",
+    "get_anything_anything": "/** Returns anything passed in request data. */\nfunction get_anything_anything(params: {\n    anything: string; // in path\n  }): Promise<any>;",
+    "post_anything_anything": "/** Returns anything passed in request data. */\nfunction post_anything_anything(params: {\n    anything: string; // in path\n  }): Promise<any>;",
+    "put_anything_anything": "/** Returns anything passed in request data. */\nfunction put_anything_anything(params: {\n    anything: string; // in path\n  }): Promise<any>;",
+    "delete_anything_anything": "/** Returns anything passed in request data. */\nfunction delete_anything_anything(params: {\n    anything: string; // in path\n  }): Promise<any>;",
+    "patch_anything_anything": "/** Returns anything passed in request data. */\nfunction patch_anything_anything(params: {\n    anything: string; // in path\n  }): Promise<any>;",
+    "get_base64_value": "/** Decodes base64url-encoded string. */\nfunction get_base64_value(params: {\n    value: string; // in path\n  }): Promise<any>;",
+    "get_basic_auth_user_passwd": "/** Prompts the user for authorization using HTTP Basic Auth. */\nfunction get_basic_auth_user_passwd(params: {\n    user: string; // in path\n    passwd: string; // in path\n  }): Promise<any>;",
+    "get_bearer": "/** Prompts the user for authorization using bearer authentication. */\nfunction get_bearer(params: {\n    Authorization?: string; // in header\n  }): Promise<any>;",
+    "get_brotli": "/** Returns Brotli-encoded data. */\nfunction get_brotli(params: void): Promise<any>;",
+    "get_bytes_n": "/** Returns n random bytes generated with given seed */\nfunction get_bytes_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_cache": "/** Returns a 304 if an If-Modified-Since header or If-None-Match is present. Returns the same as a GET otherwise. */\nfunction get_cache(params: {\n    If-Modified-Since?: string; // in header\n    If-None-Match?: string; // in header\n  }): Promise<any>;",
+    "get_cache_value": "/** Sets a Cache-Control header for n seconds. */\nfunction get_cache_value(params: {\n    value: number; // in path\n  }): Promise<any>;",
+    "get_cookies": "/** Returns cookie data. */\nfunction get_cookies(params: void): Promise<any>;",
+    "get_cookies_delete": "/** Deletes cookie(s) as provided by the query string and redirects to cookie list. */\nfunction get_cookies_delete(params: {\n    freeform?: string; // in query\n  }): Promise<any>;",
+    "get_cookies_set": "/** Sets cookie(s) as provided by the query string and redirects to cookie list. */\nfunction get_cookies_set(params: {\n    freeform?: string; // in query\n  }): Promise<any>;",
+    "get_cookies_set_name_value": "/** Sets a cookie and redirects to cookie list. */\nfunction get_cookies_set_name_value(params: {\n    name: string; // in path\n    value: string; // in path\n  }): Promise<any>;",
+    "get_deflate": "/** Returns Deflate-encoded data. */\nfunction get_deflate(params: void): Promise<any>;",
+    "get_delay_delay": "/** Returns a delayed response (max of 10 seconds). */\nfunction get_delay_delay(params: {\n    delay: number; // in path\n  }): Promise<any>;",
+    "post_delay_delay": "/** Returns a delayed response (max of 10 seconds). */\nfunction post_delay_delay(params: {\n    delay: number; // in path\n  }): Promise<any>;",
+    "put_delay_delay": "/** Returns a delayed response (max of 10 seconds). */\nfunction put_delay_delay(params: {\n    delay: number; // in path\n  }): Promise<any>;",
+    "delete_delay_delay": "/** Returns a delayed response (max of 10 seconds). */\nfunction delete_delay_delay(params: {\n    delay: number; // in path\n  }): Promise<any>;",
+    "patch_delay_delay": "/** Returns a delayed response (max of 10 seconds). */\nfunction patch_delay_delay(params: {\n    delay: number; // in path\n  }): Promise<any>;",
+    "delete_delete": "/** The request's DELETE parameters. */\nfunction delete_delete(params: void): Promise<any>;",
+    "get_deny": "/** Returns page denied by robots.txt rules. */\nfunction get_deny(params: void): Promise<any>;",
+    "get_digest_auth_qop_user_passwd": "/** Prompts the user for authorization using Digest Auth. */\nfunction get_digest_auth_qop_user_passwd(params: {\n    qop: string; // in path\n    user: string; // in path\n    passwd: string; // in path\n  }): Promise<any>;",
+    "get_digest_auth_qop_user_passwd_algorithm": "/** Prompts the user for authorization using Digest Auth + Algorithm. */\nfunction get_digest_auth_qop_user_passwd_algorithm(params: {\n    qop: string; // in path\n    user: string; // in path\n    passwd: string; // in path\n    algorithm: string; // in path\n  }): Promise<any>;",
+    "get_digest_auth_qop_user_passwd_algorithm_stale_after": "/** Prompts the user for authorization using Digest Auth + Algorithm. */\nfunction get_digest_auth_qop_user_passwd_algorithm_stale_after(params: {\n    qop: string; // in path\n    user: string; // in path\n    passwd: string; // in path\n    algorithm: string; // in path\n    stale_after: string; // in path\n  }): Promise<any>;",
+    "get_drip": "/** Drips data over a duration after an optional initial delay. */\nfunction get_drip(params: {\n    duration?: number; // in query\n    numbytes?: number; // in query\n    code?: number; // in query\n    delay?: number; // in query\n  }): Promise<any>;",
+    "get_encoding_utf8": "/** Returns a UTF-8 encoded body. */\nfunction get_encoding_utf8(params: void): Promise<any>;",
+    "get_etag_etag": "/** Assumes the resource has the given etag and responds to If-None-Match and If-Match headers appropriately. */\nfunction get_etag_etag(params: {\n    If-None-Match?: string; // in header\n    If-Match?: string; // in header\n    etag: string; // in path\n  }): Promise<any>;",
+    "get_get": "/** The request's query parameters. */\nfunction get_get(params: void): Promise<any>;",
+    "get_gzip": "/** Returns GZip-encoded data. */\nfunction get_gzip(params: void): Promise<any>;",
+    "get_headers": "/** Return the incoming request's HTTP headers. */\nfunction get_headers(params: void): Promise<any>;",
+    "get_hidden_basic_auth_user_passwd": "/** Prompts the user for authorization using HTTP Basic Auth. */\nfunction get_hidden_basic_auth_user_passwd(params: {\n    user: string; // in path\n    passwd: string; // in path\n  }): Promise<any>;",
+    "get_html": "/** Returns a simple HTML document. */\nfunction get_html(params: void): Promise<any>;",
+    "get_image": "/** Returns a simple image of the type suggest by the Accept header. */\nfunction get_image(params: void): Promise<any>;",
+    "get_image_jpeg": "/** Returns a simple JPEG image. */\nfunction get_image_jpeg(params: void): Promise<any>;",
+    "get_image_png": "/** Returns a simple PNG image. */\nfunction get_image_png(params: void): Promise<any>;",
+    "get_image_svg": "/** Returns a simple SVG image. */\nfunction get_image_svg(params: void): Promise<any>;",
+    "get_image_webp": "/** Returns a simple WEBP image. */\nfunction get_image_webp(params: void): Promise<any>;",
+    "get_ip": "/** Returns the requester's IP Address. */\nfunction get_ip(params: void): Promise<any>;",
+    "get_json": "/** Returns a simple JSON document. */\nfunction get_json(params: void): Promise<any>;",
+    "get_links_n_offset": "/** Generate a page containing n links to other pages which do the same. */\nfunction get_links_n_offset(params: {\n    n: number; // in path\n    offset: number; // in path\n  }): Promise<any>;",
+    "patch_patch": "/** The request's PATCH parameters. */\nfunction patch_patch(params: void): Promise<any>;",
+    "post_post": "/** The request's POST parameters. */\nfunction post_post(params: void): Promise<any>;",
+    "put_put": "/** The request's PUT parameters. */\nfunction put_put(params: void): Promise<any>;",
+    "get_range_numbytes": "/** Streams n random bytes generated with given seed, at given chunk size per packet. */\nfunction get_range_numbytes(params: {\n    numbytes: number; // in path\n  }): Promise<any>;",
+    "get_redirect_to": "/** 302/3XX Redirects to the given URL. */\nfunction get_redirect_to(params: {\n    url: string; // in query\n    status_code?: number; // in query\n  }): Promise<any>;",
+    "post_redirect_to": "/** 302/3XX Redirects to the given URL. */\nfunction post_redirect_to(params: void): Promise<any>;",
+    "put_redirect_to": "/** 302/3XX Redirects to the given URL. */\nfunction put_redirect_to(params: void): Promise<any>;",
+    "delete_redirect_to": "/** 302/3XX Redirects to the given URL. */\nfunction delete_redirect_to(params: void): Promise<any>;",
+    "patch_redirect_to": "/** 302/3XX Redirects to the given URL. */\nfunction patch_redirect_to(params: void): Promise<any>;",
+    "get_redirect_n": "/** 302 Redirects n times. */\nfunction get_redirect_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_relative_redirect_n": "/** Relatively 302 Redirects n times. */\nfunction get_relative_redirect_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_response_headers": "/** Returns a set of response headers from the query string. */\nfunction get_response_headers(params: {\n    freeform?: string; // in query\n  }): Promise<any>;",
+    "post_response_headers": "/** Returns a set of response headers from the query string. */\nfunction post_response_headers(params: {\n    freeform?: string; // in query\n  }): Promise<any>;",
+    "get_robots_txt": "/** Returns some robots.txt rules. */\nfunction get_robots_txt(params: void): Promise<any>;",
+    "get_status_codes": "/** Return status code or random status code if more than one are given */\nfunction get_status_codes(params: {\n    codes: string; // in path\n  }): Promise<any>;",
+    "post_status_codes": "/** Return status code or random status code if more than one are given */\nfunction post_status_codes(params: {\n    codes: string; // in path\n  }): Promise<any>;",
+    "put_status_codes": "/** Return status code or random status code if more than one are given */\nfunction put_status_codes(params: {\n    codes: string; // in path\n  }): Promise<any>;",
+    "delete_status_codes": "/** Return status code or random status code if more than one are given */\nfunction delete_status_codes(params: {\n    codes: string; // in path\n  }): Promise<any>;",
+    "patch_status_codes": "/** Return status code or random status code if more than one are given */\nfunction patch_status_codes(params: {\n    codes: string; // in path\n  }): Promise<any>;",
+    "get_stream_bytes_n": "/** Streams n random bytes generated with given seed, at given chunk size per packet. */\nfunction get_stream_bytes_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_stream_n": "/** Stream n JSON responses */\nfunction get_stream_n(params: {\n    n: number; // in path\n  }): Promise<any>;",
+    "get_user_agent": "/** Return the incoming requests's User-Agent header. */\nfunction get_user_agent(params: void): Promise<any>;",
+    "get_uuid": "/** Return a UUID4. */\nfunction get_uuid(params: void): Promise<any>;",
+    "get_xml": "/** Returns a simple XML document. */\nfunction get_xml(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 18250,
+    "spliceMcpTokens": 380,
+    "savedTokens": 17870,
+    "reductionPercent": 97.9,
+    "endpointCount": 73
+  },
+  "createdAt": "2026-11-21T10:11:15.587Z"
+}

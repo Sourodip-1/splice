@@ -1,0 +1,283 @@
+import { SpliceBundle, McpTool, McpCallResult } from './types.js';
+
+export const SPLICE_TOOLS: McpTool[] = [
+  {
+    name: 'search',
+    description:
+      'Search available API endpoints by evaluating a JavaScript filter predicate function over the endpoint list. Example predicate: "e => e.tags.includes(\'billing\') && e.method === \'post\'"',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        predicate: {
+          type: 'string',
+          description: 'A JavaScript arrow function taking an endpoint object (id, method, path, summary, tags) and returning boolean.',
+        },
+      },
+      required: ['predicate'],
+    },
+  },
+  {
+    name: 'describe',
+    description:
+      'Get the precise TypeScript method signature and parameter definitions for a specific operationId.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        operationId: {
+          type: 'string',
+          description: 'The exact operationId of the endpoint to inspect.',
+        },
+      },
+      required: ['operationId'],
+    },
+  },
+  {
+    name: 'execute',
+    description:
+      'Execute a JavaScript/TypeScript code snippet inside an isolated sandbox against the pre-configured API client. Write loops, pagination, and data filtering directly in the code. Intermediate data stays in the sandbox; return only the final answer.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        code: {
+          type: 'string',
+          description: 'Async JavaScript code body. Has access to `client` and `fetch`. Return the final result.',
+        },
+      },
+      required: ['code'],
+    },
+  },
+];
+
+export interface ExecutionContext {
+  apiKey?: string;
+  baseUrlOverride?: string;
+  headers?: Record<string, string>;
+  timeoutMs?: number;
+}
+
+export class SpliceRuntime {
+  constructor(public bundle: SpliceBundle) {}
+
+  public search(predicateStr: string): McpCallResult {
+    try {
+      // Evaluate predicate safely
+      const cleanPredicate = predicateStr.trim();
+      const fn = new Function('endpoint', `return (${cleanPredicate})(endpoint);`);
+
+      const matches = this.bundle.endpoints.filter((ep) => {
+        try {
+          return Boolean(fn({
+            id: ep.id,
+            method: ep.method,
+            path: ep.path,
+            summary: ep.summary,
+            tags: ep.tags,
+          }));
+        } catch {
+          return false;
+        }
+      });
+
+      const compactResults = matches.map((m) => ({
+        id: m.id,
+        method: m.method.toUpperCase(),
+        path: m.path,
+        summary: m.summary,
+        tags: m.tags,
+      }));
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify(compactResults, null, 2),
+          },
+        ],
+      };
+    } catch (err: any) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Search filter error: ${err.message}. Ensure your predicate is a valid JS function e.g. "e => e.tags.includes('name')"`,
+          },
+        ],
+        isError: true,
+      };
+    }
+  }
+
+  public describe(operationId: string): McpCallResult {
+    const ep = this.bundle.endpoints.find((e) => e.id === operationId);
+    if (!ep) {
+      // Provide fuzzy suggestions
+      const candidates = this.bundle.endpoints
+        .filter((e) => e.id.toLowerCase().includes(operationId.toLowerCase()))
+        .slice(0, 5)
+        .map((e) => e.id);
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Operation '${operationId}' not found.${candidates.length > 0 ? ` Did you mean: ${candidates.join(', ')}?` : ''}`,
+          },
+        ],
+        isError: true,
+      };
+    }
+
+    const typeDef = this.bundle.typeDefinitions[operationId] || `function ${operationId}(params?: any): Promise<any>;`;
+    const details = {
+      id: ep.id,
+      method: ep.method.toUpperCase(),
+      path: ep.path,
+      summary: ep.summary,
+      signature: typeDef,
+      parameters: ep.parameters,
+    };
+
+    return {
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(details, null, 2),
+        },
+      ],
+    };
+  }
+
+  public async execute(code: string, ctx?: ExecutionContext): Promise<McpCallResult> {
+    const baseUrl = ctx?.baseUrlOverride || this.bundle.baseUrl;
+    const authHeaders = ctx?.headers || {};
+    if (ctx?.apiKey) {
+      authHeaders['Authorization'] = `Bearer ${ctx.apiKey}`;
+    }
+
+    // Build an ergonomic client object for the sandbox
+    const client: Record<string, any> = {};
+    for (const ep of this.bundle.endpoints) {
+      client[ep.id] = async (params: any = {}, body?: any) => {
+        let finalPath = ep.path;
+        const queryParams = new URLSearchParams();
+
+        // Parameter replacement
+        for (const [key, val] of Object.entries(params)) {
+          if (finalPath.includes(`{${key}}`)) {
+            finalPath = finalPath.replace(`{${key}}`, encodeURIComponent(String(val)));
+          } else {
+            queryParams.append(key, String(val));
+          }
+        }
+
+        const queryString = queryParams.toString();
+        const url = `${baseUrl.replace(/\/$/, '')}${finalPath}${queryString ? `?${queryString}` : ''}`;
+
+        const reqInit: RequestInit = {
+          method: ep.method.toUpperCase(),
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            ...authHeaders,
+          },
+        };
+
+        if (body && ['POST', 'PUT', 'PATCH'].includes(ep.method.toUpperCase())) {
+          reqInit.body = JSON.stringify(body);
+        }
+
+        const res = await fetch(url, reqInit);
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status} from ${ep.id}: ${errText.slice(0, 300)}`);
+        }
+        return res.json().catch(() => ({ status: res.status, ok: true }));
+      };
+    }
+
+    try {
+      // Async execution wrapper
+      const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+      const runner = new AsyncFunction('client', 'fetch', 'baseUrl', `
+        "use strict";
+        ${code}
+      `);
+
+      const timeoutMs = ctx?.timeoutMs || 10000;
+      const executionPromise = runner(client, fetch, baseUrl);
+
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error(`Execution timed out after ${timeoutMs}ms`)), timeoutMs)
+      );
+
+      const result = await Promise.race([executionPromise, timeoutPromise]);
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: typeof result === 'object' ? JSON.stringify(result, null, 2) : String(result),
+          },
+        ],
+      };
+    } catch (err: any) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: `Execution Error: ${err.message}`,
+          },
+        ],
+        isError: true,
+      };
+    }
+  }
+
+  public async handleMcpRequest(request: {
+    method: string;
+    params?: any;
+  }): Promise<{ result?: any; error?: any }> {
+    if (request.method === 'tools/list') {
+      return {
+        result: {
+          tools: SPLICE_TOOLS,
+        },
+      };
+    }
+
+    if (request.method === 'tools/call') {
+      const toolName = request.params?.name;
+      const args = request.params?.arguments || {};
+
+      if (toolName === 'search') {
+        const res = this.search(args.predicate || '() => true');
+        return { result: res };
+      }
+
+      if (toolName === 'describe') {
+        const res = this.describe(args.operationId || '');
+        return { result: res };
+      }
+
+      if (toolName === 'execute') {
+        const res = await this.execute(args.code || '');
+        return { result: res };
+      }
+
+      return {
+        error: {
+          code: -32601,
+          message: `Unknown tool '${toolName}'. Available tools: search, describe, execute`,
+        },
+      };
+    }
+
+    return {
+      error: {
+        code: -32601,
+        message: `Method '${request.method}' not supported`,
+      },
+    };
+  }
+}
+

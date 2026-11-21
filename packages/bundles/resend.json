@@ -1,0 +1,106 @@
+{
+  "name": "resend",
+  "version": "1.0.0",
+  "title": "Resend API",
+  "description": "Email delivery and transactional email API for modern developers.",
+  "baseUrl": "https://api.resend.com",
+  "endpoints": [
+    {
+      "id": "getEmail",
+      "method": "get",
+      "path": "/emails",
+      "summary": "Retrieve details of a sent email",
+      "tags": [
+        "emails"
+      ],
+      "parameters": [
+        {
+          "name": "email_id",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendEmail",
+      "method": "post",
+      "path": "/emails",
+      "summary": "Send a transactional email",
+      "tags": [
+        "emails"
+      ],
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "subject",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "html",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listDomains",
+      "method": "get",
+      "path": "/domains",
+      "summary": "List all verified sender domains",
+      "tags": [
+        "domains"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDomain",
+      "method": "post",
+      "path": "/domains",
+      "summary": "Register a new sender domain",
+      "tags": [
+        "domains"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getEmail": "/** Retrieve details of a sent email */\nfunction getEmail(params: {\n    email_id: string; // in query\n  }): Promise<any>;",
+    "sendEmail": "/** Send a transactional email */\nfunction sendEmail(params: {\n    from: string; // in query\n    to: string; // in query\n    subject: string; // in query\n    html?: string; // in query\n  }): Promise<any>;",
+    "listDomains": "/** List all verified sender domains */\nfunction listDomains(params: void): Promise<any>;",
+    "createDomain": "/** Register a new sender domain */\nfunction createDomain(params: {\n    name: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 620,
+    "reductionPercent": 62,
+    "endpointCount": 4
+  },
+  "createdAt": "2026-11-21T10:11:15.591Z"
+}

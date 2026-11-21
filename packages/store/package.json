@@ -1,0 +1,20 @@
+{
+  "name": "@postpipe/splice-store",
+  "version": "0.1.0",
+  "description": "Pre-compiled Splice bundles and autonomous API catalog seeder",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "seed": "node dist/seed.js"
+  },
+  "dependencies": {
+    "@postpipe/splice-core": "*",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  }
+}
