@@ -1,0 +1,142 @@
+{
+  "name": "amadeus-com",
+  "version": "2.2.0",
+  "title": "Flight Offers Search",
+  "description": "\nBefore using this API, we recommend you read our **[Authorization Guide](https://developers.amadeus.com/self-service/apis-docs/guides/authorization)** for more information on how to generate an access token. \n\nPlease also be aware that our test environment is based on a subset of the production, if you are not returning any results try with big cities/airports like LON (London) or NYC (New-York).",
+  "baseUrl": "https://test.api.amadeus.com/v2",
+  "endpoints": [
+    {
+      "id": "getFlightOffers",
+      "method": "get",
+      "path": "/shopping/flight-offers",
+      "summary": "Return list of Flight Offers based on searching criteria.",
+      "tags": [
+        "Shopping"
+      ],
+      "parameters": [
+        {
+          "name": "originLocationCode",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "city/airport [IATA code](http://www.iata.org/publications/Pages/code-search.aspx) from which the traveler will depart, e.g. BOS for Boston"
+        },
+        {
+          "name": "destinationLocationCode",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "city/airport [IATA code](http://www.iata.org/publications/Pages/code-search.aspx) to which the traveler is going, e.g. PAR for Paris"
+        },
+        {
+          "name": "departureDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the date on which the traveler will depart from the origin to go to the destination. Dates are specified in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) YYYY-MM-DD format, e.g. 2017-12-25"
+        },
+        {
+          "name": "returnDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the date on which the traveler will depart from the destination to return to the origin. If this parameter is not specified, only one-way itineraries are found. If this parameter is specified, only round-trip itineraries are found. Dates are specified in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) YYYY-MM-DD format, e.g. 2018-02-28"
+        },
+        {
+          "name": "adults",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "the number of adult travelers (age 12 or older on date of departure)."
+        },
+        {
+          "name": "children",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "the number of child travelers (older than age 2 and younger than age 12 on date of departure) who will each have their own separate seat. If specified, this number should be greater than or equal to 0"
+        },
+        {
+          "name": "infants",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "the number of infant travelers (whose age is less or equal to 2 on date of departure). Infants travel on the lap of an adult traveler, and thus the number of infants must not exceed the number of adults. If specified, this number should be greater than or equal to 0"
+        },
+        {
+          "name": "travelClass",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "most of the flight time should be spent in a cabin of this quality or higher. The accepted travel class is economy, premium economy, business or first class. If no travel class is specified, the search considers any travel class"
+        },
+        {
+          "name": "includedAirlineCodes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "This option ensures that the system will only consider these airlines. This can not be cumulated with parameter excludedAirlineCodes."
+        },
+        {
+          "name": "excludedAirlineCodes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "This option ensures that the system will ignore these airlines. This can not be cumulated with parameter includedAirlineCodes."
+        },
+        {
+          "name": "nonStop",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "if set to true, the search will find only flights going from the origin to the destination with no stop in between"
+        },
+        {
+          "name": "currencyCode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the preferred currency for the flight offers. Currency is specified in the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) format, e.g. EUR for Euro"
+        },
+        {
+          "name": "maxPrice",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum price per traveler. By default, no limit is applied. If specified, the value should be a positive number with no decimals"
+        },
+        {
+          "name": "max",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of flight offers to return. If specified, the value should be greater than or equal to 1"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchFlightOffers",
+      "method": "post",
+      "path": "/shopping/flight-offers",
+      "summary": "Return list of Flight Offers based on posted searching criteria.",
+      "tags": [
+        "Shopping"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getFlightOffers": "/** Return list of Flight Offers based on searching criteria. */\nfunction getFlightOffers(params: {\n    originLocationCode: string; // in query\n    destinationLocationCode: string; // in query\n    departureDate: string; // in query\n    returnDate?: string; // in query\n    adults: number; // in query\n    children?: number; // in query\n    infants?: number; // in query\n    travelClass?: string; // in query\n    includedAirlineCodes?: string; // in query\n    excludedAirlineCodes?: string; // in query\n    nonStop?: boolean; // in query\n    currencyCode?: string; // in query\n    maxPrice?: number; // in query\n    max?: number; // in query\n  }): Promise<any>;",
+    "searchFlightOffers": "/** Return list of Flight Offers based on posted searching criteria. */\nfunction searchFlightOffers(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 820,
+    "reductionPercent": 68.3,
+    "endpointCount": 2
+  },
+  "createdAt": "2026-11-21T17:16:53.807Z"
+}

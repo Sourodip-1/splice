@@ -1,0 +1,247 @@
+{
+  "name": "6-dot-authentiqio-appspot-com",
+  "version": "6",
+  "title": "Authentiq API",
+  "description": "Strong authentication, without the passwords.",
+  "baseUrl": "https://6-dot-authentiqio.appspot.com",
+  "endpoints": [
+    {
+      "id": "key_register",
+      "method": "post",
+      "path": "/key",
+      "summary": "Register a new ID `JWT(sub, devtoken)`",
+      "tags": [
+        "key",
+        "post"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "key_revoke_nosecret",
+      "method": "delete",
+      "path": "/key",
+      "summary": "Revoke an Authentiq ID using email & phone.",
+      "tags": [
+        "key",
+        "delete"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "primary email associated to Key (ID)"
+        },
+        {
+          "name": "phone",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "primary phone number, international representation"
+        },
+        {
+          "name": "code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "verification code sent by email"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "key_retrieve",
+      "method": "get",
+      "path": "/key/{PK}",
+      "summary": "Get public details of an Authentiq ID.",
+      "tags": [
+        "key",
+        "get"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "key_update",
+      "method": "post",
+      "path": "/key/{PK}",
+      "summary": "update properties of an Authentiq ID.",
+      "tags": [
+        "key",
+        "post"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "key_bind",
+      "method": "put",
+      "path": "/key/{PK}",
+      "summary": "Update Authentiq ID by replacing the object.",
+      "tags": [
+        "key",
+        "put"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "key_revoke",
+      "method": "delete",
+      "path": "/key/{PK}",
+      "summary": "Revoke an Identity (Key) with a revocation secret",
+      "tags": [
+        "key",
+        "delete"
+      ],
+      "parameters": [
+        {
+          "name": "secret",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "revokation secret"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "head_key_PK",
+      "method": "head",
+      "path": "/key/{PK}",
+      "summary": "HEAD info on Authentiq ID",
+      "tags": [
+        "key",
+        "head"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "push_login_request",
+      "method": "post",
+      "path": "/login",
+      "summary": "push sign-in request",
+      "tags": [
+        "login",
+        "post"
+      ],
+      "parameters": [
+        {
+          "name": "callback",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "URI App will connect to"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_request",
+      "method": "post",
+      "path": "/scope",
+      "summary": "scope verification request",
+      "tags": [
+        "scope",
+        "post"
+      ],
+      "parameters": [
+        {
+          "name": "test",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "test only mode, using test issuer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_retrieve",
+      "method": "get",
+      "path": "/scope/{job}",
+      "summary": "get the status / current content of a verification job",
+      "tags": [
+        "scope",
+        "get"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_confirm",
+      "method": "post",
+      "path": "/scope/{job}",
+      "summary": "this is a scope confirmation",
+      "tags": [
+        "scope",
+        "post"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_update",
+      "method": "put",
+      "path": "/scope/{job}",
+      "summary": "authority updates a JWT with its signature",
+      "tags": [
+        "scope",
+        "put"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_delete",
+      "method": "delete",
+      "path": "/scope/{job}",
+      "summary": "delete a verification job",
+      "tags": [
+        "scope",
+        "delete"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sign_retrieve_head",
+      "method": "head",
+      "path": "/scope/{job}",
+      "summary": "HEAD to get the status of a verification job",
+      "tags": [
+        "scope",
+        "head"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "key_register": "/** Register a new ID `JWT(sub, devtoken)` */\nfunction key_register(params: void): Promise<any>;",
+    "key_revoke_nosecret": "/** Revoke an Authentiq ID using email & phone. */\nfunction key_revoke_nosecret(params: {\n    email: string; // in query\n    phone: string; // in query\n    code?: string; // in query\n  }): Promise<any>;",
+    "key_retrieve": "/** Get public details of an Authentiq ID. */\nfunction key_retrieve(params: void): Promise<any>;",
+    "key_update": "/** update properties of an Authentiq ID. */\nfunction key_update(params: void): Promise<any>;",
+    "key_bind": "/** Update Authentiq ID by replacing the object. */\nfunction key_bind(params: void): Promise<any>;",
+    "key_revoke": "/** Revoke an Identity (Key) with a revocation secret */\nfunction key_revoke(params: {\n    secret: string; // in query\n  }): Promise<any>;",
+    "head_key_PK": "/** HEAD info on Authentiq ID */\nfunction head_key_PK(params: void): Promise<any>;",
+    "push_login_request": "/** push sign-in request */\nfunction push_login_request(params: {\n    callback: string; // in query\n  }): Promise<any>;",
+    "sign_request": "/** scope verification request */\nfunction sign_request(params: {\n    test?: number; // in query\n  }): Promise<any>;",
+    "sign_retrieve": "/** get the status / current content of a verification job */\nfunction sign_retrieve(params: void): Promise<any>;",
+    "sign_confirm": "/** this is a scope confirmation */\nfunction sign_confirm(params: void): Promise<any>;",
+    "sign_update": "/** authority updates a JWT with its signature */\nfunction sign_update(params: void): Promise<any>;",
+    "sign_delete": "/** delete a verification job */\nfunction sign_delete(params: void): Promise<any>;",
+    "sign_retrieve_head": "/** HEAD to get the status of a verification job */\nfunction sign_retrieve_head(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 7196,
+    "spliceMcpTokens": 380,
+    "savedTokens": 6816,
+    "reductionPercent": 94.7,
+    "endpointCount": 14
+  },
+  "createdAt": "2026-11-21T17:16:44.556Z"
+}

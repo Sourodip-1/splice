@@ -1,0 +1,3967 @@
+{
+  "name": "akeneo-com",
+  "version": "1.0.0",
+  "title": "Akeneo PIM REST API",
+  "description": "Splice Code Mode MCP server for Akeneo PIM REST API",
+  "baseUrl": "http://demo.akeneo.com",
+  "endpoints": [
+    {
+      "id": "post_token",
+      "method": "post",
+      "path": "/api/oauth/v1/token",
+      "summary": "Get authentication token",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'application/json' or 'application/x-www-form-urlencoded', no other value allowed"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'Basic xx', where 'xx' is the base 64 encoding of the client id and secret. Find out how to generate them in the <a href=\"/documentation/authentication.html#client-idsecret-generation\">Client ID/secret generation</a> section."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_endpoints",
+      "method": "get",
+      "path": "/api/rest/v1",
+      "summary": "Get list of all endpoints",
+      "tags": [
+        "Overview"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_categories",
+      "method": "get",
+      "path": "/api/rest/v1/asset-categories",
+      "summary": "Get list of PAM asset categories",
+      "tags": [
+        "PAM asset category"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_asset_categories",
+      "method": "post",
+      "path": "/api/rest/v1/asset-categories",
+      "summary": "Create a new PAM asset category",
+      "tags": [
+        "PAM asset category"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_categories",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-categories",
+      "summary": "Update/create several PAM asset categories",
+      "tags": [
+        "PAM asset category"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_categories__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-categories/{code}",
+      "summary": "Get a PAM asset category",
+      "tags": [
+        "PAM asset category"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_categories__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-categories/{code}",
+      "summary": "Update/create a PAM asset category",
+      "tags": [
+        "PAM asset category"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_families",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families",
+      "summary": "Get list of asset families",
+      "tags": [
+        "Asset family"
+      ],
+      "parameters": [
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_assets",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/assets",
+      "summary": "Get the list of the assets of a given asset family",
+      "tags": [
+        "Asset"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter assets, for more details see the <a href=\"/documentation/filter.html#filter-assets\">Asset filters</a> section"
+        },
+        {
+          "name": "channel",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter asset values to return scopable asset attributes for the given channel as well as the non localizable/non scopable asset attributes, for more details see the <a href=\"/documentation/filter.html#asset-values-by-channel\">Filter asset values by channel</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter asset values to return localizable attributes for the given locales as well as the non localizable/non scopable asset attributes, for more details see the <a href=\"/documentation/filter.html#asset-values-by-locale\">Filter asset values by locale</a> section"
+        },
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_assets",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/assets",
+      "summary": "Update/create several assets",
+      "tags": [
+        "Asset"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_assets__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/assets/{code}",
+      "summary": "Get an asset of a given asset family",
+      "tags": [
+        "Asset"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_assets__code_",
+      "method": "delete",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/assets/{code}",
+      "summary": "Delete an asset",
+      "tags": [
+        "Asset"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/assets/{code}",
+      "summary": "Update/create an asset",
+      "tags": [
+        "Asset"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_families__code__attributes",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes",
+      "summary": "Get the list of attributes of a given asset family",
+      "tags": [
+        "Asset attribute"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_family_attributes__attribute_code__options",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes/{attribute_code}/options",
+      "summary": "Get a list of attribute options of a given attribute for a given asset family",
+      "tags": [
+        "Asset attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_attributes__attribute_code__options__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes/{attribute_code}/options/{code}",
+      "summary": "Get an attribute option for a given attribute of a given asset family",
+      "tags": [
+        "Asset attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_attributes__attribute_code__options__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes/{attribute_code}/options/{code}",
+      "summary": "Update/create an asset attribute option for a given asset family",
+      "tags": [
+        "Asset attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_family_attributes__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes/{code}",
+      "summary": "Get an attribute of a given asset family",
+      "tags": [
+        "Asset attribute"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_family_attributes__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-families/{asset_family_code}/attributes/{code}",
+      "summary": "Update/create an attribute of a given asset family",
+      "tags": [
+        "Asset attribute"
+      ],
+      "parameters": [
+        {
+          "name": "asset_family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_family__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-families/{code}",
+      "summary": "Get an asset family",
+      "tags": [
+        "Asset family"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_family__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-families/{code}",
+      "summary": "Update/create an asset family",
+      "tags": [
+        "Asset family"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_asset_media_files",
+      "method": "post",
+      "path": "/api/rest/v1/asset-media-files",
+      "summary": "Create a new media file for an asset",
+      "tags": [
+        "Asset media file"
+      ],
+      "parameters": [
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'multipart/form-data', no other value allowed"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_media_files__code",
+      "method": "get",
+      "path": "/api/rest/v1/asset-media-files/{code}",
+      "summary": "Download the media file associated to an asset",
+      "tags": [
+        "Asset media file"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_tags",
+      "method": "get",
+      "path": "/api/rest/v1/asset-tags",
+      "summary": "Get list of PAM asset tags",
+      "tags": [
+        "PAM asset tag"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_asset_tags__code_",
+      "method": "get",
+      "path": "/api/rest/v1/asset-tags/{code}",
+      "summary": "Get a PAM asset tag",
+      "tags": [
+        "PAM asset tag"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_asset_tags__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/asset-tags/{code}",
+      "summary": "Update/create a PAM asset tag",
+      "tags": [
+        "PAM asset tag"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_pam_assets",
+      "method": "get",
+      "path": "/api/rest/v1/assets",
+      "summary": "Get list of PAM assets",
+      "tags": [
+        "PAM asset"
+      ],
+      "parameters": [
+        {
+          "name": "pagination_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination method type, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_pam_assets",
+      "method": "post",
+      "path": "/api/rest/v1/assets",
+      "summary": "Create a new PAM asset",
+      "tags": [
+        "PAM asset"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_pam_assets",
+      "method": "patch",
+      "path": "/api/rest/v1/assets",
+      "summary": "Update/create several PAM assets",
+      "tags": [
+        "PAM asset"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_files__locale_code_",
+      "method": "get",
+      "path": "/api/rest/v1/assets/{asset_code}/reference-files/{locale_code}",
+      "summary": "Get a reference file",
+      "tags": [
+        "PAM asset reference file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_reference_files__locale_code_",
+      "method": "post",
+      "path": "/api/rest/v1/assets/{asset_code}/reference-files/{locale_code}",
+      "summary": "Upload a new reference file",
+      "tags": [
+        "PAM asset reference file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        },
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'multipart/form-data', no other value allowed"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_files__channel_code__locale_code__download",
+      "method": "get",
+      "path": "/api/rest/v1/assets/{asset_code}/reference-files/{locale_code}/download",
+      "summary": "Download a reference file",
+      "tags": [
+        "PAM asset reference file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_variation_files__channel_code__locale_code",
+      "method": "get",
+      "path": "/api/rest/v1/assets/{asset_code}/variation-files/{channel_code}/{locale_code}",
+      "summary": "Get a variation file",
+      "tags": [
+        "PAM asset variation file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "channel_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the channel"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_variation_files__channel_code__locale_code_",
+      "method": "post",
+      "path": "/api/rest/v1/assets/{asset_code}/variation-files/{channel_code}/{locale_code}",
+      "summary": "Upload a new variation file",
+      "tags": [
+        "PAM asset variation file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "channel_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the channel"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        },
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'multipart/form-data', no other value allowed"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_variation_files__channel_code__locale_code__download",
+      "method": "get",
+      "path": "/api/rest/v1/assets/{asset_code}/variation-files/{channel_code}/{locale_code}/download",
+      "summary": "Download a variation file",
+      "tags": [
+        "PAM asset variation file"
+      ],
+      "parameters": [
+        {
+          "name": "asset_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the asset"
+        },
+        {
+          "name": "channel_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the channel"
+        },
+        {
+          "name": "locale_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the locale if the asset is localizable or equal to `no-locale` if the asset is not localizable"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_pam_assets__code_",
+      "method": "get",
+      "path": "/api/rest/v1/assets/{code}",
+      "summary": "Get a PAM asset",
+      "tags": [
+        "PAM asset"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_pam_assets__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/assets/{code}",
+      "summary": "Update/create a PAM asset",
+      "tags": [
+        "PAM asset"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "association_types_get_list",
+      "method": "get",
+      "path": "/api/rest/v1/association-types",
+      "summary": "Get a list of association types",
+      "tags": [
+        "Association type"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "association_types_post",
+      "method": "post",
+      "path": "/api/rest/v1/association-types",
+      "summary": "Create a new association type",
+      "tags": [
+        "Association type"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "several_association_types_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/association-types",
+      "summary": "Update/create several association types",
+      "tags": [
+        "Association type"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "association_types_get",
+      "method": "get",
+      "path": "/api/rest/v1/association-types/{code}",
+      "summary": "Get an association type",
+      "tags": [
+        "Association type"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "association_types_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/association-types/{code}",
+      "summary": "Update/create an association type",
+      "tags": [
+        "Association type"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "attribute_groups_get_list",
+      "method": "get",
+      "path": "/api/rest/v1/attribute-groups",
+      "summary": "Get list of attribute groups",
+      "tags": [
+        "Attribute group"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter attribute groups, for more details see the <a href=\"/documentation/filter.html#filter-attribute-groups\">Filters</a> section."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "attribute_groups_post",
+      "method": "post",
+      "path": "/api/rest/v1/attribute-groups",
+      "summary": "Create a new attribute group",
+      "tags": [
+        "Attribute group"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "several_attribute_groups_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/attribute-groups",
+      "summary": "Update/create several attribute groups",
+      "tags": [
+        "Attribute group"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "attribute_groups_get",
+      "method": "get",
+      "path": "/api/rest/v1/attribute-groups/{code}",
+      "summary": "Get an attribute group",
+      "tags": [
+        "Attribute group"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "attribute_groups_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/attribute-groups/{code}",
+      "summary": "Update/create an attribute group",
+      "tags": [
+        "Attribute group"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_attributes",
+      "method": "get",
+      "path": "/api/rest/v1/attributes",
+      "summary": "Get list of attributes",
+      "tags": [
+        "Attribute"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter attributes, for more details see the <a href=\"/documentation/filter.html#filter-attributes\">Filters</a> section."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        },
+        {
+          "name": "with_table_select_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the options of 'select' column types (of a table attribute) in the response. (Only available since the 7.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_attributes",
+      "method": "post",
+      "path": "/api/rest/v1/attributes",
+      "summary": "Create a new attribute",
+      "tags": [
+        "Attribute"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_attributes",
+      "method": "patch",
+      "path": "/api/rest/v1/attributes",
+      "summary": "Update/create several attributes",
+      "tags": [
+        "Attribute"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_attributes__attribute_code__options",
+      "method": "get",
+      "path": "/api/rest/v1/attributes/{attribute_code}/options",
+      "summary": "Get list of attribute options",
+      "tags": [
+        "Attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_attributes__attribute_code__options",
+      "method": "post",
+      "path": "/api/rest/v1/attributes/{attribute_code}/options",
+      "summary": "Create a new attribute option",
+      "tags": [
+        "Attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_attributes__attribute_code__options",
+      "method": "patch",
+      "path": "/api/rest/v1/attributes/{attribute_code}/options",
+      "summary": "Update/create several attribute options",
+      "tags": [
+        "Attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_attributes__attribute_code__options__code_",
+      "method": "get",
+      "path": "/api/rest/v1/attributes/{attribute_code}/options/{code}",
+      "summary": "Get an attribute option",
+      "tags": [
+        "Attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_attributes__attribute_code__options__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/attributes/{attribute_code}/options/{code}",
+      "summary": "Update/create an attribute option",
+      "tags": [
+        "Attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_attributes__code_",
+      "method": "get",
+      "path": "/api/rest/v1/attributes/{code}",
+      "summary": "Get an attribute",
+      "tags": [
+        "Attribute"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "with_table_select_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the options of 'select' column types (of a table attribute) in the response. (Only available since the 7.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_attributes__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/attributes/{code}",
+      "summary": "Update/create an attribute",
+      "tags": [
+        "Attribute"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_app_catalogs",
+      "method": "get",
+      "path": "/api/rest/v1/catalogs",
+      "summary": "Get the list of owned catalogs",
+      "tags": [
+        "Catalogs"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_app_catalog",
+      "method": "post",
+      "path": "/api/rest/v1/catalogs",
+      "summary": "Create a new catalog",
+      "tags": [
+        "Catalogs"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_app_catalog",
+      "method": "get",
+      "path": "/api/rest/v1/catalogs/{id}",
+      "summary": "Get a catalog",
+      "tags": [
+        "Catalogs"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Catalog ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_app_catalog",
+      "method": "delete",
+      "path": "/api/rest/v1/catalogs/{id}",
+      "summary": "Delete a catalog",
+      "tags": [
+        "Catalogs"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Catalog ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_app_catalog",
+      "method": "patch",
+      "path": "/api/rest/v1/catalogs/{id}",
+      "summary": "Update a catalog",
+      "tags": [
+        "Catalogs"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Catalog ID"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_app_catalog_product_uuids",
+      "method": "get",
+      "path": "/api/rest/v1/catalogs/{id}/product-uuids",
+      "summary": "Get the list of product uuids",
+      "tags": [
+        "Catalog products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the catalog"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "updated_before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products that have been updated BEFORE the provided date (Only available on Catalogs endpoints)"
+        },
+        {
+          "name": "updated_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products that have been updated AFTER the provided date (Only available on Catalogs endpoints)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_app_catalog_products",
+      "method": "get",
+      "path": "/api/rest/v1/catalogs/{id}/products",
+      "summary": "Get the list of products related to a catalog",
+      "tags": [
+        "Catalog products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Catalog ID"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "updated_before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products that have been updated BEFORE the provided date (Only available on Catalogs endpoints)"
+        },
+        {
+          "name": "updated_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products that have been updated AFTER the provided date (Only available on Catalogs endpoints)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_app_catalog_products_uuid",
+      "method": "get",
+      "path": "/api/rest/v1/catalogs/{id}/products/{uuid}",
+      "summary": "Get a product related to a catalog",
+      "tags": [
+        "Catalog products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Catalog ID"
+        },
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Product UUID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_categories",
+      "method": "get",
+      "path": "/api/rest/v1/categories",
+      "summary": "Get list of categories",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter categories, for more details see the <a href=\"/documentation/filter.html#filter-categories\">Filters</a> section."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        },
+        {
+          "name": "with_position",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return information about category position into its category tree (only available since the 7.0 version)"
+        },
+        {
+          "name": "with_enriched_attributes",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return attribute values of the category (only available on SaaS platforms)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_categories",
+      "method": "post",
+      "path": "/api/rest/v1/categories",
+      "summary": "Create a new category",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_categories",
+      "method": "patch",
+      "path": "/api/rest/v1/categories",
+      "summary": "Update/create several categories",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_categories__code_",
+      "method": "get",
+      "path": "/api/rest/v1/categories/{code}",
+      "summary": "Get a category",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "with_position",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return information about category position into its category tree (only available since the 7.0 version)"
+        },
+        {
+          "name": "with_enriched_attributes",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return attribute values of the category (only available on SaaS platforms) <strong>[COMING SOON]<strong>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_categories__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/categories/{code}",
+      "summary": "Update/create a category",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_category_media_files__code__download",
+      "method": "get",
+      "path": "/api/rest/v1/category-media-files/{code}/download",
+      "summary": "Download a category media file [COMING SOON]",
+      "tags": [
+        "Category"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_channels",
+      "method": "get",
+      "path": "/api/rest/v1/channels",
+      "summary": "Get a list of channels",
+      "tags": [
+        "Channel"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "channels_post",
+      "method": "post",
+      "path": "/api/rest/v1/channels",
+      "summary": "Create a new channel",
+      "tags": [
+        "Channel"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "several_channels_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/channels",
+      "summary": "Update/create several channels",
+      "tags": [
+        "Channel"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_channels__code_",
+      "method": "get",
+      "path": "/api/rest/v1/channels/{code}",
+      "summary": "Get a channel",
+      "tags": [
+        "Channel"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "channels_patch",
+      "method": "patch",
+      "path": "/api/rest/v1/channels/{code}",
+      "summary": "Update/create a channel",
+      "tags": [
+        "Channel"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "currencies_get_list",
+      "method": "get",
+      "path": "/api/rest/v1/currencies",
+      "summary": "Get a list of currencies",
+      "tags": [
+        "Currency"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "currencies_get",
+      "method": "get",
+      "path": "/api/rest/v1/currencies/{code}",
+      "summary": "Get a currency",
+      "tags": [
+        "Currency"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_families",
+      "method": "get",
+      "path": "/api/rest/v1/families",
+      "summary": "Get list of families",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter families, for more details see the <a href=\"/documentation/filter.html#filter-families\">Filters</a> section."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_families",
+      "method": "post",
+      "path": "/api/rest/v1/families",
+      "summary": "Create a new family",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_families",
+      "method": "patch",
+      "path": "/api/rest/v1/families",
+      "summary": "Update/create several families",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_families__code_",
+      "method": "get",
+      "path": "/api/rest/v1/families/{code}",
+      "summary": "Get a family",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_families__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/families/{code}",
+      "summary": "Update/create a family",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_families__family_code__variants",
+      "method": "get",
+      "path": "/api/rest/v1/families/{family_code}/variants",
+      "summary": "Get list of family variants",
+      "tags": [
+        "Family variant"
+      ],
+      "parameters": [
+        {
+          "name": "family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the family"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_families__family_code__variants",
+      "method": "post",
+      "path": "/api/rest/v1/families/{family_code}/variants",
+      "summary": "Create a new family variant",
+      "tags": [
+        "Family"
+      ],
+      "parameters": [
+        {
+          "name": "family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the family"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_families__family_code__variants",
+      "method": "patch",
+      "path": "/api/rest/v1/families/{family_code}/variants",
+      "summary": "Update/create several family variants",
+      "tags": [
+        "Family variant"
+      ],
+      "parameters": [
+        {
+          "name": "family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the family"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_families__family_code__variants__code__",
+      "method": "get",
+      "path": "/api/rest/v1/families/{family_code}/variants/{code}",
+      "summary": "Get a family variant",
+      "tags": [
+        "Family variant"
+      ],
+      "parameters": [
+        {
+          "name": "family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_families__family_code__variants__code__",
+      "method": "patch",
+      "path": "/api/rest/v1/families/{family_code}/variants/{code}",
+      "summary": "Update/create a family variant",
+      "tags": [
+        "Family variant"
+      ],
+      "parameters": [
+        {
+          "name": "family_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the family"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_locales",
+      "method": "get",
+      "path": "/api/rest/v1/locales",
+      "summary": "Get a list of locales",
+      "tags": [
+        "Locale"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter locales, for more details see the <a href=\"/documentation/filter.html\">Filters</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_locales__code_",
+      "method": "get",
+      "path": "/api/rest/v1/locales/{code}",
+      "summary": "Get a locale",
+      "tags": [
+        "Locale"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "measure_families_get_list",
+      "method": "get",
+      "path": "/api/rest/v1/measure-families",
+      "summary": "Get list of measure familiy",
+      "tags": [
+        "Measure family"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "measure_families_get",
+      "method": "get",
+      "path": "/api/rest/v1/measure-families/{code}",
+      "summary": "Get a measure family",
+      "tags": [
+        "Measure family"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "measurement_families_get_list",
+      "method": "get",
+      "path": "/api/rest/v1/measurement-families",
+      "summary": "Get list of measurement families",
+      "tags": [
+        "Measurement family"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_measurement_families",
+      "method": "patch",
+      "path": "/api/rest/v1/measurement-families",
+      "summary": "Update/create several measurement families",
+      "tags": [
+        "Measurement family"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_media_files",
+      "method": "get",
+      "path": "/api/rest/v1/media-files",
+      "summary": "Get a list of product media files",
+      "tags": [
+        "Product media file"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_media_files",
+      "method": "post",
+      "path": "/api/rest/v1/media-files",
+      "summary": "Create a new product media file",
+      "tags": [
+        "Product media file"
+      ],
+      "parameters": [
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'multipart/form-data', no other value allowed"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_media_files__code_",
+      "method": "get",
+      "path": "/api/rest/v1/media-files/{code}",
+      "summary": "Get a product media file",
+      "tags": [
+        "Product media file"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_media_files__code__download",
+      "method": "get",
+      "path": "/api/rest/v1/media-files/{code}/download",
+      "summary": "Download a product media file",
+      "tags": [
+        "Product media file"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_product_models",
+      "method": "get",
+      "path": "/api/rest/v1/product-models",
+      "summary": "Get list of product models",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product models, for more details see the <a href=\"/documentation/filter.html\">Filters</a> section"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return scopable attributes for the given channel as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-channel\">Filter product values via channel</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return localizable attributes for the given locales as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-locale\">Filter product values via locale</a> section"
+        },
+        {
+          "name": "attributes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to only return those concerning the given attributes, for more details see the <a href=\"/documentation/filter.html#filter-product-values\">Filter on product values</a> section and the <a href=\"/documentation/filter.html#filter-on-product-model-properties\">Filter on product model properties</a> section"
+        },
+        {
+          "name": "pagination_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination method type, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product model quality scores in the response. <strong>(Only available since the 6.0 version)</strong>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_product_models",
+      "method": "post",
+      "path": "/api/rest/v1/product-models",
+      "summary": "Create a new product model",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_product_models",
+      "method": "patch",
+      "path": "/api/rest/v1/product-models",
+      "summary": "Update/create several product models",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_product_models__code_",
+      "method": "get",
+      "path": "/api/rest/v1/product-models/{code}",
+      "summary": "Get a product model",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product model quality scores in the response. <strong>(Only available since the 6.0 version)</strong>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_product_models__code_",
+      "method": "delete",
+      "path": "/api/rest/v1/product-models/{code}",
+      "summary": "Delete a product model",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_product_models__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/product-models/{code}",
+      "summary": "Update/create a product model",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_product_model_draft__code_",
+      "method": "get",
+      "path": "/api/rest/v1/product-models/{code}/draft",
+      "summary": "Get a draft",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_product_model_proposal",
+      "method": "post",
+      "path": "/api/rest/v1/product-models/{code}/proposal",
+      "summary": "Submit a draft for approval",
+      "tags": [
+        "Product model"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products",
+      "method": "get",
+      "path": "/api/rest/v1/products",
+      "summary": "Get list of products",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products, for more details see the <a href=\"/documentation/filter.html\">Filters</a> section"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return scopable attributes for the given channel as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-channel\">Filter product values via channel</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return localizable attributes for the given locales as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-locale\">Filter product values via locale</a> section"
+        },
+        {
+          "name": "attributes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to only return those concerning the given attributes, for more details see the <a href=\"/documentation/filter.html#filter-product-values\">Filter on product values</a> section"
+        },
+        {
+          "name": "pagination_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination method type, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        },
+        {
+          "name": "with_attribute_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return labels of attribute options in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product quality scores in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_completenesses",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product completenesses in the response. (Only available since the 6.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_products",
+      "method": "post",
+      "path": "/api/rest/v1/products",
+      "summary": "Create a new product",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_products",
+      "method": "patch",
+      "path": "/api/rest/v1/products",
+      "summary": "Update/create several products",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products_uuid",
+      "method": "get",
+      "path": "/api/rest/v1/products-uuid",
+      "summary": "Get list of products",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter products, for more details see the <a href=\"/documentation/filter.html\">Filters</a> section"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return scopable attributes for the given channel as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-channel\">Filter product values via channel</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to return localizable attributes for the given locales as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#via-locale\">Filter product values via locale</a> section"
+        },
+        {
+          "name": "attributes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter product values to only return those concerning the given attributes, for more details see the <a href=\"/documentation/filter.html#filter-product-values\">Filter on product values</a> section"
+        },
+        {
+          "name": "pagination_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination method type, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        },
+        {
+          "name": "with_attribute_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return labels of attribute options in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product quality scores in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_completenesses",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product completenesses in the response. (Only available since the 6.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_products_uuid",
+      "method": "post",
+      "path": "/api/rest/v1/products-uuid",
+      "summary": "Create a new product",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_products_uuid",
+      "method": "patch",
+      "path": "/api/rest/v1/products-uuid",
+      "summary": "Update/create several products",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products_uuid__uuid_",
+      "method": "get",
+      "path": "/api/rest/v1/products-uuid/{uuid}",
+      "summary": "Get a product",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Uuid of the resource"
+        },
+        {
+          "name": "with_attribute_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return labels of attribute options in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product quality scores in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_completenesses",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product completenesses in the response. (Only available since the 6.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_products_uuid__uuid_",
+      "method": "delete",
+      "path": "/api/rest/v1/products-uuid/{uuid}",
+      "summary": "Delete a product",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Uuid of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_products_uuid__uuid_",
+      "method": "patch",
+      "path": "/api/rest/v1/products-uuid/{uuid}",
+      "summary": "Update/create a product",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Uuid of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_draft_uuid__uuid_",
+      "method": "get",
+      "path": "/api/rest/v1/products-uuid/{uuid}/draft",
+      "summary": "Get a draft",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Uuid of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_proposal_uuid",
+      "method": "post",
+      "path": "/api/rest/v1/products-uuid/{uuid}/proposal",
+      "summary": "Submit a draft for approval",
+      "tags": [
+        "Product [uuid]"
+      ],
+      "parameters": [
+        {
+          "name": "uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Uuid of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products__code_",
+      "method": "get",
+      "path": "/api/rest/v1/products/{code}",
+      "summary": "Get a product",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "with_attribute_options",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return labels of attribute options in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_quality_scores",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product quality scores in the response. (Only available since the 5.0 version)"
+        },
+        {
+          "name": "with_completenesses",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return product completenesses in the response. (Only available since the 6.0 version)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_products__code_",
+      "method": "delete",
+      "path": "/api/rest/v1/products/{code}",
+      "summary": "Delete a product",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_products__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/products/{code}",
+      "summary": "Update/create a product",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_draft__code_",
+      "method": "get",
+      "path": "/api/rest/v1/products/{code}/draft",
+      "summary": "Get a draft",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_proposal",
+      "method": "post",
+      "path": "/api/rest/v1/products/{code}/proposal",
+      "summary": "Submit a draft for approval",
+      "tags": [
+        "Product [identifier]"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_published_products",
+      "method": "get",
+      "path": "/api/rest/v1/published-products",
+      "summary": "Get list of published products",
+      "tags": [
+        "Published product"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter published products, for more details see the <a href=\"/documentation/filter.html\">Filters</a> section"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter published product values to return scopable attributes for the given channel as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#filter-published-product-values\">Filter on published product values</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter published product values to return localizable attributes for the given locales as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#filter-published-product-values\">Filter on published product values</a> section"
+        },
+        {
+          "name": "attributes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter published product values to only return those concerning the given attributes, for more details see the <a href=\"/documentation/filter.html#filter-product-values\">Filter on product values</a> section"
+        },
+        {
+          "name": "pagination_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination method type, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of the page to retrieve when using the `page` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html#pagination\">Pagination</a> section"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results by page, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        },
+        {
+          "name": "with_count",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return the count of items in the response. Be carefull with that, on a big catalog, it can decrease performance in a significative way"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_published_products__code_",
+      "method": "get",
+      "path": "/api/rest/v1/published-products/{code}",
+      "summary": "Get a published product",
+      "tags": [
+        "Published product"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entities",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities",
+      "summary": "Get list of reference entities",
+      "tags": [
+        "Reference entity"
+      ],
+      "parameters": [
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_reference_entity_media_files",
+      "method": "post",
+      "path": "/api/rest/v1/reference-entities-media-files",
+      "summary": "Create a new media file for a reference entity or a record",
+      "tags": [
+        "Reference entity media file"
+      ],
+      "parameters": [
+        {
+          "name": "Content-type",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Equal to 'multipart/form-data', no other value allowed"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_media_files__code",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities-media-files/{code}",
+      "summary": "Download the media file associated to a reference entity or a record",
+      "tags": [
+        "Reference entity media file"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entities__code_",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{code}",
+      "summary": "Get a reference entity",
+      "tags": [
+        "Reference entity"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_reference_entity__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/reference-entities/{code}",
+      "summary": "Update/create a reference entity",
+      "tags": [
+        "Reference entity"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entities__code__attributes",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes",
+      "summary": "Get the list of attributes of a given reference entity",
+      "tags": [
+        "Reference entity attribute"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_attributes__attribute_code__options",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes/{attribute_code}/options",
+      "summary": "Get a list of attribute options of a given attribute for a given reference entity",
+      "tags": [
+        "Reference entity attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_attributes__attribute_code__options__code_",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes/{attribute_code}/options/{code}",
+      "summary": "Get an attribute option for a given attribute of a given reference entity",
+      "tags": [
+        "Reference entity attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_reference_entity_attributes__attribute_code__options__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes/{attribute_code}/options/{code}",
+      "summary": "Update/create a reference entity attribute option",
+      "tags": [
+        "Reference entity attribute option"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "attribute_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the attribute"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_attributes__code_",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes/{code}",
+      "summary": "Get an attribute of a given reference entity",
+      "tags": [
+        "Reference entity attribute"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_reference_entity_attributes__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/attributes/{code}",
+      "summary": "Update/create an attribute of a given reference entity",
+      "tags": [
+        "Reference entity attribute"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_records",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/records",
+      "summary": "Get the list of the records of a reference entity",
+      "tags": [
+        "Reference entity record"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter records of the reference entity, for more details see the <a href=\"/documentation/filter.html#filter-reference-entity-records\">Filters</a> section"
+        },
+        {
+          "name": "channel",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter attribute values to return scopable attributes for the given channel as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#record-values-by-channel\">Filter attribute values by channel</a> section"
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter attribute values to return localizable attributes for the given locales as well as the non localizable/non scopable attributes, for more details see the <a href=\"/documentation/filter.html#record-values-by-locale\">Filter attribute values by locale</a> section"
+        },
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "search_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Cursor when using the `search_after` pagination method type. <strong>Should never be set manually</strong>, see <a href=\"/documentation/pagination.html\">Pagination</a> section"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_reference_entity_records",
+      "method": "patch",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/records",
+      "summary": "Update/create several reference entity records",
+      "tags": [
+        "Reference entity record"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_reference_entity_records__code_",
+      "method": "get",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/records/{code}",
+      "summary": "Get a record of a given reference entity",
+      "tags": [
+        "Reference entity record"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_reference_entity_records__code_",
+      "method": "patch",
+      "path": "/api/rest/v1/reference-entities/{reference_entity_code}/records/{code}",
+      "summary": "Update/create a record of a given reference entity",
+      "tags": [
+        "Reference entity record"
+      ],
+      "parameters": [
+        {
+          "name": "reference_entity_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the reference entity"
+        },
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Code of the resource"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_system_information",
+      "method": "get",
+      "path": "/api/rest/v1/system-information",
+      "summary": "Get system information",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_token": "/** Get authentication token */\nfunction post_token(params: {\n    Content-type: string; // in header\n    Authorization: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_endpoints": "/** Get list of all endpoints */\nfunction get_endpoints(params: void): Promise<any>;",
+    "get_asset_categories": "/** Get list of PAM asset categories */\nfunction get_asset_categories(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_asset_categories": "/** Create a new PAM asset category */\nfunction post_asset_categories(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_asset_categories": "/** Update/create several PAM asset categories */\nfunction patch_asset_categories(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_asset_categories__code_": "/** Get a PAM asset category */\nfunction get_asset_categories__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset_categories__code_": "/** Update/create a PAM asset category */\nfunction patch_asset_categories__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_asset_families": "/** Get list of asset families */\nfunction get_asset_families(params: {\n    search_after?: string; // in query\n  }): Promise<any>;",
+    "get_assets": "/** Get the list of the assets of a given asset family */\nfunction get_assets(params: {\n    search?: string; // in query\n    channel?: string; // in query\n    locales?: string; // in query\n    asset_family_code: string; // in path\n    search_after?: string; // in query\n  }): Promise<any>;",
+    "patch_assets": "/** Update/create several assets */\nfunction patch_assets(params: {\n    asset_family_code: string; // in path\n    body: any[]; // in body\n  }): Promise<any>;",
+    "get_assets__code_": "/** Get an asset of a given asset family */\nfunction get_assets__code_(params: {\n    asset_family_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "delete_assets__code_": "/** Delete an asset */\nfunction delete_assets__code_(params: {\n    asset_family_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset__code_": "/** Update/create an asset */\nfunction patch_asset__code_(params: {\n    asset_family_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_asset_families__code__attributes": "/** Get the list of attributes of a given asset family */\nfunction get_asset_families__code__attributes(params: {\n    asset_family_code: string; // in path\n  }): Promise<any>;",
+    "get_asset_family_attributes__attribute_code__options": "/** Get a list of attribute options of a given attribute for a given asset family */\nfunction get_asset_family_attributes__attribute_code__options(params: {\n    asset_family_code: string; // in path\n    attribute_code: string; // in path\n  }): Promise<any>;",
+    "get_asset_attributes__attribute_code__options__code_": "/** Get an attribute option for a given attribute of a given asset family */\nfunction get_asset_attributes__attribute_code__options__code_(params: {\n    asset_family_code: string; // in path\n    attribute_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset_attributes__attribute_code__options__code_": "/** Update/create an asset attribute option for a given asset family */\nfunction patch_asset_attributes__attribute_code__options__code_(params: {\n    asset_family_code: string; // in path\n    attribute_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_asset_family_attributes__code_": "/** Get an attribute of a given asset family */\nfunction get_asset_family_attributes__code_(params: {\n    asset_family_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset_family_attributes__code_": "/** Update/create an attribute of a given asset family */\nfunction patch_asset_family_attributes__code_(params: {\n    asset_family_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_asset_family__code_": "/** Get an asset family */\nfunction get_asset_family__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset_family__code_": "/** Update/create an asset family */\nfunction patch_asset_family__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "post_asset_media_files": "/** Create a new media file for an asset */\nfunction post_asset_media_files(params: {\n    Content-type: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_asset_media_files__code": "/** Download the media file associated to an asset */\nfunction get_asset_media_files__code(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_asset_tags": "/** Get list of PAM asset tags */\nfunction get_asset_tags(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "get_asset_tags__code_": "/** Get a PAM asset tag */\nfunction get_asset_tags__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_asset_tags__code_": "/** Update/create a PAM asset tag */\nfunction patch_asset_tags__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_pam_assets": "/** Get list of PAM assets */\nfunction get_pam_assets(params: {\n    pagination_type?: string; // in query\n    page?: number; // in query\n    search_after?: string; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_pam_assets": "/** Create a new PAM asset */\nfunction post_pam_assets(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_pam_assets": "/** Update/create several PAM assets */\nfunction patch_pam_assets(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_reference_files__locale_code_": "/** Get a reference file */\nfunction get_reference_files__locale_code_(params: {\n    asset_code: string; // in path\n    locale_code: string; // in path\n  }): Promise<any>;",
+    "post_reference_files__locale_code_": "/** Upload a new reference file */\nfunction post_reference_files__locale_code_(params: {\n    asset_code: string; // in path\n    locale_code: string; // in path\n    Content-type: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_reference_files__channel_code__locale_code__download": "/** Download a reference file */\nfunction get_reference_files__channel_code__locale_code__download(params: {\n    asset_code: string; // in path\n    locale_code: string; // in path\n  }): Promise<any>;",
+    "get_variation_files__channel_code__locale_code": "/** Get a variation file */\nfunction get_variation_files__channel_code__locale_code(params: {\n    asset_code: string; // in path\n    channel_code: string; // in path\n    locale_code: string; // in path\n  }): Promise<any>;",
+    "post_variation_files__channel_code__locale_code_": "/** Upload a new variation file */\nfunction post_variation_files__channel_code__locale_code_(params: {\n    asset_code: string; // in path\n    channel_code: string; // in path\n    locale_code: string; // in path\n    Content-type: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_variation_files__channel_code__locale_code__download": "/** Download a variation file */\nfunction get_variation_files__channel_code__locale_code__download(params: {\n    asset_code: string; // in path\n    channel_code: string; // in path\n    locale_code: string; // in path\n  }): Promise<any>;",
+    "get_pam_assets__code_": "/** Get a PAM asset */\nfunction get_pam_assets__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_pam_assets__code_": "/** Update/create a PAM asset */\nfunction patch_pam_assets__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "association_types_get_list": "/** Get a list of association types */\nfunction association_types_get_list(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "association_types_post": "/** Create a new association type */\nfunction association_types_post(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "several_association_types_patch": "/** Update/create several association types */\nfunction several_association_types_patch(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "association_types_get": "/** Get an association type */\nfunction association_types_get(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "association_types_patch": "/** Update/create an association type */\nfunction association_types_patch(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "attribute_groups_get_list": "/** Get list of attribute groups */\nfunction attribute_groups_get_list(params: {\n    search?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "attribute_groups_post": "/** Create a new attribute group */\nfunction attribute_groups_post(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "several_attribute_groups_patch": "/** Update/create several attribute groups */\nfunction several_attribute_groups_patch(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "attribute_groups_get": "/** Get an attribute group */\nfunction attribute_groups_get(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "attribute_groups_patch": "/** Update/create an attribute group */\nfunction attribute_groups_patch(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_attributes": "/** Get list of attributes */\nfunction get_attributes(params: {\n    search?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n    with_table_select_options?: boolean; // in query\n  }): Promise<any>;",
+    "post_attributes": "/** Create a new attribute */\nfunction post_attributes(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_attributes": "/** Update/create several attributes */\nfunction patch_attributes(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_attributes__attribute_code__options": "/** Get list of attribute options */\nfunction get_attributes__attribute_code__options(params: {\n    attribute_code: string; // in path\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_attributes__attribute_code__options": "/** Create a new attribute option */\nfunction post_attributes__attribute_code__options(params: {\n    attribute_code: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_attributes__attribute_code__options": "/** Update/create several attribute options */\nfunction patch_attributes__attribute_code__options(params: {\n    attribute_code: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_attributes__attribute_code__options__code_": "/** Get an attribute option */\nfunction get_attributes__attribute_code__options__code_(params: {\n    attribute_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_attributes__attribute_code__options__code_": "/** Update/create an attribute option */\nfunction patch_attributes__attribute_code__options__code_(params: {\n    attribute_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_attributes__code_": "/** Get an attribute */\nfunction get_attributes__code_(params: {\n    code: string; // in path\n    with_table_select_options?: boolean; // in query\n  }): Promise<any>;",
+    "patch_attributes__code_": "/** Update/create an attribute */\nfunction patch_attributes__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_app_catalogs": "/** Get the list of owned catalogs */\nfunction get_app_catalogs(params: {\n    page?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_app_catalog": "/** Create a new catalog */\nfunction post_app_catalog(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_app_catalog": "/** Get a catalog */\nfunction get_app_catalog(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_app_catalog": "/** Delete a catalog */\nfunction delete_app_catalog(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "patch_app_catalog": "/** Update a catalog */\nfunction patch_app_catalog(params: {\n    id: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_app_catalog_product_uuids": "/** Get the list of product uuids */\nfunction get_app_catalog_product_uuids(params: {\n    id: string; // in path\n    search_after?: string; // in query\n    limit?: number; // in query\n    updated_before?: string; // in query\n    updated_after?: string; // in query\n  }): Promise<any>;",
+    "get_app_catalog_products": "/** Get the list of products related to a catalog */\nfunction get_app_catalog_products(params: {\n    id: string; // in path\n    search_after?: string; // in query\n    limit?: number; // in query\n    updated_before?: string; // in query\n    updated_after?: string; // in query\n  }): Promise<any>;",
+    "get_app_catalog_products_uuid": "/** Get a product related to a catalog */\nfunction get_app_catalog_products_uuid(params: {\n    id: string; // in path\n    uuid: string; // in path\n  }): Promise<any>;",
+    "get_categories": "/** Get list of categories */\nfunction get_categories(params: {\n    search?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n    with_position?: boolean; // in query\n    with_enriched_attributes?: boolean; // in query\n  }): Promise<any>;",
+    "post_categories": "/** Create a new category */\nfunction post_categories(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_categories": "/** Update/create several categories */\nfunction patch_categories(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_categories__code_": "/** Get a category */\nfunction get_categories__code_(params: {\n    code: string; // in path\n    with_position?: boolean; // in query\n    with_enriched_attributes?: boolean; // in query\n  }): Promise<any>;",
+    "patch_categories__code_": "/** Update/create a category */\nfunction patch_categories__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_category_media_files__code__download": "/** Download a category media file [COMING SOON] */\nfunction get_category_media_files__code__download(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_channels": "/** Get a list of channels */\nfunction get_channels(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "channels_post": "/** Create a new channel */\nfunction channels_post(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "several_channels_patch": "/** Update/create several channels */\nfunction several_channels_patch(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_channels__code_": "/** Get a channel */\nfunction get_channels__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "channels_patch": "/** Update/create a channel */\nfunction channels_patch(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "currencies_get_list": "/** Get a list of currencies */\nfunction currencies_get_list(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "currencies_get": "/** Get a currency */\nfunction currencies_get(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_families": "/** Get list of families */\nfunction get_families(params: {\n    search?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_families": "/** Create a new family */\nfunction post_families(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_families": "/** Update/create several families */\nfunction patch_families(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_families__code_": "/** Get a family */\nfunction get_families__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_families__code_": "/** Update/create a family */\nfunction patch_families__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_families__family_code__variants": "/** Get list of family variants */\nfunction get_families__family_code__variants(params: {\n    family_code: string; // in path\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_families__family_code__variants": "/** Create a new family variant */\nfunction post_families__family_code__variants(params: {\n    family_code: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_families__family_code__variants": "/** Update/create several family variants */\nfunction patch_families__family_code__variants(params: {\n    family_code: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_families__family_code__variants__code__": "/** Get a family variant */\nfunction get_families__family_code__variants__code__(params: {\n    family_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_families__family_code__variants__code__": "/** Update/create a family variant */\nfunction patch_families__family_code__variants__code__(params: {\n    family_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_locales": "/** Get a list of locales */\nfunction get_locales(params: {\n    search?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "get_locales__code_": "/** Get a locale */\nfunction get_locales__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "measure_families_get_list": "/** Get list of measure familiy */\nfunction measure_families_get_list(params: void): Promise<any>;",
+    "measure_families_get": "/** Get a measure family */\nfunction measure_families_get(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "measurement_families_get_list": "/** Get list of measurement families */\nfunction measurement_families_get_list(params: void): Promise<any>;",
+    "patch_measurement_families": "/** Update/create several measurement families */\nfunction patch_measurement_families(params: {\n    body?: any[]; // in body\n  }): Promise<any>;",
+    "get_media_files": "/** Get a list of product media files */\nfunction get_media_files(params: {\n    page?: number; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "post_media_files": "/** Create a new product media file */\nfunction post_media_files(params: {\n    Content-type: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_media_files__code_": "/** Get a product media file */\nfunction get_media_files__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_media_files__code__download": "/** Download a product media file */\nfunction get_media_files__code__download(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_product_models": "/** Get list of product models */\nfunction get_product_models(params: {\n    search?: string; // in query\n    scope?: string; // in query\n    locales?: string; // in query\n    attributes?: string; // in query\n    pagination_type?: string; // in query\n    page?: number; // in query\n    search_after?: string; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n    with_quality_scores?: boolean; // in query\n  }): Promise<any>;",
+    "post_product_models": "/** Create a new product model */\nfunction post_product_models(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_product_models": "/** Update/create several product models */\nfunction patch_product_models(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_product_models__code_": "/** Get a product model */\nfunction get_product_models__code_(params: {\n    code: string; // in path\n    with_quality_scores?: boolean; // in query\n  }): Promise<any>;",
+    "delete_product_models__code_": "/** Delete a product model */\nfunction delete_product_models__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_product_models__code_": "/** Update/create a product model */\nfunction patch_product_models__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_product_model_draft__code_": "/** Get a draft */\nfunction get_product_model_draft__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "post_product_model_proposal": "/** Submit a draft for approval */\nfunction post_product_model_proposal(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_products": "/** Get list of products */\nfunction get_products(params: {\n    search?: string; // in query\n    scope?: string; // in query\n    locales?: string; // in query\n    attributes?: string; // in query\n    pagination_type?: string; // in query\n    page?: number; // in query\n    search_after?: string; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n    with_attribute_options?: boolean; // in query\n    with_quality_scores?: boolean; // in query\n    with_completenesses?: boolean; // in query\n  }): Promise<any>;",
+    "post_products": "/** Create a new product */\nfunction post_products(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_products": "/** Update/create several products */\nfunction patch_products(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_products_uuid": "/** Get list of products */\nfunction get_products_uuid(params: {\n    search?: string; // in query\n    scope?: string; // in query\n    locales?: string; // in query\n    attributes?: string; // in query\n    pagination_type?: string; // in query\n    page?: number; // in query\n    search_after?: string; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n    with_attribute_options?: boolean; // in query\n    with_quality_scores?: boolean; // in query\n    with_completenesses?: boolean; // in query\n  }): Promise<any>;",
+    "post_products_uuid": "/** Create a new product */\nfunction post_products_uuid(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "patch_products_uuid": "/** Update/create several products */\nfunction patch_products_uuid(params: {\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_products_uuid__uuid_": "/** Get a product */\nfunction get_products_uuid__uuid_(params: {\n    uuid: string; // in path\n    with_attribute_options?: boolean; // in query\n    with_quality_scores?: boolean; // in query\n    with_completenesses?: boolean; // in query\n  }): Promise<any>;",
+    "delete_products_uuid__uuid_": "/** Delete a product */\nfunction delete_products_uuid__uuid_(params: {\n    uuid: string; // in path\n  }): Promise<any>;",
+    "patch_products_uuid__uuid_": "/** Update/create a product */\nfunction patch_products_uuid__uuid_(params: {\n    uuid: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_draft_uuid__uuid_": "/** Get a draft */\nfunction get_draft_uuid__uuid_(params: {\n    uuid: string; // in path\n  }): Promise<any>;",
+    "post_proposal_uuid": "/** Submit a draft for approval */\nfunction post_proposal_uuid(params: {\n    uuid: string; // in path\n  }): Promise<any>;",
+    "get_products__code_": "/** Get a product */\nfunction get_products__code_(params: {\n    code: string; // in path\n    with_attribute_options?: boolean; // in query\n    with_quality_scores?: boolean; // in query\n    with_completenesses?: boolean; // in query\n  }): Promise<any>;",
+    "delete_products__code_": "/** Delete a product */\nfunction delete_products__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_products__code_": "/** Update/create a product */\nfunction patch_products__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_draft__code_": "/** Get a draft */\nfunction get_draft__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "post_proposal": "/** Submit a draft for approval */\nfunction post_proposal(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_published_products": "/** Get list of published products */\nfunction get_published_products(params: {\n    search?: string; // in query\n    scope?: string; // in query\n    locales?: string; // in query\n    attributes?: string; // in query\n    pagination_type?: string; // in query\n    page?: number; // in query\n    search_after?: string; // in query\n    limit?: number; // in query\n    with_count?: boolean; // in query\n  }): Promise<any>;",
+    "get_published_products__code_": "/** Get a published product */\nfunction get_published_products__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_reference_entities": "/** Get list of reference entities */\nfunction get_reference_entities(params: {\n    search_after?: string; // in query\n  }): Promise<any>;",
+    "post_reference_entity_media_files": "/** Create a new media file for a reference entity or a record */\nfunction post_reference_entity_media_files(params: {\n    Content-type: string; // in header\n    body?: string; // in body\n  }): Promise<any>;",
+    "get_reference_entity_media_files__code": "/** Download the media file associated to a reference entity or a record */\nfunction get_reference_entity_media_files__code(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "get_reference_entities__code_": "/** Get a reference entity */\nfunction get_reference_entities__code_(params: {\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_reference_entity__code_": "/** Update/create a reference entity */\nfunction patch_reference_entity__code_(params: {\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_reference_entities__code__attributes": "/** Get the list of attributes of a given reference entity */\nfunction get_reference_entities__code__attributes(params: {\n    reference_entity_code: string; // in path\n  }): Promise<any>;",
+    "get_reference_entity_attributes__attribute_code__options": "/** Get a list of attribute options of a given attribute for a given reference entity */\nfunction get_reference_entity_attributes__attribute_code__options(params: {\n    reference_entity_code: string; // in path\n    attribute_code: string; // in path\n  }): Promise<any>;",
+    "get_reference_entity_attributes__attribute_code__options__code_": "/** Get an attribute option for a given attribute of a given reference entity */\nfunction get_reference_entity_attributes__attribute_code__options__code_(params: {\n    reference_entity_code: string; // in path\n    attribute_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_reference_entity_attributes__attribute_code__options__code_": "/** Update/create a reference entity attribute option */\nfunction patch_reference_entity_attributes__attribute_code__options__code_(params: {\n    reference_entity_code: string; // in path\n    attribute_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_reference_entity_attributes__code_": "/** Get an attribute of a given reference entity */\nfunction get_reference_entity_attributes__code_(params: {\n    reference_entity_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_reference_entity_attributes__code_": "/** Update/create an attribute of a given reference entity */\nfunction patch_reference_entity_attributes__code_(params: {\n    reference_entity_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_reference_entity_records": "/** Get the list of the records of a reference entity */\nfunction get_reference_entity_records(params: {\n    search?: string; // in query\n    channel?: string; // in query\n    locales?: string; // in query\n    reference_entity_code: string; // in path\n    search_after?: string; // in query\n  }): Promise<any>;",
+    "patch_reference_entity_records": "/** Update/create several reference entity records */\nfunction patch_reference_entity_records(params: {\n    reference_entity_code: string; // in path\n    body: any[]; // in body\n  }): Promise<any>;",
+    "get_reference_entity_records__code_": "/** Get a record of a given reference entity */\nfunction get_reference_entity_records__code_(params: {\n    reference_entity_code: string; // in path\n    code: string; // in path\n  }): Promise<any>;",
+    "patch_reference_entity_records__code_": "/** Update/create a record of a given reference entity */\nfunction patch_reference_entity_records__code_(params: {\n    reference_entity_code: string; // in path\n    code: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_system_information": "/** Get system information */\nfunction get_system_information(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 84000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 83620,
+    "reductionPercent": 99.5,
+    "endpointCount": 140
+  },
+  "createdAt": "2026-11-21T17:16:52.139Z"
+}

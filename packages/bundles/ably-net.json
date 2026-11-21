@@ -1,0 +1,516 @@
+{
+  "name": "ably-net",
+  "version": "1.0.14",
+  "title": "Control API v1",
+  "description": "Use the Control API to manage your applications, namespaces, keys, queues, rules, and more.\n\nDetailed information on using this API can be found in the Ably <a href=\"https://ably.com/documentation/control-api\">developer documentation</a>.\n\nControl API is currently in Beta.\n",
+  "baseUrl": "https://control.ably.net/v1",
+  "endpoints": [
+    {
+      "id": "get_accounts_account_id_apps",
+      "method": "get",
+      "path": "/accounts/{account_id}/apps",
+      "summary": "Lists apps",
+      "tags": [
+        "apps"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The account ID for which to retrieve the associated applications."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_accounts_account_id_apps",
+      "method": "post",
+      "path": "/accounts/{account_id}/apps",
+      "summary": "Creates an app",
+      "tags": [
+        "apps"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The account ID of the account in which to create the application."
+        }
+      ],
+      "requestBodyType": "app_post",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_apps_app_id_keys",
+      "method": "get",
+      "path": "/apps/{app_id}/keys",
+      "summary": "Lists app keys",
+      "tags": [
+        "keys"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_app_id_keys",
+      "method": "post",
+      "path": "/apps/{app_id}/keys",
+      "summary": "Creates a key",
+      "tags": [
+        "keys"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "requestBodyType": "key_post",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_apps_app_id_keys_key_id",
+      "method": "patch",
+      "path": "/apps/{app_id}/keys/{key_id}",
+      "summary": "Updates a key",
+      "tags": [
+        "keys"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "key_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The API key ID."
+        }
+      ],
+      "requestBodyType": "key_patch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_app_id_keys_key_id_revoke",
+      "method": "post",
+      "path": "/apps/{app_id}/keys/{key_id}/revoke",
+      "summary": "Revokes a key",
+      "tags": [
+        "keys"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "key_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The key ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_apps_app_id_namespaces",
+      "method": "get",
+      "path": "/apps/{app_id}/namespaces",
+      "summary": "Lists namespaces",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_app_id_namespaces",
+      "method": "post",
+      "path": "/apps/{app_id}/namespaces",
+      "summary": "Creates a namespace",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "requestBodyType": "namespace_post",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_apps_app_id_namespaces_namespace_id",
+      "method": "delete",
+      "path": "/apps/{app_id}/namespaces/{namespace_id}",
+      "summary": "Deletes a namespace",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "namespace_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The namespace ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_apps_app_id_namespaces_namespace_id",
+      "method": "patch",
+      "path": "/apps/{app_id}/namespaces/{namespace_id}",
+      "summary": "Updates a namespace",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "namespace_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The namespace ID."
+        }
+      ],
+      "requestBodyType": "namespace_patch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_apps_app_id_queues",
+      "method": "get",
+      "path": "/apps/{app_id}/queues",
+      "summary": "Lists queues",
+      "tags": [
+        "queues"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_app_id_queues",
+      "method": "post",
+      "path": "/apps/{app_id}/queues",
+      "summary": "Creates a queue",
+      "tags": [
+        "queues"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "requestBodyType": "queue",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_apps_app_id_queues_queue_id",
+      "method": "delete",
+      "path": "/apps/{app_id}/queues/{queue_id}",
+      "summary": "Deletes a queue",
+      "tags": [
+        "queues"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "queue_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The queue ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_apps_app_id_rules",
+      "method": "get",
+      "path": "/apps/{app_id}/rules",
+      "summary": "Lists Reactor rules",
+      "tags": [
+        "rules"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_app_id_rules",
+      "method": "post",
+      "path": "/apps/{app_id}/rules",
+      "summary": "Creates a Reactor rule",
+      "tags": [
+        "rules"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "requestBodyType": "rule_post",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_apps_app_id_rules_rule_id",
+      "method": "get",
+      "path": "/apps/{app_id}/rules/{rule_id}",
+      "summary": "Gets a reactor rule by rule ID",
+      "tags": [
+        "rules"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "rule_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The rule ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_apps_app_id_rules_rule_id",
+      "method": "delete",
+      "path": "/apps/{app_id}/rules/{rule_id}",
+      "summary": "Deletes a Reactor rule",
+      "tags": [
+        "rules"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "rule_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The rule ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_apps_app_id_rules_rule_id",
+      "method": "patch",
+      "path": "/apps/{app_id}/rules/{rule_id}",
+      "summary": "Updates a Reactor rule",
+      "tags": [
+        "rules"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        },
+        {
+          "name": "rule_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The rule ID."
+        }
+      ],
+      "requestBodyType": "rule_patch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_apps_id",
+      "method": "delete",
+      "path": "/apps/{id}",
+      "summary": "Deletes an app",
+      "tags": [
+        "apps"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the application to be deleted."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_apps_id",
+      "method": "patch",
+      "path": "/apps/{id}",
+      "summary": "Updates an app",
+      "tags": [
+        "apps"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of application to be updated."
+        }
+      ],
+      "requestBodyType": "app_patch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_apps_id_pkcs12",
+      "method": "post",
+      "path": "/apps/{id}/pkcs12",
+      "summary": "Updates app's APNs info from a `.p12` file",
+      "tags": [
+        "apps"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The application ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_me",
+      "method": "get",
+      "path": "/me",
+      "summary": "Get token details",
+      "tags": [
+        "tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_accounts_account_id_apps": "/** Lists apps */\nfunction get_accounts_account_id_apps(params: {\n    account_id: string; // in path\n  }): Promise<any>;",
+    "post_accounts_account_id_apps": "/** Creates an app */\nfunction post_accounts_account_id_apps(params: {\n    account_id: string; // in path\n  }, body: app_post): Promise<any>;",
+    "get_apps_app_id_keys": "/** Lists app keys */\nfunction get_apps_app_id_keys(params: {\n    app_id: string; // in path\n  }): Promise<any>;",
+    "post_apps_app_id_keys": "/** Creates a key */\nfunction post_apps_app_id_keys(params: {\n    app_id: string; // in path\n  }, body: key_post): Promise<any>;",
+    "patch_apps_app_id_keys_key_id": "/** Updates a key */\nfunction patch_apps_app_id_keys_key_id(params: {\n    app_id: string; // in path\n    key_id: string; // in path\n  }, body: key_patch): Promise<any>;",
+    "post_apps_app_id_keys_key_id_revoke": "/** Revokes a key */\nfunction post_apps_app_id_keys_key_id_revoke(params: {\n    app_id: string; // in path\n    key_id: string; // in path\n  }): Promise<any>;",
+    "get_apps_app_id_namespaces": "/** Lists namespaces */\nfunction get_apps_app_id_namespaces(params: {\n    app_id: string; // in path\n  }): Promise<any>;",
+    "post_apps_app_id_namespaces": "/** Creates a namespace */\nfunction post_apps_app_id_namespaces(params: {\n    app_id: string; // in path\n  }, body: namespace_post): Promise<any>;",
+    "delete_apps_app_id_namespaces_namespace_id": "/** Deletes a namespace */\nfunction delete_apps_app_id_namespaces_namespace_id(params: {\n    app_id: string; // in path\n    namespace_id: string; // in path\n  }): Promise<any>;",
+    "patch_apps_app_id_namespaces_namespace_id": "/** Updates a namespace */\nfunction patch_apps_app_id_namespaces_namespace_id(params: {\n    app_id: string; // in path\n    namespace_id: string; // in path\n  }, body: namespace_patch): Promise<any>;",
+    "get_apps_app_id_queues": "/** Lists queues */\nfunction get_apps_app_id_queues(params: {\n    app_id: string; // in path\n  }): Promise<any>;",
+    "post_apps_app_id_queues": "/** Creates a queue */\nfunction post_apps_app_id_queues(params: {\n    app_id: string; // in path\n  }, body: queue): Promise<any>;",
+    "delete_apps_app_id_queues_queue_id": "/** Deletes a queue */\nfunction delete_apps_app_id_queues_queue_id(params: {\n    app_id: string; // in path\n    queue_id: string; // in path\n  }): Promise<any>;",
+    "get_apps_app_id_rules": "/** Lists Reactor rules */\nfunction get_apps_app_id_rules(params: {\n    app_id: string; // in path\n  }): Promise<any>;",
+    "post_apps_app_id_rules": "/** Creates a Reactor rule */\nfunction post_apps_app_id_rules(params: {\n    app_id: string; // in path\n  }, body: rule_post): Promise<any>;",
+    "get_apps_app_id_rules_rule_id": "/** Gets a reactor rule by rule ID */\nfunction get_apps_app_id_rules_rule_id(params: {\n    app_id: string; // in path\n    rule_id: string; // in path\n  }): Promise<any>;",
+    "delete_apps_app_id_rules_rule_id": "/** Deletes a Reactor rule */\nfunction delete_apps_app_id_rules_rule_id(params: {\n    app_id: string; // in path\n    rule_id: string; // in path\n  }): Promise<any>;",
+    "patch_apps_app_id_rules_rule_id": "/** Updates a Reactor rule */\nfunction patch_apps_app_id_rules_rule_id(params: {\n    app_id: string; // in path\n    rule_id: string; // in path\n  }, body: rule_patch): Promise<any>;",
+    "delete_apps_id": "/** Deletes an app */\nfunction delete_apps_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "patch_apps_id": "/** Updates an app */\nfunction patch_apps_id(params: {\n    id: string; // in path\n  }, body: app_patch): Promise<any>;",
+    "post_apps_id_pkcs12": "/** Updates app's APNs info from a `.p12` file */\nfunction post_apps_id_pkcs12(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_me": "/** Get token details */\nfunction get_me(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 13200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 12820,
+    "reductionPercent": 97.1,
+    "endpointCount": 22
+  },
+  "createdAt": "2026-11-21T17:16:46.426Z"
+}

@@ -240,10 +240,24 @@ export class SpliceRuntime {
 
     try {
       // Async execution wrapper
+      let preparedCode = code.trim();
+      // Handle markdown fences if passed raw
+      const fenceMatch = preparedCode.match(/```(?:javascript|js|ts)?\s*([\s\S]*?)```/);
+      if (fenceMatch) {
+        preparedCode = fenceMatch[1].trim();
+      }
+
+      // If wrapped in IIFE without return, prepend return await
+      if (/^\(?\s*async\s*\(/i.test(preparedCode) || /^\(?\s*\(\s*\)\s*=>/i.test(preparedCode)) {
+        if (!preparedCode.startsWith('return')) {
+          preparedCode = `return await ${preparedCode};`;
+        }
+      }
+
       const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
       const runner = new AsyncFunction('client', 'fetch', 'baseUrl', `
         "use strict";
-        ${code}
+        ${preparedCode}
       `);
 
       const timeoutMs = ctx?.timeoutMs || 10000;

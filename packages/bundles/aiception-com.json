@@ -1,0 +1,219 @@
+{
+  "name": "aiception-com",
+  "version": "1.0.0",
+  "title": "AIception Interactive",
+  "description": "Here you can play & test & prototype all the endpoints using just your browser! Go ahead!",
+  "baseUrl": "https://aiception.com/api/v2.1",
+  "endpoints": [
+    {
+      "id": "post_adult_content",
+      "method": "post",
+      "path": "/adult_content",
+      "summary": "Image contains nudity or sexually explicit content? [ image_url -> id ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The image to analyze"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_adult_content_taskId",
+      "method": "get",
+      "path": "/adult_content/{taskId}",
+      "summary": "Gets the adult_content task [ id -> adult content task ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An internal id for the task"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_artistic_image",
+      "method": "post",
+      "path": "/artistic_image",
+      "summary": "Create an artistic image [ image_url, style_url -> id ]",
+      "tags": [
+        "creative"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The content image and the style image"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_artistic_image_taskId",
+      "method": "get",
+      "path": "/artistic_image/{taskId}",
+      "summary": "Gets a artistic image by task id [ id -> artistic image task ]",
+      "tags": [
+        "creative"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An internal id for the task"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_detect_object",
+      "method": "post",
+      "path": "/detect_object",
+      "summary": "What is that object? [ image_url -> id ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The image to analyze"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_detect_object_taskId",
+      "method": "get",
+      "path": "/detect_object/{taskId}",
+      "summary": "Gets the detect_object task [ id -> detect object task]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An internal id for the task"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_face",
+      "method": "post",
+      "path": "/face",
+      "summary": "Find all faces in the image [ image_url -> id ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The image to analyze"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_face_taskId",
+      "method": "get",
+      "path": "/face/{taskId}",
+      "summary": "Gets the face task [ id -> face task ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An internal id for the task"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_face_age",
+      "method": "post",
+      "path": "/face_age",
+      "summary": "How old is the person in the image? [ image_url -> id ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The image to analyze"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_face_age_taskId",
+      "method": "get",
+      "path": "/face_age/{taskId}",
+      "summary": "Gets the face_age task [ id -> face age task ]",
+      "tags": [
+        "vision"
+      ],
+      "parameters": [
+        {
+          "name": "taskId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An internal id for the task"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_adult_content": "/** Image contains nudity or sexually explicit content? [ image_url -> id ] */\nfunction post_adult_content(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_adult_content_taskId": "/** Gets the adult_content task [ id -> adult content task ] */\nfunction get_adult_content_taskId(params: {\n    taskId: string; // in path\n  }): Promise<any>;",
+    "post_artistic_image": "/** Create an artistic image [ image_url, style_url -> id ] */\nfunction post_artistic_image(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_artistic_image_taskId": "/** Gets a artistic image by task id [ id -> artistic image task ] */\nfunction get_artistic_image_taskId(params: {\n    taskId: string; // in path\n  }): Promise<any>;",
+    "post_detect_object": "/** What is that object? [ image_url -> id ] */\nfunction post_detect_object(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_detect_object_taskId": "/** Gets the detect_object task [ id -> detect object task] */\nfunction get_detect_object_taskId(params: {\n    taskId: string; // in path\n  }): Promise<any>;",
+    "post_face": "/** Find all faces in the image [ image_url -> id ] */\nfunction post_face(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_face_taskId": "/** Gets the face task [ id -> face task ] */\nfunction get_face_taskId(params: {\n    taskId: string; // in path\n  }): Promise<any>;",
+    "post_face_age": "/** How old is the person in the image? [ image_url -> id ] */\nfunction post_face_age(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_face_age_taskId": "/** Gets the face_age task [ id -> face age task ] */\nfunction get_face_age_taskId(params: {\n    taskId: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 3370,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2990,
+    "reductionPercent": 88.7,
+    "endpointCount": 10
+  },
+  "createdAt": "2026-11-21T17:16:51.407Z"
+}

@@ -1,0 +1,279 @@
+{
+  "name": "adyen-com",
+  "version": "6",
+  "title": "Account API",
+  "description": "This API is used for the classic integration. If you are just starting your implementation, refer to our [new integration guide](https://docs.adyen.com/marketplaces-and-platforms) instead.\n\nThe Account API provides endpoints for managing account-related entities on your platform. These related entities include account holders, accounts, bank accounts, shareholders, and verification-related documents. The management operations include actions such as creation, retrieval, updating, and deletion of them.\n\nFor more information, refer to our [documentation](https://docs.adyen.com/marketplaces-and-platforms/classic).\n## Authentication\nYour Adyen contact will provide your API credential and an API key. To connect to the API, add an `X-API-Key` header with the API key as the value, for example:\n\n ```\ncurl\n-H \"Content-Type: application/json\" \\\n-H \"X-API-Key: YOUR_API_KEY\" \\\n...\n```\n\nAlternatively, you can use the username and password to connect to the API using basic authentication. For example:\n\n```\ncurl\n-U \"ws@MarketPlace.YOUR_PLATFORM_ACCOUNT\":\"YOUR_WS_PASSWORD\" \\\n-H \"Content-Type: application/json\" \\\n...\n```\nWhen going live, you need to generate new web service user credentials to access the [live endpoints](https://docs.adyen.com/development-resources/live-endpoints).\n\n## Versioning\nThe Account API supports [versioning](https://docs.adyen.com/development-resources/versioning) using a version suffix in the endpoint URL. This suffix has the following format: \"vXX\", where XX is the version number.\n\nFor example:\n```\nhttps://cal-test.adyen.com/cal/services/Account/v6/createAccountHolder\n```",
+  "baseUrl": "https://cal-test.adyen.com/cal/services/Account/v6",
+  "endpoints": [
+    {
+      "id": "post-checkAccountHolder",
+      "method": "post",
+      "path": "/checkAccountHolder",
+      "summary": "Trigger verification",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "PerformVerificationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-closeAccount",
+      "method": "post",
+      "path": "/closeAccount",
+      "summary": "Close an account",
+      "tags": [
+        "Accounts"
+      ],
+      "parameters": [],
+      "requestBodyType": "CloseAccountRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-closeAccountHolder",
+      "method": "post",
+      "path": "/closeAccountHolder",
+      "summary": "Close an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "CloseAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-closeStores",
+      "method": "post",
+      "path": "/closeStores",
+      "summary": "Close stores",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "CloseStoresRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-createAccount",
+      "method": "post",
+      "path": "/createAccount",
+      "summary": "Create an account",
+      "tags": [
+        "Accounts"
+      ],
+      "parameters": [],
+      "requestBodyType": "CreateAccountRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-createAccountHolder",
+      "method": "post",
+      "path": "/createAccountHolder",
+      "summary": "Create an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "CreateAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-deleteBankAccounts",
+      "method": "post",
+      "path": "/deleteBankAccounts",
+      "summary": "Delete bank accounts",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeleteBankAccountRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-deleteLegalArrangements",
+      "method": "post",
+      "path": "/deleteLegalArrangements",
+      "summary": "Delete legal arrangements",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeleteLegalArrangementRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-deletePayoutMethods",
+      "method": "post",
+      "path": "/deletePayoutMethods",
+      "summary": "Delete payout methods",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeletePayoutMethodRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-deleteShareholders",
+      "method": "post",
+      "path": "/deleteShareholders",
+      "summary": "Delete shareholders",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeleteShareholderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-deleteSignatories",
+      "method": "post",
+      "path": "/deleteSignatories",
+      "summary": "Delete signatories",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeleteSignatoriesRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-getAccountHolder",
+      "method": "post",
+      "path": "/getAccountHolder",
+      "summary": "Get an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "GetAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-getTaxForm",
+      "method": "post",
+      "path": "/getTaxForm",
+      "summary": "Get a tax form",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "GetTaxFormRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-getUploadedDocuments",
+      "method": "post",
+      "path": "/getUploadedDocuments",
+      "summary": "Get documents",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "GetUploadedDocumentsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-suspendAccountHolder",
+      "method": "post",
+      "path": "/suspendAccountHolder",
+      "summary": "Suspend an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "SuspendAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-unSuspendAccountHolder",
+      "method": "post",
+      "path": "/unSuspendAccountHolder",
+      "summary": "Unsuspend an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "UnSuspendAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-updateAccount",
+      "method": "post",
+      "path": "/updateAccount",
+      "summary": "Update an account",
+      "tags": [
+        "Accounts"
+      ],
+      "parameters": [],
+      "requestBodyType": "UpdateAccountRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-updateAccountHolder",
+      "method": "post",
+      "path": "/updateAccountHolder",
+      "summary": "Update an account holder",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "UpdateAccountHolderRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-updateAccountHolderState",
+      "method": "post",
+      "path": "/updateAccountHolderState",
+      "summary": "Update payout or processing state",
+      "tags": [
+        "Account holders"
+      ],
+      "parameters": [],
+      "requestBodyType": "UpdateAccountHolderStateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post-uploadDocument",
+      "method": "post",
+      "path": "/uploadDocument",
+      "summary": "Upload a document",
+      "tags": [
+        "Verification"
+      ],
+      "parameters": [],
+      "requestBodyType": "UploadDocumentRequest",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post-checkAccountHolder": "/** Trigger verification */\nfunction post-checkAccountHolder(params: void, body: PerformVerificationRequest): Promise<any>;",
+    "post-closeAccount": "/** Close an account */\nfunction post-closeAccount(params: void, body: CloseAccountRequest): Promise<any>;",
+    "post-closeAccountHolder": "/** Close an account holder */\nfunction post-closeAccountHolder(params: void, body: CloseAccountHolderRequest): Promise<any>;",
+    "post-closeStores": "/** Close stores */\nfunction post-closeStores(params: void, body: CloseStoresRequest): Promise<any>;",
+    "post-createAccount": "/** Create an account */\nfunction post-createAccount(params: void, body: CreateAccountRequest): Promise<any>;",
+    "post-createAccountHolder": "/** Create an account holder */\nfunction post-createAccountHolder(params: void, body: CreateAccountHolderRequest): Promise<any>;",
+    "post-deleteBankAccounts": "/** Delete bank accounts */\nfunction post-deleteBankAccounts(params: void, body: DeleteBankAccountRequest): Promise<any>;",
+    "post-deleteLegalArrangements": "/** Delete legal arrangements */\nfunction post-deleteLegalArrangements(params: void, body: DeleteLegalArrangementRequest): Promise<any>;",
+    "post-deletePayoutMethods": "/** Delete payout methods */\nfunction post-deletePayoutMethods(params: void, body: DeletePayoutMethodRequest): Promise<any>;",
+    "post-deleteShareholders": "/** Delete shareholders */\nfunction post-deleteShareholders(params: void, body: DeleteShareholderRequest): Promise<any>;",
+    "post-deleteSignatories": "/** Delete signatories */\nfunction post-deleteSignatories(params: void, body: DeleteSignatoriesRequest): Promise<any>;",
+    "post-getAccountHolder": "/** Get an account holder */\nfunction post-getAccountHolder(params: void, body: GetAccountHolderRequest): Promise<any>;",
+    "post-getTaxForm": "/** Get a tax form */\nfunction post-getTaxForm(params: void, body: GetTaxFormRequest): Promise<any>;",
+    "post-getUploadedDocuments": "/** Get documents */\nfunction post-getUploadedDocuments(params: void, body: GetUploadedDocumentsRequest): Promise<any>;",
+    "post-suspendAccountHolder": "/** Suspend an account holder */\nfunction post-suspendAccountHolder(params: void, body: SuspendAccountHolderRequest): Promise<any>;",
+    "post-unSuspendAccountHolder": "/** Unsuspend an account holder */\nfunction post-unSuspendAccountHolder(params: void, body: UnSuspendAccountHolderRequest): Promise<any>;",
+    "post-updateAccount": "/** Update an account */\nfunction post-updateAccount(params: void, body: UpdateAccountRequest): Promise<any>;",
+    "post-updateAccountHolder": "/** Update an account holder */\nfunction post-updateAccountHolder(params: void, body: UpdateAccountHolderRequest): Promise<any>;",
+    "post-updateAccountHolderState": "/** Update payout or processing state */\nfunction post-updateAccountHolderState(params: void, body: UpdateAccountHolderStateRequest): Promise<any>;",
+    "post-uploadDocument": "/** Upload a document */\nfunction post-uploadDocument(params: void, body: UploadDocumentRequest): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 12000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 11620,
+    "reductionPercent": 96.8,
+    "endpointCount": 20
+  },
+  "createdAt": "2026-11-21T17:16:49.894Z"
+}

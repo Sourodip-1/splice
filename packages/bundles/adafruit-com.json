@@ -1,0 +1,921 @@
+{
+  "name": "adafruit-com",
+  "version": "2.0.0",
+  "title": "Adafruit IO REST API",
+  "description": "### The Internet of Things for Everyone\n\nThe Adafruit IO HTTP API provides access to your Adafruit IO data from any programming language or hardware environment that can speak HTTP. The easiest way to get started is with [an Adafruit IO learn guide](https://learn.adafruit.com/series/adafruit-io-basics) and [a simple Internet of Things capable device like the Feather Huzzah](https://www.adafruit.com/product/2821).\n\nThis API documentation is hosted on GitHub Pages and is available at [https://github.com/adafruit/io-api](https://github.com/adafruit/io-api). For questions or comments visit the [Adafruit IO Forums](https://forums.adafruit.com/viewforum.php?f=56) or the [adafruit-io channel on the Adafruit Discord server](https://discord.gg/adafruit).\n\n#### Authentication\n\nAuthentication for every API request happens through the `X-AIO-Key` header or query parameter and your IO API key. A simple cURL request to get all available feeds for a user with the username \"io_username\" and the key \"io_key_12345\" could look like this:\n\n    $ curl -H \"X-AIO-Key: io_key_12345\" https://io.adafruit.com/api/v2/io_username/feeds\n\nOr like this:\n\n    $ curl \"https://io.adafruit.com/api/v2/io_username/feeds?X-AIO-Key=io_key_12345\n\nUsing the node.js [request](https://github.com/request/request) library, IO HTTP requests are as easy as:\n\n```js\nvar request = require('request');\n\nvar options = {\n  url: 'https://io.adafruit.com/api/v2/io_username/feeds',\n  headers: {\n    'X-AIO-Key': 'io_key_12345',\n    'Content-Type': 'application/json'\n  }\n};\n\nfunction callback(error, response, body) {\n  if (!error && response.statusCode == 200) {\n    var feeds = JSON.parse(body);\n    console.log(feeds.length + \" FEEDS AVAILABLE\");\n\n    feeds.forEach(function (feed) {\n      console.log(feed.name, feed.key);\n    })\n  }\n}\n\nrequest(options, callback);\n```\n\nUsing the ESP8266 Arduino HTTPClient library, an HTTPS GET request would look like this (replacing `---` with your own values in the appropriate locations):\n\n```arduino\n/// based on\n/// https://github.com/esp8266/Arduino/blob/master/libraries/ESP8266HTTPClient/examples/Authorization/Authorization.ino\n\n#include <Arduino.h>\n#include <ESP8266WiFi.h>\n#include <ESP8266WiFiMulti.h>\n#include <ESP8266HTTPClient.h>\n\nESP8266WiFiMulti WiFiMulti;\n\nconst char* ssid = \"---\";\nconst char* password = \"---\";\n\nconst char* host = \"io.adafruit.com\";\n\nconst char* io_key = \"---\";\nconst char* path_with_username = \"/api/v2/---/dashboards\";\n\n// Use web browser to view and copy\n// SHA1 fingerprint of the certificate\nconst char* fingerprint = \"77 00 54 2D DA E7 D8 03 27 31 23 99 EB 27 DB CB A5 4C 57 18\";\n\nvoid setup() {\n  Serial.begin(115200);\n\n  for(uint8_t t = 4; t > 0; t--) {\n    Serial.printf(\"[SETUP] WAIT %d...\\n\", t);\n    Serial.flush();\n    delay(1000);\n  }\n\n  WiFi.mode(WIFI_STA);\n  WiFiMulti.addAP(ssid, password);\n\n  // wait for WiFi connection\n  while(WiFiMulti.run() != WL_CONNECTED) {\n    Serial.print('.');\n    delay(1000);\n  }\n\n  Serial.println(\"[WIFI] connected!\");\n\n  HTTPClient http;\n\n  // start request with URL and TLS cert fingerprint for verification\n  http.begin(\"https://\" + String(host) + String(path_with_username), fingerprint);\n\n  // IO API authentication\n  http.addHeader(\"X-AIO-Key\", io_key);\n\n  // start connection and send HTTP header\n  int httpCode = http.GET();\n\n  // httpCode will be negative on error\n  if(httpCode > 0) {\n    // HTTP header has been send and Server response header has been handled\n    Serial.printf(\"[HTTP] GET response: %d\\n\", httpCode);\n\n    // HTTP 200 OK\n    if(httpCode == HTTP_CODE_OK) {\n      String payload = http.getString();\n      Serial.println(payload);\n    }\n\n    http.end();\n  }\n}\n\nvoid loop() {}\n```\n\n#### Client Libraries\n\nWe have client libraries to help you get started with your project: [Python](https://github.com/adafruit/io-client-python), [Ruby](https://github.com/adafruit/io-client-ruby), [Arduino C++](https://github.com/adafruit/Adafruit_IO_Arduino), [Javascript](https://github.com/adafruit/adafruit-io-node), and [Go](https://github.com/adafruit/io-client-go) are available. They're all open source, so if they don't already do what you want, you can fork and add any feature you'd like.\n\n",
+  "baseUrl": "https://io.adafruit.com/api/v2",
+  "endpoints": [
+    {
+      "id": "currentUser",
+      "method": "get",
+      "path": "/user",
+      "summary": "Get information about the current user",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createWebhookFeedData",
+      "method": "post",
+      "path": "/webhooks/feed/:token",
+      "summary": "Send data to a feed via webhook URL.",
+      "tags": [
+        "Webhooks",
+        "Data"
+      ],
+      "parameters": [
+        {
+          "name": "payload",
+          "in": "body",
+          "required": true,
+          "type": "object",
+          "description": "Webhook payload containing data `value` parameter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createRawWebhookFeedData",
+      "method": "post",
+      "path": "/webhooks/feed/:token/raw",
+      "summary": "Send arbitrary data to a feed via webhook URL.",
+      "tags": [
+        "Webhooks",
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allActivities",
+      "method": "get",
+      "path": "/{username}/activities",
+      "summary": "All activities for current user",
+      "tags": [
+        "Activities"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyActivities",
+      "method": "delete",
+      "path": "/{username}/activities",
+      "summary": "All activities for current user",
+      "tags": [
+        "Activities"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getActivity",
+      "method": "get",
+      "path": "/{username}/activities/{type}",
+      "summary": "Get activities by type for current user",
+      "tags": [
+        "Activities"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allDashboards",
+      "method": "get",
+      "path": "/{username}/dashboards",
+      "summary": "All dashboards for current user",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDashboard",
+      "method": "post",
+      "path": "/{username}/dashboards",
+      "summary": "Create a new Dashboard",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allBlocks",
+      "method": "get",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks",
+      "summary": "All blocks for current user",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createBlock",
+      "method": "post",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks",
+      "summary": "Create a new Block",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBlock",
+      "method": "get",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks/{id}",
+      "summary": "Returns Block based on ID",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceBlock",
+      "method": "put",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks/{id}",
+      "summary": "Replace an existing Block",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyBlock",
+      "method": "delete",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks/{id}",
+      "summary": "Delete an existing Block",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateBlock",
+      "method": "patch",
+      "path": "/{username}/dashboards/{dashboard_id}/blocks/{id}",
+      "summary": "Update properties of an existing Block",
+      "tags": [
+        "Blocks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDashboard",
+      "method": "get",
+      "path": "/{username}/dashboards/{id}",
+      "summary": "Returns Dashboard based on ID",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceDashboard",
+      "method": "put",
+      "path": "/{username}/dashboards/{id}",
+      "summary": "Replace an existing Dashboard",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyDashboard",
+      "method": "delete",
+      "path": "/{username}/dashboards/{id}",
+      "summary": "Delete an existing Dashboard",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateDashboard",
+      "method": "patch",
+      "path": "/{username}/dashboards/{id}",
+      "summary": "Update properties of an existing Dashboard",
+      "tags": [
+        "Dashboards"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allFeeds",
+      "method": "get",
+      "path": "/{username}/feeds",
+      "summary": "All feeds for current user",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createFeed",
+      "method": "post",
+      "path": "/{username}/feeds",
+      "summary": "Create a new Feed",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFeed",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}",
+      "summary": "Get feed by feed key",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceFeed",
+      "method": "put",
+      "path": "/{username}/feeds/{feed_key}",
+      "summary": "Replace an existing Feed",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyFeed",
+      "method": "delete",
+      "path": "/{username}/feeds/{feed_key}",
+      "summary": "Delete an existing Feed",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateFeed",
+      "method": "patch",
+      "path": "/{username}/feeds/{feed_key}",
+      "summary": "Update properties of an existing Feed",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data",
+      "summary": "Get all data for the given feed",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createData",
+      "method": "post",
+      "path": "/{username}/feeds/{feed_key}/data",
+      "summary": "Create new Data",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "batchCreateData",
+      "method": "post",
+      "path": "/{username}/feeds/{feed_key}/data/batch",
+      "summary": "Create multiple new Data records",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "chartData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/chart",
+      "summary": "Chart data for current feed",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [
+        {
+          "name": "resolution",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A resolution size in minutes. By giving a resolution value you will get back grouped data points aggregated over resolution-sized intervals. NOTE: time span is preferred over resolution, so if you request a span of time that includes more than max limit points you may get a larger resolution than you requested. Valid resolutions are 1, 5, 10, 30, 60, and 120."
+        },
+        {
+          "name": "hours",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of hours the chart should cover."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firstData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/first",
+      "summary": "First Data in Queue",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "lastData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/last",
+      "summary": "Last Data in Queue",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "nextData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/next",
+      "summary": "Next Data in Queue",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "previousData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/previous",
+      "summary": "Previous Data in Queue",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retainData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/retain",
+      "summary": "Last Data in MQTT CSV format",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getData",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/data/{id}",
+      "summary": "Returns data based on feed key",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceData",
+      "method": "put",
+      "path": "/{username}/feeds/{feed_key}/data/{id}",
+      "summary": "Replace existing Data",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyData",
+      "method": "delete",
+      "path": "/{username}/feeds/{feed_key}/data/{id}",
+      "summary": "Delete existing Data",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateData",
+      "method": "patch",
+      "path": "/{username}/feeds/{feed_key}/data/{id}",
+      "summary": "Update properties of existing Data",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFeedDetails",
+      "method": "get",
+      "path": "/{username}/feeds/{feed_key}/details",
+      "summary": "Get detailed feed by feed key",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allGroups",
+      "method": "get",
+      "path": "/{username}/groups",
+      "summary": "All groups for current user",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroup",
+      "method": "post",
+      "path": "/{username}/groups",
+      "summary": "Create a new Group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGroup",
+      "method": "get",
+      "path": "/{username}/groups/{group_key}",
+      "summary": "Returns Group based on ID",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceGroup",
+      "method": "put",
+      "path": "/{username}/groups/{group_key}",
+      "summary": "Replace an existing Group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyGroup",
+      "method": "delete",
+      "path": "/{username}/groups/{group_key}",
+      "summary": "Delete an existing Group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateGroup",
+      "method": "patch",
+      "path": "/{username}/groups/{group_key}",
+      "summary": "Update properties of an existing Group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addFeedToGroup",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/add",
+      "summary": "Add an existing Feed to a Group",
+      "tags": [
+        "Groups",
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroupData",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/data",
+      "summary": "Create new data for multiple feeds in a group",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allGroupFeeds",
+      "method": "get",
+      "path": "/{username}/groups/{group_key}/feeds",
+      "summary": "All feeds for current user in a given group",
+      "tags": [
+        "Groups",
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroupFeed",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/feeds",
+      "summary": "Create a new Feed in a Group",
+      "tags": [
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allGroupFeedData",
+      "method": "get",
+      "path": "/{username}/groups/{group_key}/feeds/{feed_key}/data",
+      "summary": "All data for current feed in a specific group",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [
+        {
+          "name": "start_time",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Start time for filtering data. Returns data created after given time."
+        },
+        {
+          "name": "end_time",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "End time for filtering data. Returns data created before give time."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit the number of records returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroupFeedData",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/feeds/{feed_key}/data",
+      "summary": "Create new Data in a feed belonging to a particular group",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "batchCreateGroupFeedData",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/feeds/{feed_key}/data/batch",
+      "summary": "Create multiple new Data records in a feed belonging to a particular group",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeFeedFromGroup",
+      "method": "post",
+      "path": "/{username}/groups/{group_key}/remove",
+      "summary": "Remove a Feed from a Group",
+      "tags": [
+        "Groups",
+        "Feeds"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCurrentUserThrottle",
+      "method": "get",
+      "path": "/{username}/throttle",
+      "summary": "Get the user's data rate limit and current activity level.",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allTokens",
+      "method": "get",
+      "path": "/{username}/tokens",
+      "summary": "All tokens for current user",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createToken",
+      "method": "post",
+      "path": "/{username}/tokens",
+      "summary": "Create a new Token",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getToken",
+      "method": "get",
+      "path": "/{username}/tokens/{id}",
+      "summary": "Returns Token based on ID",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceToken",
+      "method": "put",
+      "path": "/{username}/tokens/{id}",
+      "summary": "Replace an existing Token",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyToken",
+      "method": "delete",
+      "path": "/{username}/tokens/{id}",
+      "summary": "Delete an existing Token",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateToken",
+      "method": "patch",
+      "path": "/{username}/tokens/{id}",
+      "summary": "Update properties of an existing Token",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allTriggers",
+      "method": "get",
+      "path": "/{username}/triggers",
+      "summary": "All triggers for current user",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTrigger",
+      "method": "post",
+      "path": "/{username}/triggers",
+      "summary": "Create a new Trigger",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTrigger",
+      "method": "get",
+      "path": "/{username}/triggers/{id}",
+      "summary": "Returns Trigger based on ID",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replaceTrigger",
+      "method": "put",
+      "path": "/{username}/triggers/{id}",
+      "summary": "Replace an existing Trigger",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyTrigger",
+      "method": "delete",
+      "path": "/{username}/triggers/{id}",
+      "summary": "Delete an existing Trigger",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTrigger",
+      "method": "patch",
+      "path": "/{username}/triggers/{id}",
+      "summary": "Update properties of an existing Trigger",
+      "tags": [
+        "Triggers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allPermissions",
+      "method": "get",
+      "path": "/{username}/{type}/{type_id}/acl",
+      "summary": "All permissions for current user and type",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createPermission",
+      "method": "post",
+      "path": "/{username}/{type}/{type_id}/acl",
+      "summary": "Create a new Permission",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPermission",
+      "method": "get",
+      "path": "/{username}/{type}/{type_id}/acl/{id}",
+      "summary": "Returns Permission based on ID",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "replacePermission",
+      "method": "put",
+      "path": "/{username}/{type}/{type_id}/acl/{id}",
+      "summary": "Replace an existing Permission",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "destroyPermission",
+      "method": "delete",
+      "path": "/{username}/{type}/{type_id}/acl/{id}",
+      "summary": "Delete an existing Permission",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePermission",
+      "method": "patch",
+      "path": "/{username}/{type}/{type_id}/acl/{id}",
+      "summary": "Update properties of an existing Permission",
+      "tags": [
+        "Permissions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "currentUser": "/** Get information about the current user */\nfunction currentUser(params: void): Promise<any>;",
+    "createWebhookFeedData": "/** Send data to a feed via webhook URL. */\nfunction createWebhookFeedData(params: {\n    payload: string; // in body\n  }): Promise<any>;",
+    "createRawWebhookFeedData": "/** Send arbitrary data to a feed via webhook URL. */\nfunction createRawWebhookFeedData(params: void): Promise<any>;",
+    "allActivities": "/** All activities for current user */\nfunction allActivities(params: void): Promise<any>;",
+    "destroyActivities": "/** All activities for current user */\nfunction destroyActivities(params: void): Promise<any>;",
+    "getActivity": "/** Get activities by type for current user */\nfunction getActivity(params: void): Promise<any>;",
+    "allDashboards": "/** All dashboards for current user */\nfunction allDashboards(params: void): Promise<any>;",
+    "createDashboard": "/** Create a new Dashboard */\nfunction createDashboard(params: void): Promise<any>;",
+    "allBlocks": "/** All blocks for current user */\nfunction allBlocks(params: void): Promise<any>;",
+    "createBlock": "/** Create a new Block */\nfunction createBlock(params: void): Promise<any>;",
+    "getBlock": "/** Returns Block based on ID */\nfunction getBlock(params: void): Promise<any>;",
+    "replaceBlock": "/** Replace an existing Block */\nfunction replaceBlock(params: void): Promise<any>;",
+    "destroyBlock": "/** Delete an existing Block */\nfunction destroyBlock(params: void): Promise<any>;",
+    "updateBlock": "/** Update properties of an existing Block */\nfunction updateBlock(params: void): Promise<any>;",
+    "getDashboard": "/** Returns Dashboard based on ID */\nfunction getDashboard(params: void): Promise<any>;",
+    "replaceDashboard": "/** Replace an existing Dashboard */\nfunction replaceDashboard(params: void): Promise<any>;",
+    "destroyDashboard": "/** Delete an existing Dashboard */\nfunction destroyDashboard(params: void): Promise<any>;",
+    "updateDashboard": "/** Update properties of an existing Dashboard */\nfunction updateDashboard(params: void): Promise<any>;",
+    "allFeeds": "/** All feeds for current user */\nfunction allFeeds(params: void): Promise<any>;",
+    "createFeed": "/** Create a new Feed */\nfunction createFeed(params: void): Promise<any>;",
+    "getFeed": "/** Get feed by feed key */\nfunction getFeed(params: void): Promise<any>;",
+    "replaceFeed": "/** Replace an existing Feed */\nfunction replaceFeed(params: void): Promise<any>;",
+    "destroyFeed": "/** Delete an existing Feed */\nfunction destroyFeed(params: void): Promise<any>;",
+    "updateFeed": "/** Update properties of an existing Feed */\nfunction updateFeed(params: void): Promise<any>;",
+    "allData": "/** Get all data for the given feed */\nfunction allData(params: void): Promise<any>;",
+    "createData": "/** Create new Data */\nfunction createData(params: void): Promise<any>;",
+    "batchCreateData": "/** Create multiple new Data records */\nfunction batchCreateData(params: void): Promise<any>;",
+    "chartData": "/** Chart data for current feed */\nfunction chartData(params: {\n    resolution?: number; // in query\n    hours?: number; // in query\n  }): Promise<any>;",
+    "firstData": "/** First Data in Queue */\nfunction firstData(params: void): Promise<any>;",
+    "lastData": "/** Last Data in Queue */\nfunction lastData(params: void): Promise<any>;",
+    "nextData": "/** Next Data in Queue */\nfunction nextData(params: void): Promise<any>;",
+    "previousData": "/** Previous Data in Queue */\nfunction previousData(params: void): Promise<any>;",
+    "retainData": "/** Last Data in MQTT CSV format */\nfunction retainData(params: void): Promise<any>;",
+    "getData": "/** Returns data based on feed key */\nfunction getData(params: void): Promise<any>;",
+    "replaceData": "/** Replace existing Data */\nfunction replaceData(params: void): Promise<any>;",
+    "destroyData": "/** Delete existing Data */\nfunction destroyData(params: void): Promise<any>;",
+    "updateData": "/** Update properties of existing Data */\nfunction updateData(params: void): Promise<any>;",
+    "getFeedDetails": "/** Get detailed feed by feed key */\nfunction getFeedDetails(params: void): Promise<any>;",
+    "allGroups": "/** All groups for current user */\nfunction allGroups(params: void): Promise<any>;",
+    "createGroup": "/** Create a new Group */\nfunction createGroup(params: void): Promise<any>;",
+    "getGroup": "/** Returns Group based on ID */\nfunction getGroup(params: void): Promise<any>;",
+    "replaceGroup": "/** Replace an existing Group */\nfunction replaceGroup(params: void): Promise<any>;",
+    "destroyGroup": "/** Delete an existing Group */\nfunction destroyGroup(params: void): Promise<any>;",
+    "updateGroup": "/** Update properties of an existing Group */\nfunction updateGroup(params: void): Promise<any>;",
+    "addFeedToGroup": "/** Add an existing Feed to a Group */\nfunction addFeedToGroup(params: void): Promise<any>;",
+    "createGroupData": "/** Create new data for multiple feeds in a group */\nfunction createGroupData(params: void): Promise<any>;",
+    "allGroupFeeds": "/** All feeds for current user in a given group */\nfunction allGroupFeeds(params: void): Promise<any>;",
+    "createGroupFeed": "/** Create a new Feed in a Group */\nfunction createGroupFeed(params: void): Promise<any>;",
+    "allGroupFeedData": "/** All data for current feed in a specific group */\nfunction allGroupFeedData(params: {\n    start_time?: string; // in query\n    end_time?: string; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "createGroupFeedData": "/** Create new Data in a feed belonging to a particular group */\nfunction createGroupFeedData(params: void): Promise<any>;",
+    "batchCreateGroupFeedData": "/** Create multiple new Data records in a feed belonging to a particular group */\nfunction batchCreateGroupFeedData(params: void): Promise<any>;",
+    "removeFeedFromGroup": "/** Remove a Feed from a Group */\nfunction removeFeedFromGroup(params: void): Promise<any>;",
+    "getCurrentUserThrottle": "/** Get the user's data rate limit and current activity level. */\nfunction getCurrentUserThrottle(params: void): Promise<any>;",
+    "allTokens": "/** All tokens for current user */\nfunction allTokens(params: void): Promise<any>;",
+    "createToken": "/** Create a new Token */\nfunction createToken(params: void): Promise<any>;",
+    "getToken": "/** Returns Token based on ID */\nfunction getToken(params: void): Promise<any>;",
+    "replaceToken": "/** Replace an existing Token */\nfunction replaceToken(params: void): Promise<any>;",
+    "destroyToken": "/** Delete an existing Token */\nfunction destroyToken(params: void): Promise<any>;",
+    "updateToken": "/** Update properties of an existing Token */\nfunction updateToken(params: void): Promise<any>;",
+    "allTriggers": "/** All triggers for current user */\nfunction allTriggers(params: void): Promise<any>;",
+    "createTrigger": "/** Create a new Trigger */\nfunction createTrigger(params: void): Promise<any>;",
+    "getTrigger": "/** Returns Trigger based on ID */\nfunction getTrigger(params: void): Promise<any>;",
+    "replaceTrigger": "/** Replace an existing Trigger */\nfunction replaceTrigger(params: void): Promise<any>;",
+    "destroyTrigger": "/** Delete an existing Trigger */\nfunction destroyTrigger(params: void): Promise<any>;",
+    "updateTrigger": "/** Update properties of an existing Trigger */\nfunction updateTrigger(params: void): Promise<any>;",
+    "allPermissions": "/** All permissions for current user and type */\nfunction allPermissions(params: void): Promise<any>;",
+    "createPermission": "/** Create a new Permission */\nfunction createPermission(params: void): Promise<any>;",
+    "getPermission": "/** Returns Permission based on ID */\nfunction getPermission(params: void): Promise<any>;",
+    "replacePermission": "/** Replace an existing Permission */\nfunction replacePermission(params: void): Promise<any>;",
+    "destroyPermission": "/** Delete an existing Permission */\nfunction destroyPermission(params: void): Promise<any>;",
+    "updatePermission": "/** Update properties of an existing Permission */\nfunction updatePermission(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 29181,
+    "spliceMcpTokens": 380,
+    "savedTokens": 28801,
+    "reductionPercent": 98.7,
+    "endpointCount": 71
+  },
+  "createdAt": "2026-11-21T17:16:46.421Z"
+}

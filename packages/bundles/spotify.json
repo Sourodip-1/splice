@@ -1,0 +1,1818 @@
+{
+  "name": "spotify",
+  "version": "1.0.0",
+  "title": "Spotify Web API",
+  "description": "You can use Spotify's Web API to discover music and podcasts, manage your Spotify library, control audio playback, and much more. Browse our available Web API endpoints using the sidebar at left, or via the navigation bar on top of this page on smaller screens.\n\nIn order to make successful Web API requests your app will need a valid access token. One can be obtained through <a href=\"https://developer.spotify.com/documentation/general/guides/authorization-guide/\">OAuth 2.0</a>.\n\nThe base URI for all Web API requests is `https://api.spotify.com/v1`.\n\nNeed help? See our <a href=\"https://developer.spotify.com/documentation/web-api/guides/\">Web API guides</a> for more information, or visit the <a href=\"https://community.spotify.com/t5/Spotify-for-Developers/bd-p/Spotify_Developer\">Spotify for Developers community forum</a> to ask questions and connect with other developers.\n",
+  "baseUrl": "https://api.spotify.com/v1",
+  "endpoints": [
+    {
+      "id": "get-multiple-albums",
+      "method": "get",
+      "path": "/albums",
+      "summary": "Get Several Albums\n",
+      "tags": [
+        "Albums"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-album",
+      "method": "get",
+      "path": "/albums/{id}",
+      "summary": "Get Album\n",
+      "tags": [
+        "Albums"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-albums-tracks",
+      "method": "get",
+      "path": "/albums/{id}/tracks",
+      "summary": "Get Album Tracks\n",
+      "tags": [
+        "Albums",
+        "Tracks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-multiple-artists",
+      "method": "get",
+      "path": "/artists",
+      "summary": "Get Several Artists\n",
+      "tags": [
+        "Artists"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-artist",
+      "method": "get",
+      "path": "/artists/{id}",
+      "summary": "Get Artist\n",
+      "tags": [
+        "Artists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-artists-albums",
+      "method": "get",
+      "path": "/artists/{id}/albums",
+      "summary": "Get Artist's Albums\n",
+      "tags": [
+        "Artists",
+        "Albums"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-artists-related-artists",
+      "method": "get",
+      "path": "/artists/{id}/related-artists",
+      "summary": "Get Artist's Related Artists\n",
+      "tags": [
+        "Artists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-artists-top-tracks",
+      "method": "get",
+      "path": "/artists/{id}/top-tracks",
+      "summary": "Get Artist's Top Tracks\n",
+      "tags": [
+        "Artists",
+        "Tracks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-audio-analysis",
+      "method": "get",
+      "path": "/audio-analysis/{id}",
+      "summary": "Get Track's Audio Analysis\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-several-audio-features",
+      "method": "get",
+      "path": "/audio-features",
+      "summary": "Get Tracks' Audio Features\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-audio-features",
+      "method": "get",
+      "path": "/audio-features/{id}",
+      "summary": "Get Track's Audio Features\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-multiple-audiobooks",
+      "method": "get",
+      "path": "/audiobooks",
+      "summary": "Get Several Audiobooks\n",
+      "tags": [
+        "Audiobooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-audiobook",
+      "method": "get",
+      "path": "/audiobooks/{id}",
+      "summary": "Get an Audiobook\n",
+      "tags": [
+        "Audiobooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-audiobook-chapters",
+      "method": "get",
+      "path": "/audiobooks/{id}/chapters",
+      "summary": "Get Audiobook Chapters\n",
+      "tags": [
+        "Audiobooks",
+        "Chapters"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-categories",
+      "method": "get",
+      "path": "/browse/categories",
+      "summary": "Get Several Browse Categories\n",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-category",
+      "method": "get",
+      "path": "/browse/categories/{category_id}",
+      "summary": "Get Single Browse Category\n",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [
+        {
+          "name": "category_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-categories-playlists",
+      "method": "get",
+      "path": "/browse/categories/{category_id}/playlists",
+      "summary": "Get Category's Playlists\n",
+      "tags": [
+        "Playlists",
+        "Categories"
+      ],
+      "parameters": [
+        {
+          "name": "category_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-featured-playlists",
+      "method": "get",
+      "path": "/browse/featured-playlists",
+      "summary": "Get Featured Playlists\n",
+      "tags": [
+        "Playlists"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-new-releases",
+      "method": "get",
+      "path": "/browse/new-releases",
+      "summary": "Get New Releases\n",
+      "tags": [
+        "Albums"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-several-chapters",
+      "method": "get",
+      "path": "/chapters",
+      "summary": "Get Several Chapters\n",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-chapter",
+      "method": "get",
+      "path": "/chapters/{id}",
+      "summary": "Get a Chapter\n",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-multiple-episodes",
+      "method": "get",
+      "path": "/episodes",
+      "summary": "Get Several Episodes\n",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-an-episode",
+      "method": "get",
+      "path": "/episodes/{id}",
+      "summary": "Get Episode\n",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-available-markets",
+      "method": "get",
+      "path": "/markets",
+      "summary": "Get Available Markets\n",
+      "tags": [
+        "Markets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-current-users-profile",
+      "method": "get",
+      "path": "/me",
+      "summary": "Get Current User's Profile\n",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-saved-albums",
+      "method": "get",
+      "path": "/me/albums",
+      "summary": "Get User's Saved Albums\n",
+      "tags": [
+        "Albums",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "save-albums-user",
+      "method": "put",
+      "path": "/me/albums",
+      "summary": "Save Albums for Current User\n",
+      "tags": [
+        "Albums",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-albums-user",
+      "method": "delete",
+      "path": "/me/albums",
+      "summary": "Remove Users' Saved Albums\n",
+      "tags": [
+        "Albums",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-users-saved-albums",
+      "method": "get",
+      "path": "/me/albums/contains",
+      "summary": "Check User's Saved Albums\n",
+      "tags": [
+        "Albums",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-saved-audiobooks",
+      "method": "get",
+      "path": "/me/audiobooks",
+      "summary": "Get User's Saved Audiobooks\n",
+      "tags": [
+        "Audiobooks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "save-audiobooks-user",
+      "method": "put",
+      "path": "/me/audiobooks",
+      "summary": "Save Audiobooks for Current User\n",
+      "tags": [
+        "Audiobooks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-audiobooks-user",
+      "method": "delete",
+      "path": "/me/audiobooks",
+      "summary": "Remove User's Saved Audiobooks\n",
+      "tags": [
+        "Audiobooks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-users-saved-audiobooks",
+      "method": "get",
+      "path": "/me/audiobooks/contains",
+      "summary": "Check User's Saved Audiobooks\n",
+      "tags": [
+        "Audiobooks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-saved-episodes",
+      "method": "get",
+      "path": "/me/episodes",
+      "summary": "Get User's Saved Episodes\n",
+      "tags": [
+        "Episodes",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "save-episodes-user",
+      "method": "put",
+      "path": "/me/episodes",
+      "summary": "Save Episodes for Current User\n",
+      "tags": [
+        "Episodes",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-episodes-user",
+      "method": "delete",
+      "path": "/me/episodes",
+      "summary": "Remove User's Saved Episodes\n",
+      "tags": [
+        "Episodes",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-users-saved-episodes",
+      "method": "get",
+      "path": "/me/episodes/contains",
+      "summary": "Check User's Saved Episodes\n",
+      "tags": [
+        "Episodes",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-followed",
+      "method": "get",
+      "path": "/me/following",
+      "summary": "Get Followed Artists\n",
+      "tags": [
+        "Users",
+        "Library",
+        "Artists"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "follow-artists-users",
+      "method": "put",
+      "path": "/me/following",
+      "summary": "Follow Artists or Users\n",
+      "tags": [
+        "Users",
+        "Artists",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    ids: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unfollow-artists-users",
+      "method": "delete",
+      "path": "/me/following",
+      "summary": "Unfollow Artists or Users\n",
+      "tags": [
+        "Users",
+        "Artists",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-current-user-follows",
+      "method": "get",
+      "path": "/me/following/contains",
+      "summary": "Check If User Follows Artists or Users\n",
+      "tags": [
+        "Users",
+        "Artists",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-information-about-the-users-current-playback",
+      "method": "get",
+      "path": "/me/player",
+      "summary": "Get Playback State\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "transfer-a-users-playback",
+      "method": "put",
+      "path": "/me/player",
+      "summary": "Transfer Playback\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    device_ids: string[];\n    play?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-the-users-currently-playing-track",
+      "method": "get",
+      "path": "/me/player/currently-playing",
+      "summary": "Get Currently Playing Track\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-users-available-devices",
+      "method": "get",
+      "path": "/me/player/devices",
+      "summary": "Get Available Devices\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "skip-users-playback-to-next-track",
+      "method": "post",
+      "path": "/me/player/next",
+      "summary": "Skip To Next\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "pause-a-users-playback",
+      "method": "put",
+      "path": "/me/player/pause",
+      "summary": "Pause Playback\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "start-a-users-playback",
+      "method": "put",
+      "path": "/me/player/play",
+      "summary": "Start/Resume Playback\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    context_uri?: string;\n    offset?: {\n\n  };\n    position_ms?: number;\n    uris?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "skip-users-playback-to-previous-track",
+      "method": "post",
+      "path": "/me/player/previous",
+      "summary": "Skip To Previous\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-queue",
+      "method": "get",
+      "path": "/me/player/queue",
+      "summary": "Get the User's Queue\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add-to-queue",
+      "method": "post",
+      "path": "/me/player/queue",
+      "summary": "Add Item to Playback Queue\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "uri",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-recently-played",
+      "method": "get",
+      "path": "/me/player/recently-played",
+      "summary": "Get Recently Played Tracks\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "set-repeat-mode-on-users-playback",
+      "method": "put",
+      "path": "/me/player/repeat",
+      "summary": "Set Repeat Mode\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "state",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "seek-to-position-in-currently-playing-track",
+      "method": "put",
+      "path": "/me/player/seek",
+      "summary": "Seek To Position\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "position_ms",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "toggle-shuffle-for-users-playback",
+      "method": "put",
+      "path": "/me/player/shuffle",
+      "summary": "Toggle Playback Shuffle\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "state",
+          "in": "query",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "set-volume-for-users-playback",
+      "method": "put",
+      "path": "/me/player/volume",
+      "summary": "Set Playback Volume\n",
+      "tags": [
+        "Player"
+      ],
+      "parameters": [
+        {
+          "name": "volume_percent",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "device_id",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-list-of-current-users-playlists",
+      "method": "get",
+      "path": "/me/playlists",
+      "summary": "Get Current User's Playlists\n",
+      "tags": [
+        "Playlists",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-saved-shows",
+      "method": "get",
+      "path": "/me/shows",
+      "summary": "Get User's Saved Shows\n",
+      "tags": [
+        "Shows",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "save-shows-user",
+      "method": "put",
+      "path": "/me/shows",
+      "summary": "Save Shows for Current User\n",
+      "tags": [
+        "Shows",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-shows-user",
+      "method": "delete",
+      "path": "/me/shows",
+      "summary": "Remove User's Saved Shows\n",
+      "tags": [
+        "Shows",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-users-saved-shows",
+      "method": "get",
+      "path": "/me/shows/contains",
+      "summary": "Check User's Saved Shows\n",
+      "tags": [
+        "Shows",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-top-artists-and-tracks",
+      "method": "get",
+      "path": "/me/top/{type}",
+      "summary": "Get User's Top Items\n",
+      "tags": [
+        "Users",
+        "Tracks",
+        "Library"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "time_range",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-saved-tracks",
+      "method": "get",
+      "path": "/me/tracks",
+      "summary": "Get User's Saved Tracks\n",
+      "tags": [
+        "Tracks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "save-tracks-user",
+      "method": "put",
+      "path": "/me/tracks",
+      "summary": "Save Tracks for Current User\n",
+      "tags": [
+        "Tracks",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-tracks-user",
+      "method": "delete",
+      "path": "/me/tracks",
+      "summary": "Remove User's Saved Tracks\n",
+      "tags": [
+        "Tracks",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    ids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-users-saved-tracks",
+      "method": "get",
+      "path": "/me/tracks/contains",
+      "summary": "Check User's Saved Tracks\n",
+      "tags": [
+        "Tracks",
+        "Library"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-playlist",
+      "method": "get",
+      "path": "/playlists/{playlist_id}",
+      "summary": "Get Playlist\n",
+      "tags": [
+        "Playlists"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "change-playlist-details",
+      "method": "put",
+      "path": "/playlists/{playlist_id}",
+      "summary": "Change Playlist Details\n",
+      "tags": [
+        "Playlists",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    collaborative?: boolean;\n    description?: string;\n    name?: string;\n    public?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "follow-playlist",
+      "method": "put",
+      "path": "/playlists/{playlist_id}/followers",
+      "summary": "Follow Playlist\n",
+      "tags": [
+        "Users",
+        "Playlists"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    public?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unfollow-playlist",
+      "method": "delete",
+      "path": "/playlists/{playlist_id}/followers",
+      "summary": "Unfollow Playlist\n",
+      "tags": [
+        "Users",
+        "Playlists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "check-if-user-follows-playlist",
+      "method": "get",
+      "path": "/playlists/{playlist_id}/followers/contains",
+      "summary": "Check if Users Follow Playlist\n",
+      "tags": [
+        "Users",
+        "Playlists"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-playlist-cover",
+      "method": "get",
+      "path": "/playlists/{playlist_id}/images",
+      "summary": "Get Playlist Cover Image\n",
+      "tags": [
+        "Playlists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "upload-custom-playlist-cover",
+      "method": "put",
+      "path": "/playlists/{playlist_id}/images",
+      "summary": "Add Custom Playlist Cover Image\n",
+      "tags": [
+        "Playlists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-playlists-tracks",
+      "method": "get",
+      "path": "/playlists/{playlist_id}/tracks",
+      "summary": "Get Playlist Items\n",
+      "tags": [
+        "Playlists",
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add-tracks-to-playlist",
+      "method": "post",
+      "path": "/playlists/{playlist_id}/tracks",
+      "summary": "Add Items to Playlist\n",
+      "tags": [
+        "Playlists",
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "position",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "uris",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    position?: number;\n    uris?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reorder-or-replace-playlists-tracks",
+      "method": "put",
+      "path": "/playlists/{playlist_id}/tracks",
+      "summary": "Update Playlist Items\n",
+      "tags": [
+        "Playlists",
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "uris",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    insert_before?: number;\n    range_length?: number;\n    range_start?: number;\n    snapshot_id?: string;\n    uris?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "remove-tracks-playlist",
+      "method": "delete",
+      "path": "/playlists/{playlist_id}/tracks",
+      "summary": "Remove Playlist Items\n",
+      "tags": [
+        "Playlists",
+        "Tracks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    snapshot_id?: string;\n    tracks: {\n    uri?: Record<string, any>;\n  }[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-recommendations",
+      "method": "get",
+      "path": "/recommendations",
+      "summary": "Get Recommendations\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "seed_artists",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "seed_genres",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "seed_tracks",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "min_acousticness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_acousticness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_acousticness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_danceability",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_danceability",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_danceability",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_duration_ms",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "max_duration_ms",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "target_duration_ms",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "min_energy",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_energy",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_energy",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_instrumentalness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_instrumentalness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_instrumentalness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_key",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "max_key",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "target_key",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "min_liveness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_liveness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_liveness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_loudness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_loudness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_loudness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_mode",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "max_mode",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "target_mode",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "min_popularity",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "max_popularity",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "target_popularity",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "min_speechiness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_speechiness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_speechiness",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_tempo",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_tempo",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_tempo",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "min_time_signature",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "max_time_signature",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "target_time_signature",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "min_valence",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max_valence",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "target_valence",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-recommendation-genres",
+      "method": "get",
+      "path": "/recommendations/available-genre-seeds",
+      "summary": "Get Available Genre Seeds\n",
+      "tags": [
+        "Genres"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "search",
+      "method": "get",
+      "path": "/search",
+      "summary": "Search for Item\n",
+      "tags": [
+        "Search"
+      ],
+      "parameters": [
+        {
+          "name": "q",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "include_external",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-multiple-shows",
+      "method": "get",
+      "path": "/shows",
+      "summary": "Get Several Shows\n",
+      "tags": [
+        "Shows"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-show",
+      "method": "get",
+      "path": "/shows/{id}",
+      "summary": "Get Show\n",
+      "tags": [
+        "Shows"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-a-shows-episodes",
+      "method": "get",
+      "path": "/shows/{id}/episodes",
+      "summary": "Get Show Episodes\n",
+      "tags": [
+        "Shows",
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-several-tracks",
+      "method": "get",
+      "path": "/tracks",
+      "summary": "Get Several Tracks\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-track",
+      "method": "get",
+      "path": "/tracks/{id}",
+      "summary": "Get Track\n",
+      "tags": [
+        "Tracks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-users-profile",
+      "method": "get",
+      "path": "/users/{user_id}",
+      "summary": "Get User's Profile\n",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get-list-users-playlists",
+      "method": "get",
+      "path": "/users/{user_id}/playlists",
+      "summary": "Get User's Playlists\n",
+      "tags": [
+        "Playlists",
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create-playlist",
+      "method": "post",
+      "path": "/users/{user_id}/playlists",
+      "summary": "Create Playlist\n",
+      "tags": [
+        "Playlists",
+        "Library"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    collaborative?: boolean;\n    description?: string;\n    name: string;\n    public?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get-multiple-albums": "/** Get Several Albums\n */\nfunction get-multiple-albums(params: void): Promise<any>;",
+    "get-an-album": "/** Get Album\n */\nfunction get-an-album(params: void): Promise<any>;",
+    "get-an-albums-tracks": "/** Get Album Tracks\n */\nfunction get-an-albums-tracks(params: void): Promise<any>;",
+    "get-multiple-artists": "/** Get Several Artists\n */\nfunction get-multiple-artists(params: {\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-an-artist": "/** Get Artist\n */\nfunction get-an-artist(params: void): Promise<any>;",
+    "get-an-artists-albums": "/** Get Artist's Albums\n */\nfunction get-an-artists-albums(params: void): Promise<any>;",
+    "get-an-artists-related-artists": "/** Get Artist's Related Artists\n */\nfunction get-an-artists-related-artists(params: void): Promise<any>;",
+    "get-an-artists-top-tracks": "/** Get Artist's Top Tracks\n */\nfunction get-an-artists-top-tracks(params: void): Promise<any>;",
+    "get-audio-analysis": "/** Get Track's Audio Analysis\n */\nfunction get-audio-analysis(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get-several-audio-features": "/** Get Tracks' Audio Features\n */\nfunction get-several-audio-features(params: {\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-audio-features": "/** Get Track's Audio Features\n */\nfunction get-audio-features(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get-multiple-audiobooks": "/** Get Several Audiobooks\n */\nfunction get-multiple-audiobooks(params: void): Promise<any>;",
+    "get-an-audiobook": "/** Get an Audiobook\n */\nfunction get-an-audiobook(params: void): Promise<any>;",
+    "get-audiobook-chapters": "/** Get Audiobook Chapters\n */\nfunction get-audiobook-chapters(params: void): Promise<any>;",
+    "get-categories": "/** Get Several Browse Categories\n */\nfunction get-categories(params: {\n    country?: string; // in query\n    locale?: string; // in query\n  }): Promise<any>;",
+    "get-a-category": "/** Get Single Browse Category\n */\nfunction get-a-category(params: {\n    category_id: string; // in path\n    country?: string; // in query\n    locale?: string; // in query\n  }): Promise<any>;",
+    "get-a-categories-playlists": "/** Get Category's Playlists\n */\nfunction get-a-categories-playlists(params: {\n    category_id: string; // in path\n    country?: string; // in query\n  }): Promise<any>;",
+    "get-featured-playlists": "/** Get Featured Playlists\n */\nfunction get-featured-playlists(params: {\n    country?: string; // in query\n    locale?: string; // in query\n    timestamp?: string; // in query\n  }): Promise<any>;",
+    "get-new-releases": "/** Get New Releases\n */\nfunction get-new-releases(params: {\n    country?: string; // in query\n  }): Promise<any>;",
+    "get-several-chapters": "/** Get Several Chapters\n */\nfunction get-several-chapters(params: void): Promise<any>;",
+    "get-a-chapter": "/** Get a Chapter\n */\nfunction get-a-chapter(params: void): Promise<any>;",
+    "get-multiple-episodes": "/** Get Several Episodes\n */\nfunction get-multiple-episodes(params: {\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-an-episode": "/** Get Episode\n */\nfunction get-an-episode(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get-available-markets": "/** Get Available Markets\n */\nfunction get-available-markets(params: void): Promise<any>;",
+    "get-current-users-profile": "/** Get Current User's Profile\n */\nfunction get-current-users-profile(params: void): Promise<any>;",
+    "get-users-saved-albums": "/** Get User's Saved Albums\n */\nfunction get-users-saved-albums(params: void): Promise<any>;",
+    "save-albums-user": "/** Save Albums for Current User\n */\nfunction save-albums-user(params: void, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "remove-albums-user": "/** Remove Users' Saved Albums\n */\nfunction remove-albums-user(params: void, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "check-users-saved-albums": "/** Check User's Saved Albums\n */\nfunction check-users-saved-albums(params: void): Promise<any>;",
+    "get-users-saved-audiobooks": "/** Get User's Saved Audiobooks\n */\nfunction get-users-saved-audiobooks(params: void): Promise<any>;",
+    "save-audiobooks-user": "/** Save Audiobooks for Current User\n */\nfunction save-audiobooks-user(params: void): Promise<any>;",
+    "remove-audiobooks-user": "/** Remove User's Saved Audiobooks\n */\nfunction remove-audiobooks-user(params: void): Promise<any>;",
+    "check-users-saved-audiobooks": "/** Check User's Saved Audiobooks\n */\nfunction check-users-saved-audiobooks(params: void): Promise<any>;",
+    "get-users-saved-episodes": "/** Get User's Saved Episodes\n */\nfunction get-users-saved-episodes(params: void): Promise<any>;",
+    "save-episodes-user": "/** Save Episodes for Current User\n */\nfunction save-episodes-user(params: {\n    ids: string; // in query\n  }, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "remove-episodes-user": "/** Remove User's Saved Episodes\n */\nfunction remove-episodes-user(params: void, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "check-users-saved-episodes": "/** Check User's Saved Episodes\n */\nfunction check-users-saved-episodes(params: {\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-followed": "/** Get Followed Artists\n */\nfunction get-followed(params: {\n    type: string; // in query\n    after?: string; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "follow-artists-users": "/** Follow Artists or Users\n */\nfunction follow-artists-users(params: {\n    type: string; // in query\n    ids: string; // in query\n  }, body: {\n    ids: string[];\n  }): Promise<any>;",
+    "unfollow-artists-users": "/** Unfollow Artists or Users\n */\nfunction unfollow-artists-users(params: {\n    type: string; // in query\n    ids: string; // in query\n  }, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "check-current-user-follows": "/** Check If User Follows Artists or Users\n */\nfunction check-current-user-follows(params: {\n    type: string; // in query\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-information-about-the-users-current-playback": "/** Get Playback State\n */\nfunction get-information-about-the-users-current-playback(params: void): Promise<any>;",
+    "transfer-a-users-playback": "/** Transfer Playback\n */\nfunction transfer-a-users-playback(params: void, body: {\n    device_ids: string[];\n    play?: boolean;\n  }): Promise<any>;",
+    "get-the-users-currently-playing-track": "/** Get Currently Playing Track\n */\nfunction get-the-users-currently-playing-track(params: void): Promise<any>;",
+    "get-a-users-available-devices": "/** Get Available Devices\n */\nfunction get-a-users-available-devices(params: void): Promise<any>;",
+    "skip-users-playback-to-next-track": "/** Skip To Next\n */\nfunction skip-users-playback-to-next-track(params: {\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "pause-a-users-playback": "/** Pause Playback\n */\nfunction pause-a-users-playback(params: {\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "start-a-users-playback": "/** Start/Resume Playback\n */\nfunction start-a-users-playback(params: {\n    device_id?: string; // in query\n  }, body: {\n    context_uri?: string;\n    offset?: {\n\n  };\n    position_ms?: number;\n    uris?: string[];\n  }): Promise<any>;",
+    "skip-users-playback-to-previous-track": "/** Skip To Previous\n */\nfunction skip-users-playback-to-previous-track(params: {\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "get-queue": "/** Get the User's Queue\n */\nfunction get-queue(params: void): Promise<any>;",
+    "add-to-queue": "/** Add Item to Playback Queue\n */\nfunction add-to-queue(params: {\n    uri: string; // in query\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "get-recently-played": "/** Get Recently Played Tracks\n */\nfunction get-recently-played(params: {\n    limit?: number; // in query\n    after?: number; // in query\n    before?: number; // in query\n  }): Promise<any>;",
+    "set-repeat-mode-on-users-playback": "/** Set Repeat Mode\n */\nfunction set-repeat-mode-on-users-playback(params: {\n    state: string; // in query\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "seek-to-position-in-currently-playing-track": "/** Seek To Position\n */\nfunction seek-to-position-in-currently-playing-track(params: {\n    position_ms: number; // in query\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "toggle-shuffle-for-users-playback": "/** Toggle Playback Shuffle\n */\nfunction toggle-shuffle-for-users-playback(params: {\n    state: boolean; // in query\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "set-volume-for-users-playback": "/** Set Playback Volume\n */\nfunction set-volume-for-users-playback(params: {\n    volume_percent: number; // in query\n    device_id?: string; // in query\n  }): Promise<any>;",
+    "get-a-list-of-current-users-playlists": "/** Get Current User's Playlists\n */\nfunction get-a-list-of-current-users-playlists(params: {\n    offset?: number; // in query\n  }): Promise<any>;",
+    "get-users-saved-shows": "/** Get User's Saved Shows\n */\nfunction get-users-saved-shows(params: void): Promise<any>;",
+    "save-shows-user": "/** Save Shows for Current User\n */\nfunction save-shows-user(params: void): Promise<any>;",
+    "remove-shows-user": "/** Remove User's Saved Shows\n */\nfunction remove-shows-user(params: void): Promise<any>;",
+    "check-users-saved-shows": "/** Check User's Saved Shows\n */\nfunction check-users-saved-shows(params: void): Promise<any>;",
+    "get-users-top-artists-and-tracks": "/** Get User's Top Items\n */\nfunction get-users-top-artists-and-tracks(params: {\n    type: string; // in path\n    time_range?: string; // in query\n  }): Promise<any>;",
+    "get-users-saved-tracks": "/** Get User's Saved Tracks\n */\nfunction get-users-saved-tracks(params: void): Promise<any>;",
+    "save-tracks-user": "/** Save Tracks for Current User\n */\nfunction save-tracks-user(params: void, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "remove-tracks-user": "/** Remove User's Saved Tracks\n */\nfunction remove-tracks-user(params: void, body: {\n    ids?: string[];\n  }): Promise<any>;",
+    "check-users-saved-tracks": "/** Check User's Saved Tracks\n */\nfunction check-users-saved-tracks(params: void): Promise<any>;",
+    "get-playlist": "/** Get Playlist\n */\nfunction get-playlist(params: {\n    fields?: string; // in query\n  }): Promise<any>;",
+    "change-playlist-details": "/** Change Playlist Details\n */\nfunction change-playlist-details(params: void, body: {\n    collaborative?: boolean;\n    description?: string;\n    name?: string;\n    public?: boolean;\n  }): Promise<any>;",
+    "follow-playlist": "/** Follow Playlist\n */\nfunction follow-playlist(params: void, body: {\n    public?: boolean;\n  }): Promise<any>;",
+    "unfollow-playlist": "/** Unfollow Playlist\n */\nfunction unfollow-playlist(params: void): Promise<any>;",
+    "check-if-user-follows-playlist": "/** Check if Users Follow Playlist\n */\nfunction check-if-user-follows-playlist(params: {\n    ids: string; // in query\n  }): Promise<any>;",
+    "get-playlist-cover": "/** Get Playlist Cover Image\n */\nfunction get-playlist-cover(params: void): Promise<any>;",
+    "upload-custom-playlist-cover": "/** Add Custom Playlist Cover Image\n */\nfunction upload-custom-playlist-cover(params: void): Promise<any>;",
+    "get-playlists-tracks": "/** Get Playlist Items\n */\nfunction get-playlists-tracks(params: {\n    fields?: string; // in query\n  }): Promise<any>;",
+    "add-tracks-to-playlist": "/** Add Items to Playlist\n */\nfunction add-tracks-to-playlist(params: {\n    position?: number; // in query\n    uris?: string; // in query\n  }, body: {\n    position?: number;\n    uris?: string[];\n  }): Promise<any>;",
+    "reorder-or-replace-playlists-tracks": "/** Update Playlist Items\n */\nfunction reorder-or-replace-playlists-tracks(params: {\n    uris?: string; // in query\n  }, body: {\n    insert_before?: number;\n    range_length?: number;\n    range_start?: number;\n    snapshot_id?: string;\n    uris?: string[];\n  }): Promise<any>;",
+    "remove-tracks-playlist": "/** Remove Playlist Items\n */\nfunction remove-tracks-playlist(params: void, body: {\n    snapshot_id?: string;\n    tracks: {\n    uri?: Record<string, any>;\n  }[];\n  }): Promise<any>;",
+    "get-recommendations": "/** Get Recommendations\n */\nfunction get-recommendations(params: {\n    limit?: number; // in query\n    seed_artists: string; // in query\n    seed_genres: string; // in query\n    seed_tracks: string; // in query\n    min_acousticness?: number; // in query\n    max_acousticness?: number; // in query\n    target_acousticness?: number; // in query\n    min_danceability?: number; // in query\n    max_danceability?: number; // in query\n    target_danceability?: number; // in query\n    min_duration_ms?: number; // in query\n    max_duration_ms?: number; // in query\n    target_duration_ms?: number; // in query\n    min_energy?: number; // in query\n    max_energy?: number; // in query\n    target_energy?: number; // in query\n    min_instrumentalness?: number; // in query\n    max_instrumentalness?: number; // in query\n    target_instrumentalness?: number; // in query\n    min_key?: number; // in query\n    max_key?: number; // in query\n    target_key?: number; // in query\n    min_liveness?: number; // in query\n    max_liveness?: number; // in query\n    target_liveness?: number; // in query\n    min_loudness?: number; // in query\n    max_loudness?: number; // in query\n    target_loudness?: number; // in query\n    min_mode?: number; // in query\n    max_mode?: number; // in query\n    target_mode?: number; // in query\n    min_popularity?: number; // in query\n    max_popularity?: number; // in query\n    target_popularity?: number; // in query\n    min_speechiness?: number; // in query\n    max_speechiness?: number; // in query\n    target_speechiness?: number; // in query\n    min_tempo?: number; // in query\n    max_tempo?: number; // in query\n    target_tempo?: number; // in query\n    min_time_signature?: number; // in query\n    max_time_signature?: number; // in query\n    target_time_signature?: number; // in query\n    min_valence?: number; // in query\n    max_valence?: number; // in query\n    target_valence?: number; // in query\n  }): Promise<any>;",
+    "get-recommendation-genres": "/** Get Available Genre Seeds\n */\nfunction get-recommendation-genres(params: void): Promise<any>;",
+    "search": "/** Search for Item\n */\nfunction search(params: {\n    q: string; // in query\n    type: any[]; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    include_external?: string; // in query\n  }): Promise<any>;",
+    "get-multiple-shows": "/** Get Several Shows\n */\nfunction get-multiple-shows(params: void): Promise<any>;",
+    "get-a-show": "/** Get Show\n */\nfunction get-a-show(params: void): Promise<any>;",
+    "get-a-shows-episodes": "/** Get Show Episodes\n */\nfunction get-a-shows-episodes(params: void): Promise<any>;",
+    "get-several-tracks": "/** Get Several Tracks\n */\nfunction get-several-tracks(params: void): Promise<any>;",
+    "get-track": "/** Get Track\n */\nfunction get-track(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get-users-profile": "/** Get User's Profile\n */\nfunction get-users-profile(params: void): Promise<any>;",
+    "get-list-users-playlists": "/** Get User's Playlists\n */\nfunction get-list-users-playlists(params: {\n    offset?: number; // in query\n  }): Promise<any>;",
+    "create-playlist": "/** Create Playlist\n */\nfunction create-playlist(params: void, body: {\n    collaborative?: boolean;\n    description?: string;\n    name: string;\n    public?: boolean;\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 52800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 52420,
+    "reductionPercent": 99.3,
+    "endpointCount": 88
+  },
+  "createdAt": "2026-11-21T17:16:40.412Z"
+}

@@ -1,0 +1,128 @@
+{
+  "name": "afterbanks-com",
+  "version": "3.0.0",
+  "title": "Afterbanks API",
+  "description": "La estandarización de la conexión con cualquier banco en tiempo real.",
+  "baseUrl": "https://www.afterbanks.com/",
+  "endpoints": [
+    {
+      "id": "get_forms",
+      "method": "get",
+      "path": "/forms",
+      "summary": "Lista de bancos soportados",
+      "tags": [
+        "forms"
+      ],
+      "parameters": [
+        {
+          "name": "country_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Código del país, formato ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Por ejemplo ES para España. Si no se proporciona ningún código, se devolverá la lista completa."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_me",
+      "method": "post",
+      "path": "/me",
+      "summary": "Información de uso de mi licencia",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "servicekey",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Licencia que identifica al cliente. Si no tienes una, puedes solicitarla en https://www.afterbanks.com"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_serviceV3",
+      "method": "post",
+      "path": "/serviceV3",
+      "summary": "Posición global y movimientos hasta una fecha dada.",
+      "tags": [
+        "serviceV3"
+      ],
+      "parameters": [
+        {
+          "name": "servicekey",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Licencia que identifica al cliente. Si no tienes una, puedes solicitarla en https://www.afterbanks.com"
+        },
+        {
+          "name": "service",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Identificador único para cada banco. El listado de bancos soportados se obtiene de https://www.afterbanks.com/forms/"
+        },
+        {
+          "name": "documentType",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Algunos bancos, en su formulario de login, solicitan el tipo de documento. En estos casos, se deberá identificar un número entero (de 0 a 4), que corresponde con su posición en el formulario de login del banco."
+        },
+        {
+          "name": "user",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Usuario"
+        },
+        {
+          "name": "pass",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Contraseña"
+        },
+        {
+          "name": "pass2",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Algunos bancos utilizan una segunda contraseña."
+        },
+        {
+          "name": "products",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Nombres de productos bancarios (cuentas corrientes, tarjetas, etc), separados por coma. Cabe destacar que en la primera llamada a la API, aún no conocemos los nombres de los productos que el usuario tiene contratados, por lo que este parámetro estará vacío."
+        },
+        {
+          "name": "startdate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Fecha desde la que queremos obtener los movimientos en formato dd-mm-aaaa. Obligatorio cuando el valor de \"products\" es distinto de GLOBAL."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_forms": "/** Lista de bancos soportados */\nfunction get_forms(params: {\n    country_code?: string; // in query\n  }): Promise<any>;",
+    "post_me": "/** Información de uso de mi licencia */\nfunction post_me(params: {\n    servicekey: string; // in query\n  }): Promise<any>;",
+    "post_serviceV3": "/** Posición global y movimientos hasta una fecha dada. */\nfunction post_serviceV3(params: {\n    servicekey: string; // in query\n    service: string; // in query\n    documentType?: number; // in query\n    user: string; // in query\n    pass: string; // in query\n    pass2?: string; // in query\n    products?: string; // in query\n    startdate: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1420,
+    "reductionPercent": 78.9,
+    "endpointCount": 3
+  },
+  "createdAt": "2026-11-21T17:16:50.050Z"
+}

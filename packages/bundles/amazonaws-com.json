@@ -1,0 +1,395 @@
+{
+  "name": "amazonaws-com",
+  "version": "2017-05-31",
+  "title": "AWS Migration Hub",
+  "description": "<p>The AWS Migration Hub API methods help to obtain server and application migration status and integrate your resource-specific migration tool by providing a programmatic interface to Migration Hub.</p> <p>Remember that you must set your AWS Migration Hub home region before you call any of these APIs, or a <code>HomeRegionNotSetException</code> error will be returned. Also, you must make the API calls while in your home region.</p>",
+  "baseUrl": "http://mgh.{region}.amazonaws.com",
+  "endpoints": [
+    {
+      "id": "AssociateCreatedArtifact",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.AssociateCreatedArtifact",
+      "summary": "<p>Associates a created artifact of an AWS cloud resource, the target receiving the migration, with the migration task performed by a migration tool. This API has the following traits:</p> <ul> <li> <p>Migration tools can call the <code>AssociateCreatedArtifact</code> operation to indicate which AWS artifact is associated with a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or DMS endpoint, etc.</p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "AssociateCreatedArtifactRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AssociateDiscoveredResource",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.AssociateDiscoveredResource",
+      "summary": "Associates a discovered resource ID from Application Discovery Service with a migration task.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "AssociateDiscoveredResourceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateProgressUpdateStream",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.CreateProgressUpdateStream",
+      "summary": "Creates a progress update stream which is an AWS resource used for access control as well as a namespace for migration task names that is implicitly linked to your AWS account. It must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "CreateProgressUpdateStreamRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteProgressUpdateStream",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.DeleteProgressUpdateStream",
+      "summary": "<p>Deletes a progress update stream, including all of its tasks, which was previously created as an AWS resource used for access control. This API has the following traits:</p> <ul> <li> <p>The only parameter needed for <code>DeleteProgressUpdateStream</code> is the stream name (same as a <code>CreateProgressUpdateStream</code> call).</p> </li> <li> <p>The call will return, and a background process will asynchronously delete the stream and all of its resources (tasks, associated resources, resource attributes, created artifacts).</p> </li> <li> <p>If the stream takes time to be deleted, it might still show up on a <code>ListProgressUpdateStreams</code> call.</p> </li> <li> <p> <code>CreateProgressUpdateStream</code>, <code>ImportMigrationTask</code>, <code>NotifyMigrationTaskState</code>, and all Associate[*] APIs related to the tasks belonging to the stream will throw \"InvalidInputException\" if the stream of the same name is in the process of being deleted.</p> </li> <li> <p>Once the stream and all of its resources are deleted, <code>CreateProgressUpdateStream</code> for a stream of the same name will succeed, and that stream will be an entirely new logical resource (without any resources associated with the old stream).</p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DeleteProgressUpdateStreamRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DescribeApplicationState",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.DescribeApplicationState",
+      "summary": "Gets the migration status of an application.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DescribeApplicationStateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DescribeMigrationTask",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.DescribeMigrationTask",
+      "summary": "Retrieves a list of all attributes associated with a specific migration task.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DescribeMigrationTaskRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisassociateCreatedArtifact",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.DisassociateCreatedArtifact",
+      "summary": "<p>Disassociates a created artifact of an AWS resource with a migration task performed by a migration tool that was previously associated. This API has the following traits:</p> <ul> <li> <p>A migration user can call the <code>DisassociateCreatedArtifacts</code> operation to disassociate a created AWS Artifact from a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or RDS instance, etc.</p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DisassociateCreatedArtifactRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisassociateDiscoveredResource",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.DisassociateDiscoveredResource",
+      "summary": "Disassociate an Application Discovery Service discovered resource from a migration task.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DisassociateDiscoveredResourceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ImportMigrationTask",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ImportMigrationTask",
+      "summary": "<p>Registers a new migration task which represents a server, database, etc., being migrated to AWS by a migration tool.</p> <p>This API is a prerequisite to calling the <code>NotifyMigrationTaskState</code> API as the migration tool must first register the migration task with Migration Hub.</p>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ImportMigrationTaskRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListApplicationStates",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ListApplicationStates",
+      "summary": "Lists all the migration statuses for your applications. If you use the optional <code>ApplicationIds</code> parameter, only the migration statuses for those applications will be returned.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "MaxResults",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination limit"
+        },
+        {
+          "name": "NextToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination token"
+        },
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ListApplicationStatesRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListCreatedArtifacts",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ListCreatedArtifacts",
+      "summary": "<p>Lists the created artifacts attached to a given migration task in an update stream. This API has the following traits:</p> <ul> <li> <p>Gets the list of the created artifacts while migration is taking place.</p> </li> <li> <p>Shows the artifacts created by the migration tool that was associated by the <code>AssociateCreatedArtifact</code> API. </p> </li> <li> <p>Lists created artifacts in a paginated interface. </p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "MaxResults",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination limit"
+        },
+        {
+          "name": "NextToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination token"
+        },
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ListCreatedArtifactsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListDiscoveredResources",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ListDiscoveredResources",
+      "summary": "Lists discovered resources associated with the given <code>MigrationTask</code>.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "MaxResults",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination limit"
+        },
+        {
+          "name": "NextToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination token"
+        },
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ListDiscoveredResourcesRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListMigrationTasks",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ListMigrationTasks",
+      "summary": "<p>Lists all, or filtered by resource name, migration tasks associated with the user account making this call. This API has the following traits:</p> <ul> <li> <p>Can show a summary list of the most recent migration tasks.</p> </li> <li> <p>Can show a summary list of migration tasks associated with a given discovered resource.</p> </li> <li> <p>Lists migration tasks in a paginated interface.</p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "MaxResults",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination limit"
+        },
+        {
+          "name": "NextToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination token"
+        },
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ListMigrationTasksRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListProgressUpdateStreams",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.ListProgressUpdateStreams",
+      "summary": "Lists progress update streams associated with the user account making this call.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "MaxResults",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination limit"
+        },
+        {
+          "name": "NextToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pagination token"
+        },
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ListProgressUpdateStreamsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "NotifyApplicationState",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.NotifyApplicationState",
+      "summary": "Sets the migration state of an application. For a given application identified by the value passed to <code>ApplicationId</code>, its status is set or updated by passing one of three values to <code>Status</code>: <code>NOT_STARTED | IN_PROGRESS | COMPLETED</code>.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "NotifyApplicationStateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "NotifyMigrationTaskState",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.NotifyMigrationTaskState",
+      "summary": "<p>Notifies Migration Hub of the current status, progress, or other detail regarding a migration task. This API has the following traits:</p> <ul> <li> <p>Migration tools will call the <code>NotifyMigrationTaskState</code> API to share the latest progress and status.</p> </li> <li> <p> <code>MigrationTaskName</code> is used for addressing updates to the correct target.</p> </li> <li> <p> <code>ProgressUpdateStream</code> is used for access control and to provide a namespace for each migration tool.</p> </li> </ul>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "NotifyMigrationTaskStateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PutResourceAttributes",
+      "method": "post",
+      "path": "/#X-Amz-Target=AWSMigrationHub.PutResourceAttributes",
+      "summary": "<p>Provides identifying details of the resource being migrated so that it can be associated in the Application Discovery Service repository. This association occurs asynchronously after <code>PutResourceAttributes</code> returns.</p> <important> <ul> <li> <p>Keep in mind that subsequent calls to PutResourceAttributes will override previously stored attributes. For example, if it is first called with a MAC address, but later, it is desired to <i>add</i> an IP address, it will then be required to call it with <i>both</i> the IP and MAC addresses to prevent overriding the MAC address.</p> </li> <li> <p>Note the instructions regarding the special use case of the <a href=\"https://docs.aws.amazon.com/migrationhub/latest/ug/API_PutResourceAttributes.html#migrationhub-PutResourceAttributes-request-ResourceAttributeList\"> <code>ResourceAttributeList</code> </a> parameter when specifying any \"VM\" related value.</p> </li> </ul> </important> <note> <p>Because this is an asynchronous call, it will always return 200, whether an association occurs or not. To confirm if an association was found based on the provided details, call <code>ListDiscoveredResources</code>.</p> </note>",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "X-Amz-Target",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "PutResourceAttributesRequest",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "AssociateCreatedArtifact": "/** <p>Associates a created artifact of an AWS cloud resource, the target receiving the migration, with the migration task performed by a migration tool. This API has the following traits:</p> <ul> <li> <p>Migration tools can call the <code>AssociateCreatedArtifact</code> operation to indicate which AWS artifact is associated with a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or DMS endpoint, etc.</p> </li> </ul> */\nfunction AssociateCreatedArtifact(params: {\n    X-Amz-Target: string; // in header\n  }, body: AssociateCreatedArtifactRequest): Promise<any>;",
+    "AssociateDiscoveredResource": "/** Associates a discovered resource ID from Application Discovery Service with a migration task. */\nfunction AssociateDiscoveredResource(params: {\n    X-Amz-Target: string; // in header\n  }, body: AssociateDiscoveredResourceRequest): Promise<any>;",
+    "CreateProgressUpdateStream": "/** Creates a progress update stream which is an AWS resource used for access control as well as a namespace for migration task names that is implicitly linked to your AWS account. It must uniquely identify the migration tool as it is used for all updates made by the tool; however, it does not need to be unique for each AWS account because it is scoped to the AWS account. */\nfunction CreateProgressUpdateStream(params: {\n    X-Amz-Target: string; // in header\n  }, body: CreateProgressUpdateStreamRequest): Promise<any>;",
+    "DeleteProgressUpdateStream": "/** <p>Deletes a progress update stream, including all of its tasks, which was previously created as an AWS resource used for access control. This API has the following traits:</p> <ul> <li> <p>The only parameter needed for <code>DeleteProgressUpdateStream</code> is the stream name (same as a <code>CreateProgressUpdateStream</code> call).</p> </li> <li> <p>The call will return, and a background process will asynchronously delete the stream and all of its resources (tasks, associated resources, resource attributes, created artifacts).</p> </li> <li> <p>If the stream takes time to be deleted, it might still show up on a <code>ListProgressUpdateStreams</code> call.</p> </li> <li> <p> <code>CreateProgressUpdateStream</code>, <code>ImportMigrationTask</code>, <code>NotifyMigrationTaskState</code>, and all Associate[*] APIs related to the tasks belonging to the stream will throw \"InvalidInputException\" if the stream of the same name is in the process of being deleted.</p> </li> <li> <p>Once the stream and all of its resources are deleted, <code>CreateProgressUpdateStream</code> for a stream of the same name will succeed, and that stream will be an entirely new logical resource (without any resources associated with the old stream).</p> </li> </ul> */\nfunction DeleteProgressUpdateStream(params: {\n    X-Amz-Target: string; // in header\n  }, body: DeleteProgressUpdateStreamRequest): Promise<any>;",
+    "DescribeApplicationState": "/** Gets the migration status of an application. */\nfunction DescribeApplicationState(params: {\n    X-Amz-Target: string; // in header\n  }, body: DescribeApplicationStateRequest): Promise<any>;",
+    "DescribeMigrationTask": "/** Retrieves a list of all attributes associated with a specific migration task. */\nfunction DescribeMigrationTask(params: {\n    X-Amz-Target: string; // in header\n  }, body: DescribeMigrationTaskRequest): Promise<any>;",
+    "DisassociateCreatedArtifact": "/** <p>Disassociates a created artifact of an AWS resource with a migration task performed by a migration tool that was previously associated. This API has the following traits:</p> <ul> <li> <p>A migration user can call the <code>DisassociateCreatedArtifacts</code> operation to disassociate a created AWS Artifact from a migration task.</p> </li> <li> <p>The created artifact name must be provided in ARN (Amazon Resource Name) format which will contain information about type and region; for example: <code>arn:aws:ec2:us-east-1:488216288981:image/ami-6d0ba87b</code>.</p> </li> <li> <p>Examples of the AWS resource behind the created artifact are, AMI's, EC2 instance, or RDS instance, etc.</p> </li> </ul> */\nfunction DisassociateCreatedArtifact(params: {\n    X-Amz-Target: string; // in header\n  }, body: DisassociateCreatedArtifactRequest): Promise<any>;",
+    "DisassociateDiscoveredResource": "/** Disassociate an Application Discovery Service discovered resource from a migration task. */\nfunction DisassociateDiscoveredResource(params: {\n    X-Amz-Target: string; // in header\n  }, body: DisassociateDiscoveredResourceRequest): Promise<any>;",
+    "ImportMigrationTask": "/** <p>Registers a new migration task which represents a server, database, etc., being migrated to AWS by a migration tool.</p> <p>This API is a prerequisite to calling the <code>NotifyMigrationTaskState</code> API as the migration tool must first register the migration task with Migration Hub.</p> */\nfunction ImportMigrationTask(params: {\n    X-Amz-Target: string; // in header\n  }, body: ImportMigrationTaskRequest): Promise<any>;",
+    "ListApplicationStates": "/** Lists all the migration statuses for your applications. If you use the optional <code>ApplicationIds</code> parameter, only the migration statuses for those applications will be returned. */\nfunction ListApplicationStates(params: {\n    MaxResults?: string; // in query\n    NextToken?: string; // in query\n    X-Amz-Target: string; // in header\n  }, body: ListApplicationStatesRequest): Promise<any>;",
+    "ListCreatedArtifacts": "/** <p>Lists the created artifacts attached to a given migration task in an update stream. This API has the following traits:</p> <ul> <li> <p>Gets the list of the created artifacts while migration is taking place.</p> </li> <li> <p>Shows the artifacts created by the migration tool that was associated by the <code>AssociateCreatedArtifact</code> API. </p> </li> <li> <p>Lists created artifacts in a paginated interface. </p> </li> </ul> */\nfunction ListCreatedArtifacts(params: {\n    MaxResults?: string; // in query\n    NextToken?: string; // in query\n    X-Amz-Target: string; // in header\n  }, body: ListCreatedArtifactsRequest): Promise<any>;",
+    "ListDiscoveredResources": "/** Lists discovered resources associated with the given <code>MigrationTask</code>. */\nfunction ListDiscoveredResources(params: {\n    MaxResults?: string; // in query\n    NextToken?: string; // in query\n    X-Amz-Target: string; // in header\n  }, body: ListDiscoveredResourcesRequest): Promise<any>;",
+    "ListMigrationTasks": "/** <p>Lists all, or filtered by resource name, migration tasks associated with the user account making this call. This API has the following traits:</p> <ul> <li> <p>Can show a summary list of the most recent migration tasks.</p> </li> <li> <p>Can show a summary list of migration tasks associated with a given discovered resource.</p> </li> <li> <p>Lists migration tasks in a paginated interface.</p> </li> </ul> */\nfunction ListMigrationTasks(params: {\n    MaxResults?: string; // in query\n    NextToken?: string; // in query\n    X-Amz-Target: string; // in header\n  }, body: ListMigrationTasksRequest): Promise<any>;",
+    "ListProgressUpdateStreams": "/** Lists progress update streams associated with the user account making this call. */\nfunction ListProgressUpdateStreams(params: {\n    MaxResults?: string; // in query\n    NextToken?: string; // in query\n    X-Amz-Target: string; // in header\n  }, body: ListProgressUpdateStreamsRequest): Promise<any>;",
+    "NotifyApplicationState": "/** Sets the migration state of an application. For a given application identified by the value passed to <code>ApplicationId</code>, its status is set or updated by passing one of three values to <code>Status</code>: <code>NOT_STARTED | IN_PROGRESS | COMPLETED</code>. */\nfunction NotifyApplicationState(params: {\n    X-Amz-Target: string; // in header\n  }, body: NotifyApplicationStateRequest): Promise<any>;",
+    "NotifyMigrationTaskState": "/** <p>Notifies Migration Hub of the current status, progress, or other detail regarding a migration task. This API has the following traits:</p> <ul> <li> <p>Migration tools will call the <code>NotifyMigrationTaskState</code> API to share the latest progress and status.</p> </li> <li> <p> <code>MigrationTaskName</code> is used for addressing updates to the correct target.</p> </li> <li> <p> <code>ProgressUpdateStream</code> is used for access control and to provide a namespace for each migration tool.</p> </li> </ul> */\nfunction NotifyMigrationTaskState(params: {\n    X-Amz-Target: string; // in header\n  }, body: NotifyMigrationTaskStateRequest): Promise<any>;",
+    "PutResourceAttributes": "/** <p>Provides identifying details of the resource being migrated so that it can be associated in the Application Discovery Service repository. This association occurs asynchronously after <code>PutResourceAttributes</code> returns.</p> <important> <ul> <li> <p>Keep in mind that subsequent calls to PutResourceAttributes will override previously stored attributes. For example, if it is first called with a MAC address, but later, it is desired to <i>add</i> an IP address, it will then be required to call it with <i>both</i> the IP and MAC addresses to prevent overriding the MAC address.</p> </li> <li> <p>Note the instructions regarding the special use case of the <a href=\"https://docs.aws.amazon.com/migrationhub/latest/ug/API_PutResourceAttributes.html#migrationhub-PutResourceAttributes-request-ResourceAttributeList\"> <code>ResourceAttributeList</code> </a> parameter when specifying any \"VM\" related value.</p> </li> </ul> </important> <note> <p>Because this is an asynchronous call, it will always return 200, whether an association occurs or not. To confirm if an association was found based on the provided details, call <code>ListDiscoveredResources</code>.</p> </note> */\nfunction PutResourceAttributes(params: {\n    X-Amz-Target: string; // in header\n  }, body: PutResourceAttributesRequest): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 9820,
+    "reductionPercent": 96.3,
+    "endpointCount": 17
+  },
+  "createdAt": "2026-11-21T17:16:53.677Z"
+}

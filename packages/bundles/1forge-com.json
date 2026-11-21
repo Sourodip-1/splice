@@ -1,0 +1,47 @@
+{
+  "name": "1forge-com",
+  "version": "0.0.1",
+  "title": "1Forge Finance APIs",
+  "description": "Stock and Forex Data and Realtime Quotes",
+  "baseUrl": "https://1forge.com/forex-quotes",
+  "endpoints": [
+    {
+      "id": "get_quotes",
+      "method": "get",
+      "path": "/quotes",
+      "summary": "Get quotes for all symbols",
+      "tags": [
+        "forex",
+        "finance",
+        "quotes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_symbols",
+      "method": "get",
+      "path": "/symbols",
+      "summary": "Get a list of symbols for which we provide real-time quotes",
+      "tags": [
+        "forex",
+        "finance",
+        "quotes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_quotes": "/** Get quotes for all symbols */\nfunction get_quotes(params: void): Promise<any>;",
+    "get_symbols": "/** Get a list of symbols for which we provide real-time quotes */\nfunction get_symbols(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 540,
+    "spliceMcpTokens": 380,
+    "savedTokens": 160,
+    "reductionPercent": 29.6,
+    "endpointCount": 2
+  },
+  "createdAt": "2026-11-21T17:16:45.232Z"
+}

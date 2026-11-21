@@ -1,0 +1,36 @@
+{
+  "name": "airport-web-appspot-com",
+  "version": "v1",
+  "title": "airportsapi",
+  "description": "Get name and website-URL for airports by ICAO code. Covered airports are mostly in Germany.",
+  "baseUrl": "https://airport-web.appspot.com/_ah/api",
+  "endpoints": [
+    {
+      "id": "AirportApi_getAirport",
+      "method": "get",
+      "path": "/airportsapi/v1/airports/{icao_code}",
+      "summary": "GET /airportsapi/v1/airports/{icao_code}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "icao_code",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "AirportApi_getAirport": "/** GET /airportsapi/v1/airports/{icao_code} */\nfunction AirportApi_getAirport(params: {\n    icao_code: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 520,
+    "spliceMcpTokens": 380,
+    "savedTokens": 140,
+    "reductionPercent": 26.9,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T17:16:51.981Z"
+}

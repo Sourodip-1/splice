@@ -1,0 +1,2326 @@
+{
+  "name": "adobe-com",
+  "version": "3.7.1-pre.0",
+  "title": "Adobe Experience Manager (AEM) API",
+  "description": "Swagger AEM is an OpenAPI specification for Adobe Experience Manager (AEM) API",
+  "baseUrl": "/",
+  "endpoints": [
+    {
+      "id": "postCqActions",
+      "method": "post",
+      "path": "/.cqactions.html",
+      "summary": "POST /.cqactions.html",
+      "tags": [
+        "cq"
+      ],
+      "parameters": [
+        {
+          "name": "authorizableId",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "changelog",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigAdobeGraniteSamlAuthenticationHandler",
+      "method": "post",
+      "path": "/apps/system/config/com.adobe.granite.auth.saml.SamlAuthenticationHandler.config",
+      "summary": "POST /apps/system/config/com.adobe.granite.auth.saml.SamlAuthenticationHandler.config",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "keyStorePassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "keyStorePassword@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "service.ranking",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "service.ranking@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpHttpRedirect",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "idpHttpRedirect@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "createUser",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "createUser@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "defaultRedirectUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "defaultRedirectUrl@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIDAttribute",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIDAttribute@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "defaultGroups",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "defaultGroups@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpCertAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpCertAlias@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "addGroupMemberships",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "addGroupMemberships@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "path@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "synchronizeAttributes",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "synchronizeAttributes@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "clockTolerance",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "clockTolerance@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "groupMembershipAttribute",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "groupMembershipAttribute@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpUrl@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "logoutUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "logoutUrl@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "serviceProviderEntityId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "serviceProviderEntityId@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "assertionConsumerServiceURL",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "assertionConsumerServiceURL@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "handleLogout",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "handleLogout@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "spPrivateKeyAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "spPrivateKeyAlias@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "useEncryption",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "useEncryption@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "nameIdFormat",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "nameIdFormat@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "digestMethod",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "digestMethod@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "signatureMethod",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "signatureMethod@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIntermediatePath",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIntermediatePath@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigAemPasswordReset",
+      "method": "post",
+      "path": "/apps/system/config/com.shinesolutions.aem.passwordreset.Activator",
+      "summary": "POST /apps/system/config/com.shinesolutions.aem.passwordreset.Activator",
+      "tags": [
+        "custom"
+      ],
+      "parameters": [
+        {
+          "name": "pwdreset.authorizables",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "pwdreset.authorizables@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigAemHealthCheckServlet",
+      "method": "post",
+      "path": "/apps/system/config/com.shinesolutions.healthcheck.hc.impl.ActiveBundleHealthCheck",
+      "summary": "POST /apps/system/config/com.shinesolutions.healthcheck.hc.impl.ActiveBundleHealthCheck",
+      "tags": [
+        "custom"
+      ],
+      "parameters": [
+        {
+          "name": "bundles.ignored",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "bundles.ignored@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigApacheFelixJettyBasedHttpService",
+      "method": "post",
+      "path": "/apps/system/config/org.apache.felix.http",
+      "summary": "POST /apps/system/config/org.apache.felix.http",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "org.apache.felix.https.nio",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "org.apache.felix.https.nio@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.password",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.password@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.key",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.key@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.key.password",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.keystore.key.password@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.truststore",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.truststore@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.truststore.password",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.truststore.password@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.clientcertificate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.clientcertificate@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.apache.felix.https.enable",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "org.apache.felix.https.enable@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.osgi.service.http.port.secure",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "org.osgi.service.http.port.secure@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigApacheHttpComponentsProxyConfiguration",
+      "method": "post",
+      "path": "/apps/system/config/org.apache.http.proxyconfigurator.config",
+      "summary": "POST /apps/system/config/org.apache.http.proxyconfigurator.config",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "proxy.host",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.host@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.port",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "proxy.port@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.exceptions",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "proxy.exceptions@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.enabled",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "proxy.enabled@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.user",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.user@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.password",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "proxy.password@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigApacheSlingDavExServlet",
+      "method": "post",
+      "path": "/apps/system/config/org.apache.sling.jcr.davex.impl.servlets.SlingDavExServlet",
+      "summary": "POST /apps/system/config/org.apache.sling.jcr.davex.impl.servlets.SlingDavExServlet",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "alias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "alias@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "dav.create-absolute-uri",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "dav.create-absolute-uri@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigApacheSlingReferrerFilter",
+      "method": "post",
+      "path": "/apps/system/config/org.apache.sling.security.impl.ReferrerFilter",
+      "summary": "POST /apps/system/config/org.apache.sling.security.impl.ReferrerFilter",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "allow.empty",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "allow.empty@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "allow.hosts",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "allow.hosts@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "allow.hosts.regexp",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "allow.hosts.regexp@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "filter.methods",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "filter.methods@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigApacheSlingGetServlet",
+      "method": "post",
+      "path": "/apps/system/config/org.apache.sling.servlets.get.DefaultGetServlet",
+      "summary": "POST /apps/system/config/org.apache.sling.servlets.get.DefaultGetServlet",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "json.maximumresults",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "json.maximumresults@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enable.html",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "enable.html@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enable.txt",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "enable.txt@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "enable.xml",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "enable.xml@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postConfigProperty",
+      "method": "post",
+      "path": "/apps/system/config/{configNodeName}",
+      "summary": "POST /apps/system/config/{configNodeName}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "configNodeName",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getQuery",
+      "method": "get",
+      "path": "/bin/querybuilder.json",
+      "summary": "GET /bin/querybuilder.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "p.limit",
+          "in": "query",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "1_property",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "1_property.value",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postQuery",
+      "method": "post",
+      "path": "/bin/querybuilder.json",
+      "summary": "POST /bin/querybuilder.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "p.limit",
+          "in": "query",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "1_property",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "1_property.value",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postSetPassword",
+      "method": "post",
+      "path": "/crx/explorer/ui/setpassword.jsp",
+      "summary": "POST /crx/explorer/ui/setpassword.jsp",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [
+        {
+          "name": "old",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "plain",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "verify",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getInstallStatus",
+      "method": "get",
+      "path": "/crx/packmgr/installstatus.jsp",
+      "summary": "GET /crx/packmgr/installstatus.jsp",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPackageService",
+      "method": "post",
+      "path": "/crx/packmgr/service.jsp",
+      "summary": "POST /crx/packmgr/service.jsp",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [
+        {
+          "name": "cmd",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPackageServiceJson",
+      "method": "post",
+      "path": "/crx/packmgr/service/.json/{path}",
+      "summary": "POST /crx/packmgr/service/.json/{path}",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "cmd",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "groupName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "packageName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "packageVersion",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "_charset_",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "recursive",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPackageManagerServlet",
+      "method": "get",
+      "path": "/crx/packmgr/service/script.html",
+      "summary": "GET /crx/packmgr/service/script.html",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPackageUpdate",
+      "method": "post",
+      "path": "/crx/packmgr/update.jsp",
+      "summary": "POST /crx/packmgr/update.jsp",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [
+        {
+          "name": "groupName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "packageName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "_charset_",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCrxdeStatus",
+      "method": "get",
+      "path": "/crx/server/crx.default/jcr:root/.1.json",
+      "summary": "GET /crx/server/crx.default/jcr:root/.1.json",
+      "tags": [
+        "crx"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPackage",
+      "method": "get",
+      "path": "/etc/packages/{group}/{name}-{version}.zip",
+      "summary": "GET /etc/packages/{group}/{name}-{version}.zip",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "group",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPackageFilter",
+      "method": "get",
+      "path": "/etc/packages/{group}/{name}-{version}.zip/jcr:content/vlt:definition/filter.tidy.2.json",
+      "summary": "GET /etc/packages/{group}/{name}-{version}.zip/jcr:content/vlt:definition/filter.tidy.2.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "group",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAgents",
+      "method": "get",
+      "path": "/etc/replication/agents.{runmode}.-1.json",
+      "summary": "GET /etc/replication/agents.{runmode}.-1.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "runmode",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAgent",
+      "method": "get",
+      "path": "/etc/replication/agents.{runmode}/{name}",
+      "summary": "GET /etc/replication/agents.{runmode}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "runmode",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postAgent",
+      "method": "post",
+      "path": "/etc/replication/agents.{runmode}/{name}",
+      "summary": "POST /etc/replication/agents.{runmode}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "runmode",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/cq:distribute",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/cq:distribute@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/cq:name",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/cq:template",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/enabled",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/jcr:description",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/jcr:lastModified",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/jcr:lastModifiedBy",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/jcr:mixinTypes",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/jcr:title",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/logLevel",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/noStatusUpdate",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/noVersioning",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/protocolConnectTimeout",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "jcr:content/protocolHTTPConnectionClosed",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/protocolHTTPExpired",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/protocolHTTPHeaders",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "jcr:content/protocolHTTPHeaders@TypeHint",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/protocolHTTPMethod",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/protocolHTTPSRelaxed",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/protocolInterface",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/protocolSocketTimeout",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "jcr:content/protocolVersion",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/proxyNTLMDomain",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/proxyNTLMHost",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/proxyHost",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/proxyPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/proxyPort",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "jcr:content/proxyUser",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/queueBatchMaxSize",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "jcr:content/queueBatchMode",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/queueBatchWaitTime",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "jcr:content/retryDelay",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/reverseReplication",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/serializationType",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/sling:resourceType",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/ssl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/transportNTLMDomain",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/transportNTLMHost",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/transportPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/transportUri",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/transportUser",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:content/triggerDistribute",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/triggerModified",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/triggerOnOffTime",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/triggerReceive",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/triggerSpecific",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "jcr:content/userId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "jcr:primaryType",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": ":operation",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteAgent",
+      "method": "delete",
+      "path": "/etc/replication/agents.{runmode}/{name}",
+      "summary": "DELETE /etc/replication/agents.{runmode}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "runmode",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postTruststorePKCS12",
+      "method": "post",
+      "path": "/etc/truststore",
+      "summary": "POST /etc/truststore",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTruststore",
+      "method": "get",
+      "path": "/etc/truststore/truststore.p12",
+      "summary": "GET /etc/truststore/truststore.p12",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLoginPage",
+      "method": "get",
+      "path": "/libs/granite/core/content/login.html",
+      "summary": "GET /libs/granite/core/content/login.html",
+      "tags": [
+        "cq"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postAuthorizables",
+      "method": "post",
+      "path": "/libs/granite/security/post/authorizables",
+      "summary": "POST /libs/granite/security/post/authorizables",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "authorizableId",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "intermediatePath",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "createUser",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "createGroup",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "rep:password",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "profile/givenName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sslSetup",
+      "method": "post",
+      "path": "/libs/granite/security/post/sslSetup.html",
+      "summary": "POST /libs/granite/security/post/sslSetup.html",
+      "tags": [
+        "granite"
+      ],
+      "parameters": [
+        {
+          "name": "keystorePassword",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "keystorePasswordConfirm",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "truststorePassword",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "truststorePasswordConfirm",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "httpsHostname",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "httpsPort",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postTruststore",
+      "method": "post",
+      "path": "/libs/granite/security/post/truststore",
+      "summary": "POST /libs/granite/security/post/truststore",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": ":operation",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "newPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "rePassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "keyStoreType",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "removeAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTruststoreInfo",
+      "method": "get",
+      "path": "/libs/granite/security/truststore.json",
+      "summary": "GET /libs/granite/security/truststore.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postTreeActivation",
+      "method": "post",
+      "path": "/libs/replication/treeactivation.html",
+      "summary": "POST /libs/replication/treeactivation.html",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "ignoredeactivated",
+          "in": "query",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "onlymodified",
+          "in": "query",
+          "required": true,
+          "type": "boolean"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "cmd",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postBundle",
+      "method": "post",
+      "path": "/system/console/bundles/{name}",
+      "summary": "POST /system/console/bundles/{name}",
+      "tags": [
+        "console"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBundleInfo",
+      "method": "get",
+      "path": "/system/console/bundles/{name}.json",
+      "summary": "GET /system/console/bundles/{name}.json",
+      "tags": [
+        "console"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConfigMgr",
+      "method": "get",
+      "path": "/system/console/configMgr",
+      "summary": "GET /system/console/configMgr",
+      "tags": [
+        "console"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postSamlConfiguration",
+      "method": "post",
+      "path": "/system/console/configMgr/com.adobe.granite.auth.saml.SamlAuthenticationHandler",
+      "summary": "POST /system/console/configMgr/com.adobe.granite.auth.saml.SamlAuthenticationHandler",
+      "tags": [
+        "console"
+      ],
+      "parameters": [
+        {
+          "name": "post",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "apply",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "delete",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "$location",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "service.ranking",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "idpUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpCertAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "idpHttpRedirect",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "serviceProviderEntityId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "assertionConsumerServiceURL",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "spPrivateKeyAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "keyStorePassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "defaultRedirectUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIDAttribute",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "useEncryption",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "createUser",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "addGroupMemberships",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "groupMembershipAttribute",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "defaultGroups",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "nameIdFormat",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "synchronizeAttributes",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "handleLogout",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "logoutUrl",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "clockTolerance",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "digestMethod",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "signatureMethod",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "userIntermediatePath",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "propertylist",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postJmxRepository",
+      "method": "post",
+      "path": "/system/console/jmx/com.adobe.granite:type=Repository/op/{action}",
+      "summary": "POST /system/console/jmx/com.adobe.granite:type=Repository/op/{action}",
+      "tags": [
+        "console"
+      ],
+      "parameters": [
+        {
+          "name": "action",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAemProductInfo",
+      "method": "get",
+      "path": "/system/console/status-productinfo.json",
+      "summary": "GET /system/console/status-productinfo.json",
+      "tags": [
+        "console"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAemHealthCheck",
+      "method": "get",
+      "path": "/system/health",
+      "summary": "GET /system/health",
+      "tags": [
+        "custom"
+      ],
+      "parameters": [
+        {
+          "name": "tags",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "combineTagsOr",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postAuthorizableKeystore",
+      "method": "post",
+      "path": "/{intermediatePath}/{authorizableId}.ks.html",
+      "summary": "POST /{intermediatePath}/{authorizableId}.ks.html",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "intermediatePath",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "authorizableId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": ":operation",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "currentPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "newPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "rePassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "keyPassword",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "keyStorePass",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "newAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "removeAlias",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAuthorizableKeystore",
+      "method": "get",
+      "path": "/{intermediatePath}/{authorizableId}.ks.json",
+      "summary": "GET /{intermediatePath}/{authorizableId}.ks.json",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "intermediatePath",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "authorizableId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getKeystore",
+      "method": "get",
+      "path": "/{intermediatePath}/{authorizableId}/keystore/store.p12",
+      "summary": "GET /{intermediatePath}/{authorizableId}/keystore/store.p12",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "intermediatePath",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "authorizableId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPath",
+      "method": "post",
+      "path": "/{path}/",
+      "summary": "POST /{path}/",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "jcr:primaryType",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": ":name",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNode",
+      "method": "get",
+      "path": "/{path}/{name}",
+      "summary": "GET /{path}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postNode",
+      "method": "post",
+      "path": "/{path}/{name}",
+      "summary": "POST /{path}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": ":operation",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "deleteAuthorizable",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteNode",
+      "method": "delete",
+      "path": "/{path}/{name}",
+      "summary": "DELETE /{path}/{name}",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postNodeRw",
+      "method": "post",
+      "path": "/{path}/{name}.rw.html",
+      "summary": "POST /{path}/{name}.rw.html",
+      "tags": [
+        "sling"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "addMembers",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "postCqActions": "/** POST /.cqactions.html */\nfunction postCqActions(params: {\n    authorizableId: string; // in query\n    changelog: string; // in query\n  }): Promise<any>;",
+    "postConfigAdobeGraniteSamlAuthenticationHandler": "/** POST /apps/system/config/com.adobe.granite.auth.saml.SamlAuthenticationHandler.config */\nfunction postConfigAdobeGraniteSamlAuthenticationHandler(params: {\n    keyStorePassword?: string; // in query\n    keyStorePassword@TypeHint?: string; // in query\n    service.ranking?: number; // in query\n    service.ranking@TypeHint?: string; // in query\n    idpHttpRedirect?: boolean; // in query\n    idpHttpRedirect@TypeHint?: string; // in query\n    createUser?: boolean; // in query\n    createUser@TypeHint?: string; // in query\n    defaultRedirectUrl?: string; // in query\n    defaultRedirectUrl@TypeHint?: string; // in query\n    userIDAttribute?: string; // in query\n    userIDAttribute@TypeHint?: string; // in query\n    defaultGroups?: any[]; // in query\n    defaultGroups@TypeHint?: string; // in query\n    idpCertAlias?: string; // in query\n    idpCertAlias@TypeHint?: string; // in query\n    addGroupMemberships?: boolean; // in query\n    addGroupMemberships@TypeHint?: string; // in query\n    path?: any[]; // in query\n    path@TypeHint?: string; // in query\n    synchronizeAttributes?: any[]; // in query\n    synchronizeAttributes@TypeHint?: string; // in query\n    clockTolerance?: number; // in query\n    clockTolerance@TypeHint?: string; // in query\n    groupMembershipAttribute?: string; // in query\n    groupMembershipAttribute@TypeHint?: string; // in query\n    idpUrl?: string; // in query\n    idpUrl@TypeHint?: string; // in query\n    logoutUrl?: string; // in query\n    logoutUrl@TypeHint?: string; // in query\n    serviceProviderEntityId?: string; // in query\n    serviceProviderEntityId@TypeHint?: string; // in query\n    assertionConsumerServiceURL?: string; // in query\n    assertionConsumerServiceURL@TypeHint?: string; // in query\n    handleLogout?: boolean; // in query\n    handleLogout@TypeHint?: string; // in query\n    spPrivateKeyAlias?: string; // in query\n    spPrivateKeyAlias@TypeHint?: string; // in query\n    useEncryption?: boolean; // in query\n    useEncryption@TypeHint?: string; // in query\n    nameIdFormat?: string; // in query\n    nameIdFormat@TypeHint?: string; // in query\n    digestMethod?: string; // in query\n    digestMethod@TypeHint?: string; // in query\n    signatureMethod?: string; // in query\n    signatureMethod@TypeHint?: string; // in query\n    userIntermediatePath?: string; // in query\n    userIntermediatePath@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigAemPasswordReset": "/** POST /apps/system/config/com.shinesolutions.aem.passwordreset.Activator */\nfunction postConfigAemPasswordReset(params: {\n    pwdreset.authorizables?: any[]; // in query\n    pwdreset.authorizables@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigAemHealthCheckServlet": "/** POST /apps/system/config/com.shinesolutions.healthcheck.hc.impl.ActiveBundleHealthCheck */\nfunction postConfigAemHealthCheckServlet(params: {\n    bundles.ignored?: any[]; // in query\n    bundles.ignored@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigApacheFelixJettyBasedHttpService": "/** POST /apps/system/config/org.apache.felix.http */\nfunction postConfigApacheFelixJettyBasedHttpService(params: {\n    org.apache.felix.https.nio?: boolean; // in query\n    org.apache.felix.https.nio@TypeHint?: string; // in query\n    org.apache.felix.https.keystore?: string; // in query\n    org.apache.felix.https.keystore@TypeHint?: string; // in query\n    org.apache.felix.https.keystore.password?: string; // in query\n    org.apache.felix.https.keystore.password@TypeHint?: string; // in query\n    org.apache.felix.https.keystore.key?: string; // in query\n    org.apache.felix.https.keystore.key@TypeHint?: string; // in query\n    org.apache.felix.https.keystore.key.password?: string; // in query\n    org.apache.felix.https.keystore.key.password@TypeHint?: string; // in query\n    org.apache.felix.https.truststore?: string; // in query\n    org.apache.felix.https.truststore@TypeHint?: string; // in query\n    org.apache.felix.https.truststore.password?: string; // in query\n    org.apache.felix.https.truststore.password@TypeHint?: string; // in query\n    org.apache.felix.https.clientcertificate?: string; // in query\n    org.apache.felix.https.clientcertificate@TypeHint?: string; // in query\n    org.apache.felix.https.enable?: boolean; // in query\n    org.apache.felix.https.enable@TypeHint?: string; // in query\n    org.osgi.service.http.port.secure?: string; // in query\n    org.osgi.service.http.port.secure@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigApacheHttpComponentsProxyConfiguration": "/** POST /apps/system/config/org.apache.http.proxyconfigurator.config */\nfunction postConfigApacheHttpComponentsProxyConfiguration(params: {\n    proxy.host?: string; // in query\n    proxy.host@TypeHint?: string; // in query\n    proxy.port?: number; // in query\n    proxy.port@TypeHint?: string; // in query\n    proxy.exceptions?: any[]; // in query\n    proxy.exceptions@TypeHint?: string; // in query\n    proxy.enabled?: boolean; // in query\n    proxy.enabled@TypeHint?: string; // in query\n    proxy.user?: string; // in query\n    proxy.user@TypeHint?: string; // in query\n    proxy.password?: string; // in query\n    proxy.password@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigApacheSlingDavExServlet": "/** POST /apps/system/config/org.apache.sling.jcr.davex.impl.servlets.SlingDavExServlet */\nfunction postConfigApacheSlingDavExServlet(params: {\n    alias?: string; // in query\n    alias@TypeHint?: string; // in query\n    dav.create-absolute-uri?: boolean; // in query\n    dav.create-absolute-uri@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigApacheSlingReferrerFilter": "/** POST /apps/system/config/org.apache.sling.security.impl.ReferrerFilter */\nfunction postConfigApacheSlingReferrerFilter(params: {\n    allow.empty?: boolean; // in query\n    allow.empty@TypeHint?: string; // in query\n    allow.hosts?: string; // in query\n    allow.hosts@TypeHint?: string; // in query\n    allow.hosts.regexp?: string; // in query\n    allow.hosts.regexp@TypeHint?: string; // in query\n    filter.methods?: string; // in query\n    filter.methods@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigApacheSlingGetServlet": "/** POST /apps/system/config/org.apache.sling.servlets.get.DefaultGetServlet */\nfunction postConfigApacheSlingGetServlet(params: {\n    json.maximumresults?: string; // in query\n    json.maximumresults@TypeHint?: string; // in query\n    enable.html?: boolean; // in query\n    enable.html@TypeHint?: string; // in query\n    enable.txt?: boolean; // in query\n    enable.txt@TypeHint?: string; // in query\n    enable.xml?: boolean; // in query\n    enable.xml@TypeHint?: string; // in query\n  }): Promise<any>;",
+    "postConfigProperty": "/** POST /apps/system/config/{configNodeName} */\nfunction postConfigProperty(params: {\n    configNodeName: string; // in path\n  }): Promise<any>;",
+    "getQuery": "/** GET /bin/querybuilder.json */\nfunction getQuery(params: {\n    path: string; // in query\n    p.limit: number; // in query\n    1_property: string; // in query\n    1_property.value: string; // in query\n  }): Promise<any>;",
+    "postQuery": "/** POST /bin/querybuilder.json */\nfunction postQuery(params: {\n    path: string; // in query\n    p.limit: number; // in query\n    1_property: string; // in query\n    1_property.value: string; // in query\n  }): Promise<any>;",
+    "postSetPassword": "/** POST /crx/explorer/ui/setpassword.jsp */\nfunction postSetPassword(params: {\n    old: string; // in query\n    plain: string; // in query\n    verify: string; // in query\n  }): Promise<any>;",
+    "getInstallStatus": "/** GET /crx/packmgr/installstatus.jsp */\nfunction getInstallStatus(params: void): Promise<any>;",
+    "postPackageService": "/** POST /crx/packmgr/service.jsp */\nfunction postPackageService(params: {\n    cmd: string; // in query\n  }): Promise<any>;",
+    "postPackageServiceJson": "/** POST /crx/packmgr/service/.json/{path} */\nfunction postPackageServiceJson(params: {\n    path: string; // in path\n    cmd: string; // in query\n    groupName?: string; // in query\n    packageName?: string; // in query\n    packageVersion?: string; // in query\n    _charset_?: string; // in query\n    force?: boolean; // in query\n    recursive?: boolean; // in query\n  }): Promise<any>;",
+    "getPackageManagerServlet": "/** GET /crx/packmgr/service/script.html */\nfunction getPackageManagerServlet(params: void): Promise<any>;",
+    "postPackageUpdate": "/** POST /crx/packmgr/update.jsp */\nfunction postPackageUpdate(params: {\n    groupName: string; // in query\n    packageName: string; // in query\n    version: string; // in query\n    path: string; // in query\n    filter?: string; // in query\n    _charset_?: string; // in query\n  }): Promise<any>;",
+    "getCrxdeStatus": "/** GET /crx/server/crx.default/jcr:root/.1.json */\nfunction getCrxdeStatus(params: void): Promise<any>;",
+    "getPackage": "/** GET /etc/packages/{group}/{name}-{version}.zip */\nfunction getPackage(params: {\n    group: string; // in path\n    name: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "getPackageFilter": "/** GET /etc/packages/{group}/{name}-{version}.zip/jcr:content/vlt:definition/filter.tidy.2.json */\nfunction getPackageFilter(params: {\n    group: string; // in path\n    name: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "getAgents": "/** GET /etc/replication/agents.{runmode}.-1.json */\nfunction getAgents(params: {\n    runmode: string; // in path\n  }): Promise<any>;",
+    "getAgent": "/** GET /etc/replication/agents.{runmode}/{name} */\nfunction getAgent(params: {\n    runmode: string; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "postAgent": "/** POST /etc/replication/agents.{runmode}/{name} */\nfunction postAgent(params: {\n    runmode: string; // in path\n    name: string; // in path\n    jcr:content/cq:distribute?: boolean; // in query\n    jcr:content/cq:distribute@TypeHint?: string; // in query\n    jcr:content/cq:name?: string; // in query\n    jcr:content/cq:template?: string; // in query\n    jcr:content/enabled?: boolean; // in query\n    jcr:content/jcr:description?: string; // in query\n    jcr:content/jcr:lastModified?: string; // in query\n    jcr:content/jcr:lastModifiedBy?: string; // in query\n    jcr:content/jcr:mixinTypes?: string; // in query\n    jcr:content/jcr:title?: string; // in query\n    jcr:content/logLevel?: string; // in query\n    jcr:content/noStatusUpdate?: boolean; // in query\n    jcr:content/noVersioning?: boolean; // in query\n    jcr:content/protocolConnectTimeout?: number; // in query\n    jcr:content/protocolHTTPConnectionClosed?: boolean; // in query\n    jcr:content/protocolHTTPExpired?: string; // in query\n    jcr:content/protocolHTTPHeaders?: any[]; // in query\n    jcr:content/protocolHTTPHeaders@TypeHint?: string; // in query\n    jcr:content/protocolHTTPMethod?: string; // in query\n    jcr:content/protocolHTTPSRelaxed?: boolean; // in query\n    jcr:content/protocolInterface?: string; // in query\n    jcr:content/protocolSocketTimeout?: number; // in query\n    jcr:content/protocolVersion?: string; // in query\n    jcr:content/proxyNTLMDomain?: string; // in query\n    jcr:content/proxyNTLMHost?: string; // in query\n    jcr:content/proxyHost?: string; // in query\n    jcr:content/proxyPassword?: string; // in query\n    jcr:content/proxyPort?: number; // in query\n    jcr:content/proxyUser?: string; // in query\n    jcr:content/queueBatchMaxSize?: number; // in query\n    jcr:content/queueBatchMode?: string; // in query\n    jcr:content/queueBatchWaitTime?: number; // in query\n    jcr:content/retryDelay?: string; // in query\n    jcr:content/reverseReplication?: boolean; // in query\n    jcr:content/serializationType?: string; // in query\n    jcr:content/sling:resourceType?: string; // in query\n    jcr:content/ssl?: string; // in query\n    jcr:content/transportNTLMDomain?: string; // in query\n    jcr:content/transportNTLMHost?: string; // in query\n    jcr:content/transportPassword?: string; // in query\n    jcr:content/transportUri?: string; // in query\n    jcr:content/transportUser?: string; // in query\n    jcr:content/triggerDistribute?: boolean; // in query\n    jcr:content/triggerModified?: boolean; // in query\n    jcr:content/triggerOnOffTime?: boolean; // in query\n    jcr:content/triggerReceive?: boolean; // in query\n    jcr:content/triggerSpecific?: boolean; // in query\n    jcr:content/userId?: string; // in query\n    jcr:primaryType?: string; // in query\n    :operation?: string; // in query\n  }): Promise<any>;",
+    "deleteAgent": "/** DELETE /etc/replication/agents.{runmode}/{name} */\nfunction deleteAgent(params: {\n    runmode: string; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "postTruststorePKCS12": "/** POST /etc/truststore */\nfunction postTruststorePKCS12(params: void): Promise<any>;",
+    "getTruststore": "/** GET /etc/truststore/truststore.p12 */\nfunction getTruststore(params: void): Promise<any>;",
+    "getLoginPage": "/** GET /libs/granite/core/content/login.html */\nfunction getLoginPage(params: void): Promise<any>;",
+    "postAuthorizables": "/** POST /libs/granite/security/post/authorizables */\nfunction postAuthorizables(params: {\n    authorizableId: string; // in query\n    intermediatePath: string; // in query\n    createUser?: string; // in query\n    createGroup?: string; // in query\n    rep:password?: string; // in query\n    profile/givenName?: string; // in query\n  }): Promise<any>;",
+    "sslSetup": "/** POST /libs/granite/security/post/sslSetup.html */\nfunction sslSetup(params: {\n    keystorePassword: string; // in query\n    keystorePasswordConfirm: string; // in query\n    truststorePassword: string; // in query\n    truststorePasswordConfirm: string; // in query\n    httpsHostname: string; // in query\n    httpsPort: string; // in query\n  }): Promise<any>;",
+    "postTruststore": "/** POST /libs/granite/security/post/truststore */\nfunction postTruststore(params: {\n    :operation?: string; // in query\n    newPassword?: string; // in query\n    rePassword?: string; // in query\n    keyStoreType?: string; // in query\n    removeAlias?: string; // in query\n  }): Promise<any>;",
+    "getTruststoreInfo": "/** GET /libs/granite/security/truststore.json */\nfunction getTruststoreInfo(params: void): Promise<any>;",
+    "postTreeActivation": "/** POST /libs/replication/treeactivation.html */\nfunction postTreeActivation(params: {\n    ignoredeactivated: boolean; // in query\n    onlymodified: boolean; // in query\n    path: string; // in query\n    cmd: string; // in query\n  }): Promise<any>;",
+    "postBundle": "/** POST /system/console/bundles/{name} */\nfunction postBundle(params: {\n    name: string; // in path\n    action: string; // in query\n  }): Promise<any>;",
+    "getBundleInfo": "/** GET /system/console/bundles/{name}.json */\nfunction getBundleInfo(params: {\n    name: string; // in path\n  }): Promise<any>;",
+    "getConfigMgr": "/** GET /system/console/configMgr */\nfunction getConfigMgr(params: void): Promise<any>;",
+    "postSamlConfiguration": "/** POST /system/console/configMgr/com.adobe.granite.auth.saml.SamlAuthenticationHandler */\nfunction postSamlConfiguration(params: {\n    post?: boolean; // in query\n    apply?: boolean; // in query\n    delete?: boolean; // in query\n    action?: string; // in query\n    $location?: string; // in query\n    path?: any[]; // in query\n    service.ranking?: number; // in query\n    idpUrl?: string; // in query\n    idpCertAlias?: string; // in query\n    idpHttpRedirect?: boolean; // in query\n    serviceProviderEntityId?: string; // in query\n    assertionConsumerServiceURL?: string; // in query\n    spPrivateKeyAlias?: string; // in query\n    keyStorePassword?: string; // in query\n    defaultRedirectUrl?: string; // in query\n    userIDAttribute?: string; // in query\n    useEncryption?: boolean; // in query\n    createUser?: boolean; // in query\n    addGroupMemberships?: boolean; // in query\n    groupMembershipAttribute?: string; // in query\n    defaultGroups?: any[]; // in query\n    nameIdFormat?: string; // in query\n    synchronizeAttributes?: any[]; // in query\n    handleLogout?: boolean; // in query\n    logoutUrl?: string; // in query\n    clockTolerance?: number; // in query\n    digestMethod?: string; // in query\n    signatureMethod?: string; // in query\n    userIntermediatePath?: string; // in query\n    propertylist?: any[]; // in query\n  }): Promise<any>;",
+    "postJmxRepository": "/** POST /system/console/jmx/com.adobe.granite:type=Repository/op/{action} */\nfunction postJmxRepository(params: {\n    action: string; // in path\n  }): Promise<any>;",
+    "getAemProductInfo": "/** GET /system/console/status-productinfo.json */\nfunction getAemProductInfo(params: void): Promise<any>;",
+    "getAemHealthCheck": "/** GET /system/health */\nfunction getAemHealthCheck(params: {\n    tags?: string; // in query\n    combineTagsOr?: boolean; // in query\n  }): Promise<any>;",
+    "postAuthorizableKeystore": "/** POST /{intermediatePath}/{authorizableId}.ks.html */\nfunction postAuthorizableKeystore(params: {\n    intermediatePath: string; // in path\n    authorizableId: string; // in path\n    :operation?: string; // in query\n    currentPassword?: string; // in query\n    newPassword?: string; // in query\n    rePassword?: string; // in query\n    keyPassword?: string; // in query\n    keyStorePass?: string; // in query\n    alias?: string; // in query\n    newAlias?: string; // in query\n    removeAlias?: string; // in query\n  }): Promise<any>;",
+    "getAuthorizableKeystore": "/** GET /{intermediatePath}/{authorizableId}.ks.json */\nfunction getAuthorizableKeystore(params: {\n    intermediatePath: string; // in path\n    authorizableId: string; // in path\n  }): Promise<any>;",
+    "getKeystore": "/** GET /{intermediatePath}/{authorizableId}/keystore/store.p12 */\nfunction getKeystore(params: {\n    intermediatePath: string; // in path\n    authorizableId: string; // in path\n  }): Promise<any>;",
+    "postPath": "/** POST /{path}/ */\nfunction postPath(params: {\n    path: string; // in path\n    jcr:primaryType: string; // in query\n    :name: string; // in query\n  }): Promise<any>;",
+    "getNode": "/** GET /{path}/{name} */\nfunction getNode(params: {\n    path: string; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "postNode": "/** POST /{path}/{name} */\nfunction postNode(params: {\n    path: string; // in path\n    name: string; // in path\n    :operation?: string; // in query\n    deleteAuthorizable?: string; // in query\n  }): Promise<any>;",
+    "deleteNode": "/** DELETE /{path}/{name} */\nfunction deleteNode(params: {\n    path: string; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "postNodeRw": "/** POST /{path}/{name}.rw.html */\nfunction postNodeRw(params: {\n    path: string; // in path\n    name: string; // in path\n    addMembers?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 25776,
+    "spliceMcpTokens": 380,
+    "savedTokens": 25396,
+    "reductionPercent": 98.5,
+    "endpointCount": 48
+  },
+  "createdAt": "2026-11-21T17:16:50.222Z"
+}

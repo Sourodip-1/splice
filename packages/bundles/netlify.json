@@ -1,0 +1,2947 @@
+{
+  "name": "netlify",
+  "version": "2.15.0",
+  "title": "Netlify's API documentation",
+  "description": "Netlify is a hosting service for the programmable web. It understands your documents and provides an API to handle atomic deploys of websites, manage form submissions, inject JavaScript snippets, and much more. This is a REST-style API that uses JSON for serialization and OAuth 2 for authentication.\n\nThis document is an OpenAPI reference for the Netlify API that you can explore. For more detailed instructions for common uses, please visit the [online documentation](https://www.netlify.com/docs/api/). Visit our Community forum to join the conversation about [understanding and using Netlify’s API](https://community.netlify.com/t/common-issue-understanding-and-using-netlifys-api/160).\n\nAdditionally, we have two API clients for your convenience:\n- [Go Client](https://github.com/netlify/open-api#go-client)\n- [JS Client](https://github.com/netlify/js-client)",
+  "baseUrl": "https://api.netlify.com/api/v1",
+  "endpoints": [
+    {
+      "id": "listAccountsForUser",
+      "method": "get",
+      "path": "/accounts",
+      "summary": "GET /accounts",
+      "tags": [
+        "accountMembership"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createAccount",
+      "method": "post",
+      "path": "/accounts",
+      "summary": "POST /accounts",
+      "tags": [
+        "accountMembership"
+      ],
+      "parameters": [
+        {
+          "name": "accountSetup",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listAccountTypesForUser",
+      "method": "get",
+      "path": "/accounts/types",
+      "summary": "GET /accounts/types",
+      "tags": [
+        "accountType"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccount",
+      "method": "get",
+      "path": "/accounts/{account_id}",
+      "summary": "GET /accounts/{account_id}",
+      "tags": [
+        "accountMembership"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateAccount",
+      "method": "put",
+      "path": "/accounts/{account_id}",
+      "summary": "PUT /accounts/{account_id}",
+      "tags": [
+        "accountMembership"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "accountUpdateSetup",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelAccount",
+      "method": "delete",
+      "path": "/accounts/{account_id}",
+      "summary": "DELETE /accounts/{account_id}",
+      "tags": [
+        "accountMembership"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listAccountAuditEvents",
+      "method": "get",
+      "path": "/accounts/{account_id}/audit",
+      "summary": "GET /accounts/{account_id}/audit",
+      "tags": [
+        "auditLog"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "log_type",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEnvVars",
+      "method": "get",
+      "path": "/accounts/{account_id}/env",
+      "summary": "Returns all environment variables for an account or site. An account corresponds to a team in the Netlify UI. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "context_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by deploy context"
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by scope"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If specified, only return environment variables set on this site"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createEnvVars",
+      "method": "post",
+      "path": "/accounts/{account_id}/env",
+      "summary": "Creates new environment variables. Granular scopes are available on Pro plans and above.  To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "env_vars",
+          "in": "body",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, create an environment variable on the site level, not the account level"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEnvVar",
+      "method": "get",
+      "path": "/accounts/{account_id}/env/{key}",
+      "summary": "Returns an individual environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The environment variable key (case-sensitive)"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, return the environment variable for a specific site (no merging is performed)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateEnvVar",
+      "method": "put",
+      "path": "/accounts/{account_id}/env/{key}",
+      "summary": "Updates an existing environment variable and all of its values. Existing values will be replaced by values provided. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The existing environment variable key name (case-sensitive)"
+        },
+        {
+          "name": "env_var",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, update an environment variable set on this site"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteEnvVar",
+      "method": "delete",
+      "path": "/accounts/{account_id}/env/{key}",
+      "summary": "Deletes an environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The environment variable key (case-sensitive)"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, delete the environment variable from this site"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "setEnvVarValue",
+      "method": "patch",
+      "path": "/accounts/{account_id}/env/{key}",
+      "summary": "Updates or creates a new value for an existing environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The existing environment variable key name (case-sensitive)"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, update an environment variable set on this site"
+        },
+        {
+          "name": "env_var",
+          "in": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteEnvVarValue",
+      "method": "delete",
+      "path": "/accounts/{account_id}/env/{key}/value/{id}",
+      "summary": "Deletes a specific environment variable value. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI.",
+      "tags": [
+        "environmentVariables"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scope response to account_id"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The environment variable value's ID"
+        },
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The environment variable key name (case-sensitive)"
+        },
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, delete the value from an environment variable on this site"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listPaymentMethodsForUser",
+      "method": "get",
+      "path": "/billing/payment_methods",
+      "summary": "GET /billing/payment_methods",
+      "tags": [
+        "paymentMethod"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteBuild",
+      "method": "get",
+      "path": "/builds/{build_id}",
+      "summary": "GET /builds/{build_id}",
+      "tags": [
+        "build"
+      ],
+      "parameters": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteBuildLog",
+      "method": "post",
+      "path": "/builds/{build_id}/log",
+      "summary": "POST /builds/{build_id}/log",
+      "tags": [
+        "buildLogMsg"
+      ],
+      "parameters": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "msg",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "notifyBuildStart",
+      "method": "post",
+      "path": "/builds/{build_id}/start",
+      "summary": "POST /builds/{build_id}/start",
+      "tags": [
+        "build"
+      ],
+      "parameters": [
+        {
+          "name": "build_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listDeployKeys",
+      "method": "get",
+      "path": "/deploy_keys",
+      "summary": "GET /deploy_keys",
+      "tags": [
+        "deployKey"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDeployKey",
+      "method": "post",
+      "path": "/deploy_keys",
+      "summary": "POST /deploy_keys",
+      "tags": [
+        "deployKey"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDeployKey",
+      "method": "get",
+      "path": "/deploy_keys/{key_id}",
+      "summary": "GET /deploy_keys/{key_id}",
+      "tags": [
+        "deployKey"
+      ],
+      "parameters": [
+        {
+          "name": "key_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDeployKey",
+      "method": "delete",
+      "path": "/deploy_keys/{key_id}",
+      "summary": "DELETE /deploy_keys/{key_id}",
+      "tags": [
+        "deployKey"
+      ],
+      "parameters": [
+        {
+          "name": "key_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDeploy",
+      "method": "get",
+      "path": "/deploys/{deploy_id}",
+      "summary": "GET /deploys/{deploy_id}",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDeploy",
+      "method": "delete",
+      "path": "/deploys/{deploy_id}",
+      "summary": "DELETE /deploys/{deploy_id}",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelSiteDeploy",
+      "method": "post",
+      "path": "/deploys/{deploy_id}/cancel",
+      "summary": "POST /deploys/{deploy_id}/cancel",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uploadDeployFile",
+      "method": "put",
+      "path": "/deploys/{deploy_id}/files/{path}",
+      "summary": "PUT /deploys/{deploy_id}/files/{path}",
+      "tags": [
+        "file"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "file_body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uploadDeployFunction",
+      "method": "put",
+      "path": "/deploys/{deploy_id}/functions/{name}",
+      "summary": "PUT /deploys/{deploy_id}/functions/{name}",
+      "tags": [
+        "function"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "runtime",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "file_body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "lockDeploy",
+      "method": "post",
+      "path": "/deploys/{deploy_id}/lock",
+      "summary": "POST /deploys/{deploy_id}/lock",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createPluginRun",
+      "method": "post",
+      "path": "/deploys/{deploy_id}/plugin_runs",
+      "summary": "This is an internal-only endpoint.",
+      "tags": [
+        "x-internal"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "plugin_run",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unlockDeploy",
+      "method": "post",
+      "path": "/deploys/{deploy_id}/unlock",
+      "summary": "POST /deploys/{deploy_id}/unlock",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDnsZones",
+      "method": "get",
+      "path": "/dns_zones",
+      "summary": "GET /dns_zones",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDnsZone",
+      "method": "post",
+      "path": "/dns_zones",
+      "summary": "POST /dns_zones",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "DnsZoneParams",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDnsZone",
+      "method": "get",
+      "path": "/dns_zones/{zone_id}",
+      "summary": "GET /dns_zones/{zone_id}",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDnsZone",
+      "method": "delete",
+      "path": "/dns_zones/{zone_id}",
+      "summary": "DELETE /dns_zones/{zone_id}",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDnsRecords",
+      "method": "get",
+      "path": "/dns_zones/{zone_id}/dns_records",
+      "summary": "GET /dns_zones/{zone_id}/dns_records",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDnsRecord",
+      "method": "post",
+      "path": "/dns_zones/{zone_id}/dns_records",
+      "summary": "POST /dns_zones/{zone_id}/dns_records",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dns_record",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getIndividualDnsRecord",
+      "method": "get",
+      "path": "/dns_zones/{zone_id}/dns_records/{dns_record_id}",
+      "summary": "GET /dns_zones/{zone_id}/dns_records/{dns_record_id}",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dns_record_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDnsRecord",
+      "method": "delete",
+      "path": "/dns_zones/{zone_id}/dns_records/{dns_record_id}",
+      "summary": "DELETE /dns_zones/{zone_id}/dns_records/{dns_record_id}",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dns_record_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "transferDnsZone",
+      "method": "put",
+      "path": "/dns_zones/{zone_id}/transfer",
+      "summary": "PUT /dns_zones/{zone_id}/transfer",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "zone_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "account_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the account of the dns zone"
+        },
+        {
+          "name": "transfer_account_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the account you want to transfer the dns zone to"
+        },
+        {
+          "name": "transfer_user_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the user you want to transfer the dns zone to"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listFormSubmissions",
+      "method": "get",
+      "path": "/forms/{form_id}/submissions",
+      "summary": "GET /forms/{form_id}/submissions",
+      "tags": [
+        "submission"
+      ],
+      "parameters": [
+        {
+          "name": "form_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listHooksBySiteId",
+      "method": "get",
+      "path": "/hooks",
+      "summary": "GET /hooks",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createHookBySiteId",
+      "method": "post",
+      "path": "/hooks",
+      "summary": "POST /hooks",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "hook",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listHookTypes",
+      "method": "get",
+      "path": "/hooks/types",
+      "summary": "GET /hooks/types",
+      "tags": [
+        "hookType"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getHook",
+      "method": "get",
+      "path": "/hooks/{hook_id}",
+      "summary": "GET /hooks/{hook_id}",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "hook_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateHook",
+      "method": "put",
+      "path": "/hooks/{hook_id}",
+      "summary": "PUT /hooks/{hook_id}",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "hook_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "hook",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteHook",
+      "method": "delete",
+      "path": "/hooks/{hook_id}",
+      "summary": "DELETE /hooks/{hook_id}",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "hook_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "enableHook",
+      "method": "post",
+      "path": "/hooks/{hook_id}/enable",
+      "summary": "POST /hooks/{hook_id}/enable",
+      "tags": [
+        "hook"
+      ],
+      "parameters": [
+        {
+          "name": "hook_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTicket",
+      "method": "post",
+      "path": "/oauth/tickets",
+      "summary": "POST /oauth/tickets",
+      "tags": [
+        "ticket"
+      ],
+      "parameters": [
+        {
+          "name": "client_id",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "showTicket",
+      "method": "get",
+      "path": "/oauth/tickets/{ticket_id}",
+      "summary": "GET /oauth/tickets/{ticket_id}",
+      "tags": [
+        "ticket"
+      ],
+      "parameters": [
+        {
+          "name": "ticket_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "exchangeTicket",
+      "method": "post",
+      "path": "/oauth/tickets/{ticket_id}/exchange",
+      "summary": "POST /oauth/tickets/{ticket_id}/exchange",
+      "tags": [
+        "accessToken"
+      ],
+      "parameters": [
+        {
+          "name": "ticket_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getServices",
+      "method": "get",
+      "path": "/services/",
+      "summary": "GET /services/",
+      "tags": [
+        "service"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "showService",
+      "method": "get",
+      "path": "/services/{addonName}",
+      "summary": "GET /services/{addonName}",
+      "tags": [
+        "service"
+      ],
+      "parameters": [
+        {
+          "name": "addonName",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "showServiceManifest",
+      "method": "get",
+      "path": "/services/{addonName}/manifest",
+      "summary": "GET /services/{addonName}/manifest",
+      "tags": [
+        "service"
+      ],
+      "parameters": [
+        {
+          "name": "addonName",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSites",
+      "method": "get",
+      "path": "/sites",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSite",
+      "method": "post",
+      "path": "/sites",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "configure_dns",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSite",
+      "method": "get",
+      "path": "/sites/{site_id}",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSite",
+      "method": "delete",
+      "path": "/sites/{site_id}",
+      "summary": "DELETE /sites/{site_id}",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSite",
+      "method": "patch",
+      "path": "/sites/{site_id}",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [updateEnvVar](#tag/environmentVariables/operation/updateEnvVar) to update a site's environment variables.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "site",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteAssets",
+      "method": "get",
+      "path": "/sites/{site_id}/assets",
+      "summary": "GET /sites/{site_id}/assets",
+      "tags": [
+        "asset"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteAsset",
+      "method": "post",
+      "path": "/sites/{site_id}/assets",
+      "summary": "POST /sites/{site_id}/assets",
+      "tags": [
+        "asset"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "content_type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "visibility",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteAssetInfo",
+      "method": "get",
+      "path": "/sites/{site_id}/assets/{asset_id}",
+      "summary": "GET /sites/{site_id}/assets/{asset_id}",
+      "tags": [
+        "asset"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "asset_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteAsset",
+      "method": "put",
+      "path": "/sites/{site_id}/assets/{asset_id}",
+      "summary": "PUT /sites/{site_id}/assets/{asset_id}",
+      "tags": [
+        "asset"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "asset_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSiteAsset",
+      "method": "delete",
+      "path": "/sites/{site_id}/assets/{asset_id}",
+      "summary": "DELETE /sites/{site_id}/assets/{asset_id}",
+      "tags": [
+        "asset"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "asset_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteAssetPublicSignature",
+      "method": "get",
+      "path": "/sites/{site_id}/assets/{asset_id}/public_signature",
+      "summary": "GET /sites/{site_id}/assets/{asset_id}/public_signature",
+      "tags": [
+        "assetPublicSignature"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "asset_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteBuildHooks",
+      "method": "get",
+      "path": "/sites/{site_id}/build_hooks",
+      "summary": "GET /sites/{site_id}/build_hooks",
+      "tags": [
+        "buildHook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteBuildHook",
+      "method": "post",
+      "path": "/sites/{site_id}/build_hooks",
+      "summary": "POST /sites/{site_id}/build_hooks",
+      "tags": [
+        "buildHook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "buildHook",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteBuildHook",
+      "method": "get",
+      "path": "/sites/{site_id}/build_hooks/{id}",
+      "summary": "GET /sites/{site_id}/build_hooks/{id}",
+      "tags": [
+        "buildHook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteBuildHook",
+      "method": "put",
+      "path": "/sites/{site_id}/build_hooks/{id}",
+      "summary": "PUT /sites/{site_id}/build_hooks/{id}",
+      "tags": [
+        "buildHook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "buildHook",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSiteBuildHook",
+      "method": "delete",
+      "path": "/sites/{site_id}/build_hooks/{id}",
+      "summary": "DELETE /sites/{site_id}/build_hooks/{id}",
+      "tags": [
+        "buildHook"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteBuilds",
+      "method": "get",
+      "path": "/sites/{site_id}/builds",
+      "summary": "GET /sites/{site_id}/builds",
+      "tags": [
+        "build"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteBuild",
+      "method": "post",
+      "path": "/sites/{site_id}/builds",
+      "summary": "POST /sites/{site_id}/builds",
+      "tags": [
+        "build"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "build",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteDeployedBranches",
+      "method": "get",
+      "path": "/sites/{site_id}/deployed-branches",
+      "summary": "GET /sites/{site_id}/deployed-branches",
+      "tags": [
+        "deployedBranch"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteDeploys",
+      "method": "get",
+      "path": "/sites/{site_id}/deploys",
+      "summary": "GET /sites/{site_id}/deploys",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy-previews",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "production",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "branch",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "latest-published",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteDeploy",
+      "method": "post",
+      "path": "/sites/{site_id}/deploys",
+      "summary": "POST /sites/{site_id}/deploys",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy-previews",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "production",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "branch",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "latest-published",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "title",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "deploy",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteDeploy",
+      "method": "get",
+      "path": "/sites/{site_id}/deploys/{deploy_id}",
+      "summary": "GET /sites/{site_id}/deploys/{deploy_id}",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteDeploy",
+      "method": "put",
+      "path": "/sites/{site_id}/deploys/{deploy_id}",
+      "summary": "PUT /sites/{site_id}/deploys/{deploy_id}",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSiteDeploy",
+      "method": "delete",
+      "path": "/sites/{site_id}/deploys/{deploy_id}",
+      "summary": "DELETE /sites/{site_id}/deploys/{deploy_id}",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "restoreSiteDeploy",
+      "method": "post",
+      "path": "/sites/{site_id}/deploys/{deploy_id}/restore",
+      "summary": "POST /sites/{site_id}/deploys/{deploy_id}/restore",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "deploy_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDNSForSite",
+      "method": "get",
+      "path": "/sites/{site_id}/dns",
+      "summary": "GET /sites/{site_id}/dns",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "configureDNSForSite",
+      "method": "put",
+      "path": "/sites/{site_id}/dns",
+      "summary": "PUT /sites/{site_id}/dns",
+      "tags": [
+        "dnsZone"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteFiles",
+      "method": "get",
+      "path": "/sites/{site_id}/files",
+      "summary": "GET /sites/{site_id}/files",
+      "tags": [
+        "file"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteFileByPathName",
+      "method": "get",
+      "path": "/sites/{site_id}/files/{file_path}",
+      "summary": "GET /sites/{site_id}/files/{file_path}",
+      "tags": [
+        "file"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "file_path",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteForms",
+      "method": "get",
+      "path": "/sites/{site_id}/forms",
+      "summary": "GET /sites/{site_id}/forms",
+      "tags": [
+        "form"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSiteForm",
+      "method": "delete",
+      "path": "/sites/{site_id}/forms/{form_id}",
+      "summary": "DELETE /sites/{site_id}/forms/{form_id}",
+      "tags": [
+        "form"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "form_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteMetadata",
+      "method": "get",
+      "path": "/sites/{site_id}/metadata",
+      "summary": "GET /sites/{site_id}/metadata",
+      "tags": [
+        "metadata"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteMetadata",
+      "method": "put",
+      "path": "/sites/{site_id}/metadata",
+      "summary": "PUT /sites/{site_id}/metadata",
+      "tags": [
+        "metadata"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "metadata",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLatestPluginRuns",
+      "method": "get",
+      "path": "/sites/{site_id}/plugin_runs/latest",
+      "summary": "This is an internal-only endpoint.",
+      "tags": [
+        "x-internal"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "packages",
+          "in": "query",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePlugin",
+      "method": "put",
+      "path": "/sites/{site_id}/plugins/{package}",
+      "summary": "This is an internal-only endpoint.",
+      "tags": [
+        "x-internal"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "package",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "plugin_params",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "rollbackSiteDeploy",
+      "method": "put",
+      "path": "/sites/{site_id}/rollback",
+      "summary": "PUT /sites/{site_id}/rollback",
+      "tags": [
+        "deploy"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listServiceInstancesForSite",
+      "method": "get",
+      "path": "/sites/{site_id}/service-instances",
+      "summary": "GET /sites/{site_id}/service-instances",
+      "tags": [
+        "serviceInstance"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createServiceInstance",
+      "method": "post",
+      "path": "/sites/{site_id}/services/{addon}/instances",
+      "summary": "POST /sites/{site_id}/services/{addon}/instances",
+      "tags": [
+        "serviceInstance"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "addon",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "config",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "showServiceInstance",
+      "method": "get",
+      "path": "/sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "summary": "GET /sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "tags": [
+        "serviceInstance"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "addon",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateServiceInstance",
+      "method": "put",
+      "path": "/sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "summary": "PUT /sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "tags": [
+        "serviceInstance"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "addon",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "config",
+          "in": "body",
+          "required": true,
+          "type": "object"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteServiceInstance",
+      "method": "delete",
+      "path": "/sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "summary": "DELETE /sites/{site_id}/services/{addon}/instances/{instance_id}",
+      "tags": [
+        "serviceInstance"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "addon",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "instance_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteSnippets",
+      "method": "get",
+      "path": "/sites/{site_id}/snippets",
+      "summary": "GET /sites/{site_id}/snippets",
+      "tags": [
+        "snippet"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteSnippet",
+      "method": "post",
+      "path": "/sites/{site_id}/snippets",
+      "summary": "POST /sites/{site_id}/snippets",
+      "tags": [
+        "snippet"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "snippet",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSiteSnippet",
+      "method": "get",
+      "path": "/sites/{site_id}/snippets/{snippet_id}",
+      "summary": "GET /sites/{site_id}/snippets/{snippet_id}",
+      "tags": [
+        "snippet"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "snippet_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSiteSnippet",
+      "method": "put",
+      "path": "/sites/{site_id}/snippets/{snippet_id}",
+      "summary": "PUT /sites/{site_id}/snippets/{snippet_id}",
+      "tags": [
+        "snippet"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "snippet_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "snippet",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSiteSnippet",
+      "method": "delete",
+      "path": "/sites/{site_id}/snippets/{snippet_id}",
+      "summary": "DELETE /sites/{site_id}/snippets/{snippet_id}",
+      "tags": [
+        "snippet"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "snippet_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "showSiteTLSCertificate",
+      "method": "get",
+      "path": "/sites/{site_id}/ssl",
+      "summary": "GET /sites/{site_id}/ssl",
+      "tags": [
+        "sniCertificate"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "provisionSiteTLSCertificate",
+      "method": "post",
+      "path": "/sites/{site_id}/ssl",
+      "summary": "POST /sites/{site_id}/ssl",
+      "tags": [
+        "sniCertificate"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "certificate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "key",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "ca_certificates",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSiteSubmissions",
+      "method": "get",
+      "path": "/sites/{site_id}/submissions",
+      "summary": "GET /sites/{site_id}/submissions",
+      "tags": [
+        "submission"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSplitTests",
+      "method": "get",
+      "path": "/sites/{site_id}/traffic_splits",
+      "summary": "GET /sites/{site_id}/traffic_splits",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSplitTest",
+      "method": "post",
+      "path": "/sites/{site_id}/traffic_splits",
+      "summary": "POST /sites/{site_id}/traffic_splits",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "branch_tests",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSplitTest",
+      "method": "get",
+      "path": "/sites/{site_id}/traffic_splits/{split_test_id}",
+      "summary": "GET /sites/{site_id}/traffic_splits/{split_test_id}",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "split_test_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSplitTest",
+      "method": "put",
+      "path": "/sites/{site_id}/traffic_splits/{split_test_id}",
+      "summary": "PUT /sites/{site_id}/traffic_splits/{split_test_id}",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "split_test_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "branch_tests",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "enableSplitTest",
+      "method": "post",
+      "path": "/sites/{site_id}/traffic_splits/{split_test_id}/publish",
+      "summary": "POST /sites/{site_id}/traffic_splits/{split_test_id}/publish",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "split_test_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "disableSplitTest",
+      "method": "post",
+      "path": "/sites/{site_id}/traffic_splits/{split_test_id}/unpublish",
+      "summary": "POST /sites/{site_id}/traffic_splits/{split_test_id}/unpublish",
+      "tags": [
+        "splitTest"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "split_test_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unlinkSiteRepo",
+      "method": "put",
+      "path": "/sites/{site_id}/unlink_repo",
+      "summary": "[Beta] Unlinks the repo from the site.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listFormSubmission",
+      "method": "get",
+      "path": "/submissions/{submission_id}",
+      "summary": "GET /submissions/{submission_id}",
+      "tags": [
+        "submission"
+      ],
+      "parameters": [
+        {
+          "name": "submission_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSubmission",
+      "method": "delete",
+      "path": "/submissions/{submission_id}",
+      "summary": "DELETE /submissions/{submission_id}",
+      "tags": [
+        "submission"
+      ],
+      "parameters": [
+        {
+          "name": "submission_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCurrentUser",
+      "method": "get",
+      "path": "/user",
+      "summary": "GET /user",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccountBuildStatus",
+      "method": "get",
+      "path": "/{account_id}/builds/status",
+      "summary": "GET /{account_id}/builds/status",
+      "tags": [
+        "build"
+      ],
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listMembersForAccount",
+      "method": "get",
+      "path": "/{account_slug}/members",
+      "summary": "GET /{account_slug}/members",
+      "tags": [
+        "member"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addMemberToAccount",
+      "method": "post",
+      "path": "/{account_slug}/members",
+      "summary": "POST /{account_slug}/members",
+      "tags": [
+        "member"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "accountAddMemberSetup",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccountMember",
+      "method": "get",
+      "path": "/{account_slug}/members/{member_id}",
+      "summary": "GET /{account_slug}/members/{member_id}",
+      "tags": [
+        "member"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "member_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateAccountMember",
+      "method": "put",
+      "path": "/{account_slug}/members/{member_id}",
+      "summary": "PUT /{account_slug}/members/{member_id}",
+      "tags": [
+        "member"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "member_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "accountUpdateMemberSetup",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeAccountMember",
+      "method": "delete",
+      "path": "/{account_slug}/members/{member_id}",
+      "summary": "DELETE /{account_slug}/members/{member_id}",
+      "tags": [
+        "member"
+      ],
+      "parameters": [
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "member_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSitesForAccount",
+      "method": "get",
+      "path": "/{account_slug}/sites",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSiteInTeam",
+      "method": "post",
+      "path": "/{account_slug}/sites",
+      "summary": "**Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site.",
+      "tags": [
+        "site"
+      ],
+      "parameters": [
+        {
+          "name": "site",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "configure_dns",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "account_slug",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "listAccountsForUser": "/** GET /accounts */\nfunction listAccountsForUser(params: void): Promise<any>;",
+    "createAccount": "/** POST /accounts */\nfunction createAccount(params: {\n    accountSetup: string; // in body\n  }): Promise<any>;",
+    "listAccountTypesForUser": "/** GET /accounts/types */\nfunction listAccountTypesForUser(params: void): Promise<any>;",
+    "getAccount": "/** GET /accounts/{account_id} */\nfunction getAccount(params: {\n    account_id: string; // in path\n  }): Promise<any>;",
+    "updateAccount": "/** PUT /accounts/{account_id} */\nfunction updateAccount(params: {\n    account_id: string; // in path\n    accountUpdateSetup?: string; // in body\n  }): Promise<any>;",
+    "cancelAccount": "/** DELETE /accounts/{account_id} */\nfunction cancelAccount(params: {\n    account_id: string; // in path\n  }): Promise<any>;",
+    "listAccountAuditEvents": "/** GET /accounts/{account_id}/audit */\nfunction listAccountAuditEvents(params: {\n    account_id: string; // in path\n    query?: string; // in query\n    log_type?: string; // in query\n  }): Promise<any>;",
+    "getEnvVars": "/** Returns all environment variables for an account or site. An account corresponds to a team in the Netlify UI. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction getEnvVars(params: {\n    account_id: string; // in path\n    context_name?: string; // in query\n    scope?: string; // in query\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "createEnvVars": "/** Creates new environment variables. Granular scopes are available on Pro plans and above.  To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction createEnvVars(params: {\n    env_vars?: any[]; // in body\n    account_id: string; // in path\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "getEnvVar": "/** Returns an individual environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction getEnvVar(params: {\n    account_id: string; // in path\n    key: string; // in path\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "updateEnvVar": "/** Updates an existing environment variable and all of its values. Existing values will be replaced by values provided. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction updateEnvVar(params: {\n    account_id: string; // in path\n    key: string; // in path\n    env_var?: string; // in body\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "deleteEnvVar": "/** Deletes an environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction deleteEnvVar(params: {\n    account_id: string; // in path\n    key: string; // in path\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "setEnvVarValue": "/** Updates or creates a new value for an existing environment variable. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction setEnvVarValue(params: {\n    account_id: string; // in path\n    key: string; // in path\n    site_id?: string; // in query\n    env_var?: string; // in body\n  }): Promise<any>;",
+    "deleteEnvVarValue": "/** Deletes a specific environment variable value. To use this endpoint, your site must no longer be using the <a href=\"https://docs.netlify.com/environment-variables/classic-experience/\">classic environment variables experience</a>.  Migrate now with the Netlify UI. */\nfunction deleteEnvVarValue(params: {\n    account_id: string; // in path\n    id: string; // in path\n    key: string; // in path\n    site_id?: string; // in query\n  }): Promise<any>;",
+    "listPaymentMethodsForUser": "/** GET /billing/payment_methods */\nfunction listPaymentMethodsForUser(params: void): Promise<any>;",
+    "getSiteBuild": "/** GET /builds/{build_id} */\nfunction getSiteBuild(params: {\n    build_id: string; // in path\n  }): Promise<any>;",
+    "updateSiteBuildLog": "/** POST /builds/{build_id}/log */\nfunction updateSiteBuildLog(params: {\n    build_id: string; // in path\n    msg: string; // in body\n  }): Promise<any>;",
+    "notifyBuildStart": "/** POST /builds/{build_id}/start */\nfunction notifyBuildStart(params: {\n    build_id: string; // in path\n  }): Promise<any>;",
+    "listDeployKeys": "/** GET /deploy_keys */\nfunction listDeployKeys(params: void): Promise<any>;",
+    "createDeployKey": "/** POST /deploy_keys */\nfunction createDeployKey(params: void): Promise<any>;",
+    "getDeployKey": "/** GET /deploy_keys/{key_id} */\nfunction getDeployKey(params: {\n    key_id: string; // in path\n  }): Promise<any>;",
+    "deleteDeployKey": "/** DELETE /deploy_keys/{key_id} */\nfunction deleteDeployKey(params: {\n    key_id: string; // in path\n  }): Promise<any>;",
+    "getDeploy": "/** GET /deploys/{deploy_id} */\nfunction getDeploy(params: {\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "deleteDeploy": "/** DELETE /deploys/{deploy_id} */\nfunction deleteDeploy(params: {\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "cancelSiteDeploy": "/** POST /deploys/{deploy_id}/cancel */\nfunction cancelSiteDeploy(params: {\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "uploadDeployFile": "/** PUT /deploys/{deploy_id}/files/{path} */\nfunction uploadDeployFile(params: {\n    deploy_id: string; // in path\n    path: string; // in path\n    size?: number; // in query\n    file_body: string; // in body\n  }): Promise<any>;",
+    "uploadDeployFunction": "/** PUT /deploys/{deploy_id}/functions/{name} */\nfunction uploadDeployFunction(params: {\n    deploy_id: string; // in path\n    name: string; // in path\n    runtime?: string; // in query\n    size?: number; // in query\n    file_body: string; // in body\n  }): Promise<any>;",
+    "lockDeploy": "/** POST /deploys/{deploy_id}/lock */\nfunction lockDeploy(params: {\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "createPluginRun": "/** This is an internal-only endpoint. */\nfunction createPluginRun(params: {\n    deploy_id: string; // in path\n    plugin_run?: string; // in body\n  }): Promise<any>;",
+    "unlockDeploy": "/** POST /deploys/{deploy_id}/unlock */\nfunction unlockDeploy(params: {\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "getDnsZones": "/** GET /dns_zones */\nfunction getDnsZones(params: {\n    account_slug?: string; // in query\n  }): Promise<any>;",
+    "createDnsZone": "/** POST /dns_zones */\nfunction createDnsZone(params: {\n    DnsZoneParams: string; // in body\n  }): Promise<any>;",
+    "getDnsZone": "/** GET /dns_zones/{zone_id} */\nfunction getDnsZone(params: {\n    zone_id: string; // in path\n  }): Promise<any>;",
+    "deleteDnsZone": "/** DELETE /dns_zones/{zone_id} */\nfunction deleteDnsZone(params: {\n    zone_id: string; // in path\n  }): Promise<any>;",
+    "getDnsRecords": "/** GET /dns_zones/{zone_id}/dns_records */\nfunction getDnsRecords(params: {\n    zone_id: string; // in path\n  }): Promise<any>;",
+    "createDnsRecord": "/** POST /dns_zones/{zone_id}/dns_records */\nfunction createDnsRecord(params: {\n    zone_id: string; // in path\n    dns_record: string; // in body\n  }): Promise<any>;",
+    "getIndividualDnsRecord": "/** GET /dns_zones/{zone_id}/dns_records/{dns_record_id} */\nfunction getIndividualDnsRecord(params: {\n    zone_id: string; // in path\n    dns_record_id: string; // in path\n  }): Promise<any>;",
+    "deleteDnsRecord": "/** DELETE /dns_zones/{zone_id}/dns_records/{dns_record_id} */\nfunction deleteDnsRecord(params: {\n    zone_id: string; // in path\n    dns_record_id: string; // in path\n  }): Promise<any>;",
+    "transferDnsZone": "/** PUT /dns_zones/{zone_id}/transfer */\nfunction transferDnsZone(params: {\n    zone_id: string; // in path\n    account_id: string; // in query\n    transfer_account_id: string; // in query\n    transfer_user_id: string; // in query\n  }): Promise<any>;",
+    "listFormSubmissions": "/** GET /forms/{form_id}/submissions */\nfunction listFormSubmissions(params: {\n    form_id: string; // in path\n  }): Promise<any>;",
+    "listHooksBySiteId": "/** GET /hooks */\nfunction listHooksBySiteId(params: {\n    site_id: string; // in query\n  }): Promise<any>;",
+    "createHookBySiteId": "/** POST /hooks */\nfunction createHookBySiteId(params: {\n    site_id: string; // in query\n    hook: string; // in body\n  }): Promise<any>;",
+    "listHookTypes": "/** GET /hooks/types */\nfunction listHookTypes(params: void): Promise<any>;",
+    "getHook": "/** GET /hooks/{hook_id} */\nfunction getHook(params: {\n    hook_id: string; // in path\n  }): Promise<any>;",
+    "updateHook": "/** PUT /hooks/{hook_id} */\nfunction updateHook(params: {\n    hook_id: string; // in path\n    hook: string; // in body\n  }): Promise<any>;",
+    "deleteHook": "/** DELETE /hooks/{hook_id} */\nfunction deleteHook(params: {\n    hook_id: string; // in path\n  }): Promise<any>;",
+    "enableHook": "/** POST /hooks/{hook_id}/enable */\nfunction enableHook(params: {\n    hook_id: string; // in path\n  }): Promise<any>;",
+    "createTicket": "/** POST /oauth/tickets */\nfunction createTicket(params: {\n    client_id: string; // in query\n  }): Promise<any>;",
+    "showTicket": "/** GET /oauth/tickets/{ticket_id} */\nfunction showTicket(params: {\n    ticket_id: string; // in path\n  }): Promise<any>;",
+    "exchangeTicket": "/** POST /oauth/tickets/{ticket_id}/exchange */\nfunction exchangeTicket(params: {\n    ticket_id: string; // in path\n  }): Promise<any>;",
+    "getServices": "/** GET /services/ */\nfunction getServices(params: {\n    search?: string; // in query\n  }): Promise<any>;",
+    "showService": "/** GET /services/{addonName} */\nfunction showService(params: {\n    addonName: string; // in path\n  }): Promise<any>;",
+    "showServiceManifest": "/** GET /services/{addonName}/manifest */\nfunction showServiceManifest(params: {\n    addonName: string; // in path\n  }): Promise<any>;",
+    "listSites": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. */\nfunction listSites(params: {\n    name?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "createSite": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site. */\nfunction createSite(params: {\n    site: string; // in body\n    configure_dns?: boolean; // in query\n  }): Promise<any>;",
+    "getSite": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. */\nfunction getSite(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "deleteSite": "/** DELETE /sites/{site_id} */\nfunction deleteSite(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "updateSite": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [updateEnvVar](#tag/environmentVariables/operation/updateEnvVar) to update a site's environment variables. */\nfunction updateSite(params: {\n    site_id: string; // in path\n    site: string; // in body\n  }): Promise<any>;",
+    "listSiteAssets": "/** GET /sites/{site_id}/assets */\nfunction listSiteAssets(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createSiteAsset": "/** POST /sites/{site_id}/assets */\nfunction createSiteAsset(params: {\n    site_id: string; // in path\n    name: string; // in query\n    size: number; // in query\n    content_type: string; // in query\n    visibility?: string; // in query\n  }): Promise<any>;",
+    "getSiteAssetInfo": "/** GET /sites/{site_id}/assets/{asset_id} */\nfunction getSiteAssetInfo(params: {\n    site_id: string; // in path\n    asset_id: string; // in path\n  }): Promise<any>;",
+    "updateSiteAsset": "/** PUT /sites/{site_id}/assets/{asset_id} */\nfunction updateSiteAsset(params: {\n    site_id: string; // in path\n    asset_id: string; // in path\n    state: string; // in query\n  }): Promise<any>;",
+    "deleteSiteAsset": "/** DELETE /sites/{site_id}/assets/{asset_id} */\nfunction deleteSiteAsset(params: {\n    site_id: string; // in path\n    asset_id: string; // in path\n  }): Promise<any>;",
+    "getSiteAssetPublicSignature": "/** GET /sites/{site_id}/assets/{asset_id}/public_signature */\nfunction getSiteAssetPublicSignature(params: {\n    site_id: string; // in path\n    asset_id: string; // in path\n  }): Promise<any>;",
+    "listSiteBuildHooks": "/** GET /sites/{site_id}/build_hooks */\nfunction listSiteBuildHooks(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createSiteBuildHook": "/** POST /sites/{site_id}/build_hooks */\nfunction createSiteBuildHook(params: {\n    site_id: string; // in path\n    buildHook: string; // in body\n  }): Promise<any>;",
+    "getSiteBuildHook": "/** GET /sites/{site_id}/build_hooks/{id} */\nfunction getSiteBuildHook(params: {\n    site_id: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "updateSiteBuildHook": "/** PUT /sites/{site_id}/build_hooks/{id} */\nfunction updateSiteBuildHook(params: {\n    site_id: string; // in path\n    id: string; // in path\n    buildHook: string; // in body\n  }): Promise<any>;",
+    "deleteSiteBuildHook": "/** DELETE /sites/{site_id}/build_hooks/{id} */\nfunction deleteSiteBuildHook(params: {\n    site_id: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "listSiteBuilds": "/** GET /sites/{site_id}/builds */\nfunction listSiteBuilds(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createSiteBuild": "/** POST /sites/{site_id}/builds */\nfunction createSiteBuild(params: {\n    site_id: string; // in path\n    build?: string; // in body\n  }): Promise<any>;",
+    "listSiteDeployedBranches": "/** GET /sites/{site_id}/deployed-branches */\nfunction listSiteDeployedBranches(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "listSiteDeploys": "/** GET /sites/{site_id}/deploys */\nfunction listSiteDeploys(params: {\n    site_id: string; // in path\n    deploy-previews?: boolean; // in query\n    production?: boolean; // in query\n    state?: string; // in query\n    branch?: string; // in query\n    latest-published?: boolean; // in query\n  }): Promise<any>;",
+    "createSiteDeploy": "/** POST /sites/{site_id}/deploys */\nfunction createSiteDeploy(params: {\n    site_id: string; // in path\n    deploy-previews?: boolean; // in query\n    production?: boolean; // in query\n    state?: string; // in query\n    branch?: string; // in query\n    latest-published?: boolean; // in query\n    title?: string; // in query\n    deploy: string; // in body\n  }): Promise<any>;",
+    "getSiteDeploy": "/** GET /sites/{site_id}/deploys/{deploy_id} */\nfunction getSiteDeploy(params: {\n    site_id: string; // in path\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "updateSiteDeploy": "/** PUT /sites/{site_id}/deploys/{deploy_id} */\nfunction updateSiteDeploy(params: {\n    site_id: string; // in path\n    deploy_id: string; // in path\n    deploy: string; // in body\n  }): Promise<any>;",
+    "deleteSiteDeploy": "/** DELETE /sites/{site_id}/deploys/{deploy_id} */\nfunction deleteSiteDeploy(params: {\n    deploy_id: string; // in path\n    site_id: string; // in path\n  }): Promise<any>;",
+    "restoreSiteDeploy": "/** POST /sites/{site_id}/deploys/{deploy_id}/restore */\nfunction restoreSiteDeploy(params: {\n    site_id: string; // in path\n    deploy_id: string; // in path\n  }): Promise<any>;",
+    "getDNSForSite": "/** GET /sites/{site_id}/dns */\nfunction getDNSForSite(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "configureDNSForSite": "/** PUT /sites/{site_id}/dns */\nfunction configureDNSForSite(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "listSiteFiles": "/** GET /sites/{site_id}/files */\nfunction listSiteFiles(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "getSiteFileByPathName": "/** GET /sites/{site_id}/files/{file_path} */\nfunction getSiteFileByPathName(params: {\n    site_id: string; // in path\n    file_path: string; // in path\n  }): Promise<any>;",
+    "listSiteForms": "/** GET /sites/{site_id}/forms */\nfunction listSiteForms(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "deleteSiteForm": "/** DELETE /sites/{site_id}/forms/{form_id} */\nfunction deleteSiteForm(params: {\n    site_id: string; // in path\n    form_id: string; // in path\n  }): Promise<any>;",
+    "getSiteMetadata": "/** GET /sites/{site_id}/metadata */\nfunction getSiteMetadata(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "updateSiteMetadata": "/** PUT /sites/{site_id}/metadata */\nfunction updateSiteMetadata(params: {\n    site_id: string; // in path\n    metadata: string; // in body\n  }): Promise<any>;",
+    "getLatestPluginRuns": "/** This is an internal-only endpoint. */\nfunction getLatestPluginRuns(params: {\n    site_id: string; // in path\n    packages: any[]; // in query\n    state?: string; // in query\n  }): Promise<any>;",
+    "updatePlugin": "/** This is an internal-only endpoint. */\nfunction updatePlugin(params: {\n    site_id: string; // in path\n    package: string; // in path\n    plugin_params?: string; // in body\n  }): Promise<any>;",
+    "rollbackSiteDeploy": "/** PUT /sites/{site_id}/rollback */\nfunction rollbackSiteDeploy(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "listServiceInstancesForSite": "/** GET /sites/{site_id}/service-instances */\nfunction listServiceInstancesForSite(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createServiceInstance": "/** POST /sites/{site_id}/services/{addon}/instances */\nfunction createServiceInstance(params: {\n    site_id: string; // in path\n    addon: string; // in path\n    config: string; // in body\n  }): Promise<any>;",
+    "showServiceInstance": "/** GET /sites/{site_id}/services/{addon}/instances/{instance_id} */\nfunction showServiceInstance(params: {\n    site_id: string; // in path\n    addon: string; // in path\n    instance_id: string; // in path\n  }): Promise<any>;",
+    "updateServiceInstance": "/** PUT /sites/{site_id}/services/{addon}/instances/{instance_id} */\nfunction updateServiceInstance(params: {\n    site_id: string; // in path\n    addon: string; // in path\n    instance_id: string; // in path\n    config: string; // in body\n  }): Promise<any>;",
+    "deleteServiceInstance": "/** DELETE /sites/{site_id}/services/{addon}/instances/{instance_id} */\nfunction deleteServiceInstance(params: {\n    site_id: string; // in path\n    addon: string; // in path\n    instance_id: string; // in path\n  }): Promise<any>;",
+    "listSiteSnippets": "/** GET /sites/{site_id}/snippets */\nfunction listSiteSnippets(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createSiteSnippet": "/** POST /sites/{site_id}/snippets */\nfunction createSiteSnippet(params: {\n    site_id: string; // in path\n    snippet: string; // in body\n  }): Promise<any>;",
+    "getSiteSnippet": "/** GET /sites/{site_id}/snippets/{snippet_id} */\nfunction getSiteSnippet(params: {\n    site_id: string; // in path\n    snippet_id: string; // in path\n  }): Promise<any>;",
+    "updateSiteSnippet": "/** PUT /sites/{site_id}/snippets/{snippet_id} */\nfunction updateSiteSnippet(params: {\n    site_id: string; // in path\n    snippet_id: string; // in path\n    snippet: string; // in body\n  }): Promise<any>;",
+    "deleteSiteSnippet": "/** DELETE /sites/{site_id}/snippets/{snippet_id} */\nfunction deleteSiteSnippet(params: {\n    site_id: string; // in path\n    snippet_id: string; // in path\n  }): Promise<any>;",
+    "showSiteTLSCertificate": "/** GET /sites/{site_id}/ssl */\nfunction showSiteTLSCertificate(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "provisionSiteTLSCertificate": "/** POST /sites/{site_id}/ssl */\nfunction provisionSiteTLSCertificate(params: {\n    site_id: string; // in path\n    certificate?: string; // in query\n    key?: string; // in query\n    ca_certificates?: string; // in query\n  }): Promise<any>;",
+    "listSiteSubmissions": "/** GET /sites/{site_id}/submissions */\nfunction listSiteSubmissions(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "getSplitTests": "/** GET /sites/{site_id}/traffic_splits */\nfunction getSplitTests(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "createSplitTest": "/** POST /sites/{site_id}/traffic_splits */\nfunction createSplitTest(params: {\n    site_id: string; // in path\n    branch_tests: string; // in body\n  }): Promise<any>;",
+    "getSplitTest": "/** GET /sites/{site_id}/traffic_splits/{split_test_id} */\nfunction getSplitTest(params: {\n    site_id: string; // in path\n    split_test_id: string; // in path\n  }): Promise<any>;",
+    "updateSplitTest": "/** PUT /sites/{site_id}/traffic_splits/{split_test_id} */\nfunction updateSplitTest(params: {\n    site_id: string; // in path\n    split_test_id: string; // in path\n    branch_tests: string; // in body\n  }): Promise<any>;",
+    "enableSplitTest": "/** POST /sites/{site_id}/traffic_splits/{split_test_id}/publish */\nfunction enableSplitTest(params: {\n    site_id: string; // in path\n    split_test_id: string; // in path\n  }): Promise<any>;",
+    "disableSplitTest": "/** POST /sites/{site_id}/traffic_splits/{split_test_id}/unpublish */\nfunction disableSplitTest(params: {\n    site_id: string; // in path\n    split_test_id: string; // in path\n  }): Promise<any>;",
+    "unlinkSiteRepo": "/** [Beta] Unlinks the repo from the site. */\nfunction unlinkSiteRepo(params: {\n    site_id: string; // in path\n  }): Promise<any>;",
+    "listFormSubmission": "/** GET /submissions/{submission_id} */\nfunction listFormSubmission(params: {\n    submission_id: string; // in path\n    query?: string; // in query\n  }): Promise<any>;",
+    "deleteSubmission": "/** DELETE /submissions/{submission_id} */\nfunction deleteSubmission(params: {\n    submission_id: string; // in path\n  }): Promise<any>;",
+    "getCurrentUser": "/** GET /user */\nfunction getCurrentUser(params: void): Promise<any>;",
+    "getAccountBuildStatus": "/** GET /{account_id}/builds/status */\nfunction getAccountBuildStatus(params: {\n    account_id: string; // in path\n  }): Promise<any>;",
+    "listMembersForAccount": "/** GET /{account_slug}/members */\nfunction listMembersForAccount(params: {\n    account_slug: string; // in path\n  }): Promise<any>;",
+    "addMemberToAccount": "/** POST /{account_slug}/members */\nfunction addMemberToAccount(params: {\n    account_slug: string; // in path\n    accountAddMemberSetup: string; // in body\n  }): Promise<any>;",
+    "getAccountMember": "/** GET /{account_slug}/members/{member_id} */\nfunction getAccountMember(params: {\n    account_slug: string; // in path\n    member_id: string; // in path\n  }): Promise<any>;",
+    "updateAccountMember": "/** PUT /{account_slug}/members/{member_id} */\nfunction updateAccountMember(params: {\n    account_slug: string; // in path\n    member_id: string; // in path\n    accountUpdateMemberSetup: string; // in body\n  }): Promise<any>;",
+    "removeAccountMember": "/** DELETE /{account_slug}/members/{member_id} */\nfunction removeAccountMember(params: {\n    account_slug: string; // in path\n    member_id: string; // in path\n  }): Promise<any>;",
+    "listSitesForAccount": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. */\nfunction listSitesForAccount(params: {\n    name?: string; // in query\n    account_slug: string; // in path\n  }): Promise<any>;",
+    "createSiteInTeam": "/** **Note:** Environment variable keys and values will soon be moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site. */\nfunction createSiteInTeam(params: {\n    site?: string; // in body\n    configure_dns?: boolean; // in query\n    account_slug: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 34680,
+    "spliceMcpTokens": 380,
+    "savedTokens": 34300,
+    "reductionPercent": 98.9,
+    "endpointCount": 120
+  },
+  "createdAt": "2026-11-21T17:16:35.870Z"
+}

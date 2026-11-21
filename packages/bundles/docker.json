@@ -1,0 +1,220 @@
+{
+  "name": "docker",
+  "version": "1.0.0",
+  "title": "DVP Data API",
+  "description": "The Docker DVP Data API allows [Docker Verified Publishers](https://docs.docker.com/docker-hub/publish/) to view image pull analytics data for their namespaces. Analytics data can be retrieved as raw data, or in a summary format.\n  \n#### Summary data\n\nIn your summary data CSV, you will have access to the data points listed below. You can request summary data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). \n\nThere are two levels of summary data:\n\n- Repository-level, a summary of every namespace and repository\n- Tag- or digest-level, a summary of every namespace, repository, and reference\n  (tag or digest)\n\n The summary data formats contain the following data points:\n\n- Unique IP address count\n- Pulls by tag count\n- Pulls by digest count\n- Version check count\n\n#### Raw data\n\nIn your raw data CSV you will have access to the data points listed below. You can request raw data for a complete week (Monday through Sunday) or for a complete month (available on the first day of the following month). **Note:** each action is represented as a single row.\n\n- Type (industry)\n- Host (cloud provider)\n- Country (geolocation)\n- Timestamp\n- Namespace\n- Repository\n- Reference (digest is always included, tag is provided when available)\n- HTTP request method\n- Action, one of the following:\n  - Pull by tag\n  - Pull by digest\n  - Version check\n- User-Agent\n",
+  "baseUrl": "https://hub.docker.com/api/publisher/analytics/v1",
+  "endpoints": [
+    {
+      "id": "getNamespaces",
+      "method": "get",
+      "path": "/",
+      "summary": "Get namespaces and repos",
+      "tags": [
+        "discovery"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNamespace",
+      "method": "get",
+      "path": "/namespaces/{namespace}",
+      "summary": "Get namespace",
+      "tags": [
+        "discovery"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace to fetch data for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNamespaceYears",
+      "method": "get",
+      "path": "/namespaces/{namespace}/pulls/exports/years",
+      "summary": "Get years with data",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace to fetch data for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNamespaceTimespans",
+      "method": "get",
+      "path": "/namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}",
+      "summary": "Get timespans with data",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace to fetch data for"
+        },
+        {
+          "name": "year",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Year to fetch data for"
+        },
+        {
+          "name": "timespantype",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of timespan to fetch data for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNamespaceTimespanMetadata",
+      "method": "get",
+      "path": "/namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}",
+      "summary": "Get namespace metadata for timespan",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace to fetch data for"
+        },
+        {
+          "name": "year",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Year to fetch data for"
+        },
+        {
+          "name": "timespantype",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of timespan to fetch data for"
+        },
+        {
+          "name": "timespan",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Timespan to fetch data for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNamespaceDataByTimespan",
+      "method": "get",
+      "path": "/namespaces/{namespace}/pulls/exports/years/{year}/{timespantype}/{timespan}/{dataview}",
+      "summary": "Get namespace data for timespan",
+      "tags": [
+        "namespaces"
+      ],
+      "parameters": [
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace to fetch data for"
+        },
+        {
+          "name": "year",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Year to fetch data for"
+        },
+        {
+          "name": "timespantype",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of timespan to fetch data for"
+        },
+        {
+          "name": "timespan",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Timespan to fetch data for"
+        },
+        {
+          "name": "dataview",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of data to fetch"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PostUsers2FALogin",
+      "method": "post",
+      "path": "/v2/users/2fa-login",
+      "summary": "Second factor authentication.",
+      "tags": [
+        "authentication"
+      ],
+      "parameters": [],
+      "requestBodyType": "Users2FALoginRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PostUsersLogin",
+      "method": "post",
+      "path": "/v2/users/login",
+      "summary": "Create an authentication token",
+      "tags": [
+        "authentication"
+      ],
+      "parameters": [],
+      "requestBodyType": "UsersLoginRequest",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getNamespaces": "/** Get namespaces and repos */\nfunction getNamespaces(params: void): Promise<any>;",
+    "getNamespace": "/** Get namespace */\nfunction getNamespace(params: {\n    namespace: string; // in path\n  }): Promise<any>;",
+    "getNamespaceYears": "/** Get years with data */\nfunction getNamespaceYears(params: {\n    namespace: string; // in path\n  }): Promise<any>;",
+    "getNamespaceTimespans": "/** Get timespans with data */\nfunction getNamespaceTimespans(params: {\n    namespace: string; // in path\n    year: number; // in path\n    timespantype: string; // in path\n  }): Promise<any>;",
+    "getNamespaceTimespanMetadata": "/** Get namespace metadata for timespan */\nfunction getNamespaceTimespanMetadata(params: {\n    namespace: string; // in path\n    year: number; // in path\n    timespantype: string; // in path\n    timespan: number; // in path\n  }): Promise<any>;",
+    "getNamespaceDataByTimespan": "/** Get namespace data for timespan */\nfunction getNamespaceDataByTimespan(params: {\n    namespace: string; // in path\n    year: number; // in path\n    timespantype: string; // in path\n    timespan: number; // in path\n    dataview: string; // in path\n  }): Promise<any>;",
+    "PostUsers2FALogin": "/** Second factor authentication. */\nfunction PostUsers2FALogin(params: void, body: Users2FALoginRequest): Promise<any>;",
+    "PostUsersLogin": "/** Create an authentication token */\nfunction PostUsersLogin(params: void, body: UsersLoginRequest): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 4420,
+    "reductionPercent": 92.1,
+    "endpointCount": 8
+  },
+  "createdAt": "2026-11-21T17:16:32.187Z"
+}

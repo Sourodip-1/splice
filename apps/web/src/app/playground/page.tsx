@@ -1,14 +1,45 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Terminal, Play, Sparkles, Check, Copy, ArrowRight, Loader2 } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 
-export default function PlaygroundPage() {
-  const [spliceName, setSpliceName] = useState<string>('github');
-  const [prompt, setPrompt] = useState<string>('list all the repos i have');
+function PlaygroundContent() {
+  const searchParams = useSearchParams();
+  const initialSplice = searchParams?.get('splice') || 'github';
+
+  const [spliceName, setSpliceName] = useState<string>(initialSplice);
+  const [prompt, setPrompt] = useState<string>('list all the repos i have with more than 2 stars');
   const [apiKey, setApiKey] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [trace, setTrace] = useState<Array<{ step: string; content: string }>>([]);
+  const [availableSplices, setAvailableSplices] = useState<Array<{ name: string; title: string; endpoints: number }>>([
+    { name: 'github', title: 'GitHub v3 REST API', endpoints: 845 },
+    { name: 'stripe', title: 'Stripe Payments', endpoints: 612 },
+    { name: 'spotify', title: 'Spotify Web API', endpoints: 88 },
+    { name: 'digitalocean', title: 'DigitalOcean API', endpoints: 290 },
+    { name: 'gitlab', title: 'GitLab REST API', endpoints: 358 },
+    { name: 'sendgrid', title: 'SendGrid Email API', endpoints: 334 },
+    { name: 'slack', title: 'Slack Web API', endpoints: 174 },
+    { name: 'httpbin', title: 'HTTPBin Sandbox', endpoints: 73 },
+    { name: 'resend', title: 'Resend Email API', endpoints: 4 },
+  ]);
+
+  useEffect(() => {
+    fetch('/api/health')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.bundles?.items) {
+          setAvailableSplices(data.bundles.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const q = searchParams?.get('splice');
+    if (q) setSpliceName(q);
+  }, [searchParams]);
 
   const handleRun = async () => {
     setLoading(true);
@@ -58,11 +89,11 @@ export default function PlaygroundPage() {
                 onChange={(e) => setSpliceName(e.target.value)}
                 className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
               >
-                <option value="stripe">💳 Stripe Payments (612 endpoints)</option>
-                <option value="github">🐙 GitHub REST v3 (845 endpoints)</option>
-                <option value="slack">💬 Slack Web API (174 endpoints)</option>
-                <option value="httpbin">⚡ HTTPBin Sandbox (73 endpoints)</option>
-                <option value="resend">📧 Resend Email API (4 endpoints)</option>
+                {availableSplices.map((s) => (
+                  <option key={s.name} value={s.name}>
+                    {s.title} ({s.endpoints} endpoints)
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -162,6 +193,14 @@ export default function PlaygroundPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function PlaygroundPage() {
+  return (
+    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 font-mono">Loading Sandbox...</div>}>
+      <PlaygroundContent />
+    </Suspense>
   );
 }
 

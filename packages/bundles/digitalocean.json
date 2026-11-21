@@ -1,0 +1,4244 @@
+{
+  "name": "digitalocean",
+  "version": "2.0",
+  "title": "DigitalOcean API",
+  "description": "# Introduction\n\nThe DigitalOcean API allows you to manage Droplets and resources within the\nDigitalOcean cloud in a simple, programmatic way using conventional HTTP requests.\n\nAll of the functionality that you are familiar with in the DigitalOcean\ncontrol panel is also available through the API, allowing you to script the\ncomplex actions that your situation requires.\n\nThe API documentation will start with a general overview about the design\nand technology that has been implemented, followed by reference information\nabout specific endpoints.\n\n## Requests\n\nAny tool that is fluent in HTTP can communicate with the API simply by\nrequesting the correct URI. Requests should be made using the HTTPS protocol\nso that traffic is encrypted. The interface responds to different methods\ndepending on the action required.\n\n|Method|Usage|\n|--- |--- |\n|GET|For simple retrieval of information about your account, Droplets, or environment, you should use the GET method.  The information you request will be returned to you as a JSON object. The attributes defined by the JSON object can be used to form additional requests.  Any request using the GET method is read-only and will not affect any of the objects you are querying.|\n|DELETE|To destroy a resource and remove it from your account and environment, the DELETE method should be used.  This will remove the specified object if it is found.  If it is not found, the operation will return a response indicating that the object was not found. This idempotency means that you do not have to check for a resource's availability prior to issuing a delete command, the final state will be the same regardless of its existence.|\n|PUT|To update the information about a resource in your account, the PUT method is available. Like the DELETE Method, the PUT method is idempotent.  It sets the state of the target using the provided values, regardless of their current values. Requests using the PUT method do not need to check the current attributes of the object.|\n|PATCH|Some resources support partial modification. In these cases, the PATCH method is available. Unlike PUT which generally requires a complete representation of a resource, a PATCH request is is a set of instructions on how to modify a resource updating only specific attributes.|\n|POST|To create a new object, your request should specify the POST method. The POST request includes all of the attributes necessary to create a new object.  When you wish to create a new object, send a POST request to the target endpoint.|\n|HEAD|Finally, to retrieve metadata information, you should use the HEAD method to get the headers.  This returns only the header of what would be returned with an associated GET request. Response headers contain some useful information about your API access and the results that are available for your request. For instance, the headers contain your current rate-limit value and the amount of time available until the limit resets. It also contains metrics about the total number of objects found, pagination information, and the total content length.|\n\n\n## HTTP Statuses\n\nAlong with the HTTP methods that the API responds to, it will also return\nstandard HTTP statuses, including error codes.\n\nIn the event of a problem, the status will contain the error code, while the\nbody of the response will usually contain additional information about the\nproblem that was encountered.\n\nIn general, if the status returned is in the 200 range, it indicates that\nthe request was fulfilled successfully and that no error was encountered.\n\nReturn codes in the 400 range typically indicate that there was an issue\nwith the request that was sent. Among other things, this could mean that you\ndid not authenticate correctly, that you are requesting an action that you\ndo not have authorization for, that the object you are requesting does not\nexist, or that your request is malformed.\n\nIf you receive a status in the 500 range, this generally indicates a\nserver-side problem. This means that we are having an issue on our end and\ncannot fulfill your request currently.\n\n400 and 500 level error responses will include a JSON object in their body,\nincluding the following attributes:\n\n|Name|Type|Description|\n|--- |--- |--- |\n|id|string|A short identifier corresponding to the HTTP status code returned. For example, the ID for a response returning a 404 status code would be \"not_found.\"|\n|message|string|A message providing additional information about the error, including details to help resolve it when possible.|\n|request_id|string|Optionally, some endpoints may include a request ID that should be provided when reporting bugs or opening support tickets to help identify the issue.|\n\n### Example Error Response\n\n```\n    HTTP/1.1 403 Forbidden\n    {\n      \"id\":       \"forbidden\",\n      \"message\":  \"You do not have access for the attempted action.\"\n    }\n```\n\n## Responses\n\nWhen a request is successful, a response body will typically be sent back in\nthe form of a JSON object. An exception to this is when a DELETE request is\nprocessed, which will result in a successful HTTP 204 status and an empty\nresponse body.\n\nInside of this JSON object, the resource root that was the target of the\nrequest will be set as the key. This will be the singular form of the word\nif the request operated on a single object, and the plural form of the word\nif a collection was processed.\n\nFor example, if you send a GET request to `/v2/droplets/$DROPLET_ID` you\nwill get back an object with a key called \"`droplet`\". However, if you send\nthe GET request to the general collection at `/v2/droplets`, you will get\nback an object with a key called \"`droplets`\".\n\nThe value of these keys will generally be a JSON object for a request on a\nsingle object and an array of objects for a request on a collection of\nobjects.\n\n### Response for a Single Object\n\n```\n    {\n        \"droplet\": {\n            \"name\": \"example.com\"\n            . . .\n        }\n    }\n```\n\n### Response for an Object Collection\n\n```\n    {\n        \"droplets\": [\n            {\n                \"name\": \"example.com\"\n                . . .\n            },\n            {\n                \"name\": \"second.com\"\n                . . .\n            }\n        ]\n    }\n```\n\n## Meta\n\nIn addition to the main resource root, the response may also contain a\n`meta` object. This object contains information about the response itself.\n\nThe `meta` object contains a `total` key that is set to the total number of\nobjects returned by the request. This has implications on the `links` object\nand pagination.\n\nThe `meta` object will only be displayed when it has a value. Currently, the\n`meta` object will have a value when a request is made on a collection (like\n`droplets` or `domains`).\n\n\n### Sample Meta Object\n\n```\n    {\n        . . .\n        \"meta\": {\n            \"total\": 43\n        }\n        . . .\n    }\n```\n\n## Links & Pagination\n\nThe `links` object is returned as part of the response body when pagination\nis enabled. By default, 20 objects are returned per page. If the response\ncontains 20 objects or fewer, no `links` object will be returned. If the\nresponse contains more than 20 objects, the first 20 will be returned along\nwith the `links` object.\n\nYou can request a different pagination limit or force pagination by\nappending `?per_page=` to the request with the number of items you would\nlike per page. For instance, to show only two results per page, you could\nadd `?per_page=2` to the end of your query. The maximum number of results\nper page is 200.\n\nThe `links` object contains a `pages` object. The `pages` object, in turn,\ncontains keys indicating the relationship of additional pages. The values of\nthese are the URLs of the associated pages. The keys will be one of the\nfollowing:\n\n*   **first**: The URI of the first page of results.\n*   **prev**: The URI of the previous sequential page of results.\n*   **next**: The URI of the next sequential page of results.\n*   **last**: The URI of the last page of results.\n\nThe `pages` object will only include the links that make sense. So for the\nfirst page of results, no `first` or `prev` links will ever be set. This\nconvention holds true in other situations where a link would not make sense.\n\n### Sample Links Object\n\n```\n    {\n        . . .\n        \"links\": {\n            \"pages\": {\n                \"last\": \"https://api.digitalocean.com/v2/images?page=2\",\n                \"next\": \"https://api.digitalocean.com/v2/images?page=2\"\n            }\n        }\n        . . .\n    }\n```\n\n## Rate Limit\n\nRequests through the API are rate limited per OAuth token. Current rate limits:\n\n*   5,000 requests per hour\n*   250 requests per minute (5% of the hourly total)\n\nOnce you exceed either limit, you will be rate limited until the next cycle\nstarts. Space out any requests that you would otherwise issue in bursts for\nthe best results.\n\nThe rate limiting information is contained within the response headers of\neach request. The relevant headers are:\n\n*   **ratelimit-limit**: The number of requests that can be made per hour.\n*   **ratelimit-remaining**: The number of requests that remain before you hit your request limit. See the information below for how the request limits expire.\n*   **ratelimit-reset**: This represents the time when the oldest request will expire. The value is given in [Unix epoch time](http://en.wikipedia.org/wiki/Unix_time). See below for more information about how request limits expire.\n\nAs long as the `ratelimit-remaining` count is above zero, you will be able\nto make additional requests.\n\nThe way that a request expires and is removed from the current limit count\nis important to understand. Rather than counting all of the requests for an\nhour and resetting the `ratelimit-remaining` value at the end of the hour,\neach request instead has its own timer.\n\nThis means that each request contributes toward the `ratelimit-remaining`\ncount for one complete hour after the request is made. When that request's\ntimer runs out, it is no longer counted towards the request limit.\n\nThis has implications on the meaning of the `ratelimit-reset` header as\nwell. Because the entire rate limit is not reset at one time, the value of\nthis header is set to the time when the _oldest_ request will expire.\n\nKeep this in mind if you see your `ratelimit-reset` value change, but not\nmove an entire hour into the future.\n\nIf the `ratelimit-remaining` reaches zero, subsequent requests will receive\na 429 error code until the request reset has been reached. You can see the\nformat of the response in the examples.\n\n**Note:** The following endpoints have special rate limit requirements that\nare independent of the limits defined above.\n\n*   Only 12 `POST` requests to the `/v2/floating_ips` endpoint to create Floating IPs can be made per 60 seconds.\n*   Only 10 `GET` requests to the `/v2/account/keys` endpoint to list SSH keys can be made per 60 seconds.\n*   Only 5 requests to any and all `v2/cdn/endpoints` can be made per 10 seconds. This includes `v2/cdn/endpoints`, \n    `v2/cdn/endpoints/$ENDPOINT_ID`, and `v2/cdn/endpoints/$ENDPOINT_ID/cache`.\n*   Only 50 strings within the `files` json struct in the `v2/cdn/endpoints/$ENDPOINT_ID/cache` [payload](https://docs.digitalocean.com/reference/api/api-reference/#operation/cdn_purge_cache) \n    can be requested every 20 seconds.\n\n### Sample Rate Limit Headers\n\n```\n    . . .\n    ratelimit-limit: 1200\n    ratelimit-remaining: 1193\n    rateLimit-reset: 1402425459\n    . . .\n```\n\n### Sample Rate Exceeded Response\n\n```\n    429 Too Many Requests\n    {\n            id: \"too_many_requests\",\n            message: \"API Rate limit exceeded.\"\n    }\n```\n\n## Curl Examples\n\nThroughout this document, some example API requests will be given using the\n`curl` command. This will allow us to demonstrate the various endpoints in a\nsimple, textual format.\n  \n  These examples assume that you are using a Linux or macOS command line. To run\nthese commands on a Windows machine, you can either use cmd.exe, PowerShell, or WSL:\n\n* For cmd.exe, use the `set VAR=VALUE` [syntax](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/set_1)\nto define environment variables, call them with `%VAR%`, then replace all backslashes (`\\`) in the examples with carets (`^`).\n\n* For PowerShell, use the `$Env:VAR = \"VALUE\"` [syntax](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.2)\nto define environment variables, call them with `$Env:VAR`, then replace `curl` with `curl.exe` and all backslashes (`\\`) in the examples with backticks (`` ` ``).\n\n* WSL is a compatibility layer that allows you to emulate a Linux terminal on a Windows machine.\nInstall WSL with our [community tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-the-windows-subsystem-for-linux-2-on-microsoft-windows-10), \nthen follow this API documentation normally.\n\nThe names of account-specific references (like Droplet IDs, for instance)\nwill be represented by variables. For instance, a Droplet ID may be\nrepresented by a variable called `$DROPLET_ID`. You can set the associated\nvariables in your environment if you wish to use the examples without\nmodification.\n\nThe first variable that you should set to get started is your OAuth\nauthorization token. The next section will go over the details of this, but\nyou can set an environmental variable for it now.\n\nGenerate a token by going to the [Apps & API](https://cloud.digitalocean.com/settings/applications)\nsection of the DigitalOcean control panel. Use an existing token if you have\nsaved one, or generate a new token with the \"Generate new token\" button.\nCopy the generated token and use it to set and export the TOKEN variable in\nyour environment as the example shows.\n\nYou may also wish to set some other variables now or as you go along. For\nexample, you may wish to set the `DROPLET_ID` variable to one of your\nDroplet IDs since this will be used frequently in the API.\n\nIf you are following along, make sure you use a Droplet ID that you control\nso that your commands will execute correctly.\n\nIf you need access to the headers of a response through `curl`, you can pass\nthe `-i` flag to display the header information along with the body. If you\nare only interested in the header, you can instead pass the `-I` flag, which\nwill exclude the response body entirely.\n\n\n### Set and Export your OAuth Token\n\n```\nexport DIGITALOCEAN_TOKEN=your_token_here\n```\n\n### Set and Export a Variable\n\n```\nexport DROPLET_ID=1111111\n```\n\n## Parameters\n\nThere are two different ways to pass parameters in a request with the API.\n\nWhen passing parameters to create or update an object, parameters should be\npassed as a JSON object containing the appropriate attribute names and\nvalues as key-value pairs. When you use this format, you should specify that\nyou are sending a JSON object in the header. This is done by setting the\n`Content-Type` header to `application/json`. This ensures that your request\nis interpreted correctly.\n\nWhen passing parameters to filter a response on GET requests, parameters can\nbe passed using standard query attributes. In this case, the parameters\nwould be embedded into the URI itself by appending a `?` to the end of the\nURI and then setting each attribute with an equal sign. Attributes can be\nseparated with a `&`. Tools like `curl` can create the appropriate URI when\ngiven parameters and values; this can also be done using the `-F` flag and\nthen passing the key and value as an argument. The argument should take the\nform of a quoted string with the attribute being set to a value with an\nequal sign.\n\n### Pass Parameters as a JSON Object\n\n```\n    curl -H \"Authorization: Bearer $DIGITALOCEAN_TOKEN\" \\\n        -H \"Content-Type: application/json\" \\\n        -d '{\"name\": \"example.com\", \"ip_address\": \"127.0.0.1\"}' \\\n        -X POST \"https://api.digitalocean.com/v2/domains\"\n```\n\n### Pass Filter Parameters as a Query String\n\n```\n     curl -H \"Authorization: Bearer $DIGITALOCEAN_TOKEN\" \\\n         -X GET \\\n         \"https://api.digitalocean.com/v2/images?private=true\"\n```\n\n## Cross Origin Resource Sharing\n\nIn order to make requests to the API from other domains, the API implements\nCross Origin Resource Sharing (CORS) support.\n\nCORS support is generally used to create AJAX requests outside of the domain\nthat the request originated from. This is necessary to implement projects\nlike control panels utilizing the API. This tells the browser that it can\nsend requests to an outside domain.\n\nThe procedure that the browser initiates in order to perform these actions\n(other than GET requests) begins by sending a \"preflight\" request. This sets\nthe `Origin` header and uses the `OPTIONS` method. The server will reply\nback with the methods it allows and some of the limits it imposes. The\nclient then sends the actual request if it falls within the allowed\nconstraints.\n\nThis process is usually done in the background by the browser, but you can\nuse curl to emulate this process using the example provided. The headers\nthat will be set to show the constraints are:\n\n*   **Access-Control-Allow-Origin**: This is the domain that is sent by the client or browser as the origin of the request. It is set through an `Origin` header.\n*   **Access-Control-Allow-Methods**: This specifies the allowed options for requests from that domain. This will generally be all available methods.\n*   **Access-Control-Expose-Headers**: This will contain the headers that will be available to requests from the origin domain.\n*   **Access-Control-Max-Age**: This is the length of time that the access is considered valid. After this expires, a new preflight should be sent.\n*   **Access-Control-Allow-Credentials**: This will be set to `true`. It basically allows you to send your OAuth token for authentication.\n\nYou should not need to be concerned with the details of these headers,\nbecause the browser will typically do all of the work for you.\n",
+  "baseUrl": "https://api.digitalocean.com",
+  "endpoints": [
+    {
+      "id": "oneClicks_list",
+      "method": "get",
+      "path": "/v2/1-clicks",
+      "summary": "List 1-Click Applications",
+      "tags": [
+        "1-Click Applications"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Restrict results to a certain type of 1-Click."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "oneClicks_install_kubernetes",
+      "method": "post",
+      "path": "/v2/1-clicks/kubernetes",
+      "summary": "Install Kubernetes 1-Click Applications",
+      "tags": [
+        "1-Click Applications"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    addon_slugs: string[];\n    cluster_uuid: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "account_get",
+      "method": "get",
+      "path": "/v2/account",
+      "summary": "Get User Information",
+      "tags": [
+        "Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sshKeys_list",
+      "method": "get",
+      "path": "/v2/account/keys",
+      "summary": "List All SSH Keys",
+      "tags": [
+        "SSH Keys"
+      ],
+      "parameters": [
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of items returned per page"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Which 'page' of paginated results to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sshKeys_create",
+      "method": "post",
+      "path": "/v2/account/keys",
+      "summary": "Create a New SSH Key",
+      "tags": [
+        "SSH Keys"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sshKeys_get",
+      "method": "get",
+      "path": "/v2/account/keys/{ssh_key_identifier}",
+      "summary": "Retrieve an Existing SSH Key",
+      "tags": [
+        "SSH Keys"
+      ],
+      "parameters": [
+        {
+          "name": "ssh_key_identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Either the ID or the fingerprint of an existing SSH key."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sshKeys_update",
+      "method": "put",
+      "path": "/v2/account/keys/{ssh_key_identifier}",
+      "summary": "Update an SSH Key's Name",
+      "tags": [
+        "SSH Keys"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name?: name;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sshKeys_delete",
+      "method": "delete",
+      "path": "/v2/account/keys/{ssh_key_identifier}",
+      "summary": "Delete an SSH Key",
+      "tags": [
+        "SSH Keys"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "actions_list",
+      "method": "get",
+      "path": "/v2/actions",
+      "summary": "List All Actions",
+      "tags": [
+        "Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "actions_get",
+      "method": "get",
+      "path": "/v2/actions/{action_id}",
+      "summary": "Retrieve an Existing Action",
+      "tags": [
+        "Actions"
+      ],
+      "parameters": [
+        {
+          "name": "action_id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A unique numeric ID that can be used to identify and reference an action."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list",
+      "method": "get",
+      "path": "/v2/apps",
+      "summary": "List All Apps",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "with_projects",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Whether the project_id of listed apps should be fetched and included."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_create",
+      "method": "post",
+      "path": "/v2/apps",
+      "summary": "Create a New App",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "Accept",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "The content-type that should be used by the response. By default, the response will be `application/json`. `application/yaml` is also supported."
+        },
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "The content-type used for the request. By default, the requests are assumed to use `application/json`. `application/yaml` is also supported."
+        }
+      ],
+      "requestBodyType": "{\n    project_id?: string;\n    spec: spec;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_metrics_bandwidth_daily",
+      "method": "post",
+      "path": "/v2/apps/metrics/bandwidth_daily",
+      "summary": "Retrieve Multiple Apps' Daily Bandwidth Metrics",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    app_ids: string[];\n    date?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_validate_appSpec",
+      "method": "post",
+      "path": "/v2/apps/propose",
+      "summary": "Propose an App Spec",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    app_id?: string;\n    spec: spec;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_regions",
+      "method": "get",
+      "path": "/v2/apps/regions",
+      "summary": "List App Regions",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_tiers",
+      "method": "get",
+      "path": "/v2/apps/tiers",
+      "summary": "List App Tiers",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_instanceSizes",
+      "method": "get",
+      "path": "/v2/apps/tiers/instance_sizes",
+      "summary": "List Instance Sizes",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_instanceSize",
+      "method": "get",
+      "path": "/v2/apps/tiers/instance_sizes/{slug}",
+      "summary": "Retrieve an Instance Size",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The slug of the instance size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_tier",
+      "method": "get",
+      "path": "/v2/apps/tiers/{slug}",
+      "summary": "Retrieve an App Tier",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The slug of the tier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_alerts",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/alerts",
+      "summary": "List all app alerts",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_assign_alertDestinations",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/alerts/{alert_id}/destinations",
+      "summary": "Update destinations for alerts",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "alert_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The alert ID"
+        }
+      ],
+      "requestBodyType": "{\n    emails?: items[];\n    slack_webhooks?: items[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_logs_active_deployment",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/components/{component_name}/logs",
+      "summary": "Retrieve Active Deployment Logs",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "app_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The app ID"
+        },
+        {
+          "name": "component_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "An optional component name. If set, logs will be limited to this component only."
+        },
+        {
+          "name": "follow",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Whether the logs should follow live updates."
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The type of logs to retrieve"
+        },
+        {
+          "name": "pod_connection_timeout",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An optional time duration to wait if the underlying component instance is not immediately available. Default: `3m`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_list_deployments",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/deployments",
+      "summary": "List App Deployments",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_create_deployment",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/deployments",
+      "summary": "Create an App Deployment",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    force_build?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_deployment",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/deployments/{deployment_id}",
+      "summary": "Retrieve an App Deployment",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "deployment_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_cancel_deployment",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/deployments/{deployment_id}/cancel",
+      "summary": "Cancel a Deployment",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_logs",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/deployments/{deployment_id}/components/{component_name}/logs",
+      "summary": "Retrieve Deployment Logs",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_logs_aggregate",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/deployments/{deployment_id}/logs",
+      "summary": "Retrieve Aggregate Deployment Logs",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_logs_active_deployment_aggregate",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/logs",
+      "summary": "Retrieve Active Deployment Aggregate Logs",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get_metrics_bandwidth_daily",
+      "method": "get",
+      "path": "/v2/apps/{app_id}/metrics/bandwidth_daily",
+      "summary": "Retrieve App Daily Bandwidth Metrics",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_create_rollback",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/rollback",
+      "summary": "Rollback App",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    deployment_id?: string;\n    skip_pin?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_commit_rollback",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/rollback/commit",
+      "summary": "Commit App Rollback",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_revert_rollback",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/rollback/revert",
+      "summary": "Revert App Rollback",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_validate_rollback",
+      "method": "post",
+      "path": "/v2/apps/{app_id}/rollback/validate",
+      "summary": "Validate App Rollback",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_get",
+      "method": "get",
+      "path": "/v2/apps/{id}",
+      "summary": "Retrieve an Existing App",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The name of the app to retrieve."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_update",
+      "method": "put",
+      "path": "/v2/apps/{id}",
+      "summary": "Update an App",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    spec: spec;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "apps_delete",
+      "method": "delete",
+      "path": "/v2/apps/{id}",
+      "summary": "Delete an App",
+      "tags": [
+        "Apps"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the app"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_list_endpoints",
+      "method": "get",
+      "path": "/v2/cdn/endpoints",
+      "summary": "List All CDN Endpoints",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_create_endpoint",
+      "method": "post",
+      "path": "/v2/cdn/endpoints",
+      "summary": "Create a New CDN Endpoint",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_get_endpoint",
+      "method": "get",
+      "path": "/v2/cdn/endpoints/{cdn_id}",
+      "summary": "Retrieve an Existing CDN Endpoint",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [
+        {
+          "name": "cdn_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a CDN endpoint."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_update_endpoints",
+      "method": "put",
+      "path": "/v2/cdn/endpoints/{cdn_id}",
+      "summary": "Update a CDN Endpoint",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    certificate_id?: string;\n    custom_domain?: string;\n    ttl?: number;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_delete_endpoint",
+      "method": "delete",
+      "path": "/v2/cdn/endpoints/{cdn_id}",
+      "summary": "Delete a CDN Endpoint",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cdn_purge_cache",
+      "method": "delete",
+      "path": "/v2/cdn/endpoints/{cdn_id}/cache",
+      "summary": "Purge the Cache for an Existing CDN Endpoint",
+      "tags": [
+        "CDN Endpoints"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    files: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "certificates_list",
+      "method": "get",
+      "path": "/v2/certificates",
+      "summary": "List All Certificates",
+      "tags": [
+        "Certificates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "certificates_create",
+      "method": "post",
+      "path": "/v2/certificates",
+      "summary": "Create a New Certificate",
+      "tags": [
+        "Certificates"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "certificates_get",
+      "method": "get",
+      "path": "/v2/certificates/{certificate_id}",
+      "summary": "Retrieve an Existing Certificate",
+      "tags": [
+        "Certificates"
+      ],
+      "parameters": [
+        {
+          "name": "certificate_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a certificate."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "certificates_delete",
+      "method": "delete",
+      "path": "/v2/certificates/{certificate_id}",
+      "summary": "Delete a Certificate",
+      "tags": [
+        "Certificates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "balance_get",
+      "method": "get",
+      "path": "/v2/customers/my/balance",
+      "summary": "Get Customer Balance",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "billingHistory_list",
+      "method": "get",
+      "path": "/v2/customers/my/billing_history",
+      "summary": "List Billing History",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invoices_list",
+      "method": "get",
+      "path": "/v2/customers/my/invoices",
+      "summary": "List All Invoices",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invoices_get_byUUID",
+      "method": "get",
+      "path": "/v2/customers/my/invoices/{invoice_uuid}",
+      "summary": "Retrieve an Invoice by UUID",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [
+        {
+          "name": "invoice_uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "UUID of the invoice"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invoices_get_csvByUUID",
+      "method": "get",
+      "path": "/v2/customers/my/invoices/{invoice_uuid}/csv",
+      "summary": "Retrieve an Invoice CSV by UUID",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invoices_get_pdfByUUID",
+      "method": "get",
+      "path": "/v2/customers/my/invoices/{invoice_uuid}/pdf",
+      "summary": "Retrieve an Invoice PDF by UUID",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invoices_get_summaryByUUID",
+      "method": "get",
+      "path": "/v2/customers/my/invoices/{invoice_uuid}/summary",
+      "summary": "Retrieve an Invoice Summary by UUID",
+      "tags": [
+        "Billing"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_clusters",
+      "method": "get",
+      "path": "/v2/databases",
+      "summary": "List All Database Clusters",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "tag_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limits the results to database clusters with a specific tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_create_cluster",
+      "method": "post",
+      "path": "/v2/databases",
+      "summary": "Create a New Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_options",
+      "method": "get",
+      "path": "/v2/databases/options",
+      "summary": "List Database Options",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_cluster",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}",
+      "summary": "Retrieve an Existing Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "database_cluster_uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a database cluster."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_destroy_cluster",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}",
+      "summary": "Destroy a Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_backups",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/backups",
+      "summary": "List Backups for a Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_ca",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/ca",
+      "summary": "Retrieve the Public Certificate",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_config",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/config",
+      "summary": "Retrieve an Existing Database Cluster Configuration",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_patch_config",
+      "method": "patch",
+      "path": "/v2/databases/{database_cluster_uuid}/config",
+      "summary": "Update the Database Configuration for an Existing Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    config?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/dbs",
+      "summary": "List All Databases",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_add",
+      "method": "post",
+      "path": "/v2/databases/{database_cluster_uuid}/dbs",
+      "summary": "Add a New Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/dbs/{database_name}",
+      "summary": "Retrieve an Existing Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "database_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the database."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_delete",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}/dbs/{database_name}",
+      "summary": "Delete a Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_evictionPolicy",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/eviction_policy",
+      "summary": "Retrieve the Eviction Policy for a Redis Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_evictionPolicy",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/eviction_policy",
+      "summary": "Configure the Eviction Policy for a Redis Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    eviction_policy: redis_maxmemory_policy;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_firewall_rules",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/firewall",
+      "summary": "List Firewall Rules (Trusted Sources) for a Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_firewall_rules",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/firewall",
+      "summary": "Update Firewall Rules (Trusted Sources) for a Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    rules?: items[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_maintenanceWindow",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/maintenance",
+      "summary": "Configure a Database Cluster's Maintenance Window",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "0",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_region",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/migrate",
+      "summary": "Migrate a Database Cluster to a New Region",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    region: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_migrationStatus",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/online-migration",
+      "summary": "Retrieve the Status of an Online Migration",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_onlineMigration",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/online-migration",
+      "summary": "Start an Online Migration",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    disable_ssl?: boolean;\n    source?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_delete_onlineMigration",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}/online-migration/{migration_id}",
+      "summary": "Stop an Online Migration",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "migration_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier assigned to the online migration."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_connectionPools",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/pools",
+      "summary": "List Connection Pools (PostgreSQL)",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_add_connectionPool",
+      "method": "post",
+      "path": "/v2/databases/{database_cluster_uuid}/pools",
+      "summary": "Add a New Connection Pool (PostgreSQL)",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_connectionPool",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/pools/{pool_name}",
+      "summary": "Retrieve Existing Connection Pool (PostgreSQL)",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "pool_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name used to identify the connection pool."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_connectionPool",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/pools/{pool_name}",
+      "summary": "Update Connection Pools (PostgreSQL)",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    db: string;\n    mode: string;\n    size: number;\n    user?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_delete_connectionPool",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}/pools/{pool_name}",
+      "summary": "Delete a Connection Pool (PostgreSQL)",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_replicas",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/replicas",
+      "summary": "List All Read-only Replicas",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_create_replica",
+      "method": "post",
+      "path": "/v2/databases/{database_cluster_uuid}/replicas",
+      "summary": "Create a Read-only Replica",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_replica",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/replicas/{replica_name}",
+      "summary": "Retrieve an Existing Read-only Replica",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "replica_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the database replica."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_destroy_replica",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}/replicas/{replica_name}",
+      "summary": "Destroy a Read-only Replica",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_promote_replica",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/replicas/{replica_name}/promote",
+      "summary": "Promote a Read-only Replica to become a Primary Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_clusterSize",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/resize",
+      "summary": "Resize a Database Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    num_nodes: number;\n    size: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_sql_mode",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/sql_mode",
+      "summary": "Retrieve the SQL Modes for a MySQL Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_sql_mode",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/sql_mode",
+      "summary": "Update SQL Mode for a Cluster",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_update_major_version",
+      "method": "put",
+      "path": "/v2/databases/{database_cluster_uuid}/upgrade",
+      "summary": "Upgrade Major Version for a Database",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    version?: version;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_list_users",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/users",
+      "summary": "List all Database Users",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_add_user",
+      "method": "post",
+      "path": "/v2/databases/{database_cluster_uuid}/users",
+      "summary": "Add a Database User",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_get_user",
+      "method": "get",
+      "path": "/v2/databases/{database_cluster_uuid}/users/{username}",
+      "summary": "Retrieve an Existing Database User",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the database user."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_delete_user",
+      "method": "delete",
+      "path": "/v2/databases/{database_cluster_uuid}/users/{username}",
+      "summary": "Remove a Database User",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databases_reset_auth",
+      "method": "post",
+      "path": "/v2/databases/{database_cluster_uuid}/users/{username}/reset_auth",
+      "summary": "Reset a Database User's Password or Authentication Method",
+      "tags": [
+        "Databases"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    mysql_settings?: mysql_settings;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_list",
+      "method": "get",
+      "path": "/v2/domains",
+      "summary": "List All Domains",
+      "tags": [
+        "Domains"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_create",
+      "method": "post",
+      "path": "/v2/domains",
+      "summary": "Create a New Domain",
+      "tags": [
+        "Domains"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_get",
+      "method": "get",
+      "path": "/v2/domains/{domain_name}",
+      "summary": "Retrieve an Existing Domain",
+      "tags": [
+        "Domains"
+      ],
+      "parameters": [
+        {
+          "name": "domain_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the domain itself."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_delete",
+      "method": "delete",
+      "path": "/v2/domains/{domain_name}",
+      "summary": "Delete a Domain",
+      "tags": [
+        "Domains"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_list_records",
+      "method": "get",
+      "path": "/v2/domains/{domain_name}/records",
+      "summary": "List All Domain Records",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A fully qualified record name. For example, to only include records matching sub.example.com, send a GET request to `/v2/domains/$DOMAIN_NAME/records?name=sub.example.com`."
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The type of the DNS record. For example: A, CNAME, TXT, ..."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_create_record",
+      "method": "post",
+      "path": "/v2/domains/{domain_name}/records",
+      "summary": "Create a New Domain Record",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_get_record",
+      "method": "get",
+      "path": "/v2/domains/{domain_name}/records/{domain_record_id}",
+      "summary": "Retrieve an Existing Domain Record",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [
+        {
+          "name": "domain_record_id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The unique identifier of the domain record."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_update_record",
+      "method": "put",
+      "path": "/v2/domains/{domain_name}/records/{domain_record_id}",
+      "summary": "Update a Domain Record",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_delete_record",
+      "method": "delete",
+      "path": "/v2/domains/{domain_name}/records/{domain_record_id}",
+      "summary": "Delete a Domain Record",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domains_patch_record",
+      "method": "patch",
+      "path": "/v2/domains/{domain_name}/records/{domain_record_id}",
+      "summary": "Update a Domain Record",
+      "tags": [
+        "Domain Records"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list",
+      "method": "get",
+      "path": "/v2/droplets",
+      "summary": "List All Droplets",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [
+        {
+          "name": "tag_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to filter Droplets by a specific tag. Can not be combined with `name`."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to filter list response by Droplet name returning only exact matches. It is case-insensitive and can not be combined with `tag_name`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_create",
+      "method": "post",
+      "path": "/v2/droplets",
+      "summary": "Create a New Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_destroy_byTag",
+      "method": "delete",
+      "path": "/v2/droplets",
+      "summary": "Deleting Droplets by Tag",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [
+        {
+          "name": "tag_name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Specifies Droplets to be deleted by tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dropletActions_post_byTag",
+      "method": "post",
+      "path": "/v2/droplets/actions",
+      "summary": "Acting on Tagged Droplets",
+      "tags": [
+        "Droplet Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_get",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}",
+      "summary": "Retrieve an Existing Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [
+        {
+          "name": "droplet_id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A unique identifier for a Droplet instance."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_destroy",
+      "method": "delete",
+      "path": "/v2/droplets/{droplet_id}",
+      "summary": "Delete an Existing Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dropletActions_list",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/actions",
+      "summary": "List Actions for a Droplet",
+      "tags": [
+        "Droplet Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dropletActions_post",
+      "method": "post",
+      "path": "/v2/droplets/{droplet_id}/actions",
+      "summary": "Initiate a Droplet Action",
+      "tags": [
+        "Droplet Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dropletActions_get",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/actions/{action_id}",
+      "summary": "Retrieve a Droplet Action",
+      "tags": [
+        "Droplet Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_backups",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/backups",
+      "summary": "List Backups for a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_associatedResources",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/destroy_with_associated_resources",
+      "summary": "List Associated Resources for a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_destroy_withAssociatedResourcesDangerous",
+      "method": "delete",
+      "path": "/v2/droplets/{droplet_id}/destroy_with_associated_resources/dangerous",
+      "summary": "Destroy a Droplet and All of its Associated Resources (Dangerous)",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [
+        {
+          "name": "X-Dangerous",
+          "in": "header",
+          "required": true,
+          "type": "boolean",
+          "description": "Acknowledge this action will destroy the Droplet and all associated resources and _can not_ be reversed."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_destroy_retryWithAssociatedResources",
+      "method": "post",
+      "path": "/v2/droplets/{droplet_id}/destroy_with_associated_resources/retry",
+      "summary": "Retry a Droplet Destroy with Associated Resources Request",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_destroy_withAssociatedResourcesSelective",
+      "method": "delete",
+      "path": "/v2/droplets/{droplet_id}/destroy_with_associated_resources/selective",
+      "summary": "Selectively Destroy a Droplet and its Associated Resources",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    floating_ips?: string[];\n    reserved_ips?: string[];\n    snapshots?: string[];\n    volume_snapshots?: string[];\n    volumes?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_get_DestroyAssociatedResourcesStatus",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/destroy_with_associated_resources/status",
+      "summary": "Check Status of a Droplet Destroy with Associated Resources Request",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_firewalls",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/firewalls",
+      "summary": "List all Firewalls Applied to a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_kernels",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/kernels",
+      "summary": "List All Available Kernels for a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_neighbors",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/neighbors",
+      "summary": "List Neighbors for a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_snapshots",
+      "method": "get",
+      "path": "/v2/droplets/{droplet_id}/snapshots",
+      "summary": "List Snapshots for a Droplet",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_list",
+      "method": "get",
+      "path": "/v2/firewalls",
+      "summary": "List All Firewalls",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_create",
+      "method": "post",
+      "path": "/v2/firewalls",
+      "summary": "Create a New Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_get",
+      "method": "get",
+      "path": "/v2/firewalls/{firewall_id}",
+      "summary": "Retrieve an Existing Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [
+        {
+          "name": "firewall_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique ID that can be used to identify and reference a firewall."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_update",
+      "method": "put",
+      "path": "/v2/firewalls/{firewall_id}",
+      "summary": "Update a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_delete",
+      "method": "delete",
+      "path": "/v2/firewalls/{firewall_id}",
+      "summary": "Delete a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_assign_droplets",
+      "method": "post",
+      "path": "/v2/firewalls/{firewall_id}/droplets",
+      "summary": "Add Droplets to a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    droplet_ids: number[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_delete_droplets",
+      "method": "delete",
+      "path": "/v2/firewalls/{firewall_id}/droplets",
+      "summary": "Remove Droplets from a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    droplet_ids: number[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_add_rules",
+      "method": "post",
+      "path": "/v2/firewalls/{firewall_id}/rules",
+      "summary": "Add Rules to a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_delete_rules",
+      "method": "delete",
+      "path": "/v2/firewalls/{firewall_id}/rules",
+      "summary": "Remove Rules from a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_add_tags",
+      "method": "post",
+      "path": "/v2/firewalls/{firewall_id}/tags",
+      "summary": "Add Tags to a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    tags: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "firewalls_delete_tags",
+      "method": "delete",
+      "path": "/v2/firewalls/{firewall_id}/tags",
+      "summary": "Remove Tags from a Firewall",
+      "tags": [
+        "Firewalls"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    tags: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPs_list",
+      "method": "get",
+      "path": "/v2/floating_ips",
+      "summary": "List All Floating IPs",
+      "tags": [
+        "Floating IPs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPs_create",
+      "method": "post",
+      "path": "/v2/floating_ips",
+      "summary": "Create a New Floating IP",
+      "tags": [
+        "Floating IPs"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPs_get",
+      "method": "get",
+      "path": "/v2/floating_ips/{floating_ip}",
+      "summary": "Retrieve an Existing Floating IP",
+      "tags": [
+        "Floating IPs"
+      ],
+      "parameters": [
+        {
+          "name": "floating_ip",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A floating IP address."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPs_delete",
+      "method": "delete",
+      "path": "/v2/floating_ips/{floating_ip}",
+      "summary": "Delete a Floating IP",
+      "tags": [
+        "Floating IPs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPsAction_list",
+      "method": "get",
+      "path": "/v2/floating_ips/{floating_ip}/actions",
+      "summary": "List All Actions for a Floating IP",
+      "tags": [
+        "Floating IP Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPsAction_post",
+      "method": "post",
+      "path": "/v2/floating_ips/{floating_ip}/actions",
+      "summary": "Initiate a Floating IP Action",
+      "tags": [
+        "Floating IP Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "floatingIPsAction_get",
+      "method": "get",
+      "path": "/v2/floating_ips/{floating_ip}/actions/{action_id}",
+      "summary": "Retrieve an Existing Floating IP Action",
+      "tags": [
+        "Floating IP Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_list_namespaces",
+      "method": "get",
+      "path": "/v2/functions/namespaces",
+      "summary": "List Namespaces",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_create_namespace",
+      "method": "post",
+      "path": "/v2/functions/namespaces",
+      "summary": "Create Namespace",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    label: string;\n    region: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_get_namespace",
+      "method": "get",
+      "path": "/v2/functions/namespaces/{namespace_id}",
+      "summary": "Get Namespace",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [
+        {
+          "name": "namespace_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the namespace to be managed."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_delete_namespace",
+      "method": "delete",
+      "path": "/v2/functions/namespaces/{namespace_id}",
+      "summary": "Delete Namespace",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_list_triggers",
+      "method": "get",
+      "path": "/v2/functions/namespaces/{namespace_id}/triggers",
+      "summary": "List Triggers",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_create_trigger",
+      "method": "post",
+      "path": "/v2/functions/namespaces/{namespace_id}/triggers",
+      "summary": "Create Trigger",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    function: string;\n    is_enabled: boolean;\n    name: string;\n    scheduled_details: scheduled_details;\n    type: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_get_trigger",
+      "method": "get",
+      "path": "/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}",
+      "summary": "Get Trigger",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [
+        {
+          "name": "trigger_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the trigger to be managed."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_update_trigger",
+      "method": "put",
+      "path": "/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}",
+      "summary": "Update Trigger",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    is_enabled?: boolean;\n    scheduled_details?: scheduled_details;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functions_delete_trigger",
+      "method": "delete",
+      "path": "/v2/functions/namespaces/{namespace_id}/triggers/{trigger_name}",
+      "summary": "Delete Trigger",
+      "tags": [
+        "Functions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "images_list",
+      "method": "get",
+      "path": "/v2/images",
+      "summary": "List All Images",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters results based on image type which can be either `application` or `distribution`."
+        },
+        {
+          "name": "private",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Used to filter only user images."
+        },
+        {
+          "name": "tag_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to filter images by a specific tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "images_create_custom",
+      "method": "post",
+      "path": "/v2/images",
+      "summary": "Create a Custom Image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "images_get",
+      "method": "get",
+      "path": "/v2/images/{image_id}",
+      "summary": "Retrieve an Existing Image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "image_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique number (id) or string (slug) used to identify and reference a"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "images_update",
+      "method": "put",
+      "path": "/v2/images/{image_id}",
+      "summary": "Update an Image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "image_id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A unique number that can be used to identify and reference a specific image."
+        }
+      ],
+      "requestBodyType": "0",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "images_delete",
+      "method": "delete",
+      "path": "/v2/images/{image_id}",
+      "summary": "Delete an Image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "imageActions_list",
+      "method": "get",
+      "path": "/v2/images/{image_id}/actions",
+      "summary": "List All Actions for an Image",
+      "tags": [
+        "Image Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "imageActions_post",
+      "method": "post",
+      "path": "/v2/images/{image_id}/actions",
+      "summary": "Initiate an Image Action",
+      "tags": [
+        "Image Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "imageActions_get",
+      "method": "get",
+      "path": "/v2/images/{image_id}/actions/{action_id}",
+      "summary": "Retrieve an Existing Action",
+      "tags": [
+        "Image Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_list_clusters",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters",
+      "summary": "List All Kubernetes Clusters",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_create_cluster",
+      "method": "post",
+      "path": "/v2/kubernetes/clusters",
+      "summary": "Create a New Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_cluster",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}",
+      "summary": "Retrieve an Existing Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [
+        {
+          "name": "cluster_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique ID that can be used to reference a Kubernetes cluster."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_update_cluster",
+      "method": "put",
+      "path": "/v2/kubernetes/clusters/{cluster_id}",
+      "summary": "Update a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    auto_upgrade?: boolean;\n    ha?: boolean;\n    maintenance_policy?: maintenance_policy;\n    name: string;\n    surge_upgrade?: boolean;\n    tags?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_delete_cluster",
+      "method": "delete",
+      "path": "/v2/kubernetes/clusters/{cluster_id}",
+      "summary": "Delete a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_clusterLintResults",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/clusterlint",
+      "summary": "Fetch Clusterlint Diagnostics for a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [
+        {
+          "name": "run_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the clusterlint run whose results will be retrieved."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_run_clusterLint",
+      "method": "post",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/clusterlint",
+      "summary": "Run Clusterlint Checks on a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    exclude_checks?: string[];\n    exclude_groups?: string[];\n    include_checks?: string[];\n    include_groups?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_credentials",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/credentials",
+      "summary": "Retrieve Credentials for a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_list_associatedResources",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/destroy_with_associated_resources",
+      "summary": "List Associated Resources for Cluster Deletion",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_destroy_associatedResourcesDangerous",
+      "method": "delete",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/destroy_with_associated_resources/dangerous",
+      "summary": "Delete a Cluster and All of its Associated Resources (Dangerous)",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_destroy_associatedResourcesSelective",
+      "method": "delete",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/destroy_with_associated_resources/selective",
+      "summary": "Selectively Delete a Cluster and its Associated Resources",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    load_balancers?: string[];\n    volume_snapshots?: string[];\n    volumes?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_kubeconfig",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/kubeconfig",
+      "summary": "Retrieve the kubeconfig for a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [
+        {
+          "name": "expiry_seconds",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The duration in seconds that the returned Kubernetes credentials will be valid. If not set or 0, the credentials will have a 7 day expiry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_list_nodePools",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools",
+      "summary": "List All Node Pools in a Kubernetes Clusters",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_add_nodePool",
+      "method": "post",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools",
+      "summary": "Add a Node Pool to a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_nodePool",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}",
+      "summary": "Retrieve a Node Pool for a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [
+        {
+          "name": "node_pool_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique ID that can be used to reference a Kubernetes node pool."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_update_nodePool",
+      "method": "put",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}",
+      "summary": "Update a Node Pool in a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_delete_nodePool",
+      "method": "delete",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}",
+      "summary": "Delete a Node Pool in a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_delete_node",
+      "method": "delete",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id}",
+      "summary": "Delete a Node in a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [
+        {
+          "name": "node_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique ID that can be used to reference a node in a Kubernetes node pool."
+        },
+        {
+          "name": "skip_drain",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies whether or not to drain workloads from a node before it is deleted. Setting it to `1` causes node draining to be skipped. Omitting the query parameter or setting its value to `0` carries out draining prior to deletion."
+        },
+        {
+          "name": "replace",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies whether or not to replace a node after it has been deleted. Setting it to `1` causes the node to be replaced by a new one after deletion. Omitting the query parameter or setting its value to `0` deletes without replacement."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_recycle_node_pool",
+      "method": "post",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/recycle",
+      "summary": "Recycle a Kubernetes Node Pool",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    nodes?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_upgrade_cluster",
+      "method": "post",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/upgrade",
+      "summary": "Upgrade a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    version?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_availableUpgrades",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/upgrades",
+      "summary": "Retrieve Available Upgrades for an Existing Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_get_clusterUser",
+      "method": "get",
+      "path": "/v2/kubernetes/clusters/{cluster_id}/user",
+      "summary": "Retrieve User Information for a Kubernetes Cluster",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_list_options",
+      "method": "get",
+      "path": "/v2/kubernetes/options",
+      "summary": "List Available Regions, Node Sizes, and Versions of Kubernetes",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_add_registry",
+      "method": "post",
+      "path": "/v2/kubernetes/registry",
+      "summary": "Add Container Registry to Kubernetes Clusters",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    cluster_uuids?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kubernetes_remove_registry",
+      "method": "delete",
+      "path": "/v2/kubernetes/registry",
+      "summary": "Remove Container Registry from Kubernetes Clusters",
+      "tags": [
+        "Kubernetes"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_list",
+      "method": "get",
+      "path": "/v2/load_balancers",
+      "summary": "List All Load Balancers",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_create",
+      "method": "post",
+      "path": "/v2/load_balancers",
+      "summary": "Create a New Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_get",
+      "method": "get",
+      "path": "/v2/load_balancers/{lb_id}",
+      "summary": "Retrieve an Existing Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [
+        {
+          "name": "lb_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a load balancer."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_update",
+      "method": "put",
+      "path": "/v2/load_balancers/{lb_id}",
+      "summary": "Update a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_delete",
+      "method": "delete",
+      "path": "/v2/load_balancers/{lb_id}",
+      "summary": "Delete a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_add_droplets",
+      "method": "post",
+      "path": "/v2/load_balancers/{lb_id}/droplets",
+      "summary": "Add Droplets to a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "0",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_remove_droplets",
+      "method": "delete",
+      "path": "/v2/load_balancers/{lb_id}/droplets",
+      "summary": "Remove Droplets from a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "0",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_add_forwardingRules",
+      "method": "post",
+      "path": "/v2/load_balancers/{lb_id}/forwarding_rules",
+      "summary": "Add Forwarding Rules to a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    forwarding_rules: items[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loadBalancers_remove_forwardingRules",
+      "method": "delete",
+      "path": "/v2/load_balancers/{lb_id}/forwarding_rules",
+      "summary": "Remove Forwarding Rules from a Load Balancer",
+      "tags": [
+        "Load Balancers"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    forwarding_rules: items[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_list_alertPolicy",
+      "method": "get",
+      "path": "/v2/monitoring/alerts",
+      "summary": "List Alert Policies",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_create_alertPolicy",
+      "method": "post",
+      "path": "/v2/monitoring/alerts",
+      "summary": "Create Alert Policy",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    alerts: alerts;\n    compare: string;\n    description: string;\n    enabled: boolean;\n    entities: string[];\n    tags: string[];\n    type: string;\n    value: number;\n    window: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_alertPolicy",
+      "method": "get",
+      "path": "/v2/monitoring/alerts/{alert_uuid}",
+      "summary": "Retrieve an Existing Alert Policy",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [
+        {
+          "name": "alert_uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for an alert policy."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_update_alertPolicy",
+      "method": "put",
+      "path": "/v2/monitoring/alerts/{alert_uuid}",
+      "summary": "Update an Alert Policy",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_delete_alertPolicy",
+      "method": "delete",
+      "path": "/v2/monitoring/alerts/{alert_uuid}",
+      "summary": "Delete an Alert Policy",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletBandwidthMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/bandwidth",
+      "summary": "Get Droplet Bandwidth Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [
+        {
+          "name": "host_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The droplet ID."
+        },
+        {
+          "name": "interface",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The network interface."
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The traffic direction."
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp to start metric window."
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp to end metric window."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_DropletCpuMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/cpu",
+      "summary": "Get Droplet CPU Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletFilesystemFreeMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/filesystem_free",
+      "summary": "Get Droplet Filesystem Free Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletFilesystemSizeMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/filesystem_size",
+      "summary": "Get Droplet Filesystem Size Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletLoad1Metrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/load_1",
+      "summary": "Get Droplet Load1 Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletLoad15Metrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/load_15",
+      "summary": "Get Droplet Load15 Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletLoad5Metrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/load_5",
+      "summary": "Get Droplet Load5 Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletMemoryAvailableMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/memory_available",
+      "summary": "Get Droplet Available Memory Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletMemoryCachedMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/memory_cached",
+      "summary": "Get Droplet Cached Memory Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletMemoryFreeMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/memory_free",
+      "summary": "Get Droplet Free Memory Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monitoring_get_dropletMemoryTotalMetrics",
+      "method": "get",
+      "path": "/v2/monitoring/metrics/droplet/memory_total",
+      "summary": "Get Droplet Total Memory Metrics",
+      "tags": [
+        "Monitoring"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_list",
+      "method": "get",
+      "path": "/v2/projects",
+      "summary": "List All Projects",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_create",
+      "method": "post",
+      "path": "/v2/projects",
+      "summary": "Create a Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_get_default",
+      "method": "get",
+      "path": "/v2/projects/default",
+      "summary": "Retrieve the Default Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_update_default",
+      "method": "put",
+      "path": "/v2/projects/default",
+      "summary": "Update the Default Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_patch_default",
+      "method": "patch",
+      "path": "/v2/projects/default",
+      "summary": "Patch the Default Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_list_resources_default",
+      "method": "get",
+      "path": "/v2/projects/default/resources",
+      "summary": "List Default Project Resources",
+      "tags": [
+        "Project Resources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_assign_resources_default",
+      "method": "post",
+      "path": "/v2/projects/default/resources",
+      "summary": "Assign Resources to Default Project",
+      "tags": [
+        "Project Resources"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_get",
+      "method": "get",
+      "path": "/v2/projects/{project_id}",
+      "summary": "Retrieve an Existing Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [
+        {
+          "name": "project_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a project."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_update",
+      "method": "put",
+      "path": "/v2/projects/{project_id}",
+      "summary": "Update a Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_delete",
+      "method": "delete",
+      "path": "/v2/projects/{project_id}",
+      "summary": "Delete an Existing Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_patch",
+      "method": "patch",
+      "path": "/v2/projects/{project_id}",
+      "summary": "Patch a Project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_list_resources",
+      "method": "get",
+      "path": "/v2/projects/{project_id}/resources",
+      "summary": "List Project Resources",
+      "tags": [
+        "Project Resources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projects_assign_resources",
+      "method": "post",
+      "path": "/v2/projects/{project_id}/resources",
+      "summary": "Assign Resources to a Project",
+      "tags": [
+        "Project Resources"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    resources?: urn[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "regions_list",
+      "method": "get",
+      "path": "/v2/regions",
+      "summary": "List All Data Center Regions",
+      "tags": [
+        "Regions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_get",
+      "method": "get",
+      "path": "/v2/registry",
+      "summary": "Get Container Registry Information",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_create",
+      "method": "post",
+      "path": "/v2/registry",
+      "summary": "Create Container Registry",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name: string;\n    region?: string;\n    subscription_tier_slug: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_delete",
+      "method": "delete",
+      "path": "/v2/registry",
+      "summary": "Delete Container Registry",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_get_dockerCredentials",
+      "method": "get",
+      "path": "/v2/registry/docker-credentials",
+      "summary": "Get Docker Credentials for Container Registry",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "expiry_seconds",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The duration in seconds that the returned registry credentials will be valid. If not set or 0, the credentials will not expire."
+        },
+        {
+          "name": "read_write",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "By default, the registry credentials allow for read-only access. Set this query parameter to `true` to obtain read-write credentials."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_get_options",
+      "method": "get",
+      "path": "/v2/registry/options",
+      "summary": "List Registry Options (Subscription Tiers and Available Regions)",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_get_subscription",
+      "method": "get",
+      "path": "/v2/registry/subscription",
+      "summary": "Get Subscription Information",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_update_subscription",
+      "method": "post",
+      "path": "/v2/registry/subscription",
+      "summary": "Update Subscription Tier",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    tier_slug?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_validate_name",
+      "method": "post",
+      "path": "/v2/registry/validate-name",
+      "summary": "Validate a Container Registry Name",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_get_garbageCollection",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/garbage-collection",
+      "summary": "Get Active Garbage Collection",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_run_garbageCollection",
+      "method": "post",
+      "path": "/v2/registry/{registry_name}/garbage-collection",
+      "summary": "Start Garbage Collection",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_update_garbageCollection",
+      "method": "put",
+      "path": "/v2/registry/{registry_name}/garbage-collection/{garbage_collection_uuid}",
+      "summary": "Update Garbage Collection",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "garbage_collection_uuid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The UUID of a garbage collection run."
+        }
+      ],
+      "requestBodyType": "{\n    cancel?: boolean;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_list_garbageCollections",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/garbage-collections",
+      "summary": "List Garbage Collections",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_list_repositories",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/repositories",
+      "summary": "List All Container Registry Repositories",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "registry_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a container registry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_list_repositoriesV2",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/repositoriesV2",
+      "summary": "List All Container Registry Repositories (V2)",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Which 'page' of paginated results to return. Ignored when 'page_token' is provided."
+        },
+        {
+          "name": "page_token",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Token to retrieve of the next or previous set of results more quickly than using 'page'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_list_repositoryManifests",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/{repository_name}/digests",
+      "summary": "List All Container Registry Repository Manifests",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_delete_repositoryManifest",
+      "method": "delete",
+      "path": "/v2/registry/{registry_name}/{repository_name}/digests/{manifest_digest}",
+      "summary": "Delete Container Registry Repository Manifest",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "manifest_digest",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The manifest digest of a container registry repository tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_list_repositoryTags",
+      "method": "get",
+      "path": "/v2/registry/{registry_name}/{repository_name}/tags",
+      "summary": "List All Container Registry Repository Tags",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "repository_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a container registry repository. If the name contains `/` characters, they must be URL-encoded, e.g. `%2F`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registry_delete_repositoryTag",
+      "method": "delete",
+      "path": "/v2/registry/{registry_name}/{repository_name}/tags/{repository_tag}",
+      "summary": "Delete Container Registry Repository Tag",
+      "tags": [
+        "Container Registry"
+      ],
+      "parameters": [
+        {
+          "name": "repository_tag",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a container registry repository tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "droplets_list_neighborsIds",
+      "method": "get",
+      "path": "/v2/reports/droplet_neighbors_ids",
+      "summary": "List All Droplet Neighbors",
+      "tags": [
+        "Droplets"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPs_list",
+      "method": "get",
+      "path": "/v2/reserved_ips",
+      "summary": "List All Reserved IPs",
+      "tags": [
+        "Reserved IPs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPs_create",
+      "method": "post",
+      "path": "/v2/reserved_ips",
+      "summary": "Create a New Reserved IP",
+      "tags": [
+        "Reserved IPs"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPs_get",
+      "method": "get",
+      "path": "/v2/reserved_ips/{reserved_ip}",
+      "summary": "Retrieve an Existing Reserved IP",
+      "tags": [
+        "Reserved IPs"
+      ],
+      "parameters": [
+        {
+          "name": "reserved_ip",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A reserved IP address."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPs_delete",
+      "method": "delete",
+      "path": "/v2/reserved_ips/{reserved_ip}",
+      "summary": "Delete a Reserved IP",
+      "tags": [
+        "Reserved IPs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPsActions_list",
+      "method": "get",
+      "path": "/v2/reserved_ips/{reserved_ip}/actions",
+      "summary": "List All Actions for a Reserved IP",
+      "tags": [
+        "Reserved IP Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPsActions_post",
+      "method": "post",
+      "path": "/v2/reserved_ips/{reserved_ip}/actions",
+      "summary": "Initiate a Reserved IP Action",
+      "tags": [
+        "Reserved IP Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reservedIPsActions_get",
+      "method": "get",
+      "path": "/v2/reserved_ips/{reserved_ip}/actions/{action_id}",
+      "summary": "Retrieve an Existing Reserved IP Action",
+      "tags": [
+        "Reserved IP Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sizes_list",
+      "method": "get",
+      "path": "/v2/sizes",
+      "summary": "List All Droplet Sizes",
+      "tags": [
+        "Sizes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "snapshots_list",
+      "method": "get",
+      "path": "/v2/snapshots",
+      "summary": "List All Snapshots",
+      "tags": [
+        "Snapshots"
+      ],
+      "parameters": [
+        {
+          "name": "resource_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to filter snapshots by a resource type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "snapshots_get",
+      "method": "get",
+      "path": "/v2/snapshots/{snapshot_id}",
+      "summary": "Retrieve an Existing Snapshot",
+      "tags": [
+        "Snapshots"
+      ],
+      "parameters": [
+        {
+          "name": "snapshot_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Either the ID of an existing snapshot. This will be an integer for a Droplet snapshot or a string for a volume snapshot."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "snapshots_delete",
+      "method": "delete",
+      "path": "/v2/snapshots/{snapshot_id}",
+      "summary": "Delete a Snapshot",
+      "tags": [
+        "Snapshots"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_list",
+      "method": "get",
+      "path": "/v2/tags",
+      "summary": "List All Tags",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_create",
+      "method": "post",
+      "path": "/v2/tags",
+      "summary": "Create a New Tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "requestBodyType": "items",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_get",
+      "method": "get",
+      "path": "/v2/tags/{tag_id}",
+      "summary": "Retrieve a Tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_delete",
+      "method": "delete",
+      "path": "/v2/tags/{tag_id}",
+      "summary": "Delete a Tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_assign_resources",
+      "method": "post",
+      "path": "/v2/tags/{tag_id}/resources",
+      "summary": "Tag a Resource",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    resources: {\n    resource_id?: Record<string, any>;\n    resource_type?: Record<string, any>;\n  }[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "tags_unassign_resources",
+      "method": "delete",
+      "path": "/v2/tags/{tag_id}/resources",
+      "summary": "Untag a Resource",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "requestBodyType": "schema",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_checks_list",
+      "method": "get",
+      "path": "/v2/uptime/checks",
+      "summary": "List All Checks",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_create",
+      "method": "post",
+      "path": "/v2/uptime/checks",
+      "summary": "Create a New Check",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_get",
+      "method": "get",
+      "path": "/v2/uptime/checks/{check_id}",
+      "summary": "Retrieve an Existing Check",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [
+        {
+          "name": "check_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a check."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_update",
+      "method": "put",
+      "path": "/v2/uptime/checks/{check_id}",
+      "summary": "Update a Check",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_delete",
+      "method": "delete",
+      "path": "/v2/uptime/checks/{check_id}",
+      "summary": "Delete a Check",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_alerts_list",
+      "method": "get",
+      "path": "/v2/uptime/checks/{check_id}/alerts",
+      "summary": "List All Alerts",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_alert_create",
+      "method": "post",
+      "path": "/v2/uptime/checks/{check_id}/alerts",
+      "summary": "Create a New Alert",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_alert_get",
+      "method": "get",
+      "path": "/v2/uptime/checks/{check_id}/alerts/{alert_id}",
+      "summary": "Retrieve an Existing Alert",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [
+        {
+          "name": "alert_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for an alert."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_alert_update",
+      "method": "put",
+      "path": "/v2/uptime/checks/{check_id}/alerts/{alert_id}",
+      "summary": "Update an Alert",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_alert_delete",
+      "method": "delete",
+      "path": "/v2/uptime/checks/{check_id}/alerts/{alert_id}",
+      "summary": "Delete an Alert",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "uptime_check_state_get",
+      "method": "get",
+      "path": "/v2/uptime/checks/{check_id}/state",
+      "summary": "Retrieve Check State",
+      "tags": [
+        "Uptime"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumes_list",
+      "method": "get",
+      "path": "/v2/volumes",
+      "summary": "List All Block Storage Volumes",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The block storage volume's name."
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The slug identifier for the region where the resource is available."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumes_create",
+      "method": "post",
+      "path": "/v2/volumes",
+      "summary": "Create a New Block Storage Volume",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumes_delete_byName",
+      "method": "delete",
+      "path": "/v2/volumes",
+      "summary": "Delete a Block Storage Volume by Name",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeActions_post",
+      "method": "post",
+      "path": "/v2/volumes/actions",
+      "summary": "Initiate A Block Storage Action By Volume Name",
+      "tags": [
+        "Block Storage Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeSnapshots_get_byId",
+      "method": "get",
+      "path": "/v2/volumes/snapshots/{snapshot_id}",
+      "summary": "Retrieve an Existing Volume Snapshot",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeSnapshots_delete_byId",
+      "method": "delete",
+      "path": "/v2/volumes/snapshots/{snapshot_id}",
+      "summary": "Delete a Volume Snapshot",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumes_get",
+      "method": "get",
+      "path": "/v2/volumes/{volume_id}",
+      "summary": "Retrieve an Existing Block Storage Volume",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [
+        {
+          "name": "volume_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the block storage volume."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumes_delete",
+      "method": "delete",
+      "path": "/v2/volumes/{volume_id}",
+      "summary": "Delete a Block Storage Volume",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeActions_list",
+      "method": "get",
+      "path": "/v2/volumes/{volume_id}/actions",
+      "summary": "List All Actions for a Volume",
+      "tags": [
+        "Block Storage Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeActions_post_byId",
+      "method": "post",
+      "path": "/v2/volumes/{volume_id}/actions",
+      "summary": "Initiate A Block Storage Action By Volume Id",
+      "tags": [
+        "Block Storage Actions"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeActions_get",
+      "method": "get",
+      "path": "/v2/volumes/{volume_id}/actions/{action_id}",
+      "summary": "Retrieve an Existing Volume Action",
+      "tags": [
+        "Block Storage Actions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeSnapshots_list",
+      "method": "get",
+      "path": "/v2/volumes/{volume_id}/snapshots",
+      "summary": "List Snapshots for a Volume",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "volumeSnapshots_create",
+      "method": "post",
+      "path": "/v2/volumes/{volume_id}/snapshots",
+      "summary": "Create Snapshot from a Volume",
+      "tags": [
+        "Block Storage"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name: string;\n    tags?: tags;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_list",
+      "method": "get",
+      "path": "/v2/vpcs",
+      "summary": "List All VPCs",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_create",
+      "method": "post",
+      "path": "/v2/vpcs",
+      "summary": "Create a New VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_get",
+      "method": "get",
+      "path": "/v2/vpcs/{vpc_id}",
+      "summary": "Retrieve an Existing VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [
+        {
+          "name": "vpc_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier for a VPC."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_update",
+      "method": "put",
+      "path": "/v2/vpcs/{vpc_id}",
+      "summary": "Update a VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_delete",
+      "method": "delete",
+      "path": "/v2/vpcs/{vpc_id}",
+      "summary": "Delete a VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_patch",
+      "method": "patch",
+      "path": "/v2/vpcs/{vpc_id}",
+      "summary": "Partially Update a VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vpcs_list_members",
+      "method": "get",
+      "path": "/v2/vpcs/{vpc_id}/members",
+      "summary": "List the Member Resources of a VPC",
+      "tags": [
+        "VPCs"
+      ],
+      "parameters": [
+        {
+          "name": "resource_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to filter VPC members by a resource type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "oneClicks_list": "/** List 1-Click Applications */\nfunction oneClicks_list(params: {\n    type?: string; // in query\n  }): Promise<any>;",
+    "oneClicks_install_kubernetes": "/** Install Kubernetes 1-Click Applications */\nfunction oneClicks_install_kubernetes(params: void, body: {\n    addon_slugs: string[];\n    cluster_uuid: string;\n  }): Promise<any>;",
+    "account_get": "/** Get User Information */\nfunction account_get(params: void): Promise<any>;",
+    "sshKeys_list": "/** List All SSH Keys */\nfunction sshKeys_list(params: {\n    per_page?: number; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "sshKeys_create": "/** Create a New SSH Key */\nfunction sshKeys_create(params: void, body: items): Promise<any>;",
+    "sshKeys_get": "/** Retrieve an Existing SSH Key */\nfunction sshKeys_get(params: {\n    ssh_key_identifier: string; // in path\n  }): Promise<any>;",
+    "sshKeys_update": "/** Update an SSH Key's Name */\nfunction sshKeys_update(params: void, body: {\n    name?: name;\n  }): Promise<any>;",
+    "sshKeys_delete": "/** Delete an SSH Key */\nfunction sshKeys_delete(params: void): Promise<any>;",
+    "actions_list": "/** List All Actions */\nfunction actions_list(params: void): Promise<any>;",
+    "actions_get": "/** Retrieve an Existing Action */\nfunction actions_get(params: {\n    action_id: number; // in path\n  }): Promise<any>;",
+    "apps_list": "/** List All Apps */\nfunction apps_list(params: {\n    with_projects?: boolean; // in query\n  }): Promise<any>;",
+    "apps_create": "/** Create a New App */\nfunction apps_create(params: {\n    Accept?: string; // in header\n    Content-Type?: string; // in header\n  }, body: {\n    project_id?: string;\n    spec: spec;\n  }): Promise<any>;",
+    "apps_list_metrics_bandwidth_daily": "/** Retrieve Multiple Apps' Daily Bandwidth Metrics */\nfunction apps_list_metrics_bandwidth_daily(params: void, body: {\n    app_ids: string[];\n    date?: string;\n  }): Promise<any>;",
+    "apps_validate_appSpec": "/** Propose an App Spec */\nfunction apps_validate_appSpec(params: void, body: {\n    app_id?: string;\n    spec: spec;\n  }): Promise<any>;",
+    "apps_list_regions": "/** List App Regions */\nfunction apps_list_regions(params: void): Promise<any>;",
+    "apps_list_tiers": "/** List App Tiers */\nfunction apps_list_tiers(params: void): Promise<any>;",
+    "apps_list_instanceSizes": "/** List Instance Sizes */\nfunction apps_list_instanceSizes(params: void): Promise<any>;",
+    "apps_get_instanceSize": "/** Retrieve an Instance Size */\nfunction apps_get_instanceSize(params: {\n    slug: string; // in path\n  }): Promise<any>;",
+    "apps_get_tier": "/** Retrieve an App Tier */\nfunction apps_get_tier(params: {\n    slug: string; // in path\n  }): Promise<any>;",
+    "apps_list_alerts": "/** List all app alerts */\nfunction apps_list_alerts(params: void): Promise<any>;",
+    "apps_assign_alertDestinations": "/** Update destinations for alerts */\nfunction apps_assign_alertDestinations(params: {\n    alert_id: string; // in path\n  }, body: {\n    emails?: items[];\n    slack_webhooks?: items[];\n  }): Promise<any>;",
+    "apps_get_logs_active_deployment": "/** Retrieve Active Deployment Logs */\nfunction apps_get_logs_active_deployment(params: {\n    app_id: string; // in path\n    component_name: string; // in path\n    follow?: boolean; // in query\n    type: string; // in query\n    pod_connection_timeout?: string; // in query\n  }): Promise<any>;",
+    "apps_list_deployments": "/** List App Deployments */\nfunction apps_list_deployments(params: void): Promise<any>;",
+    "apps_create_deployment": "/** Create an App Deployment */\nfunction apps_create_deployment(params: void, body: {\n    force_build?: boolean;\n  }): Promise<any>;",
+    "apps_get_deployment": "/** Retrieve an App Deployment */\nfunction apps_get_deployment(params: {\n    deployment_id: string; // in path\n  }): Promise<any>;",
+    "apps_cancel_deployment": "/** Cancel a Deployment */\nfunction apps_cancel_deployment(params: void): Promise<any>;",
+    "apps_get_logs": "/** Retrieve Deployment Logs */\nfunction apps_get_logs(params: void): Promise<any>;",
+    "apps_get_logs_aggregate": "/** Retrieve Aggregate Deployment Logs */\nfunction apps_get_logs_aggregate(params: void): Promise<any>;",
+    "apps_get_logs_active_deployment_aggregate": "/** Retrieve Active Deployment Aggregate Logs */\nfunction apps_get_logs_active_deployment_aggregate(params: void): Promise<any>;",
+    "apps_get_metrics_bandwidth_daily": "/** Retrieve App Daily Bandwidth Metrics */\nfunction apps_get_metrics_bandwidth_daily(params: {\n    date?: string; // in query\n  }): Promise<any>;",
+    "apps_create_rollback": "/** Rollback App */\nfunction apps_create_rollback(params: void, body: {\n    deployment_id?: string;\n    skip_pin?: boolean;\n  }): Promise<any>;",
+    "apps_commit_rollback": "/** Commit App Rollback */\nfunction apps_commit_rollback(params: void): Promise<any>;",
+    "apps_revert_rollback": "/** Revert App Rollback */\nfunction apps_revert_rollback(params: void): Promise<any>;",
+    "apps_validate_rollback": "/** Validate App Rollback */\nfunction apps_validate_rollback(params: void, body: schema): Promise<any>;",
+    "apps_get": "/** Retrieve an Existing App */\nfunction apps_get(params: {\n    name?: string; // in query\n  }): Promise<any>;",
+    "apps_update": "/** Update an App */\nfunction apps_update(params: void, body: {\n    spec: spec;\n  }): Promise<any>;",
+    "apps_delete": "/** Delete an App */\nfunction apps_delete(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "cdn_list_endpoints": "/** List All CDN Endpoints */\nfunction cdn_list_endpoints(params: void): Promise<any>;",
+    "cdn_create_endpoint": "/** Create a New CDN Endpoint */\nfunction cdn_create_endpoint(params: void, body: items): Promise<any>;",
+    "cdn_get_endpoint": "/** Retrieve an Existing CDN Endpoint */\nfunction cdn_get_endpoint(params: {\n    cdn_id: string; // in path\n  }): Promise<any>;",
+    "cdn_update_endpoints": "/** Update a CDN Endpoint */\nfunction cdn_update_endpoints(params: void, body: {\n    certificate_id?: string;\n    custom_domain?: string;\n    ttl?: number;\n  }): Promise<any>;",
+    "cdn_delete_endpoint": "/** Delete a CDN Endpoint */\nfunction cdn_delete_endpoint(params: void): Promise<any>;",
+    "cdn_purge_cache": "/** Purge the Cache for an Existing CDN Endpoint */\nfunction cdn_purge_cache(params: void, body: {\n    files: string[];\n  }): Promise<any>;",
+    "certificates_list": "/** List All Certificates */\nfunction certificates_list(params: void): Promise<any>;",
+    "certificates_create": "/** Create a New Certificate */\nfunction certificates_create(params: void, body: string): Promise<any>;",
+    "certificates_get": "/** Retrieve an Existing Certificate */\nfunction certificates_get(params: {\n    certificate_id: string; // in path\n  }): Promise<any>;",
+    "certificates_delete": "/** Delete a Certificate */\nfunction certificates_delete(params: void): Promise<any>;",
+    "balance_get": "/** Get Customer Balance */\nfunction balance_get(params: void): Promise<any>;",
+    "billingHistory_list": "/** List Billing History */\nfunction billingHistory_list(params: void): Promise<any>;",
+    "invoices_list": "/** List All Invoices */\nfunction invoices_list(params: void): Promise<any>;",
+    "invoices_get_byUUID": "/** Retrieve an Invoice by UUID */\nfunction invoices_get_byUUID(params: {\n    invoice_uuid: string; // in path\n  }): Promise<any>;",
+    "invoices_get_csvByUUID": "/** Retrieve an Invoice CSV by UUID */\nfunction invoices_get_csvByUUID(params: void): Promise<any>;",
+    "invoices_get_pdfByUUID": "/** Retrieve an Invoice PDF by UUID */\nfunction invoices_get_pdfByUUID(params: void): Promise<any>;",
+    "invoices_get_summaryByUUID": "/** Retrieve an Invoice Summary by UUID */\nfunction invoices_get_summaryByUUID(params: void): Promise<any>;",
+    "databases_list_clusters": "/** List All Database Clusters */\nfunction databases_list_clusters(params: {\n    tag_name?: string; // in query\n  }): Promise<any>;",
+    "databases_create_cluster": "/** Create a New Database Cluster */\nfunction databases_create_cluster(params: void, body: string): Promise<any>;",
+    "databases_list_options": "/** List Database Options */\nfunction databases_list_options(params: void): Promise<any>;",
+    "databases_get_cluster": "/** Retrieve an Existing Database Cluster */\nfunction databases_get_cluster(params: {\n    database_cluster_uuid: string; // in path\n  }): Promise<any>;",
+    "databases_destroy_cluster": "/** Destroy a Database Cluster */\nfunction databases_destroy_cluster(params: void): Promise<any>;",
+    "databases_list_backups": "/** List Backups for a Database Cluster */\nfunction databases_list_backups(params: void): Promise<any>;",
+    "databases_get_ca": "/** Retrieve the Public Certificate */\nfunction databases_get_ca(params: void): Promise<any>;",
+    "databases_get_config": "/** Retrieve an Existing Database Cluster Configuration */\nfunction databases_get_config(params: void): Promise<any>;",
+    "databases_patch_config": "/** Update the Database Configuration for an Existing Database */\nfunction databases_patch_config(params: void, body: {\n    config?: string;\n  }): Promise<any>;",
+    "databases_list": "/** List All Databases */\nfunction databases_list(params: void): Promise<any>;",
+    "databases_add": "/** Add a New Database */\nfunction databases_add(params: void, body: items): Promise<any>;",
+    "databases_get": "/** Retrieve an Existing Database */\nfunction databases_get(params: {\n    database_name: string; // in path\n  }): Promise<any>;",
+    "databases_delete": "/** Delete a Database */\nfunction databases_delete(params: void): Promise<any>;",
+    "databases_get_evictionPolicy": "/** Retrieve the Eviction Policy for a Redis Cluster */\nfunction databases_get_evictionPolicy(params: void): Promise<any>;",
+    "databases_update_evictionPolicy": "/** Configure the Eviction Policy for a Redis Cluster */\nfunction databases_update_evictionPolicy(params: void, body: {\n    eviction_policy: redis_maxmemory_policy;\n  }): Promise<any>;",
+    "databases_list_firewall_rules": "/** List Firewall Rules (Trusted Sources) for a Database Cluster */\nfunction databases_list_firewall_rules(params: void): Promise<any>;",
+    "databases_update_firewall_rules": "/** Update Firewall Rules (Trusted Sources) for a Database */\nfunction databases_update_firewall_rules(params: void, body: {\n    rules?: items[];\n  }): Promise<any>;",
+    "databases_update_maintenanceWindow": "/** Configure a Database Cluster's Maintenance Window */\nfunction databases_update_maintenanceWindow(params: void, body: 0): Promise<any>;",
+    "databases_update_region": "/** Migrate a Database Cluster to a New Region */\nfunction databases_update_region(params: void, body: {\n    region: string;\n  }): Promise<any>;",
+    "databases_get_migrationStatus": "/** Retrieve the Status of an Online Migration */\nfunction databases_get_migrationStatus(params: void): Promise<any>;",
+    "databases_update_onlineMigration": "/** Start an Online Migration */\nfunction databases_update_onlineMigration(params: void, body: {\n    disable_ssl?: boolean;\n    source?: string;\n  }): Promise<any>;",
+    "databases_delete_onlineMigration": "/** Stop an Online Migration */\nfunction databases_delete_onlineMigration(params: {\n    migration_id: string; // in path\n  }): Promise<any>;",
+    "databases_list_connectionPools": "/** List Connection Pools (PostgreSQL) */\nfunction databases_list_connectionPools(params: void): Promise<any>;",
+    "databases_add_connectionPool": "/** Add a New Connection Pool (PostgreSQL) */\nfunction databases_add_connectionPool(params: void, body: items): Promise<any>;",
+    "databases_get_connectionPool": "/** Retrieve Existing Connection Pool (PostgreSQL) */\nfunction databases_get_connectionPool(params: {\n    pool_name: string; // in path\n  }): Promise<any>;",
+    "databases_update_connectionPool": "/** Update Connection Pools (PostgreSQL) */\nfunction databases_update_connectionPool(params: void, body: {\n    db: string;\n    mode: string;\n    size: number;\n    user?: string;\n  }): Promise<any>;",
+    "databases_delete_connectionPool": "/** Delete a Connection Pool (PostgreSQL) */\nfunction databases_delete_connectionPool(params: void): Promise<any>;",
+    "databases_list_replicas": "/** List All Read-only Replicas */\nfunction databases_list_replicas(params: void): Promise<any>;",
+    "databases_create_replica": "/** Create a Read-only Replica */\nfunction databases_create_replica(params: void, body: string): Promise<any>;",
+    "databases_get_replica": "/** Retrieve an Existing Read-only Replica */\nfunction databases_get_replica(params: {\n    replica_name: string; // in path\n  }): Promise<any>;",
+    "databases_destroy_replica": "/** Destroy a Read-only Replica */\nfunction databases_destroy_replica(params: void): Promise<any>;",
+    "databases_promote_replica": "/** Promote a Read-only Replica to become a Primary Cluster */\nfunction databases_promote_replica(params: void): Promise<any>;",
+    "databases_update_clusterSize": "/** Resize a Database Cluster */\nfunction databases_update_clusterSize(params: void, body: {\n    num_nodes: number;\n    size: string;\n  }): Promise<any>;",
+    "databases_get_sql_mode": "/** Retrieve the SQL Modes for a MySQL Cluster */\nfunction databases_get_sql_mode(params: void): Promise<any>;",
+    "databases_update_sql_mode": "/** Update SQL Mode for a Cluster */\nfunction databases_update_sql_mode(params: void, body: schema): Promise<any>;",
+    "databases_update_major_version": "/** Upgrade Major Version for a Database */\nfunction databases_update_major_version(params: void, body: {\n    version?: version;\n  }): Promise<any>;",
+    "databases_list_users": "/** List all Database Users */\nfunction databases_list_users(params: void): Promise<any>;",
+    "databases_add_user": "/** Add a Database User */\nfunction databases_add_user(params: void, body: items): Promise<any>;",
+    "databases_get_user": "/** Retrieve an Existing Database User */\nfunction databases_get_user(params: {\n    username: string; // in path\n  }): Promise<any>;",
+    "databases_delete_user": "/** Remove a Database User */\nfunction databases_delete_user(params: void): Promise<any>;",
+    "databases_reset_auth": "/** Reset a Database User's Password or Authentication Method */\nfunction databases_reset_auth(params: void, body: {\n    mysql_settings?: mysql_settings;\n  }): Promise<any>;",
+    "domains_list": "/** List All Domains */\nfunction domains_list(params: void): Promise<any>;",
+    "domains_create": "/** Create a New Domain */\nfunction domains_create(params: void, body: items): Promise<any>;",
+    "domains_get": "/** Retrieve an Existing Domain */\nfunction domains_get(params: {\n    domain_name: string; // in path\n  }): Promise<any>;",
+    "domains_delete": "/** Delete a Domain */\nfunction domains_delete(params: void): Promise<any>;",
+    "domains_list_records": "/** List All Domain Records */\nfunction domains_list_records(params: {\n    name?: string; // in query\n    type?: string; // in query\n  }): Promise<any>;",
+    "domains_create_record": "/** Create a New Domain Record */\nfunction domains_create_record(params: void, body: string): Promise<any>;",
+    "domains_get_record": "/** Retrieve an Existing Domain Record */\nfunction domains_get_record(params: {\n    domain_record_id: number; // in path\n  }): Promise<any>;",
+    "domains_update_record": "/** Update a Domain Record */\nfunction domains_update_record(params: void, body: items): Promise<any>;",
+    "domains_delete_record": "/** Delete a Domain Record */\nfunction domains_delete_record(params: void): Promise<any>;",
+    "domains_patch_record": "/** Update a Domain Record */\nfunction domains_patch_record(params: void, body: items): Promise<any>;",
+    "droplets_list": "/** List All Droplets */\nfunction droplets_list(params: {\n    tag_name?: string; // in query\n    name?: string; // in query\n  }): Promise<any>;",
+    "droplets_create": "/** Create a New Droplet */\nfunction droplets_create(params: void, body: string): Promise<any>;",
+    "droplets_destroy_byTag": "/** Deleting Droplets by Tag */\nfunction droplets_destroy_byTag(params: {\n    tag_name: string; // in query\n  }): Promise<any>;",
+    "dropletActions_post_byTag": "/** Acting on Tagged Droplets */\nfunction dropletActions_post_byTag(params: void, body: string): Promise<any>;",
+    "droplets_get": "/** Retrieve an Existing Droplet */\nfunction droplets_get(params: {\n    droplet_id: number; // in path\n  }): Promise<any>;",
+    "droplets_destroy": "/** Delete an Existing Droplet */\nfunction droplets_destroy(params: void): Promise<any>;",
+    "dropletActions_list": "/** List Actions for a Droplet */\nfunction dropletActions_list(params: void): Promise<any>;",
+    "dropletActions_post": "/** Initiate a Droplet Action */\nfunction dropletActions_post(params: void, body: string): Promise<any>;",
+    "dropletActions_get": "/** Retrieve a Droplet Action */\nfunction dropletActions_get(params: void): Promise<any>;",
+    "droplets_list_backups": "/** List Backups for a Droplet */\nfunction droplets_list_backups(params: void): Promise<any>;",
+    "droplets_list_associatedResources": "/** List Associated Resources for a Droplet */\nfunction droplets_list_associatedResources(params: void): Promise<any>;",
+    "droplets_destroy_withAssociatedResourcesDangerous": "/** Destroy a Droplet and All of its Associated Resources (Dangerous) */\nfunction droplets_destroy_withAssociatedResourcesDangerous(params: {\n    X-Dangerous: boolean; // in header\n  }): Promise<any>;",
+    "droplets_destroy_retryWithAssociatedResources": "/** Retry a Droplet Destroy with Associated Resources Request */\nfunction droplets_destroy_retryWithAssociatedResources(params: void): Promise<any>;",
+    "droplets_destroy_withAssociatedResourcesSelective": "/** Selectively Destroy a Droplet and its Associated Resources */\nfunction droplets_destroy_withAssociatedResourcesSelective(params: void, body: {\n    floating_ips?: string[];\n    reserved_ips?: string[];\n    snapshots?: string[];\n    volume_snapshots?: string[];\n    volumes?: string[];\n  }): Promise<any>;",
+    "droplets_get_DestroyAssociatedResourcesStatus": "/** Check Status of a Droplet Destroy with Associated Resources Request */\nfunction droplets_get_DestroyAssociatedResourcesStatus(params: void): Promise<any>;",
+    "droplets_list_firewalls": "/** List all Firewalls Applied to a Droplet */\nfunction droplets_list_firewalls(params: void): Promise<any>;",
+    "droplets_list_kernels": "/** List All Available Kernels for a Droplet */\nfunction droplets_list_kernels(params: void): Promise<any>;",
+    "droplets_list_neighbors": "/** List Neighbors for a Droplet */\nfunction droplets_list_neighbors(params: void): Promise<any>;",
+    "droplets_list_snapshots": "/** List Snapshots for a Droplet */\nfunction droplets_list_snapshots(params: void): Promise<any>;",
+    "firewalls_list": "/** List All Firewalls */\nfunction firewalls_list(params: void): Promise<any>;",
+    "firewalls_create": "/** Create a New Firewall */\nfunction firewalls_create(params: void, body: string): Promise<any>;",
+    "firewalls_get": "/** Retrieve an Existing Firewall */\nfunction firewalls_get(params: {\n    firewall_id: string; // in path\n  }): Promise<any>;",
+    "firewalls_update": "/** Update a Firewall */\nfunction firewalls_update(params: void, body: string): Promise<any>;",
+    "firewalls_delete": "/** Delete a Firewall */\nfunction firewalls_delete(params: void): Promise<any>;",
+    "firewalls_assign_droplets": "/** Add Droplets to a Firewall */\nfunction firewalls_assign_droplets(params: void, body: {\n    droplet_ids: number[];\n  }): Promise<any>;",
+    "firewalls_delete_droplets": "/** Remove Droplets from a Firewall */\nfunction firewalls_delete_droplets(params: void, body: {\n    droplet_ids: number[];\n  }): Promise<any>;",
+    "firewalls_add_rules": "/** Add Rules to a Firewall */\nfunction firewalls_add_rules(params: void, body: string): Promise<any>;",
+    "firewalls_delete_rules": "/** Remove Rules from a Firewall */\nfunction firewalls_delete_rules(params: void, body: string): Promise<any>;",
+    "firewalls_add_tags": "/** Add Tags to a Firewall */\nfunction firewalls_add_tags(params: void, body: {\n    tags: string;\n  }): Promise<any>;",
+    "firewalls_delete_tags": "/** Remove Tags from a Firewall */\nfunction firewalls_delete_tags(params: void, body: {\n    tags: string;\n  }): Promise<any>;",
+    "floatingIPs_list": "/** List All Floating IPs */\nfunction floatingIPs_list(params: void): Promise<any>;",
+    "floatingIPs_create": "/** Create a New Floating IP */\nfunction floatingIPs_create(params: void, body: string): Promise<any>;",
+    "floatingIPs_get": "/** Retrieve an Existing Floating IP */\nfunction floatingIPs_get(params: {\n    floating_ip: string; // in path\n  }): Promise<any>;",
+    "floatingIPs_delete": "/** Delete a Floating IP */\nfunction floatingIPs_delete(params: void): Promise<any>;",
+    "floatingIPsAction_list": "/** List All Actions for a Floating IP */\nfunction floatingIPsAction_list(params: void): Promise<any>;",
+    "floatingIPsAction_post": "/** Initiate a Floating IP Action */\nfunction floatingIPsAction_post(params: void, body: string): Promise<any>;",
+    "floatingIPsAction_get": "/** Retrieve an Existing Floating IP Action */\nfunction floatingIPsAction_get(params: void): Promise<any>;",
+    "functions_list_namespaces": "/** List Namespaces */\nfunction functions_list_namespaces(params: void): Promise<any>;",
+    "functions_create_namespace": "/** Create Namespace */\nfunction functions_create_namespace(params: void, body: {\n    label: string;\n    region: string;\n  }): Promise<any>;",
+    "functions_get_namespace": "/** Get Namespace */\nfunction functions_get_namespace(params: {\n    namespace_id: string; // in path\n  }): Promise<any>;",
+    "functions_delete_namespace": "/** Delete Namespace */\nfunction functions_delete_namespace(params: void): Promise<any>;",
+    "functions_list_triggers": "/** List Triggers */\nfunction functions_list_triggers(params: void): Promise<any>;",
+    "functions_create_trigger": "/** Create Trigger */\nfunction functions_create_trigger(params: void, body: {\n    function: string;\n    is_enabled: boolean;\n    name: string;\n    scheduled_details: scheduled_details;\n    type: string;\n  }): Promise<any>;",
+    "functions_get_trigger": "/** Get Trigger */\nfunction functions_get_trigger(params: {\n    trigger_name: string; // in path\n  }): Promise<any>;",
+    "functions_update_trigger": "/** Update Trigger */\nfunction functions_update_trigger(params: void, body: {\n    is_enabled?: boolean;\n    scheduled_details?: scheduled_details;\n  }): Promise<any>;",
+    "functions_delete_trigger": "/** Delete Trigger */\nfunction functions_delete_trigger(params: void): Promise<any>;",
+    "images_list": "/** List All Images */\nfunction images_list(params: {\n    type?: string; // in query\n    private?: boolean; // in query\n    tag_name?: string; // in query\n  }): Promise<any>;",
+    "images_create_custom": "/** Create a Custom Image */\nfunction images_create_custom(params: void, body: {\n\n  }): Promise<any>;",
+    "images_get": "/** Retrieve an Existing Image */\nfunction images_get(params: {\n    image_id: string; // in path\n  }): Promise<any>;",
+    "images_update": "/** Update an Image */\nfunction images_update(params: {\n    image_id: number; // in path\n  }, body: 0): Promise<any>;",
+    "images_delete": "/** Delete an Image */\nfunction images_delete(params: void): Promise<any>;",
+    "imageActions_list": "/** List All Actions for an Image */\nfunction imageActions_list(params: void): Promise<any>;",
+    "imageActions_post": "/** Initiate an Image Action */\nfunction imageActions_post(params: void, body: string): Promise<any>;",
+    "imageActions_get": "/** Retrieve an Existing Action */\nfunction imageActions_get(params: void): Promise<any>;",
+    "kubernetes_list_clusters": "/** List All Kubernetes Clusters */\nfunction kubernetes_list_clusters(params: void): Promise<any>;",
+    "kubernetes_create_cluster": "/** Create a New Kubernetes Cluster */\nfunction kubernetes_create_cluster(params: void, body: items): Promise<any>;",
+    "kubernetes_get_cluster": "/** Retrieve an Existing Kubernetes Cluster */\nfunction kubernetes_get_cluster(params: {\n    cluster_id: string; // in path\n  }): Promise<any>;",
+    "kubernetes_update_cluster": "/** Update a Kubernetes Cluster */\nfunction kubernetes_update_cluster(params: void, body: {\n    auto_upgrade?: boolean;\n    ha?: boolean;\n    maintenance_policy?: maintenance_policy;\n    name: string;\n    surge_upgrade?: boolean;\n    tags?: string[];\n  }): Promise<any>;",
+    "kubernetes_delete_cluster": "/** Delete a Kubernetes Cluster */\nfunction kubernetes_delete_cluster(params: void): Promise<any>;",
+    "kubernetes_get_clusterLintResults": "/** Fetch Clusterlint Diagnostics for a Kubernetes Cluster */\nfunction kubernetes_get_clusterLintResults(params: {\n    run_id?: string; // in query\n  }): Promise<any>;",
+    "kubernetes_run_clusterLint": "/** Run Clusterlint Checks on a Kubernetes Cluster */\nfunction kubernetes_run_clusterLint(params: void, body: {\n    exclude_checks?: string[];\n    exclude_groups?: string[];\n    include_checks?: string[];\n    include_groups?: string[];\n  }): Promise<any>;",
+    "kubernetes_get_credentials": "/** Retrieve Credentials for a Kubernetes Cluster */\nfunction kubernetes_get_credentials(params: void): Promise<any>;",
+    "kubernetes_list_associatedResources": "/** List Associated Resources for Cluster Deletion */\nfunction kubernetes_list_associatedResources(params: void): Promise<any>;",
+    "kubernetes_destroy_associatedResourcesDangerous": "/** Delete a Cluster and All of its Associated Resources (Dangerous) */\nfunction kubernetes_destroy_associatedResourcesDangerous(params: void): Promise<any>;",
+    "kubernetes_destroy_associatedResourcesSelective": "/** Selectively Delete a Cluster and its Associated Resources */\nfunction kubernetes_destroy_associatedResourcesSelective(params: void, body: {\n    load_balancers?: string[];\n    volume_snapshots?: string[];\n    volumes?: string[];\n  }): Promise<any>;",
+    "kubernetes_get_kubeconfig": "/** Retrieve the kubeconfig for a Kubernetes Cluster */\nfunction kubernetes_get_kubeconfig(params: {\n    expiry_seconds?: number; // in query\n  }): Promise<any>;",
+    "kubernetes_list_nodePools": "/** List All Node Pools in a Kubernetes Clusters */\nfunction kubernetes_list_nodePools(params: void): Promise<any>;",
+    "kubernetes_add_nodePool": "/** Add a Node Pool to a Kubernetes Cluster */\nfunction kubernetes_add_nodePool(params: void, body: items): Promise<any>;",
+    "kubernetes_get_nodePool": "/** Retrieve a Node Pool for a Kubernetes Cluster */\nfunction kubernetes_get_nodePool(params: {\n    node_pool_id: string; // in path\n  }): Promise<any>;",
+    "kubernetes_update_nodePool": "/** Update a Node Pool in a Kubernetes Cluster */\nfunction kubernetes_update_nodePool(params: void, body: {\n\n  }): Promise<any>;",
+    "kubernetes_delete_nodePool": "/** Delete a Node Pool in a Kubernetes Cluster */\nfunction kubernetes_delete_nodePool(params: void): Promise<any>;",
+    "kubernetes_delete_node": "/** Delete a Node in a Kubernetes Cluster */\nfunction kubernetes_delete_node(params: {\n    node_id: string; // in path\n    skip_drain?: number; // in query\n    replace?: number; // in query\n  }): Promise<any>;",
+    "kubernetes_recycle_node_pool": "/** Recycle a Kubernetes Node Pool */\nfunction kubernetes_recycle_node_pool(params: void, body: {\n    nodes?: string[];\n  }): Promise<any>;",
+    "kubernetes_upgrade_cluster": "/** Upgrade a Kubernetes Cluster */\nfunction kubernetes_upgrade_cluster(params: void, body: {\n    version?: string;\n  }): Promise<any>;",
+    "kubernetes_get_availableUpgrades": "/** Retrieve Available Upgrades for an Existing Kubernetes Cluster */\nfunction kubernetes_get_availableUpgrades(params: void): Promise<any>;",
+    "kubernetes_get_clusterUser": "/** Retrieve User Information for a Kubernetes Cluster */\nfunction kubernetes_get_clusterUser(params: void): Promise<any>;",
+    "kubernetes_list_options": "/** List Available Regions, Node Sizes, and Versions of Kubernetes */\nfunction kubernetes_list_options(params: void): Promise<any>;",
+    "kubernetes_add_registry": "/** Add Container Registry to Kubernetes Clusters */\nfunction kubernetes_add_registry(params: void, body: {\n    cluster_uuids?: string[];\n  }): Promise<any>;",
+    "kubernetes_remove_registry": "/** Remove Container Registry from Kubernetes Clusters */\nfunction kubernetes_remove_registry(params: void, body: schema): Promise<any>;",
+    "loadBalancers_list": "/** List All Load Balancers */\nfunction loadBalancers_list(params: void): Promise<any>;",
+    "loadBalancers_create": "/** Create a New Load Balancer */\nfunction loadBalancers_create(params: void, body: string): Promise<any>;",
+    "loadBalancers_get": "/** Retrieve an Existing Load Balancer */\nfunction loadBalancers_get(params: {\n    lb_id: string; // in path\n  }): Promise<any>;",
+    "loadBalancers_update": "/** Update a Load Balancer */\nfunction loadBalancers_update(params: void, body: schema): Promise<any>;",
+    "loadBalancers_delete": "/** Delete a Load Balancer */\nfunction loadBalancers_delete(params: void): Promise<any>;",
+    "loadBalancers_add_droplets": "/** Add Droplets to a Load Balancer */\nfunction loadBalancers_add_droplets(params: void, body: 0): Promise<any>;",
+    "loadBalancers_remove_droplets": "/** Remove Droplets from a Load Balancer */\nfunction loadBalancers_remove_droplets(params: void, body: 0): Promise<any>;",
+    "loadBalancers_add_forwardingRules": "/** Add Forwarding Rules to a Load Balancer */\nfunction loadBalancers_add_forwardingRules(params: void, body: {\n    forwarding_rules: items[];\n  }): Promise<any>;",
+    "loadBalancers_remove_forwardingRules": "/** Remove Forwarding Rules from a Load Balancer */\nfunction loadBalancers_remove_forwardingRules(params: void, body: {\n    forwarding_rules: items[];\n  }): Promise<any>;",
+    "monitoring_list_alertPolicy": "/** List Alert Policies */\nfunction monitoring_list_alertPolicy(params: void): Promise<any>;",
+    "monitoring_create_alertPolicy": "/** Create Alert Policy */\nfunction monitoring_create_alertPolicy(params: void, body: {\n    alerts: alerts;\n    compare: string;\n    description: string;\n    enabled: boolean;\n    entities: string[];\n    tags: string[];\n    type: string;\n    value: number;\n    window: string;\n  }): Promise<any>;",
+    "monitoring_get_alertPolicy": "/** Retrieve an Existing Alert Policy */\nfunction monitoring_get_alertPolicy(params: {\n    alert_uuid: string; // in path\n  }): Promise<any>;",
+    "monitoring_update_alertPolicy": "/** Update an Alert Policy */\nfunction monitoring_update_alertPolicy(params: void, body: schema): Promise<any>;",
+    "monitoring_delete_alertPolicy": "/** Delete an Alert Policy */\nfunction monitoring_delete_alertPolicy(params: void): Promise<any>;",
+    "monitoring_get_dropletBandwidthMetrics": "/** Get Droplet Bandwidth Metrics */\nfunction monitoring_get_dropletBandwidthMetrics(params: {\n    host_id: string; // in query\n    interface: string; // in query\n    direction: string; // in query\n    start: string; // in query\n    end: string; // in query\n  }): Promise<any>;",
+    "monitoring_get_DropletCpuMetrics": "/** Get Droplet CPU Metrics */\nfunction monitoring_get_DropletCpuMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletFilesystemFreeMetrics": "/** Get Droplet Filesystem Free Metrics */\nfunction monitoring_get_dropletFilesystemFreeMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletFilesystemSizeMetrics": "/** Get Droplet Filesystem Size Metrics */\nfunction monitoring_get_dropletFilesystemSizeMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletLoad1Metrics": "/** Get Droplet Load1 Metrics */\nfunction monitoring_get_dropletLoad1Metrics(params: void): Promise<any>;",
+    "monitoring_get_dropletLoad15Metrics": "/** Get Droplet Load15 Metrics */\nfunction monitoring_get_dropletLoad15Metrics(params: void): Promise<any>;",
+    "monitoring_get_dropletLoad5Metrics": "/** Get Droplet Load5 Metrics */\nfunction monitoring_get_dropletLoad5Metrics(params: void): Promise<any>;",
+    "monitoring_get_dropletMemoryAvailableMetrics": "/** Get Droplet Available Memory Metrics */\nfunction monitoring_get_dropletMemoryAvailableMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletMemoryCachedMetrics": "/** Get Droplet Cached Memory Metrics */\nfunction monitoring_get_dropletMemoryCachedMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletMemoryFreeMetrics": "/** Get Droplet Free Memory Metrics */\nfunction monitoring_get_dropletMemoryFreeMetrics(params: void): Promise<any>;",
+    "monitoring_get_dropletMemoryTotalMetrics": "/** Get Droplet Total Memory Metrics */\nfunction monitoring_get_dropletMemoryTotalMetrics(params: void): Promise<any>;",
+    "projects_list": "/** List All Projects */\nfunction projects_list(params: void): Promise<any>;",
+    "projects_create": "/** Create a Project */\nfunction projects_create(params: void, body: string): Promise<any>;",
+    "projects_get_default": "/** Retrieve the Default Project */\nfunction projects_get_default(params: void): Promise<any>;",
+    "projects_update_default": "/** Update the Default Project */\nfunction projects_update_default(params: void, body: string): Promise<any>;",
+    "projects_patch_default": "/** Patch the Default Project */\nfunction projects_patch_default(params: void, body: items): Promise<any>;",
+    "projects_list_resources_default": "/** List Default Project Resources */\nfunction projects_list_resources_default(params: void): Promise<any>;",
+    "projects_assign_resources_default": "/** Assign Resources to Default Project */\nfunction projects_assign_resources_default(params: void, body: schema): Promise<any>;",
+    "projects_get": "/** Retrieve an Existing Project */\nfunction projects_get(params: {\n    project_id: string; // in path\n  }): Promise<any>;",
+    "projects_update": "/** Update a Project */\nfunction projects_update(params: void, body: string): Promise<any>;",
+    "projects_delete": "/** Delete an Existing Project */\nfunction projects_delete(params: void): Promise<any>;",
+    "projects_patch": "/** Patch a Project */\nfunction projects_patch(params: void, body: items): Promise<any>;",
+    "projects_list_resources": "/** List Project Resources */\nfunction projects_list_resources(params: void): Promise<any>;",
+    "projects_assign_resources": "/** Assign Resources to a Project */\nfunction projects_assign_resources(params: void, body: {\n    resources?: urn[];\n  }): Promise<any>;",
+    "regions_list": "/** List All Data Center Regions */\nfunction regions_list(params: void): Promise<any>;",
+    "registry_get": "/** Get Container Registry Information */\nfunction registry_get(params: void): Promise<any>;",
+    "registry_create": "/** Create Container Registry */\nfunction registry_create(params: void, body: {\n    name: string;\n    region?: string;\n    subscription_tier_slug: string;\n  }): Promise<any>;",
+    "registry_delete": "/** Delete Container Registry */\nfunction registry_delete(params: void): Promise<any>;",
+    "registry_get_dockerCredentials": "/** Get Docker Credentials for Container Registry */\nfunction registry_get_dockerCredentials(params: {\n    expiry_seconds?: number; // in query\n    read_write?: boolean; // in query\n  }): Promise<any>;",
+    "registry_get_options": "/** List Registry Options (Subscription Tiers and Available Regions) */\nfunction registry_get_options(params: void): Promise<any>;",
+    "registry_get_subscription": "/** Get Subscription Information */\nfunction registry_get_subscription(params: void): Promise<any>;",
+    "registry_update_subscription": "/** Update Subscription Tier */\nfunction registry_update_subscription(params: void, body: {\n    tier_slug?: string;\n  }): Promise<any>;",
+    "registry_validate_name": "/** Validate a Container Registry Name */\nfunction registry_validate_name(params: void, body: {\n    name: string;\n  }): Promise<any>;",
+    "registry_get_garbageCollection": "/** Get Active Garbage Collection */\nfunction registry_get_garbageCollection(params: void): Promise<any>;",
+    "registry_run_garbageCollection": "/** Start Garbage Collection */\nfunction registry_run_garbageCollection(params: void): Promise<any>;",
+    "registry_update_garbageCollection": "/** Update Garbage Collection */\nfunction registry_update_garbageCollection(params: {\n    garbage_collection_uuid: string; // in path\n  }, body: {\n    cancel?: boolean;\n  }): Promise<any>;",
+    "registry_list_garbageCollections": "/** List Garbage Collections */\nfunction registry_list_garbageCollections(params: void): Promise<any>;",
+    "registry_list_repositories": "/** List All Container Registry Repositories */\nfunction registry_list_repositories(params: {\n    registry_name: string; // in path\n  }): Promise<any>;",
+    "registry_list_repositoriesV2": "/** List All Container Registry Repositories (V2) */\nfunction registry_list_repositoriesV2(params: {\n    page?: number; // in query\n    page_token?: string; // in query\n  }): Promise<any>;",
+    "registry_list_repositoryManifests": "/** List All Container Registry Repository Manifests */\nfunction registry_list_repositoryManifests(params: void): Promise<any>;",
+    "registry_delete_repositoryManifest": "/** Delete Container Registry Repository Manifest */\nfunction registry_delete_repositoryManifest(params: {\n    manifest_digest: string; // in path\n  }): Promise<any>;",
+    "registry_list_repositoryTags": "/** List All Container Registry Repository Tags */\nfunction registry_list_repositoryTags(params: {\n    repository_name: string; // in path\n  }): Promise<any>;",
+    "registry_delete_repositoryTag": "/** Delete Container Registry Repository Tag */\nfunction registry_delete_repositoryTag(params: {\n    repository_tag: string; // in path\n  }): Promise<any>;",
+    "droplets_list_neighborsIds": "/** List All Droplet Neighbors */\nfunction droplets_list_neighborsIds(params: void): Promise<any>;",
+    "reservedIPs_list": "/** List All Reserved IPs */\nfunction reservedIPs_list(params: void): Promise<any>;",
+    "reservedIPs_create": "/** Create a New Reserved IP */\nfunction reservedIPs_create(params: void, body: string): Promise<any>;",
+    "reservedIPs_get": "/** Retrieve an Existing Reserved IP */\nfunction reservedIPs_get(params: {\n    reserved_ip: string; // in path\n  }): Promise<any>;",
+    "reservedIPs_delete": "/** Delete a Reserved IP */\nfunction reservedIPs_delete(params: void): Promise<any>;",
+    "reservedIPsActions_list": "/** List All Actions for a Reserved IP */\nfunction reservedIPsActions_list(params: void): Promise<any>;",
+    "reservedIPsActions_post": "/** Initiate a Reserved IP Action */\nfunction reservedIPsActions_post(params: void, body: string): Promise<any>;",
+    "reservedIPsActions_get": "/** Retrieve an Existing Reserved IP Action */\nfunction reservedIPsActions_get(params: void): Promise<any>;",
+    "sizes_list": "/** List All Droplet Sizes */\nfunction sizes_list(params: void): Promise<any>;",
+    "snapshots_list": "/** List All Snapshots */\nfunction snapshots_list(params: {\n    resource_type?: string; // in query\n  }): Promise<any>;",
+    "snapshots_get": "/** Retrieve an Existing Snapshot */\nfunction snapshots_get(params: {\n    snapshot_id: string; // in path\n  }): Promise<any>;",
+    "snapshots_delete": "/** Delete a Snapshot */\nfunction snapshots_delete(params: void): Promise<any>;",
+    "tags_list": "/** List All Tags */\nfunction tags_list(params: void): Promise<any>;",
+    "tags_create": "/** Create a New Tag */\nfunction tags_create(params: void, body: items): Promise<any>;",
+    "tags_get": "/** Retrieve a Tag */\nfunction tags_get(params: {\n    tag_id: string; // in path\n  }): Promise<any>;",
+    "tags_delete": "/** Delete a Tag */\nfunction tags_delete(params: void): Promise<any>;",
+    "tags_assign_resources": "/** Tag a Resource */\nfunction tags_assign_resources(params: void, body: {\n    resources: {\n    resource_id?: Record<string, any>;\n    resource_type?: Record<string, any>;\n  }[];\n  }): Promise<any>;",
+    "tags_unassign_resources": "/** Untag a Resource */\nfunction tags_unassign_resources(params: void, body: schema): Promise<any>;",
+    "uptime_checks_list": "/** List All Checks */\nfunction uptime_checks_list(params: void): Promise<any>;",
+    "uptime_check_create": "/** Create a New Check */\nfunction uptime_check_create(params: void, body: {\n\n  }): Promise<any>;",
+    "uptime_check_get": "/** Retrieve an Existing Check */\nfunction uptime_check_get(params: {\n    check_id: string; // in path\n  }): Promise<any>;",
+    "uptime_check_update": "/** Update a Check */\nfunction uptime_check_update(params: void, body: {\n\n  }): Promise<any>;",
+    "uptime_check_delete": "/** Delete a Check */\nfunction uptime_check_delete(params: void): Promise<any>;",
+    "uptime_check_alerts_list": "/** List All Alerts */\nfunction uptime_check_alerts_list(params: void): Promise<any>;",
+    "uptime_alert_create": "/** Create a New Alert */\nfunction uptime_alert_create(params: void, body: {\n\n  }): Promise<any>;",
+    "uptime_alert_get": "/** Retrieve an Existing Alert */\nfunction uptime_alert_get(params: {\n    alert_id: string; // in path\n  }): Promise<any>;",
+    "uptime_alert_update": "/** Update an Alert */\nfunction uptime_alert_update(params: void, body: {\n\n  }): Promise<any>;",
+    "uptime_alert_delete": "/** Delete an Alert */\nfunction uptime_alert_delete(params: void): Promise<any>;",
+    "uptime_check_state_get": "/** Retrieve Check State */\nfunction uptime_check_state_get(params: void): Promise<any>;",
+    "volumes_list": "/** List All Block Storage Volumes */\nfunction volumes_list(params: {\n    name?: string; // in query\n    region?: string; // in query\n  }): Promise<any>;",
+    "volumes_create": "/** Create a New Block Storage Volume */\nfunction volumes_create(params: void, body: string): Promise<any>;",
+    "volumes_delete_byName": "/** Delete a Block Storage Volume by Name */\nfunction volumes_delete_byName(params: void): Promise<any>;",
+    "volumeActions_post": "/** Initiate A Block Storage Action By Volume Name */\nfunction volumeActions_post(params: void, body: string): Promise<any>;",
+    "volumeSnapshots_get_byId": "/** Retrieve an Existing Volume Snapshot */\nfunction volumeSnapshots_get_byId(params: void): Promise<any>;",
+    "volumeSnapshots_delete_byId": "/** Delete a Volume Snapshot */\nfunction volumeSnapshots_delete_byId(params: void): Promise<any>;",
+    "volumes_get": "/** Retrieve an Existing Block Storage Volume */\nfunction volumes_get(params: {\n    volume_id: string; // in path\n  }): Promise<any>;",
+    "volumes_delete": "/** Delete a Block Storage Volume */\nfunction volumes_delete(params: void): Promise<any>;",
+    "volumeActions_list": "/** List All Actions for a Volume */\nfunction volumeActions_list(params: void): Promise<any>;",
+    "volumeActions_post_byId": "/** Initiate A Block Storage Action By Volume Id */\nfunction volumeActions_post_byId(params: void, body: string): Promise<any>;",
+    "volumeActions_get": "/** Retrieve an Existing Volume Action */\nfunction volumeActions_get(params: void): Promise<any>;",
+    "volumeSnapshots_list": "/** List Snapshots for a Volume */\nfunction volumeSnapshots_list(params: void): Promise<any>;",
+    "volumeSnapshots_create": "/** Create Snapshot from a Volume */\nfunction volumeSnapshots_create(params: void, body: {\n    name: string;\n    tags?: tags;\n  }): Promise<any>;",
+    "vpcs_list": "/** List All VPCs */\nfunction vpcs_list(params: void): Promise<any>;",
+    "vpcs_create": "/** Create a New VPC */\nfunction vpcs_create(params: void, body: {\n\n  }): Promise<any>;",
+    "vpcs_get": "/** Retrieve an Existing VPC */\nfunction vpcs_get(params: {\n    vpc_id: string; // in path\n  }): Promise<any>;",
+    "vpcs_update": "/** Update a VPC */\nfunction vpcs_update(params: void, body: {\n\n  }): Promise<any>;",
+    "vpcs_delete": "/** Delete a VPC */\nfunction vpcs_delete(params: void): Promise<any>;",
+    "vpcs_patch": "/** Partially Update a VPC */\nfunction vpcs_patch(params: void, body: string): Promise<any>;",
+    "vpcs_list_members": "/** List the Member Resources of a VPC */\nfunction vpcs_list_members(params: {\n    resource_type?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 174000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 173620,
+    "reductionPercent": 99.8,
+    "endpointCount": 290
+  },
+  "createdAt": "2026-11-21T17:16:33.345Z"
+}
