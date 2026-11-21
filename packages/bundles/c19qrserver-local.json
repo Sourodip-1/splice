@@ -1,0 +1,242 @@
+{
+  "name": "c19qrserver-local",
+  "version": "1.1",
+  "title": "API for the COVID-19 Tracking QR Code Signin Server.",
+  "description": "This is the API for the COVID-19 Contact Tracing QRCode Signin Server",
+  "baseUrl": "http://c19qrserver.local",
+  "endpoints": [
+    {
+      "id": "post_changePassword",
+      "method": "post",
+      "path": "/changePassword",
+      "summary": "Used for changing your password",
+      "tags": [
+        "Passwords"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_login",
+      "method": "post",
+      "path": "/login",
+      "summary": "Log in to get an API token",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_logout",
+      "method": "post",
+      "path": "/logout",
+      "summary": "Log out",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_requestPasswordReset",
+      "method": "post",
+      "path": "/requestPasswordReset",
+      "summary": "Used for requesting a password reset code",
+      "tags": [
+        "Passwords"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_signin",
+      "method": "post",
+      "path": "/signin",
+      "summary": "Create a new signin record",
+      "tags": [
+        "Attendees signins"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_signin_signinId",
+      "method": "get",
+      "path": "/signin/{signinId}",
+      "summary": "Retrieve the information associated with a signin record",
+      "tags": [
+        "Attendees signins"
+      ],
+      "parameters": [
+        {
+          "name": "signinId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the signin record to be retrieved."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_signin_signinId",
+      "method": "put",
+      "path": "/signin/{signinId}",
+      "summary": "Update a signin record",
+      "tags": [
+        "Attendees signins"
+      ],
+      "parameters": [
+        {
+          "name": "signinId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the signin record to be retrieved."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_signin_signinId",
+      "method": "delete",
+      "path": "/signin/{signinId}",
+      "summary": "Delete a signin record",
+      "tags": [
+        "Attendees signins"
+      ],
+      "parameters": [
+        {
+          "name": "signinId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the signin record to be deleted."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_signins",
+      "method": "get",
+      "path": "/signins",
+      "summary": "Get signin info",
+      "tags": [
+        "Attendees signins"
+      ],
+      "parameters": [
+        {
+          "name": "less_than",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Return signins with IDs less than this value."
+        },
+        {
+          "name": "return_count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Return this many objects"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_user",
+      "method": "post",
+      "path": "/user",
+      "summary": "Create a user",
+      "tags": [
+        "Team Members"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_user_userId",
+      "method": "get",
+      "path": "/user/{userId}",
+      "summary": "Retrieve the information associated with a team member's user record",
+      "tags": [
+        "Team Members"
+      ],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the user record to be retrieved."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_user_userId",
+      "method": "delete",
+      "path": "/user/{userId}",
+      "summary": "Delete a team member's user record",
+      "tags": [
+        "Team Members"
+      ],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the user record to be deleted."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_users",
+      "method": "get",
+      "path": "/users",
+      "summary": "Retrieve the information associated with all team members' user records",
+      "tags": [
+        "Team Members"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_verifyPasswordChange",
+      "method": "post",
+      "path": "/verifyPasswordChange",
+      "summary": "Used for resetting your password when you forgot it",
+      "tags": [
+        "Passwords"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_changePassword": "/** Used for changing your password */\nfunction post_changePassword(params: void): Promise<any>;",
+    "post_login": "/** Log in to get an API token */\nfunction post_login(params: void): Promise<any>;",
+    "post_logout": "/** Log out */\nfunction post_logout(params: void): Promise<any>;",
+    "post_requestPasswordReset": "/** Used for requesting a password reset code */\nfunction post_requestPasswordReset(params: void): Promise<any>;",
+    "post_signin": "/** Create a new signin record */\nfunction post_signin(params: void): Promise<any>;",
+    "get_signin_signinId": "/** Retrieve the information associated with a signin record */\nfunction get_signin_signinId(params: {\n    signinId: number; // in path\n  }): Promise<any>;",
+    "put_signin_signinId": "/** Update a signin record */\nfunction put_signin_signinId(params: {\n    signinId: number; // in path\n  }): Promise<any>;",
+    "delete_signin_signinId": "/** Delete a signin record */\nfunction delete_signin_signinId(params: {\n    signinId: number; // in path\n  }): Promise<any>;",
+    "get_signins": "/** Get signin info */\nfunction get_signins(params: {\n    less_than?: number; // in query\n    return_count?: number; // in query\n  }): Promise<any>;",
+    "post_user": "/** Create a user */\nfunction post_user(params: void): Promise<any>;",
+    "get_user_userId": "/** Retrieve the information associated with a team member's user record */\nfunction get_user_userId(params: {\n    userId: number; // in path\n  }): Promise<any>;",
+    "delete_user_userId": "/** Delete a team member's user record */\nfunction delete_user_userId(params: {\n    userId: number; // in path\n  }): Promise<any>;",
+    "get_users": "/** Retrieve the information associated with all team members' user records */\nfunction get_users(params: void): Promise<any>;",
+    "post_verifyPasswordChange": "/** Used for resetting your password when you forgot it */\nfunction post_verifyPasswordChange(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 6314,
+    "spliceMcpTokens": 380,
+    "savedTokens": 5934,
+    "reductionPercent": 94,
+    "endpointCount": 14
+  },
+  "createdAt": "2026-11-21T18:22:17.212Z"
+}

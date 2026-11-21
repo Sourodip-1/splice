@@ -1,0 +1,250 @@
+{
+  "name": "circleci-com",
+  "version": "v1",
+  "title": "CircleCI REST API",
+  "description": "The CircleCI API is a RESTful, fully-featured API that allows you to do almost anything in CircleCI.\nYou can access all information and trigger all actions.\nThe only thing we don’t provide access to is billing functions, which must be done from the CircleCI web UI.\n",
+  "baseUrl": "https://circleci.com/api/v1",
+  "endpoints": [
+    {
+      "id": "get_me",
+      "method": "get",
+      "path": "/me",
+      "summary": "Provides information about the signed in user.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project",
+      "method": "get",
+      "path": "/project/{username}/{project}",
+      "summary": "Build summary for each of the last 30 builds for a single git repo.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project",
+      "method": "post",
+      "path": "/project/{username}/{project}",
+      "summary": "Triggers a new build, returns a summary of the build.",
+      "tags": [],
+      "parameters": [],
+      "requestBodyType": "{\n    build_parameters?: BuildParameters;\n    parallel?: Parallel;\n    revision?: Revision;\n    tag?: Tag;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_project_username_project_build_cache",
+      "method": "delete",
+      "path": "/project/{username}/{project}/build-cache",
+      "summary": "Clears the cache for a project.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_checkout_key",
+      "method": "get",
+      "path": "/project/{username}/{project}/checkout-key",
+      "summary": "Lists checkout keys.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_checkout_key",
+      "method": "post",
+      "path": "/project/{username}/{project}/checkout-key",
+      "summary": "Creates a new checkout key.",
+      "tags": [],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_checkout_key_fingerprint",
+      "method": "get",
+      "path": "/project/{username}/{project}/checkout-key/{fingerprint}",
+      "summary": "Get a checkout key.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_project_username_project_checkout_key_fingerprint",
+      "method": "delete",
+      "path": "/project/{username}/{project}/checkout-key/{fingerprint}",
+      "summary": "Delete a checkout key.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_envvar",
+      "method": "get",
+      "path": "/project/{username}/{project}/envvar",
+      "summary": "Lists the environment variables for :project",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_envvar",
+      "method": "post",
+      "path": "/project/{username}/{project}/envvar",
+      "summary": "Creates a new environment variable",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_envvar_name",
+      "method": "get",
+      "path": "/project/{username}/{project}/envvar/{name}",
+      "summary": "Gets the hidden value of environment variable :name",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_project_username_project_envvar_name",
+      "method": "delete",
+      "path": "/project/{username}/{project}/envvar/{name}",
+      "summary": "Deletes the environment variable named ':name'",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_ssh_key",
+      "method": "post",
+      "path": "/project/{username}/{project}/ssh-key",
+      "summary": "Create an ssh key used to access external systems that require SSH key-based authentication",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n    hostname?: string;\n    private_key?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_tree_branch",
+      "method": "post",
+      "path": "/project/{username}/{project}/tree/{branch}",
+      "summary": "Triggers a new build, returns a summary of the build.",
+      "tags": [],
+      "parameters": [],
+      "requestBodyType": "{\n    build_parameters?: BuildParameters;\n    parallel?: Parallel;\n    revision?: Revision;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_build_num",
+      "method": "get",
+      "path": "/project/{username}/{project}/{build_num}",
+      "summary": "Full details for a single build. The response includes all of the fields from the build summary.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_build_num_artifacts",
+      "method": "get",
+      "path": "/project/{username}/{project}/{build_num}/artifacts",
+      "summary": "List the artifacts produced by a given build.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_build_num_cancel",
+      "method": "post",
+      "path": "/project/{username}/{project}/{build_num}/cancel",
+      "summary": "Cancels the build, returns a summary of the build.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_project_username_project_build_num_retry",
+      "method": "post",
+      "path": "/project/{username}/{project}/{build_num}/retry",
+      "summary": "Retries the build, returns a summary of the new build.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_project_username_project_build_num_tests",
+      "method": "get",
+      "path": "/project/{username}/{project}/{build_num}/tests",
+      "summary": "Provides test metadata for a build",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_projects",
+      "method": "get",
+      "path": "/projects",
+      "summary": "List of all the projects you're following on CircleCI, with build information organized by branch.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_recent_builds",
+      "method": "get",
+      "path": "/recent-builds",
+      "summary": "Build summary for each of the last 30 recent builds, ordered by build_num.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_user_heroku_key",
+      "method": "post",
+      "path": "/user/heroku-key",
+      "summary": "Adds your Heroku API key to CircleCI, takes apikey as form param name.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_me": "/** Provides information about the signed in user. */\nfunction get_me(params: void): Promise<any>;",
+    "get_project_username_project": "/** Build summary for each of the last 30 builds for a single git repo. */\nfunction get_project_username_project(params: void): Promise<any>;",
+    "post_project_username_project": "/** Triggers a new build, returns a summary of the build. */\nfunction post_project_username_project(params: void, body: {\n    build_parameters?: BuildParameters;\n    parallel?: Parallel;\n    revision?: Revision;\n    tag?: Tag;\n  }): Promise<any>;",
+    "delete_project_username_project_build_cache": "/** Clears the cache for a project. */\nfunction delete_project_username_project_build_cache(params: void): Promise<any>;",
+    "get_project_username_project_checkout_key": "/** Lists checkout keys. */\nfunction get_project_username_project_checkout_key(params: void): Promise<any>;",
+    "post_project_username_project_checkout_key": "/** Creates a new checkout key. */\nfunction post_project_username_project_checkout_key(params: void, body: string): Promise<any>;",
+    "get_project_username_project_checkout_key_fingerprint": "/** Get a checkout key. */\nfunction get_project_username_project_checkout_key_fingerprint(params: void): Promise<any>;",
+    "delete_project_username_project_checkout_key_fingerprint": "/** Delete a checkout key. */\nfunction delete_project_username_project_checkout_key_fingerprint(params: void): Promise<any>;",
+    "get_project_username_project_envvar": "/** Lists the environment variables for :project */\nfunction get_project_username_project_envvar(params: void): Promise<any>;",
+    "post_project_username_project_envvar": "/** Creates a new environment variable */\nfunction post_project_username_project_envvar(params: void): Promise<any>;",
+    "get_project_username_project_envvar_name": "/** Gets the hidden value of environment variable :name */\nfunction get_project_username_project_envvar_name(params: void): Promise<any>;",
+    "delete_project_username_project_envvar_name": "/** Deletes the environment variable named ':name' */\nfunction delete_project_username_project_envvar_name(params: void): Promise<any>;",
+    "post_project_username_project_ssh_key": "/** Create an ssh key used to access external systems that require SSH key-based authentication */\nfunction post_project_username_project_ssh_key(params: {\n    Content-Type: string; // in header\n  }, body: {\n    hostname?: string;\n    private_key?: string;\n  }): Promise<any>;",
+    "post_project_username_project_tree_branch": "/** Triggers a new build, returns a summary of the build. */\nfunction post_project_username_project_tree_branch(params: void, body: {\n    build_parameters?: BuildParameters;\n    parallel?: Parallel;\n    revision?: Revision;\n  }): Promise<any>;",
+    "get_project_username_project_build_num": "/** Full details for a single build. The response includes all of the fields from the build summary. */\nfunction get_project_username_project_build_num(params: void): Promise<any>;",
+    "get_project_username_project_build_num_artifacts": "/** List the artifacts produced by a given build. */\nfunction get_project_username_project_build_num_artifacts(params: void): Promise<any>;",
+    "post_project_username_project_build_num_cancel": "/** Cancels the build, returns a summary of the build. */\nfunction post_project_username_project_build_num_cancel(params: void): Promise<any>;",
+    "post_project_username_project_build_num_retry": "/** Retries the build, returns a summary of the new build. */\nfunction post_project_username_project_build_num_retry(params: void): Promise<any>;",
+    "get_project_username_project_build_num_tests": "/** Provides test metadata for a build */\nfunction get_project_username_project_build_num_tests(params: void): Promise<any>;",
+    "get_projects": "/** List of all the projects you're following on CircleCI, with build information organized by branch. */\nfunction get_projects(params: void): Promise<any>;",
+    "get_recent_builds": "/** Build summary for each of the last 30 recent builds, ordered by build_num. */\nfunction get_recent_builds(params: void): Promise<any>;",
+    "post_user_heroku_key": "/** Adds your Heroku API key to CircleCI, takes apikey as form param name. */\nfunction post_user_heroku_key(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10010,
+    "spliceMcpTokens": 380,
+    "savedTokens": 9630,
+    "reductionPercent": 96.2,
+    "endpointCount": 22
+  },
+  "createdAt": "2026-11-21T18:22:22.353Z"
+}

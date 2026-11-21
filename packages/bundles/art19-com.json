@@ -1,0 +1,844 @@
+{
+  "name": "art19-com",
+  "version": "1.0.0",
+  "title": "ART19 Content API Documentation",
+  "description": "The ART19 Content API conforms to the [JSON:API specification](http://jsonapi.org).\n\nAPI requests **MUST** use the HTTP Accept header:\n\n`Accept: application/vnd.api+json`\n\nAPI requests **MUST** be authenticated using the HTTP Authorization header:\n\n`Authorization: Token token=\"your-token\", credential=\"your-credential\"`\n\n## General Notes\n\nSome query parameters use unencoded [ and ] characters simply for readability. Defaults, examples, and\npossible values are additionally rendered in double quotes for readability. In practice, query parameters should\nnot have quotes around the values (e.g., `foo=bar` is valid, not `foo=\"bar\"`), and both query parameter keys\nand values must be percent-encoded, per the requirements in [RFC 3986 § 3.4](https://tools.ietf.org/html/rfc3986#section-3.4).\n\n## Rate Limiting\n\nIn order to provide a fair distribution of available resources, all API calls are subject to rate limits.\nIf you exceed the number of API calls per minute granted to your credential, a `429 Too Many Requests`\nerror response will be returned.\n\nIn that case, a `Retry-After` header MAY be included in the response, describing the number of seconds\nafter which a request can be retried.\n\nIf you run into a high number of 429 errors, please reach out to ART19 Support to adjust your rate limit.\n\n### Example\n\nIn the following example the request can be retried after waiting for 21 seconds:\n\n    HTTP/1.1 429 Too Many Requests\n    Content-Type: text/html\n    Retry-After: 21\n\n## Pagination\n\nRequests to collection endpoints **SHOULD** provide pagination parameters.\nSome endpoints **REQUIRE** pagination parameters to be provided.\nWhenever pagination is provided, it **MUST** be valid.\nFailing to provide pagination when it is required or providing wrong or incomplete pagination\nalways results in a `400 Bad Request` error response.\n\nThe page numbering starts with `1` and the maximum page size (if not otherwise documented\non an endpoint) is `100`. Pagination **MUST NOT** be specified if requesting a list of IDs (using an `ids[]` parameter).\n\nProviding invalid values for page number or page size, as well as providing only a page number or only a page size,\nis considered an error. Pagination is provided like this:\n\n`page[number]=1&page[size]=25`\n\nResponses conform to the [JSON:API specification's pagination section](https://jsonapi.org/format/#fetching-pagination)\nby including pagination links. Your requested page size will be carried into the pagination links.\n\n## Sorting\n\nRequests to collection endpoints usually accept a `sort` parameter. Please refer to the\n[JSON:API Specification's sorting section](https://jsonapi.org/format/#fetching-sorting) for further details.\n\n## Relationship Linking\n\nCurrently, resources return all of their relationships, in no particular order, pursuant to how relationships\nshould be returned [according to the JSON:API specification](https://jsonapi.org/format/#document-resource-object-relationships). Consumers of this API\n**MUST NOT** make assumptions about the order of these collections. Even though this data is not currently paginated, consumers **MUST** support\npaginating relationships per the JSON:API specification if this data is important for their application.\n",
+  "baseUrl": "https://art19.com",
+  "endpoints": [
+    {
+      "id": "get_classification_inclusions",
+      "method": "get",
+      "path": "/classification_inclusions",
+      "summary": "Get ClassificationInclusion records",
+      "tags": [
+        "ClassificationInclusion"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "classification_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classification inclusions linked to a classification with this ID."
+        },
+        {
+          "name": "classification_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The type of classification that the classification inclusions are linked to."
+        },
+        {
+          "name": "classified_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classification inclusions linked to a resource with this ID."
+        },
+        {
+          "name": "classified_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classification inclusions linked to this type of entity."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classification inclusions linked to a classification containing"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_classification_inclusions_id",
+      "method": "get",
+      "path": "/classification_inclusions/{id}",
+      "summary": "Get a specific classification inclusion",
+      "tags": [
+        "ClassificationInclusion"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the classification inclusion resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_classifications",
+      "method": "get",
+      "path": "/classifications",
+      "summary": "Get a list of classifications",
+      "tags": [
+        "Classification"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classifications of this type. The possible values for types"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to classifications with a value containing the parameter value"
+        },
+        {
+          "name": "is_country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If this parameter is provided and not empty, limit the result to classifications"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_classifications_id",
+      "method": "get",
+      "path": "/classifications/{id}",
+      "summary": "Get a specific classification",
+      "tags": [
+        "Classification"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the classification resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_credits",
+      "method": "get",
+      "path": "/credits",
+      "summary": "Get a list of credits",
+      "tags": [
+        "Credit"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "creditable_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to credits for the entity with this ID only. If the entity is not"
+        },
+        {
+          "name": "creditable_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to credits linked to this type of entity only."
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_credits_id",
+      "method": "get",
+      "path": "/credits/{id}",
+      "summary": "Get a specific credit",
+      "tags": [
+        "Credit"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the credit resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_episodes",
+      "method": "get",
+      "path": "/episodes",
+      "summary": "Get a list of episodes",
+      "tags": [
+        "Episode"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "included_in_inventory_calendar",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes usable with an inventory management calendar for the provided AdDeal ID."
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes released in this month."
+        },
+        {
+          "name": "published",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If `true`, limit the result to published episodes only."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes with a title containing this parameter in a case-insensitive way."
+        },
+        {
+          "name": "released_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes released after this timestamp."
+        },
+        {
+          "name": "released_before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes released before this timestamp."
+        },
+        {
+          "name": "rss",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If `true`, limit the result to published and released episodes holding an available media file."
+        },
+        {
+          "name": "season_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit result to episodes linked to this season."
+        },
+        {
+          "name": "series_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes linked to this series."
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to episodes released in this year."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_episodes_id",
+      "method": "get",
+      "path": "/episodes/{id}",
+      "summary": "Get a specific episode",
+      "tags": [
+        "Episode"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the episode resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_episodes_id_next_sibling",
+      "method": "get",
+      "path": "/episodes/{id}/next_sibling",
+      "summary": "Get the episode released right after the specified one",
+      "tags": [
+        "Episode"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the episode to find the one episode released right after it."
+        },
+        {
+          "name": "rss",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If `true`, get the next released and published episode with an available media file."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_episodes_id_previous_sibling",
+      "method": "get",
+      "path": "/episodes/{id}/previous_sibling",
+      "summary": "Get the episode released right before the specified one",
+      "tags": [
+        "Episode"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the episode to find the one episode released right before it."
+        },
+        {
+          "name": "rss",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If `true`, get the previously released and published episode with an available media file."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_images",
+      "method": "get",
+      "path": "/images",
+      "summary": "Get a list of images",
+      "tags": [
+        "Image"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_images_id",
+      "method": "get",
+      "path": "/images/{id}",
+      "summary": "Get a specific image",
+      "tags": [
+        "Image"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the image resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_media_assets",
+      "method": "get",
+      "path": "/media_assets",
+      "summary": "Get a list of media assets",
+      "tags": [
+        "MediaAsset"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_media_assets_id",
+      "method": "get",
+      "path": "/media_assets/{id}",
+      "summary": "Get a specific media asset",
+      "tags": [
+        "MediaAsset"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the media asset resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_networks",
+      "method": "get",
+      "path": "/networks",
+      "summary": "Get a list of networks",
+      "tags": [
+        "Network"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to networks with a name containing this parameter in a case-insensitive way."
+        },
+        {
+          "name": "ad_rep_account_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to networks containing at least one series with an ad deal of this Ad Ops profile."
+        },
+        {
+          "name": "ad_deal_status",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Limit the result to networks containing at least one series with an ad deal matching one of the"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_networks_id",
+      "method": "get",
+      "path": "/networks/{id}",
+      "summary": "Get a specific network",
+      "tags": [
+        "Network"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the network resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_people",
+      "method": "get",
+      "path": "/people",
+      "summary": "Get a list of people",
+      "tags": [
+        "Person"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to people with a full name containing this parameter in a case-insensitive way."
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_people_id",
+      "method": "get",
+      "path": "/people/{id}",
+      "summary": "Get a specific person",
+      "tags": [
+        "Person"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the person resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_seasons",
+      "method": "get",
+      "path": "/seasons",
+      "summary": "Get a list of seasons",
+      "tags": [
+        "Season"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "series_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to seasons owned by this series."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to seasons with a title containing this parameter in a case-insensitive way."
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_seasons_id",
+      "method": "get",
+      "path": "/seasons/{id}",
+      "summary": "Get a specific season",
+      "tags": [
+        "Season"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the season resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_series",
+      "method": "get",
+      "path": "/series",
+      "summary": "Get a list of series",
+      "tags": [
+        "Series"
+      ],
+      "parameters": [
+        {
+          "name": "ids[]",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "The list of IDs to filter by. Repeat this parameter for each ID you want to include in the filter."
+        },
+        {
+          "name": "page[number]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Select which page number to receive results for. Pages are numbered starting at 1."
+        },
+        {
+          "name": "page[size]",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicate how many records to return per page. The maximum is 100."
+        },
+        {
+          "name": "ad_rep_account_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to series with an ad deal of this Ad Ops profile."
+        },
+        {
+          "name": "network_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to series owned by this network."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit the result to series with a title or slug containing this parameter in a case-insensitive way."
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specify how to sort the result. Please refer to either the top section or the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_series_id",
+      "method": "get",
+      "path": "/series/{id}",
+      "summary": "Get a specific series",
+      "tags": [
+        "Series"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the series resource to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_classification_inclusions": "/** Get ClassificationInclusion records */\nfunction get_classification_inclusions(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    classification_id?: string; // in query\n    classification_type?: string; // in query\n    classified_id?: string; // in query\n    classified_type?: string; // in query\n    q?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_classification_inclusions_id": "/** Get a specific classification inclusion */\nfunction get_classification_inclusions_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_classifications": "/** Get a list of classifications */\nfunction get_classifications(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    type?: string; // in query\n    q?: string; // in query\n    is_country?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_classifications_id": "/** Get a specific classification */\nfunction get_classifications_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_credits": "/** Get a list of credits */\nfunction get_credits(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    creditable_id?: string; // in query\n    creditable_type?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_credits_id": "/** Get a specific credit */\nfunction get_credits_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_episodes": "/** Get a list of episodes */\nfunction get_episodes(params: {\n    ids[]?: any[]; // in query\n    page[number]: number; // in query\n    page[size]: number; // in query\n    included_in_inventory_calendar?: string; // in query\n    month?: string; // in query\n    published?: boolean; // in query\n    q?: string; // in query\n    released_after?: string; // in query\n    released_before?: string; // in query\n    rss?: boolean; // in query\n    season_id?: string; // in query\n    series_id?: string; // in query\n    sort?: any[]; // in query\n    year?: string; // in query\n  }): Promise<any>;",
+    "get_episodes_id": "/** Get a specific episode */\nfunction get_episodes_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_episodes_id_next_sibling": "/** Get the episode released right after the specified one */\nfunction get_episodes_id_next_sibling(params: {\n    id: string; // in path\n    rss?: boolean; // in query\n  }): Promise<any>;",
+    "get_episodes_id_previous_sibling": "/** Get the episode released right before the specified one */\nfunction get_episodes_id_previous_sibling(params: {\n    id: string; // in path\n    rss?: boolean; // in query\n  }): Promise<any>;",
+    "get_images": "/** Get a list of images */\nfunction get_images(params: {\n    ids[]: any[]; // in query\n  }): Promise<any>;",
+    "get_images_id": "/** Get a specific image */\nfunction get_images_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_media_assets": "/** Get a list of media assets */\nfunction get_media_assets(params: {\n    ids[]: any[]; // in query\n  }): Promise<any>;",
+    "get_media_assets_id": "/** Get a specific media asset */\nfunction get_media_assets_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_networks": "/** Get a list of networks */\nfunction get_networks(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    q?: string; // in query\n    ad_rep_account_id?: string; // in query\n    ad_deal_status?: any[]; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_networks_id": "/** Get a specific network */\nfunction get_networks_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_people": "/** Get a list of people */\nfunction get_people(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    q?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_people_id": "/** Get a specific person */\nfunction get_people_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_seasons": "/** Get a list of seasons */\nfunction get_seasons(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    series_id?: string; // in query\n    q?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_seasons_id": "/** Get a specific season */\nfunction get_seasons_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_series": "/** Get a list of series */\nfunction get_series(params: {\n    ids[]?: any[]; // in query\n    page[number]?: number; // in query\n    page[size]?: number; // in query\n    ad_rep_account_id?: string; // in query\n    network_id?: string; // in query\n    q?: string; // in query\n    sort?: any[]; // in query\n  }): Promise<any>;",
+    "get_series_id": "/** Get a specific series */\nfunction get_series_id(params: {\n    id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 13200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 12820,
+    "reductionPercent": 97.1,
+    "endpointCount": 22
+  },
+  "createdAt": "2026-11-21T18:21:36.331Z"
+}

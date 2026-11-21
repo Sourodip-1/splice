@@ -1,0 +1,321 @@
+{
+  "name": "cdcgov-local",
+  "version": "0.2.0-oas3",
+  "title": "Prime ReportStream",
+  "description": "A router of public health data from multiple senders and receivers",
+  "baseUrl": "http://cdcgov.local",
+  "endpoints": [
+    {
+      "id": "post_reports",
+      "method": "post",
+      "path": "/reports",
+      "summary": "Post a report to the data hub",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "client",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The client's name that matches the client name in metadata"
+        },
+        {
+          "name": "option",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional ways to process the request"
+        },
+        {
+          "name": "default",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Dynamic default values for an element. ':' or %3A is used to seperate element name and value"
+        },
+        {
+          "name": "routeTo",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma speparated list of receiver names. Limit the list of possible receivers to these receivers."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations",
+      "method": "get",
+      "path": "/settings/organizations",
+      "summary": "The settings for all organizations of the system. Must have admin access.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "head_settings_organizations",
+      "method": "head",
+      "path": "/settings/organizations",
+      "summary": "Retrived the last modified for all settings of the system. Must have admin access.",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations_organizationName",
+      "method": "get",
+      "path": "/settings/organizations/{organizationName}",
+      "summary": "A single organization settings",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the organization"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_settings_organizations_organizationName",
+      "method": "put",
+      "path": "/settings/organizations/{organizationName}",
+      "summary": "Create or update the direct settings associated with an organization",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the organization"
+        }
+      ],
+      "requestBodyType": "Organization",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_settings_organizations_organizationName",
+      "method": "delete",
+      "path": "/settings/organizations/{organizationName}",
+      "summary": "Delete an organization (and the associated receivers and senders)",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the organization"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations_organizationName_receivers",
+      "method": "get",
+      "path": "/settings/organizations/{organizationName}/receivers",
+      "summary": "A list of receivers and their current settings",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Fetch receivers with this organization name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations_organizationName_receivers_receiverName",
+      "method": "get",
+      "path": "/settings/organizations/{organizationName}/receivers/{receiverName}",
+      "summary": "The settings of a single of receiver",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Create receivers under this organization name"
+        },
+        {
+          "name": "receiverName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the receiver"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_settings_organizations_organizationName_receivers_receiverName",
+      "method": "put",
+      "path": "/settings/organizations/{organizationName}/receivers/{receiverName}",
+      "summary": "Update a single reciever",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Create receivers under this organization name"
+        },
+        {
+          "name": "receiverName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the receiver"
+        }
+      ],
+      "requestBodyType": "Receiver",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_settings_organizations_organizationName_receivers_receiverName",
+      "method": "delete",
+      "path": "/settings/organizations/{organizationName}/receivers/{receiverName}",
+      "summary": "Delete a receiver",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "the organization name"
+        },
+        {
+          "name": "receiverName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the receiver"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations_organizationName_senders",
+      "method": "get",
+      "path": "/settings/organizations/{organizationName}/senders",
+      "summary": "A list of senders",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Fetch senders with this organization name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_settings_organizations_organizationName_senders_senderName",
+      "method": "get",
+      "path": "/settings/organizations/{organizationName}/senders/{senderName}",
+      "summary": "The settings of a single of sender",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Fetch senders with this organization name"
+        },
+        {
+          "name": "senderName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a sender to the data hub"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_settings_organizations_organizationName_senders_senderName",
+      "method": "put",
+      "path": "/settings/organizations/{organizationName}/senders/{senderName}",
+      "summary": "Update a single sender",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Fetch senders with this organization name"
+        },
+        {
+          "name": "senderName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a sender to the data hub"
+        }
+      ],
+      "requestBodyType": "Sender",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_settings_organizations_organizationName_senders_senderName",
+      "method": "delete",
+      "path": "/settings/organizations/{organizationName}/senders/{senderName}",
+      "summary": "Delete a sender",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "organizationName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "the organization name"
+        },
+        {
+          "name": "senderName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a sender to the data hub"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_reports": "/** Post a report to the data hub */\nfunction post_reports(params: {\n    client: string; // in query\n    option?: string; // in query\n    default?: any[]; // in query\n    routeTo?: any[]; // in query\n  }): Promise<any>;",
+    "get_settings_organizations": "/** The settings for all organizations of the system. Must have admin access. */\nfunction get_settings_organizations(params: void): Promise<any>;",
+    "head_settings_organizations": "/** Retrived the last modified for all settings of the system. Must have admin access. */\nfunction head_settings_organizations(params: void): Promise<any>;",
+    "get_settings_organizations_organizationName": "/** A single organization settings */\nfunction get_settings_organizations_organizationName(params: {\n    organizationName: string; // in path\n  }): Promise<any>;",
+    "put_settings_organizations_organizationName": "/** Create or update the direct settings associated with an organization */\nfunction put_settings_organizations_organizationName(params: {\n    organizationName: string; // in path\n  }, body: Organization): Promise<any>;",
+    "delete_settings_organizations_organizationName": "/** Delete an organization (and the associated receivers and senders) */\nfunction delete_settings_organizations_organizationName(params: {\n    organizationName: string; // in path\n  }): Promise<any>;",
+    "get_settings_organizations_organizationName_receivers": "/** A list of receivers and their current settings */\nfunction get_settings_organizations_organizationName_receivers(params: {\n    organizationName: string; // in path\n  }): Promise<any>;",
+    "get_settings_organizations_organizationName_receivers_receiverName": "/** The settings of a single of receiver */\nfunction get_settings_organizations_organizationName_receivers_receiverName(params: {\n    organizationName: string; // in path\n    receiverName: string; // in path\n  }): Promise<any>;",
+    "put_settings_organizations_organizationName_receivers_receiverName": "/** Update a single reciever */\nfunction put_settings_organizations_organizationName_receivers_receiverName(params: {\n    organizationName: string; // in path\n    receiverName: string; // in path\n  }, body: Receiver): Promise<any>;",
+    "delete_settings_organizations_organizationName_receivers_receiverName": "/** Delete a receiver */\nfunction delete_settings_organizations_organizationName_receivers_receiverName(params: {\n    organizationName: string; // in path\n    receiverName: string; // in path\n  }): Promise<any>;",
+    "get_settings_organizations_organizationName_senders": "/** A list of senders */\nfunction get_settings_organizations_organizationName_senders(params: {\n    organizationName: string; // in path\n  }): Promise<any>;",
+    "get_settings_organizations_organizationName_senders_senderName": "/** The settings of a single of sender */\nfunction get_settings_organizations_organizationName_senders_senderName(params: {\n    organizationName: string; // in path\n    senderName: string; // in path\n  }): Promise<any>;",
+    "put_settings_organizations_organizationName_senders_senderName": "/** Update a single sender */\nfunction put_settings_organizations_organizationName_senders_senderName(params: {\n    organizationName: string; // in path\n    senderName: string; // in path\n  }, body: Sender): Promise<any>;",
+    "delete_settings_organizations_organizationName_senders_senderName": "/** Delete a sender */\nfunction delete_settings_organizations_organizationName_senders_senderName(params: {\n    organizationName: string; // in path\n    senderName: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 8400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 8020,
+    "reductionPercent": 95.5,
+    "endpointCount": 14
+  },
+  "createdAt": "2026-11-21T18:22:19.698Z"
+}

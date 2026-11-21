@@ -1,0 +1,485 @@
+{
+  "name": "chaingateway-io",
+  "version": "1.0",
+  "title": "Chaingateway.io",
+  "description": "# Chaingateway.io\n\nREST API to build the bridge between Ethereum and the real world\n\nPlease check out our [website](https://chaingateway.io?utm_source=postman) for detailed information about this API.\n\nTo use our API, you need an API Key (Described as Authorization header in the examples below).\nTo get one, please create an account on our [website](https://chaingateway.io/register?utm_source=postman).\n\nFor our internal documentation, please check out our [Docs Site](https://chaingateway.io/docs?utm_source=postman).\n\nIf you need help with integrating our API in your application, you can reach us via [email](mailto:support@chaingateway.io) or join our official [Telegram](https://t.me/chaingateway) group.",
+  "baseUrl": "https://eu.eth.chaingateway.io/v1",
+  "endpoints": [
+    {
+      "id": "clearAddress",
+      "method": "post",
+      "path": "/clearAddress",
+      "summary": "clearAddress",
+      "tags": [
+        "Transaction Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "clearAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteAddress",
+      "method": "post",
+      "path": "/deleteAddress",
+      "summary": "deleteAddress",
+      "tags": [
+        "Address Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "deleteAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "exportAddress",
+      "method": "post",
+      "path": "/exportAddress",
+      "summary": "exportAddress",
+      "tags": [
+        "Address Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "exportAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBlock",
+      "method": "post",
+      "path": "/getBlock",
+      "summary": "getBlock",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getBlockRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEthereumBalance",
+      "method": "post",
+      "path": "/getEthereumBalance",
+      "summary": "getEthereumBalance",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getEthereumBalanceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getExchangeRate",
+      "method": "post",
+      "path": "/getExchangeRate",
+      "summary": "getExchangeRate",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getExchangeRateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGasPrice",
+      "method": "post",
+      "path": "/getGasPrice",
+      "summary": "getGasPrice",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLastBlockNumber",
+      "method": "post",
+      "path": "/getLastBlockNumber",
+      "summary": "getLastBlockNumber",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getToken",
+      "method": "post",
+      "path": "/getToken",
+      "summary": "getToken",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTokenBalance",
+      "method": "post",
+      "path": "/getTokenBalance",
+      "summary": "getTokenBalance",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getTokenBalanceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTransactions",
+      "method": "post",
+      "path": "/getTransactions",
+      "summary": "getTransactions",
+      "tags": [
+        "Info Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "getTransactionsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "importAddress",
+      "method": "post",
+      "path": "/importAddress",
+      "summary": "importAddress",
+      "tags": [
+        "Address Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "importAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listAddresses",
+      "method": "post",
+      "path": "/listAddresses",
+      "summary": "listAddresses",
+      "tags": [
+        "Address Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listFailedIPNs",
+      "method": "post",
+      "path": "/listFailedIPNs",
+      "summary": "listFailedIPNs",
+      "tags": [
+        "Subscription/IPN Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listSubscribedAddresses",
+      "method": "post",
+      "path": "/listSubscribedAddresses",
+      "summary": "listSubscribedAddresses",
+      "tags": [
+        "Subscription/IPN Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "in": "header",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "newAddress",
+      "method": "post",
+      "path": "/newAddress",
+      "summary": "newAddress",
+      "tags": [
+        "Address Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "newAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "resendFailedIPN",
+      "method": "post",
+      "path": "/resendFailedIPN",
+      "summary": "resendFailedIPN",
+      "tags": [
+        "Subscription/IPN Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "resendFailedIPNRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendEthereum",
+      "method": "post",
+      "path": "/sendEthereum",
+      "summary": "sendEthereum",
+      "tags": [
+        "Transaction Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "sendEthereumRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendToken",
+      "method": "post",
+      "path": "/sendToken",
+      "summary": "sendToken",
+      "tags": [
+        "Transaction Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "sendTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "subscribeAddress",
+      "method": "post",
+      "path": "/subscribeAddress",
+      "summary": "subscribeAddress",
+      "tags": [
+        "Subscription/IPN Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "subscribeAddressRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unsubscribeAddress",
+      "method": "post",
+      "path": "/unsubscribeAddress",
+      "summary": "unsubscribeAddress",
+      "tags": [
+        "Subscription/IPN Requests"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API Key"
+        }
+      ],
+      "requestBodyType": "unsubscribeAddressRequest",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "clearAddress": "/** clearAddress */\nfunction clearAddress(params: {\n    Authorization: string; // in header\n  }, body: clearAddressRequest): Promise<any>;",
+    "deleteAddress": "/** deleteAddress */\nfunction deleteAddress(params: {\n    Authorization: string; // in header\n  }, body: deleteAddressRequest): Promise<any>;",
+    "exportAddress": "/** exportAddress */\nfunction exportAddress(params: {\n    Authorization: string; // in header\n  }, body: exportAddressRequest): Promise<any>;",
+    "getBlock": "/** getBlock */\nfunction getBlock(params: {\n    Authorization: string; // in header\n  }, body: getBlockRequest): Promise<any>;",
+    "getEthereumBalance": "/** getEthereumBalance */\nfunction getEthereumBalance(params: {\n    Authorization: string; // in header\n  }, body: getEthereumBalanceRequest): Promise<any>;",
+    "getExchangeRate": "/** getExchangeRate */\nfunction getExchangeRate(params: {\n    Authorization: string; // in header\n  }, body: getExchangeRateRequest): Promise<any>;",
+    "getGasPrice": "/** getGasPrice */\nfunction getGasPrice(params: {\n    Content-Type: string; // in header\n    Authorization: string; // in header\n  }): Promise<any>;",
+    "getLastBlockNumber": "/** getLastBlockNumber */\nfunction getLastBlockNumber(params: {\n    Content-Type: string; // in header\n    Authorization: string; // in header\n  }): Promise<any>;",
+    "getToken": "/** getToken */\nfunction getToken(params: {\n    Authorization: string; // in header\n  }, body: getTokenRequest): Promise<any>;",
+    "getTokenBalance": "/** getTokenBalance */\nfunction getTokenBalance(params: {\n    Authorization: string; // in header\n  }, body: getTokenBalanceRequest): Promise<any>;",
+    "getTransactions": "/** getTransactions */\nfunction getTransactions(params: {\n    Authorization: string; // in header\n  }, body: getTransactionsRequest): Promise<any>;",
+    "importAddress": "/** importAddress */\nfunction importAddress(params: {\n    Authorization: string; // in header\n  }, body: importAddressRequest): Promise<any>;",
+    "listAddresses": "/** listAddresses */\nfunction listAddresses(params: {\n    Content-Type: string; // in header\n    Authorization: string; // in header\n  }): Promise<any>;",
+    "listFailedIPNs": "/** listFailedIPNs */\nfunction listFailedIPNs(params: {\n    Content-Type: string; // in header\n    Authorization: string; // in header\n  }): Promise<any>;",
+    "listSubscribedAddresses": "/** listSubscribedAddresses */\nfunction listSubscribedAddresses(params: {\n    Content-Type: string; // in header\n    Authorization: string; // in header\n  }): Promise<any>;",
+    "newAddress": "/** newAddress */\nfunction newAddress(params: {\n    Authorization: string; // in header\n  }, body: newAddressRequest): Promise<any>;",
+    "resendFailedIPN": "/** resendFailedIPN */\nfunction resendFailedIPN(params: {\n    Authorization: string; // in header\n  }, body: resendFailedIPNRequest): Promise<any>;",
+    "sendEthereum": "/** sendEthereum */\nfunction sendEthereum(params: {\n    Authorization: string; // in header\n  }, body: sendEthereumRequest): Promise<any>;",
+    "sendToken": "/** sendToken */\nfunction sendToken(params: {\n    Authorization: string; // in header\n  }, body: sendTokenRequest): Promise<any>;",
+    "subscribeAddress": "/** subscribeAddress */\nfunction subscribeAddress(params: {\n    Authorization: string; // in header\n  }, body: subscribeAddressRequest): Promise<any>;",
+    "unsubscribeAddress": "/** unsubscribeAddress */\nfunction unsubscribeAddress(params: {\n    Authorization: string; // in header\n  }, body: unsubscribeAddressRequest): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 12600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 12220,
+    "reductionPercent": 97,
+    "endpointCount": 21
+  },
+  "createdAt": "2026-11-21T18:22:21.576Z"
+}

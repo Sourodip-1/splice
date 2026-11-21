@@ -1,0 +1,246 @@
+{
+  "name": "bikewise-org",
+  "version": "v2",
+  "title": "BikeWise API v2",
+  "description": "<p>This is an API for accessing information about bicycling related incidents. You can find the source code on <a href=\"https://github.com/bikeindex/bikewise\">GitHub</a>.</p>\n",
+  "baseUrl": "https://bikewise.org/api",
+  "endpoints": [
+    {
+      "id": "GET--version-incidents---format-",
+      "method": "get",
+      "path": "/v2/incidents",
+      "summary": "Paginated incidents matching parameters",
+      "tags": [
+        "incidents"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Page of results to fetch.</p>"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Number of results to return per page.</p>"
+        },
+        {
+          "name": "occurred_before",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>End of period</p>"
+        },
+        {
+          "name": "occurred_after",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Start of period</p>"
+        },
+        {
+          "name": "incident_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Only incidents of specific type</p>"
+        },
+        {
+          "name": "proximity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Center of location for proximity search</p>"
+        },
+        {
+          "name": "proximity_square",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Size of the proximity search</p>"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Full text search of incidents</p>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET--version-incidents--id---format-",
+      "method": "get",
+      "path": "/v2/incidents/{id}",
+      "summary": "GET /v2/incidents/{id}",
+      "tags": [
+        "incidents"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "<p>Incident ID</p>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET--version-locations---format-",
+      "method": "get",
+      "path": "/v2/locations",
+      "summary": "Unpaginated geojson response",
+      "tags": [
+        "locations"
+      ],
+      "parameters": [
+        {
+          "name": "occurred_before",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>End of period</p>"
+        },
+        {
+          "name": "occurred_after",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Start of period</p>"
+        },
+        {
+          "name": "incident_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Only incidents of specific type</p>"
+        },
+        {
+          "name": "proximity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Center of location for proximity search</p>"
+        },
+        {
+          "name": "proximity_square",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Size of the proximity search</p>"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Full text search of incidents</p>"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Max number of results to return. Defaults to 100</p>"
+        },
+        {
+          "name": "all",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "<p>Give ‘em all to me. Will ignore limit</p>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET--version-locations-markers---format-",
+      "method": "get",
+      "path": "/v2/locations/markers",
+      "summary": "Unpaginated geojson response with simplestyled markers",
+      "tags": [
+        "locations"
+      ],
+      "parameters": [
+        {
+          "name": "occurred_before",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>End of period</p>"
+        },
+        {
+          "name": "occurred_after",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Start of period</p>"
+        },
+        {
+          "name": "incident_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Only incidents of specific type</p>"
+        },
+        {
+          "name": "proximity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Center of location for proximity search</p>"
+        },
+        {
+          "name": "proximity_square",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Size of the proximity search</p>"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "<p>Full text search of incidents</p>"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "<p>Max number of results to return. Defaults to 100</p>"
+        },
+        {
+          "name": "all",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "<p>Give ‘em all to me. Will ignore limit</p>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "GET--version-incidents---format-": "/** Paginated incidents matching parameters */\nfunction GET--version-incidents---format-(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n    occurred_before?: number; // in query\n    occurred_after?: number; // in query\n    incident_type?: string; // in query\n    proximity?: string; // in query\n    proximity_square?: number; // in query\n    query?: string; // in query\n  }): Promise<any>;",
+    "GET--version-incidents--id---format-": "/** GET /v2/incidents/{id} */\nfunction GET--version-incidents--id---format-(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GET--version-locations---format-": "/** Unpaginated geojson response */\nfunction GET--version-locations---format-(params: {\n    occurred_before?: number; // in query\n    occurred_after?: number; // in query\n    incident_type?: string; // in query\n    proximity?: string; // in query\n    proximity_square?: number; // in query\n    query?: string; // in query\n    limit?: number; // in query\n    all?: boolean; // in query\n  }): Promise<any>;",
+    "GET--version-locations-markers---format-": "/** Unpaginated geojson response with simplestyled markers */\nfunction GET--version-locations-markers---format-(params: {\n    occurred_before?: number; // in query\n    occurred_after?: number; // in query\n    incident_type?: string; // in query\n    proximity?: string; // in query\n    proximity_square?: number; // in query\n    query?: string; // in query\n    limit?: number; // in query\n    all?: boolean; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2020,
+    "reductionPercent": 84.2,
+    "endpointCount": 4
+  },
+  "createdAt": "2026-11-21T18:21:58.169Z"
+}

@@ -1,0 +1,1155 @@
+{
+  "name": "apptigent-com",
+  "version": "2021.1.01",
+  "title": "PowerTools Developer",
+  "description": "Apptigent PowerTools Developer Edition is a powerful suite of API endpoints for custom applications running on any stack. Manipulate text, modify collections, format dates and times, convert currency, perform advanced mathematical calculations, shorten URL's, encode strings, convert text to speech, translate content into multiple languages, process images, and more. PowerTools is the ultimate developer toolkit.",
+  "baseUrl": "https://connect.apptigent.com/api/utilities",
+  "endpoints": [
+    {
+      "id": "AddToCollection",
+      "method": "post",
+      "path": "/AddToCollection",
+      "summary": "Collections - Add to collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionModify",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CsvToJson",
+      "method": "post",
+      "path": "/CSVtoJSON",
+      "summary": "Data - CSV to JSON",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCsvConversionJSON",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateAbsolute",
+      "method": "post",
+      "path": "/CalculateAbsolute",
+      "summary": "Math - Calculate Absolute",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateAddition",
+      "method": "post",
+      "path": "/CalculateAddition",
+      "summary": "Math - Calculate Addition",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateAverage",
+      "method": "post",
+      "path": "/CalculateAverage",
+      "summary": "Math - Calculate average",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateSeries",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateCosine",
+      "method": "post",
+      "path": "/CalculateCosine",
+      "summary": "Math - Calculate Cosine",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateDivision",
+      "method": "post",
+      "path": "/CalculateDivision",
+      "summary": "Math - Calculate Division",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateLogarithm",
+      "method": "post",
+      "path": "/CalculateLogarithm",
+      "summary": "Math - Calculate Logarithm",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateMedian",
+      "method": "post",
+      "path": "/CalculateMedian",
+      "summary": "Math - Calculate median",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateSeries",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateMinMax",
+      "method": "post",
+      "path": "/CalculateMinMax",
+      "summary": "Math - Calculate minimum or maximum",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateMinMax",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateModulo",
+      "method": "post",
+      "path": "/CalculateModulo",
+      "summary": "Math - Calculate Modulo",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateMultiplication",
+      "method": "post",
+      "path": "/CalculateMultiplication",
+      "summary": "Math - Calculate Multiplication",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateNthRoot",
+      "method": "post",
+      "path": "/CalculateNthRoot",
+      "summary": "Math - Calculate Nth Root",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculatePower",
+      "method": "post",
+      "path": "/CalculatePower",
+      "summary": "Math - Calculate power",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculatePower",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateSine",
+      "method": "post",
+      "path": "/CalculateSine",
+      "summary": "Math - Calculate Sine",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateSquareRoot",
+      "method": "post",
+      "path": "/CalculateSquareRoot",
+      "summary": "Math - Calculate Square Root",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateSubtraction",
+      "method": "post",
+      "path": "/CalculateSubtraction",
+      "summary": "Math - Calculate Subtraction",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumbers",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateSum",
+      "method": "post",
+      "path": "/CalculateSum",
+      "summary": "Math - Calculate sum",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateSeries",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateTangent",
+      "method": "post",
+      "path": "/CalculateTangent",
+      "summary": "Math - Calculate Tangent",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CalculateVariance",
+      "method": "post",
+      "path": "/CalculateVariance",
+      "summary": "Math - Calculate variance",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateSeries",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionContainsNumber",
+      "method": "post",
+      "path": "/CollectionContainsNumber",
+      "summary": "Collections - Contains number",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSearchNumeric",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionContainsString",
+      "method": "post",
+      "path": "/CollectionContainsString",
+      "summary": "Collections - Contains string",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSearch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionEndsWithString",
+      "method": "post",
+      "path": "/CollectionEndsWithString",
+      "summary": "Collections - Ends with string",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSearch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionStartsWithString",
+      "method": "post",
+      "path": "/CollectionStartsWithString",
+      "summary": "Collections - Starts with string",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSearch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionToJSON",
+      "method": "post",
+      "path": "/CollectionToJSON",
+      "summary": "Collections - Collection to JSON",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionConversion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CollectionToXml",
+      "method": "post",
+      "path": "/CollectionToXML",
+      "summary": "Collections - Collection to XML",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionConversionXML",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompareStrings",
+      "method": "post",
+      "path": "/CompareStrings",
+      "summary": "Text - Compare strings",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputStringComparison",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ContainsString",
+      "method": "post",
+      "path": "/ContainsString",
+      "summary": "Text - Contains string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputStringContains",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertAngle",
+      "method": "post",
+      "path": "/ConvertAngle",
+      "summary": "Math - Convert angle",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertAngle",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertArea",
+      "method": "post",
+      "path": "/ConvertArea",
+      "summary": "Math - Convert area",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertArea",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertCase",
+      "method": "post",
+      "path": "/ConvertCase",
+      "summary": "Text - Convert case",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCaseConversion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertCurrency",
+      "method": "post",
+      "path": "/ConvertCurrency",
+      "summary": "Currency - Convert currency",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCurrencyConversion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertDistance",
+      "method": "post",
+      "path": "/ConvertDistance",
+      "summary": "Math - Convert distance",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertDistance",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertDuration",
+      "method": "post",
+      "path": "/ConvertDuration",
+      "summary": "Math - Convert duration",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertDuration",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertEnergy",
+      "method": "post",
+      "path": "/ConvertEnergy",
+      "summary": "Math - Convert energy",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertEnergy",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertImage",
+      "method": "post",
+      "path": "/ConvertImage",
+      "summary": "Files - Convert Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertPower",
+      "method": "post",
+      "path": "/ConvertPower",
+      "summary": "Math - Convert power",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertPower",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertSpeed",
+      "method": "post",
+      "path": "/ConvertSpeed",
+      "summary": "Math - Convert speed",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertSpeed",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertTemperature",
+      "method": "post",
+      "path": "/ConvertTemperature",
+      "summary": "Math - Convert temperature",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertTemperature",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertVolume",
+      "method": "post",
+      "path": "/ConvertVolume",
+      "summary": "Math - Convert volume",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertVolume",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConvertWeight",
+      "method": "post",
+      "path": "/ConvertWeight",
+      "summary": "Math - Convert weight",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputConvertWeight",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CountCollection",
+      "method": "post",
+      "path": "/CountCollection",
+      "summary": "Collections - Count collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionCount",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CropImage",
+      "method": "post",
+      "path": "/CropImage",
+      "summary": "Files - Crop Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DateTimeDifference",
+      "method": "post",
+      "path": "/DateTimeDifference",
+      "summary": "DateTime - DateTime difference",
+      "tags": [
+        "DateTime"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDateTimeDifference",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DateTimeInfo",
+      "method": "post",
+      "path": "/DateTimeInfo",
+      "summary": "DateTime - Get date and time information",
+      "tags": [
+        "DateTime"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDateTimeInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DecodeString",
+      "method": "post",
+      "path": "/DecodeString",
+      "summary": "Text - Decode string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    source: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EncodeString",
+      "method": "post",
+      "path": "/EncodeString",
+      "summary": "Text - Encode string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "FileToString",
+      "method": "post",
+      "path": "/FileToString",
+      "summary": "Files - File to string",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "FilterCollection",
+      "method": "post",
+      "path": "/FilterCollection",
+      "summary": "Collections - Filter collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionFilter",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "FlipImage",
+      "method": "post",
+      "path": "/FlipImage",
+      "summary": "Files - Flip Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "FormatCurrency",
+      "method": "post",
+      "path": "/FormatCurrency",
+      "summary": "Currency - Format currency",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCurrencyFormat",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "FormatDateTime",
+      "method": "post",
+      "path": "/FormatDateTime",
+      "summary": "DateTime - Format date and time",
+      "tags": [
+        "DateTime"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDateTimeFormat",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GenerateGuid",
+      "method": "post",
+      "path": "/GenerateGuid",
+      "summary": "Text - Generate GUID",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputGenerateUniqueID",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GenerateHash",
+      "method": "post",
+      "path": "/GenerateHash",
+      "summary": "Text - Generate hash",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputGenerateHash",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GenerateQRCode",
+      "method": "post",
+      "path": "/GenerateQRCode",
+      "summary": "Files - Generate QR code",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputQRCode",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "JsonToCsv",
+      "method": "post",
+      "path": "/JSONtoCSV",
+      "summary": "Data - JSON to CSV",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputJsonConversionCSV",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "JsonToHtml",
+      "method": "post",
+      "path": "/JSONtoHTML",
+      "summary": "Data - JSON to HTML Table",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputJsonConversionHTML",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "JsonToXml",
+      "method": "post",
+      "path": "/JSONtoXML",
+      "summary": "Data - JSON to XML",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputJsonConversionXML",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "JoinStrings",
+      "method": "post",
+      "path": "/JoinStrings",
+      "summary": "Text - Join strings",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputJoinStrings",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "MarketIndex",
+      "method": "post",
+      "path": "/MarketIndex",
+      "summary": "Finance - Market index",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputMarketIndex",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "QueryJson",
+      "method": "post",
+      "path": "/QueryJSON",
+      "summary": "Data - Query JSON",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDataQuery",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "QueryXml",
+      "method": "post",
+      "path": "/QueryXML",
+      "summary": "Data - Query XML",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDataQuery",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RandomNumber",
+      "method": "post",
+      "path": "/RandomNumber",
+      "summary": "Math - Random number",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputNumberRange",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RedactString",
+      "method": "post",
+      "path": "/RedactString",
+      "summary": "Text - Redact string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputRedactString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RemoveFromCollection",
+      "method": "post",
+      "path": "/RemoveFromCollection",
+      "summary": "Collections - Remove from collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionModify",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ReplaceString",
+      "method": "post",
+      "path": "/ReplaceString",
+      "summary": "Text - Replace string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputReplaceString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ReplaceValuesInCollection",
+      "method": "post",
+      "path": "/ReplaceValuesInCollection",
+      "summary": "Collections - Replace values in collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionReplace",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ResizeImage",
+      "method": "post",
+      "path": "/ResizeImage",
+      "summary": "Files - Resize Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RotateImage",
+      "method": "post",
+      "path": "/RotateImage",
+      "summary": "Files - Rotate Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RoundNumber",
+      "method": "post",
+      "path": "/RoundNumber",
+      "summary": "Math - Round number",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateNumber",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ShortenLink",
+      "method": "post",
+      "path": "/ShortenLink",
+      "summary": "Text - Shorten hyperlink",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    source: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SortCollection",
+      "method": "post",
+      "path": "/SortCollection",
+      "summary": "Collections - Sort collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSort",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SpeechToText",
+      "method": "post",
+      "path": "/SpeechToText",
+      "summary": "Text - Speech to Text",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SplitCollection",
+      "method": "post",
+      "path": "/SplitCollection",
+      "summary": "Collections - Split collection",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCollectionSplit",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SplitString",
+      "method": "post",
+      "path": "/SplitString",
+      "summary": "Text - Split string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputSplitString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "StandardDeviation",
+      "method": "post",
+      "path": "/StandardDeviation",
+      "summary": "Math - Calculate standard deviation",
+      "tags": [
+        "Math"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputCalculateSeries",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "StockPrices",
+      "method": "post",
+      "path": "/StockPrices",
+      "summary": "Finance - Stock prices",
+      "tags": [
+        "Finance"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputStockPrices",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "StringToFile",
+      "method": "post",
+      "path": "/StringToFile",
+      "summary": "Text - String to File",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputStringToFile",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TextToSpeech",
+      "method": "post",
+      "path": "/TextToSpeech",
+      "summary": "Text - Text to Speech",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputTextToSpeech",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TranslateString",
+      "method": "post",
+      "path": "/TranslateString",
+      "summary": "Text - Translate string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputTranslateString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TrimString",
+      "method": "post",
+      "path": "/TrimString",
+      "summary": "Text - Trim string",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputTrimString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UrlDecode",
+      "method": "post",
+      "path": "/URLDecode",
+      "summary": "Text - Decode URL",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    source: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UrlEncode",
+      "method": "post",
+      "path": "/URLEncode",
+      "summary": "Text - Encode URL",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputString",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ValidateEmail",
+      "method": "post",
+      "path": "/ValidateEmail",
+      "summary": "Text - Validate email",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    source: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VerifyHash",
+      "method": "post",
+      "path": "/VerifyHash",
+      "summary": "Text - Verify hash",
+      "tags": [
+        "Text"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputVerifyHash",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WatermarkImage",
+      "method": "post",
+      "path": "/WatermarkImage",
+      "summary": "Files - Watermark Image",
+      "tags": [
+        "Files"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WorldTime",
+      "method": "post",
+      "path": "/WorldTime",
+      "summary": "DateTime - Get world time",
+      "tags": [
+        "DateTime"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputDateTimeConversion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "XmlToJson",
+      "method": "post",
+      "path": "/XMLtoJSON",
+      "summary": "Data - XML to JSON",
+      "tags": [
+        "Data"
+      ],
+      "parameters": [],
+      "requestBodyType": "inputXmlConversionJSON",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "AddToCollection": "/** Collections - Add to collection */\nfunction AddToCollection(params: void, body: inputCollectionModify): Promise<any>;",
+    "CsvToJson": "/** Data - CSV to JSON */\nfunction CsvToJson(params: void, body: inputCsvConversionJSON): Promise<any>;",
+    "CalculateAbsolute": "/** Math - Calculate Absolute */\nfunction CalculateAbsolute(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateAddition": "/** Math - Calculate Addition */\nfunction CalculateAddition(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculateAverage": "/** Math - Calculate average */\nfunction CalculateAverage(params: void, body: inputCalculateSeries): Promise<any>;",
+    "CalculateCosine": "/** Math - Calculate Cosine */\nfunction CalculateCosine(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateDivision": "/** Math - Calculate Division */\nfunction CalculateDivision(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculateLogarithm": "/** Math - Calculate Logarithm */\nfunction CalculateLogarithm(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateMedian": "/** Math - Calculate median */\nfunction CalculateMedian(params: void, body: inputCalculateSeries): Promise<any>;",
+    "CalculateMinMax": "/** Math - Calculate minimum or maximum */\nfunction CalculateMinMax(params: void, body: inputCalculateMinMax): Promise<any>;",
+    "CalculateModulo": "/** Math - Calculate Modulo */\nfunction CalculateModulo(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculateMultiplication": "/** Math - Calculate Multiplication */\nfunction CalculateMultiplication(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculateNthRoot": "/** Math - Calculate Nth Root */\nfunction CalculateNthRoot(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculatePower": "/** Math - Calculate power */\nfunction CalculatePower(params: void, body: inputCalculatePower): Promise<any>;",
+    "CalculateSine": "/** Math - Calculate Sine */\nfunction CalculateSine(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateSquareRoot": "/** Math - Calculate Square Root */\nfunction CalculateSquareRoot(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateSubtraction": "/** Math - Calculate Subtraction */\nfunction CalculateSubtraction(params: void, body: inputCalculateNumbers): Promise<any>;",
+    "CalculateSum": "/** Math - Calculate sum */\nfunction CalculateSum(params: void, body: inputCalculateSeries): Promise<any>;",
+    "CalculateTangent": "/** Math - Calculate Tangent */\nfunction CalculateTangent(params: void, body: inputCalculateNumber): Promise<any>;",
+    "CalculateVariance": "/** Math - Calculate variance */\nfunction CalculateVariance(params: void, body: inputCalculateSeries): Promise<any>;",
+    "CollectionContainsNumber": "/** Collections - Contains number */\nfunction CollectionContainsNumber(params: void, body: inputCollectionSearchNumeric): Promise<any>;",
+    "CollectionContainsString": "/** Collections - Contains string */\nfunction CollectionContainsString(params: void, body: inputCollectionSearch): Promise<any>;",
+    "CollectionEndsWithString": "/** Collections - Ends with string */\nfunction CollectionEndsWithString(params: void, body: inputCollectionSearch): Promise<any>;",
+    "CollectionStartsWithString": "/** Collections - Starts with string */\nfunction CollectionStartsWithString(params: void, body: inputCollectionSearch): Promise<any>;",
+    "CollectionToJSON": "/** Collections - Collection to JSON */\nfunction CollectionToJSON(params: void, body: inputCollectionConversion): Promise<any>;",
+    "CollectionToXml": "/** Collections - Collection to XML */\nfunction CollectionToXml(params: void, body: inputCollectionConversionXML): Promise<any>;",
+    "CompareStrings": "/** Text - Compare strings */\nfunction CompareStrings(params: void, body: inputStringComparison): Promise<any>;",
+    "ContainsString": "/** Text - Contains string */\nfunction ContainsString(params: void, body: inputStringContains): Promise<any>;",
+    "ConvertAngle": "/** Math - Convert angle */\nfunction ConvertAngle(params: void, body: inputConvertAngle): Promise<any>;",
+    "ConvertArea": "/** Math - Convert area */\nfunction ConvertArea(params: void, body: inputConvertArea): Promise<any>;",
+    "ConvertCase": "/** Text - Convert case */\nfunction ConvertCase(params: void, body: inputCaseConversion): Promise<any>;",
+    "ConvertCurrency": "/** Currency - Convert currency */\nfunction ConvertCurrency(params: void, body: inputCurrencyConversion): Promise<any>;",
+    "ConvertDistance": "/** Math - Convert distance */\nfunction ConvertDistance(params: void, body: inputConvertDistance): Promise<any>;",
+    "ConvertDuration": "/** Math - Convert duration */\nfunction ConvertDuration(params: void, body: inputConvertDuration): Promise<any>;",
+    "ConvertEnergy": "/** Math - Convert energy */\nfunction ConvertEnergy(params: void, body: inputConvertEnergy): Promise<any>;",
+    "ConvertImage": "/** Files - Convert Image */\nfunction ConvertImage(params: void): Promise<any>;",
+    "ConvertPower": "/** Math - Convert power */\nfunction ConvertPower(params: void, body: inputConvertPower): Promise<any>;",
+    "ConvertSpeed": "/** Math - Convert speed */\nfunction ConvertSpeed(params: void, body: inputConvertSpeed): Promise<any>;",
+    "ConvertTemperature": "/** Math - Convert temperature */\nfunction ConvertTemperature(params: void, body: inputConvertTemperature): Promise<any>;",
+    "ConvertVolume": "/** Math - Convert volume */\nfunction ConvertVolume(params: void, body: inputConvertVolume): Promise<any>;",
+    "ConvertWeight": "/** Math - Convert weight */\nfunction ConvertWeight(params: void, body: inputConvertWeight): Promise<any>;",
+    "CountCollection": "/** Collections - Count collection */\nfunction CountCollection(params: void, body: inputCollectionCount): Promise<any>;",
+    "CropImage": "/** Files - Crop Image */\nfunction CropImage(params: void): Promise<any>;",
+    "DateTimeDifference": "/** DateTime - DateTime difference */\nfunction DateTimeDifference(params: void, body: inputDateTimeDifference): Promise<any>;",
+    "DateTimeInfo": "/** DateTime - Get date and time information */\nfunction DateTimeInfo(params: void, body: inputDateTimeInfo): Promise<any>;",
+    "DecodeString": "/** Text - Decode string */\nfunction DecodeString(params: void, body: {\n    source: string;\n  }): Promise<any>;",
+    "EncodeString": "/** Text - Encode string */\nfunction EncodeString(params: void, body: inputString): Promise<any>;",
+    "FileToString": "/** Files - File to string */\nfunction FileToString(params: void): Promise<any>;",
+    "FilterCollection": "/** Collections - Filter collection */\nfunction FilterCollection(params: void, body: inputCollectionFilter): Promise<any>;",
+    "FlipImage": "/** Files - Flip Image */\nfunction FlipImage(params: void): Promise<any>;",
+    "FormatCurrency": "/** Currency - Format currency */\nfunction FormatCurrency(params: void, body: inputCurrencyFormat): Promise<any>;",
+    "FormatDateTime": "/** DateTime - Format date and time */\nfunction FormatDateTime(params: void, body: inputDateTimeFormat): Promise<any>;",
+    "GenerateGuid": "/** Text - Generate GUID */\nfunction GenerateGuid(params: void, body: inputGenerateUniqueID): Promise<any>;",
+    "GenerateHash": "/** Text - Generate hash */\nfunction GenerateHash(params: void, body: inputGenerateHash): Promise<any>;",
+    "GenerateQRCode": "/** Files - Generate QR code */\nfunction GenerateQRCode(params: void, body: inputQRCode): Promise<any>;",
+    "JsonToCsv": "/** Data - JSON to CSV */\nfunction JsonToCsv(params: void, body: inputJsonConversionCSV): Promise<any>;",
+    "JsonToHtml": "/** Data - JSON to HTML Table */\nfunction JsonToHtml(params: void, body: inputJsonConversionHTML): Promise<any>;",
+    "JsonToXml": "/** Data - JSON to XML */\nfunction JsonToXml(params: void, body: inputJsonConversionXML): Promise<any>;",
+    "JoinStrings": "/** Text - Join strings */\nfunction JoinStrings(params: void, body: inputJoinStrings): Promise<any>;",
+    "MarketIndex": "/** Finance - Market index */\nfunction MarketIndex(params: void, body: inputMarketIndex): Promise<any>;",
+    "QueryJson": "/** Data - Query JSON */\nfunction QueryJson(params: void, body: inputDataQuery): Promise<any>;",
+    "QueryXml": "/** Data - Query XML */\nfunction QueryXml(params: void, body: inputDataQuery): Promise<any>;",
+    "RandomNumber": "/** Math - Random number */\nfunction RandomNumber(params: void, body: inputNumberRange): Promise<any>;",
+    "RedactString": "/** Text - Redact string */\nfunction RedactString(params: void, body: inputRedactString): Promise<any>;",
+    "RemoveFromCollection": "/** Collections - Remove from collection */\nfunction RemoveFromCollection(params: void, body: inputCollectionModify): Promise<any>;",
+    "ReplaceString": "/** Text - Replace string */\nfunction ReplaceString(params: void, body: inputReplaceString): Promise<any>;",
+    "ReplaceValuesInCollection": "/** Collections - Replace values in collection */\nfunction ReplaceValuesInCollection(params: void, body: inputCollectionReplace): Promise<any>;",
+    "ResizeImage": "/** Files - Resize Image */\nfunction ResizeImage(params: void): Promise<any>;",
+    "RotateImage": "/** Files - Rotate Image */\nfunction RotateImage(params: void): Promise<any>;",
+    "RoundNumber": "/** Math - Round number */\nfunction RoundNumber(params: void, body: inputCalculateNumber): Promise<any>;",
+    "ShortenLink": "/** Text - Shorten hyperlink */\nfunction ShortenLink(params: void, body: {\n    source: string;\n  }): Promise<any>;",
+    "SortCollection": "/** Collections - Sort collection */\nfunction SortCollection(params: void, body: inputCollectionSort): Promise<any>;",
+    "SpeechToText": "/** Text - Speech to Text */\nfunction SpeechToText(params: void): Promise<any>;",
+    "SplitCollection": "/** Collections - Split collection */\nfunction SplitCollection(params: void, body: inputCollectionSplit): Promise<any>;",
+    "SplitString": "/** Text - Split string */\nfunction SplitString(params: void, body: inputSplitString): Promise<any>;",
+    "StandardDeviation": "/** Math - Calculate standard deviation */\nfunction StandardDeviation(params: void, body: inputCalculateSeries): Promise<any>;",
+    "StockPrices": "/** Finance - Stock prices */\nfunction StockPrices(params: void, body: inputStockPrices): Promise<any>;",
+    "StringToFile": "/** Text - String to File */\nfunction StringToFile(params: void, body: inputStringToFile): Promise<any>;",
+    "TextToSpeech": "/** Text - Text to Speech */\nfunction TextToSpeech(params: void, body: inputTextToSpeech): Promise<any>;",
+    "TranslateString": "/** Text - Translate string */\nfunction TranslateString(params: void, body: inputTranslateString): Promise<any>;",
+    "TrimString": "/** Text - Trim string */\nfunction TrimString(params: void, body: inputTrimString): Promise<any>;",
+    "UrlDecode": "/** Text - Decode URL */\nfunction UrlDecode(params: void, body: {\n    source: string;\n  }): Promise<any>;",
+    "UrlEncode": "/** Text - Encode URL */\nfunction UrlEncode(params: void, body: inputString): Promise<any>;",
+    "ValidateEmail": "/** Text - Validate email */\nfunction ValidateEmail(params: void, body: {\n    source: string;\n  }): Promise<any>;",
+    "VerifyHash": "/** Text - Verify hash */\nfunction VerifyHash(params: void, body: inputVerifyHash): Promise<any>;",
+    "WatermarkImage": "/** Files - Watermark Image */\nfunction WatermarkImage(params: void): Promise<any>;",
+    "WorldTime": "/** DateTime - Get world time */\nfunction WorldTime(params: void, body: inputDateTimeConversion): Promise<any>;",
+    "XmlToJson": "/** Data - XML to JSON */\nfunction XmlToJson(params: void, body: inputXmlConversionJSON): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 52800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 52420,
+    "reductionPercent": 99.3,
+    "endpointCount": 88
+  },
+  "createdAt": "2026-11-21T18:21:33.001Z"
+}

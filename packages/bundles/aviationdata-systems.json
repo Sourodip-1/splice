@@ -1,0 +1,166 @@
+{
+  "name": "aviationdata-systems",
+  "version": "v1",
+  "title": "AviationData.Systems Airports API V1",
+  "description": "Splice Code Mode MCP server for AviationData.Systems Airports API V1",
+  "baseUrl": "https://api.aviationdata.systems",
+  "endpoints": [
+    {
+      "id": "AutoCompleteAirportName_AirportNameSearch",
+      "method": "get",
+      "path": "/v1/airport/autocomplete/{airport_name}",
+      "summary": "Autocomplete airport names. Returns a maximum of 10 airport names.",
+      "tags": [
+        "AutoCompleteAirportName"
+      ],
+      "parameters": [
+        {
+          "name": "airport_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Required: The airports name"
+        },
+        {
+          "name": "airport_service_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required: Needs to be: All, Scheduled or NonScheduled"
+        },
+        {
+          "name": "optional_country_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional: Country code (ISO 3166-1). This can be found via /countries"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AirportIATA_AirportIATASearch",
+      "method": "get",
+      "path": "/v1/airport/iata/{airport_iata}",
+      "summary": "Search for airport by IATA code",
+      "tags": [
+        "AirportIATA"
+      ],
+      "parameters": [
+        {
+          "name": "airport_iata",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Required: The airports IATA code"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AirportDetails_AirportNameSearch",
+      "method": "get",
+      "path": "/v1/airport/name/{airport_name}",
+      "summary": "Search for airport by name",
+      "tags": [
+        "AirportDetails"
+      ],
+      "parameters": [
+        {
+          "name": "airport_name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Required: The airports name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "NearestAirports_NearestAirportList",
+      "method": "get",
+      "path": "/v1/airport/nearest/{result_count}/{latitude}/{longitude}",
+      "summary": "Search for airports by location",
+      "tags": [
+        "NearestAirports"
+      ],
+      "parameters": [
+        {
+          "name": "result_count",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Required: Number of airports to return. Min: 1 Max: 20"
+        },
+        {
+          "name": "latitude",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "Required: Latitude"
+        },
+        {
+          "name": "longitude",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "Required: Longitude"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CountryAirportList_CountryAirportList",
+      "method": "get",
+      "path": "/v1/country/code/{country_code}",
+      "summary": "Country airports. Returns a list of airports for a country code(ISO 3166-1 alpha-2 code)",
+      "tags": [
+        "CountryAirportList"
+      ],
+      "parameters": [
+        {
+          "name": "country_code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Country code (ISO 3166-1). This can be found via /countries"
+        },
+        {
+          "name": "airport_service_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required: Needs to be: All, Scheduled or NonScheduled"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CountryList_CountryAirportList",
+      "method": "get",
+      "path": "/v1/country_list",
+      "summary": "Country list. Returns a list of countries where airport data is available",
+      "tags": [
+        "CountryList"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "AutoCompleteAirportName_AirportNameSearch": "/** Autocomplete airport names. Returns a maximum of 10 airport names. */\nfunction AutoCompleteAirportName_AirportNameSearch(params: {\n    airport_name: string; // in path\n    airport_service_type: string; // in query\n    optional_country_code?: string; // in query\n  }): Promise<any>;",
+    "AirportIATA_AirportIATASearch": "/** Search for airport by IATA code */\nfunction AirportIATA_AirportIATASearch(params: {\n    airport_iata: string; // in path\n  }): Promise<any>;",
+    "AirportDetails_AirportNameSearch": "/** Search for airport by name */\nfunction AirportDetails_AirportNameSearch(params: {\n    airport_name: string; // in path\n  }): Promise<any>;",
+    "NearestAirports_NearestAirportList": "/** Search for airports by location */\nfunction NearestAirports_NearestAirportList(params: {\n    result_count: number; // in path\n    latitude: number; // in path\n    longitude: number; // in path\n  }): Promise<any>;",
+    "CountryAirportList_CountryAirportList": "/** Country airports. Returns a list of airports for a country code(ISO 3166-1 alpha-2 code) */\nfunction CountryAirportList_CountryAirportList(params: {\n    country_code: string; // in path\n    airport_service_type: string; // in query\n  }): Promise<any>;",
+    "CountryList_CountryAirportList": "/** Country list. Returns a list of countries where airport data is available */\nfunction CountryList_CountryAirportList(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 3600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3220,
+    "reductionPercent": 89.4,
+    "endpointCount": 6
+  },
+  "createdAt": "2026-11-21T18:21:44.754Z"
+}

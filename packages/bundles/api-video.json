@@ -1,0 +1,1068 @@
+{
+  "name": "api-video",
+  "version": "1",
+  "title": "api.video",
+  "description": "api.video is an API that encodes on the go to facilitate immediate playback, enhancing viewer streaming experiences across multiple devices and platforms. You can stream live or on-demand online videos within minutes.",
+  "baseUrl": "https://ws.api.video",
+  "endpoints": [
+    {
+      "id": "GET_account",
+      "method": "get",
+      "path": "/account",
+      "summary": "Show account",
+      "tags": [
+        "Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_analytics-live-streams-liveStreamId",
+      "method": "get",
+      "path": "/analytics/live-streams/{liveStreamId}",
+      "summary": "List live stream player sessions",
+      "tags": [
+        "Analytics"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the live stream you want to retrieve analytics for."
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Period must have one of the following formats: "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_analytics-sessions-sessionId-events",
+      "method": "get",
+      "path": "/analytics/sessions/{sessionId}/events",
+      "summary": "List player session events",
+      "tags": [
+        "Analytics"
+      ],
+      "parameters": [
+        {
+          "name": "sessionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A unique identifier you can use to reference and track a session with."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_analytics-videos-videoId",
+      "method": "get",
+      "path": "/analytics/videos/{videoId}",
+      "summary": "List video player sessions",
+      "tags": [
+        "Analytics"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to retrieve session information for."
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Period must have one of the following formats: "
+        },
+        {
+          "name": "metadata",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Metadata and [Dynamic Metadata](https://api.video/blog/endpoints/dynamic-metadata) filter. Send an array of key value pairs you want to filter sessios with."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_auth-api-key",
+      "method": "post",
+      "path": "/auth/api-key",
+      "summary": "Authenticate",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [],
+      "requestBodyType": "authenticate-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_auth-refresh",
+      "method": "post",
+      "path": "/auth/refresh",
+      "summary": "Refresh token",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [],
+      "requestBodyType": "refresh-token-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_live-streams",
+      "method": "get",
+      "path": "/live-streams",
+      "summary": "List all live streams",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "streamKey",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The unique stream key that allows you to stream videos."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "You can filter live streams by their name or a part of their name."
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: createdAt, publishedAt, name. createdAt - the time a livestream was created using the specified streamKey. publishedAt - the time a livestream was published using the specified streamKey. name - the name of the livestream. If you choose one of the time based options, the time is presented in ISO-8601 format."
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: asc, desc. Ascending for date and time means that earlier values precede later ones. Descending means that later values preced earlier ones. For title, it is 0-9 and A-Z ascending and Z-A, 9-0 descending."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_live-streams",
+      "method": "post",
+      "path": "/live-streams",
+      "summary": "Create live stream",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [],
+      "requestBodyType": "live-stream-create-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_live-streams-liveStreamId",
+      "method": "get",
+      "path": "/live-streams/{liveStreamId}",
+      "summary": "Show live stream",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID for the live stream you want to watch."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_live-streams-liveStreamId",
+      "method": "delete",
+      "path": "/live-streams/{liveStreamId}",
+      "summary": "Delete a live stream",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID for the live stream that you want to remove."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PATCH_live-streams-liveStreamId",
+      "method": "patch",
+      "path": "/live-streams/{liveStreamId}",
+      "summary": "Update a live stream",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID for the live stream that you want to update information for such as player details, or whether you want the recording on or off."
+        }
+      ],
+      "requestBodyType": "live-stream-update-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_live-streams-liveStreamId-thumbnail",
+      "method": "post",
+      "path": "/live-streams/{liveStreamId}/thumbnail",
+      "summary": "Upload a thumbnail",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID for the live stream you want to upload."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_live-streams-liveStreamId-thumbnail",
+      "method": "delete",
+      "path": "/live-streams/{liveStreamId}/thumbnail",
+      "summary": "Delete a thumbnail",
+      "tags": [
+        "Live"
+      ],
+      "parameters": [
+        {
+          "name": "liveStreamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the live stream you want to delete. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_players",
+      "method": "get",
+      "path": "/players",
+      "summary": "List all players",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "createdAt is the time the player was created. updatedAt is the time the player was last updated. The time is presented in ISO-8601 format."
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: asc, desc. Ascending for date and time means that earlier values precede later ones. Descending means that later values preced earlier ones."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_players",
+      "method": "post",
+      "path": "/players",
+      "summary": "Create a player",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [],
+      "requestBodyType": "playerCreationPayload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_players-playerId",
+      "method": "get",
+      "path": "/players/{playerId}",
+      "summary": "Show a player",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "playerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the player you want to retrieve. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_players-playerId",
+      "method": "delete",
+      "path": "/players/{playerId}",
+      "summary": "Delete a player",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "playerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the player you want to delete."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PATCH_players-playerId",
+      "method": "patch",
+      "path": "/players/{playerId}",
+      "summary": "Update a player",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "playerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the player."
+        }
+      ],
+      "requestBodyType": "playerUpdatePayload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_players-playerId-logo",
+      "method": "post",
+      "path": "/players/{playerId}/logo",
+      "summary": "Upload a logo",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "playerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the player."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_players-playerId-logo",
+      "method": "delete",
+      "path": "/players/{playerId}/logo",
+      "summary": "Delete logo",
+      "tags": [
+        "Players"
+      ],
+      "parameters": [
+        {
+          "name": "playerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the player."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_upload",
+      "method": "post",
+      "path": "/upload",
+      "summary": "Upload with an upload token",
+      "tags": [
+        "Videos - Delegated upload"
+      ],
+      "parameters": [
+        {
+          "name": "token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the token you want to use to upload a video."
+        },
+        {
+          "name": "Content-Range",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Content-Range represents the range of bytes that will be returned as a result of the request. Byte ranges are inclusive, meaning that bytes 0-999 represents the first 1000 bytes in a file or object."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_upload-tokens",
+      "method": "get",
+      "path": "/upload-tokens",
+      "summary": "List all active upload tokens.",
+      "tags": [
+        "Videos - Delegated upload"
+      ],
+      "parameters": [
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: createdAt, ttl. You can use these to sort by when a token was created, or how much longer the token will be active (ttl - time to live). Date and time is presented in ISO-8601 format."
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: asc, desc. Ascending is 0-9 or A-Z. Descending is 9-0 or Z-A."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_upload-tokens",
+      "method": "post",
+      "path": "/upload-tokens",
+      "summary": "Generate an upload token",
+      "tags": [
+        "Videos - Delegated upload"
+      ],
+      "parameters": [],
+      "requestBodyType": "token-create-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_upload-tokens-uploadToken",
+      "method": "get",
+      "path": "/upload-tokens/{uploadToken}",
+      "summary": "Show upload token",
+      "tags": [
+        "Videos - Delegated upload"
+      ],
+      "parameters": [
+        {
+          "name": "uploadToken",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the token you want information about."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_upload-tokens-uploadToken",
+      "method": "delete",
+      "path": "/upload-tokens/{uploadToken}",
+      "summary": "Delete an upload token",
+      "tags": [
+        "Videos - Delegated upload"
+      ],
+      "parameters": [
+        {
+          "name": "uploadToken",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the upload token you want to delete. Deleting a token will make it so the token can no longer be used for authentication."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "LIST-videos",
+      "method": "get",
+      "path": "/videos",
+      "summary": "List all videos",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "title",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The title of a specific video you want to find. The search will match exactly to what term you provide and return any videos that contain the same term as part of their titles."
+        },
+        {
+          "name": "tags",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A tag is a category you create and apply to videos. You can search for videos with particular tags by listing one or more here. Only videos that have all the tags you list will be returned."
+        },
+        {
+          "name": "metadata",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Videos can be tagged with metadata tags in key:value pairs. You can search for videos with specific key value pairs using this parameter. [Dynamic Metadata](https://api.video/blog/endpoints/dynamic-metadata) allows you to define a key that allows any value pair."
+        },
+        {
+          "name": "description",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If you described a video with a term or sentence, you can add it here to return videos containing this string."
+        },
+        {
+          "name": "liveStreamId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If you know the ID for a live stream, you can retrieve the stream by adding the ID for it here."
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: publishedAt, title. You can search by the time videos were published at, or by title."
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Allowed: asc, desc. asc is ascending and sorts from A to Z. desc is descending and sorts from Z to A."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST-video",
+      "method": "post",
+      "path": "/videos",
+      "summary": "Create a video",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [],
+      "requestBodyType": "video-create-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET-video",
+      "method": "get",
+      "path": "/videos/{videoId}",
+      "summary": "Show a video",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want details about."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE-video",
+      "method": "delete",
+      "path": "/videos/{videoId}",
+      "summary": "Delete a video",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The video ID for the video you want to delete."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PATCH-video",
+      "method": "patch",
+      "path": "/videos/{videoId}",
+      "summary": "Update a video",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The video ID for the video you want to delete."
+        }
+      ],
+      "requestBodyType": "video-update-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_videos-videoId-captions",
+      "method": "get",
+      "path": "/videos/{videoId}/captions",
+      "summary": "List video captions",
+      "tags": [
+        "Captions"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to retrieve a list of captions for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_videos-videoId-captions-language",
+      "method": "get",
+      "path": "/videos/{videoId}/captions/{language}",
+      "summary": "Show a caption",
+      "tags": [
+        "Captions"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want captions for."
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_videos-videoId-captions-language",
+      "method": "post",
+      "path": "/videos/{videoId}/captions/{language}",
+      "summary": "Upload a caption",
+      "tags": [
+        "Captions"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to add a caption to."
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid BCP 47 language representation."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_videos-videoId-captions-language",
+      "method": "delete",
+      "path": "/videos/{videoId}/captions/{language}",
+      "summary": "Delete a caption",
+      "tags": [
+        "Captions"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to delete a caption from."
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PATCH_videos-videoId-captions-language",
+      "method": "patch",
+      "path": "/videos/{videoId}/captions/{language}",
+      "summary": "Update caption",
+      "tags": [
+        "Captions"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to have automatic captions for. "
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation."
+        }
+      ],
+      "requestBodyType": "captions-update-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_videos-videoId-chapters",
+      "method": "get",
+      "path": "/videos/{videoId}/chapters",
+      "summary": "List video chapters",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to retrieve a list of chapters for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET_videos-videoId-chapters-language",
+      "method": "get",
+      "path": "/videos/{videoId}/chapters/{language}",
+      "summary": "Show a chapter",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to show a chapter for."
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_videos-videoId-chapters-language",
+      "method": "post",
+      "path": "/videos/{videoId}/chapters/{language}",
+      "summary": "Upload a chapter",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to upload a chapter for."
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE_videos-videoId-chapters-language",
+      "method": "delete",
+      "path": "/videos/{videoId}/chapters/{language}",
+      "summary": "Delete a chapter",
+      "tags": [
+        "Chapters"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want to delete a chapter from. "
+        },
+        {
+          "name": "language",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A valid [BCP 47](https://github.com/libyal/libfwnt/wiki/Language-Code-identifiers) language representation."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_videos-videoId-source",
+      "method": "post",
+      "path": "/videos/{videoId}/source",
+      "summary": "Upload a video",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Enter the videoId you want to use to upload your video."
+        },
+        {
+          "name": "Content-Range",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Content-Range represents the range of bytes that will be returned as a result of the request. Byte ranges are inclusive, meaning that bytes 0-999 represents the first 1000 bytes in a file or object."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET-video-status",
+      "method": "get",
+      "path": "/videos/{videoId}/status",
+      "summary": "Show video status",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the video you want the status for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST_videos-videoId-thumbnail",
+      "method": "post",
+      "path": "/videos/{videoId}/thumbnail",
+      "summary": "Upload a thumbnail",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique identifier of the chosen video "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PATCH_videos-videoId-thumbnail",
+      "method": "patch",
+      "path": "/videos/{videoId}/thumbnail",
+      "summary": "Pick a thumbnail",
+      "tags": [
+        "Videos"
+      ],
+      "parameters": [
+        {
+          "name": "videoId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique identifier of the video you want to add a thumbnail to, where you use a section of your video as the thumbnail."
+        }
+      ],
+      "requestBodyType": "video-thumbnail-pick-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "LIST-webhooks",
+      "method": "get",
+      "path": "/webhooks",
+      "summary": "List all webhooks",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "events",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The webhook event that you wish to filter on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "POST-webhooks",
+      "method": "post",
+      "path": "/webhooks",
+      "summary": "Create Webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "requestBodyType": "webhooks-create-payload",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GET-Webhook",
+      "method": "get",
+      "path": "/webhooks/{webhookId}",
+      "summary": "Show Webhook details",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "webhookId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique webhook you wish to retreive details on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DELETE-webhook",
+      "method": "delete",
+      "path": "/webhooks/{webhookId}",
+      "summary": "Delete a Webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "webhookId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The webhook you wish to delete."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "GET_account": "/** Show account */\nfunction GET_account(params: void): Promise<any>;",
+    "GET_analytics-live-streams-liveStreamId": "/** List live stream player sessions */\nfunction GET_analytics-live-streams-liveStreamId(params: {\n    liveStreamId: string; // in path\n    period?: string; // in query\n  }): Promise<any>;",
+    "GET_analytics-sessions-sessionId-events": "/** List player session events */\nfunction GET_analytics-sessions-sessionId-events(params: {\n    sessionId: string; // in path\n  }): Promise<any>;",
+    "GET_analytics-videos-videoId": "/** List video player sessions */\nfunction GET_analytics-videos-videoId(params: {\n    videoId: string; // in path\n    period?: string; // in query\n    metadata?: any[]; // in query\n  }): Promise<any>;",
+    "POST_auth-api-key": "/** Authenticate */\nfunction POST_auth-api-key(params: void, body: authenticate-payload): Promise<any>;",
+    "POST_auth-refresh": "/** Refresh token */\nfunction POST_auth-refresh(params: void, body: refresh-token-payload): Promise<any>;",
+    "GET_live-streams": "/** List all live streams */\nfunction GET_live-streams(params: {\n    streamKey?: string; // in query\n    name?: string; // in query\n    sortBy?: string; // in query\n    sortOrder?: string; // in query\n  }): Promise<any>;",
+    "POST_live-streams": "/** Create live stream */\nfunction POST_live-streams(params: void, body: live-stream-create-payload): Promise<any>;",
+    "GET_live-streams-liveStreamId": "/** Show live stream */\nfunction GET_live-streams-liveStreamId(params: {\n    liveStreamId: string; // in path\n  }): Promise<any>;",
+    "DELETE_live-streams-liveStreamId": "/** Delete a live stream */\nfunction DELETE_live-streams-liveStreamId(params: {\n    liveStreamId: string; // in path\n  }): Promise<any>;",
+    "PATCH_live-streams-liveStreamId": "/** Update a live stream */\nfunction PATCH_live-streams-liveStreamId(params: {\n    liveStreamId: string; // in path\n  }, body: live-stream-update-payload): Promise<any>;",
+    "POST_live-streams-liveStreamId-thumbnail": "/** Upload a thumbnail */\nfunction POST_live-streams-liveStreamId-thumbnail(params: {\n    liveStreamId: string; // in path\n  }): Promise<any>;",
+    "DELETE_live-streams-liveStreamId-thumbnail": "/** Delete a thumbnail */\nfunction DELETE_live-streams-liveStreamId-thumbnail(params: {\n    liveStreamId: string; // in path\n  }): Promise<any>;",
+    "GET_players": "/** List all players */\nfunction GET_players(params: {\n    sortBy?: string; // in query\n    sortOrder?: string; // in query\n  }): Promise<any>;",
+    "POST_players": "/** Create a player */\nfunction POST_players(params: void, body: playerCreationPayload): Promise<any>;",
+    "GET_players-playerId": "/** Show a player */\nfunction GET_players-playerId(params: {\n    playerId: string; // in path\n  }): Promise<any>;",
+    "DELETE_players-playerId": "/** Delete a player */\nfunction DELETE_players-playerId(params: {\n    playerId: string; // in path\n  }): Promise<any>;",
+    "PATCH_players-playerId": "/** Update a player */\nfunction PATCH_players-playerId(params: {\n    playerId: string; // in path\n  }, body: playerUpdatePayload): Promise<any>;",
+    "POST_players-playerId-logo": "/** Upload a logo */\nfunction POST_players-playerId-logo(params: {\n    playerId: string; // in path\n  }): Promise<any>;",
+    "DELETE_players-playerId-logo": "/** Delete logo */\nfunction DELETE_players-playerId-logo(params: {\n    playerId: string; // in path\n  }): Promise<any>;",
+    "POST_upload": "/** Upload with an upload token */\nfunction POST_upload(params: {\n    token: string; // in query\n    Content-Range?: string; // in header\n  }): Promise<any>;",
+    "GET_upload-tokens": "/** List all active upload tokens. */\nfunction GET_upload-tokens(params: {\n    sortBy?: string; // in query\n    sortOrder?: string; // in query\n  }): Promise<any>;",
+    "POST_upload-tokens": "/** Generate an upload token */\nfunction POST_upload-tokens(params: void, body: token-create-payload): Promise<any>;",
+    "GET_upload-tokens-uploadToken": "/** Show upload token */\nfunction GET_upload-tokens-uploadToken(params: {\n    uploadToken: string; // in path\n  }): Promise<any>;",
+    "DELETE_upload-tokens-uploadToken": "/** Delete an upload token */\nfunction DELETE_upload-tokens-uploadToken(params: {\n    uploadToken: string; // in path\n  }): Promise<any>;",
+    "LIST-videos": "/** List all videos */\nfunction LIST-videos(params: {\n    title?: string; // in query\n    tags?: any[]; // in query\n    metadata?: any[]; // in query\n    description?: string; // in query\n    liveStreamId?: string; // in query\n    sortBy?: string; // in query\n    sortOrder?: string; // in query\n  }): Promise<any>;",
+    "POST-video": "/** Create a video */\nfunction POST-video(params: void, body: video-create-payload): Promise<any>;",
+    "GET-video": "/** Show a video */\nfunction GET-video(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "DELETE-video": "/** Delete a video */\nfunction DELETE-video(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "PATCH-video": "/** Update a video */\nfunction PATCH-video(params: {\n    videoId: string; // in path\n  }, body: video-update-payload): Promise<any>;",
+    "GET_videos-videoId-captions": "/** List video captions */\nfunction GET_videos-videoId-captions(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "GET_videos-videoId-captions-language": "/** Show a caption */\nfunction GET_videos-videoId-captions-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "POST_videos-videoId-captions-language": "/** Upload a caption */\nfunction POST_videos-videoId-captions-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "DELETE_videos-videoId-captions-language": "/** Delete a caption */\nfunction DELETE_videos-videoId-captions-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "PATCH_videos-videoId-captions-language": "/** Update caption */\nfunction PATCH_videos-videoId-captions-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }, body: captions-update-payload): Promise<any>;",
+    "GET_videos-videoId-chapters": "/** List video chapters */\nfunction GET_videos-videoId-chapters(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "GET_videos-videoId-chapters-language": "/** Show a chapter */\nfunction GET_videos-videoId-chapters-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "POST_videos-videoId-chapters-language": "/** Upload a chapter */\nfunction POST_videos-videoId-chapters-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "DELETE_videos-videoId-chapters-language": "/** Delete a chapter */\nfunction DELETE_videos-videoId-chapters-language(params: {\n    videoId: string; // in path\n    language: string; // in path\n  }): Promise<any>;",
+    "POST_videos-videoId-source": "/** Upload a video */\nfunction POST_videos-videoId-source(params: {\n    videoId: string; // in path\n    Content-Range?: string; // in header\n  }): Promise<any>;",
+    "GET-video-status": "/** Show video status */\nfunction GET-video-status(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "POST_videos-videoId-thumbnail": "/** Upload a thumbnail */\nfunction POST_videos-videoId-thumbnail(params: {\n    videoId: string; // in path\n  }): Promise<any>;",
+    "PATCH_videos-videoId-thumbnail": "/** Pick a thumbnail */\nfunction PATCH_videos-videoId-thumbnail(params: {\n    videoId: string; // in path\n  }, body: video-thumbnail-pick-payload): Promise<any>;",
+    "LIST-webhooks": "/** List all webhooks */\nfunction LIST-webhooks(params: {\n    events?: string; // in query\n  }): Promise<any>;",
+    "POST-webhooks": "/** Create Webhook */\nfunction POST-webhooks(params: void, body: webhooks-create-payload): Promise<any>;",
+    "GET-Webhook": "/** Show Webhook details */\nfunction GET-Webhook(params: {\n    webhookId: string; // in path\n  }): Promise<any>;",
+    "DELETE-webhook": "/** Delete a Webhook */\nfunction DELETE-webhook(params: {\n    webhookId: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 28200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 27820,
+    "reductionPercent": 98.7,
+    "endpointCount": 47
+  },
+  "createdAt": "2026-11-21T18:21:21.536Z"
+}

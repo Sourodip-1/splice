@@ -1,0 +1,1884 @@
+{
+  "name": "bigredcloud-com",
+  "version": "v1",
+  "title": "Big Red Cloud API",
+  "description": "\r\n<div style='line-height: 30px;'>\r\n    <strong>Welcome to the Big Red Cloud API</strong><br/>\r\n    This API enables programmatic access to Big Red Cloud data.<br/>\r\n    We have used Swagger to auto generate the API documentation on this page, and it also enables direct interaction with the API in this page. <br/>\r\n    To get started, you will require an API Key - check out our guide at <a target='_blank' href='https://www.bigredcloud.com/support/generating-api-key-guide/'>https://www.bigredcloud.com/support/generating-api-key-guide/</a> for information on how to get one. <br/>\r\n    Use the  'Enter API Key' button below to enter your API key and start interacting with your Big Red Cloud data right on this page. <br/>\r\n    The API key will be stored in your browsers local storage for convenience, but you will be able to delete it at any time if you wish. <br/>\r\n    For additional information on the API, check out our support article at <a target='_blank' href='https://www.bigredcloud.com/support/api/'>https://www.bigredcloud.com/support/api/</a><br/>\r\n</div>",
+  "baseUrl": "https://app.bigredcloud.com/api",
+  "endpoints": [
+    {
+      "id": "Accounts_Get",
+      "method": "get",
+      "path": "/v1/accounts",
+      "summary": "Returns a list of company's Accounts. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields.",
+      "tags": [
+        "Accounts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AnalysisCategories_Get",
+      "method": "get",
+      "path": "/v1/analysisCategories",
+      "summary": "Returns a list of company's Analysis Categories. Supports OData querying protocol.\r\nFiltering is allowed by \"categoryTypeId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields.",
+      "tags": [
+        "AnalysisCategories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BankAccounts_Get",
+      "method": "get",
+      "path": "/v1/bankAccounts",
+      "summary": "Returns a list of company's Bank Account. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"acCode\" fields.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BankAccounts_Post",
+      "method": "post",
+      "path": "/v1/bankAccounts",
+      "summary": "Creates a new Bank Account.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [],
+      "requestBodyType": "BankAccountDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BankAccounts_ProcessBatch",
+      "method": "put",
+      "path": "/v1/bankAccounts/batch",
+      "summary": "Processes a batch of Bank Accounts.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_BankAccountDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_bankAccounts_id",
+      "method": "get",
+      "path": "/v1/bankAccounts/{id}",
+      "summary": "Returns information about a single Bank Account.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Bank Account to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BankAccounts_Put",
+      "method": "put",
+      "path": "/v1/bankAccounts/{id}",
+      "summary": "Updates an existing Bank Account.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Bank Account to update."
+        }
+      ],
+      "requestBodyType": "BankAccountDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BankAccounts_Delete",
+      "method": "delete",
+      "path": "/v1/bankAccounts/{id}",
+      "summary": "Removes an existing Bank Account.",
+      "tags": [
+        "BankAccounts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Bank Account to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Bank Account to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "BookTranTypes_Get",
+      "method": "get",
+      "path": "/v1/bookTranTypes",
+      "summary": "Returns a list of global Book Transactions' Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "BookTranTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashPayments_Get",
+      "method": "get",
+      "path": "/v1/cashPayments",
+      "summary": "Returns a list of company's Cash Payments. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashPayments_Post",
+      "method": "post",
+      "path": "/v1/cashPayments",
+      "summary": "Creates a new Cash Payment.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [],
+      "requestBodyType": "CashPaymentDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashPayments_ProcessBatch",
+      "method": "put",
+      "path": "/v1/cashPayments/batch",
+      "summary": "Processes a batch of Cash Payments.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_CashPaymentDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_cashPayments_id",
+      "method": "get",
+      "path": "/v1/cashPayments/{id}",
+      "summary": "Returns information about a single Cash Payment.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashPayments_Put",
+      "method": "put",
+      "path": "/v1/cashPayments/{id}",
+      "summary": "Updates an existing Cash Payment.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to update."
+        }
+      ],
+      "requestBodyType": "CashPaymentDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashPayments_Delete",
+      "method": "delete",
+      "path": "/v1/cashPayments/{id}",
+      "summary": "Removes an existing Cash Payment.",
+      "tags": [
+        "CashPayments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Cash Receipt to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashReceipts_Get",
+      "method": "get",
+      "path": "/v1/cashReceipts",
+      "summary": "Returns a list of company's Cash Receipts. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashReceipts_Post",
+      "method": "post",
+      "path": "/v1/cashReceipts",
+      "summary": "Creates a new Cash Receipt.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [],
+      "requestBodyType": "CashReceiptDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashReceipts_ProcessBatch",
+      "method": "put",
+      "path": "/v1/cashReceipts/batch",
+      "summary": "Processes a batch of Cash Receipts.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_CashReceiptDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_cashReceipts_id",
+      "method": "get",
+      "path": "/v1/cashReceipts/{id}",
+      "summary": "Returns information about a single Cash Receipt.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashReceipts_Put",
+      "method": "put",
+      "path": "/v1/cashReceipts/{id}",
+      "summary": "Updates an existing Cash Receipt.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to update."
+        }
+      ],
+      "requestBodyType": "CashReceiptDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CashReceipts_Delete",
+      "method": "delete",
+      "path": "/v1/cashReceipts/{id}",
+      "summary": "Removes an existing Cash Receipt.",
+      "tags": [
+        "CashReceipts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Cash Receipt to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Cash Receipt to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CategoryTypes_Get",
+      "method": "get",
+      "path": "/v1/categoryTypes",
+      "summary": "Returns a list of company's Category Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "CategoryTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySettings_Get",
+      "method": "get",
+      "path": "/v1/companySettings",
+      "summary": "Returns a list of company settings. Supports OData querying protocol.\r\nFiltering is forbidden.",
+      "tags": [
+        "CompanySettings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySetupConfig_Get",
+      "method": "get",
+      "path": "/v1/companySetupConfig",
+      "summary": "Returns the company configuration settings.",
+      "tags": [
+        "CompanySetupConfig"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySetupConfig_GetCompanyOptions",
+      "method": "get",
+      "path": "/v1/companySetupConfig/getCompanyOptions",
+      "summary": "Returns the company option setting.",
+      "tags": [
+        "CompanySetupConfig"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySetupConfig_GetFinancialYear",
+      "method": "get",
+      "path": "/v1/companySetupConfig/getFinancialYear",
+      "summary": "Returns the financial year.",
+      "tags": [
+        "CompanySetupConfig"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_Get",
+      "method": "get",
+      "path": "/v1/customers",
+      "summary": "Returns a list of company's Customers. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_Post",
+      "method": "post",
+      "path": "/v1/customers",
+      "summary": "Creates a new Customer.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [],
+      "requestBodyType": "CustomerDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_ProcessBatch",
+      "method": "put",
+      "path": "/v1/customers/batch",
+      "summary": "Processes a batch of Customers.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_CustomerDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_customers_id",
+      "method": "get",
+      "path": "/v1/customers/{id}",
+      "summary": "Returns information about a single Customer. You may specify that Customer's ledger balance should be calculated.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to return."
+        },
+        {
+          "name": "needBalance",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If \"true\" then Customer's ledger balance will be calculated; otherwise balance will be returned as 0."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_Put",
+      "method": "put",
+      "path": "/v1/customers/{id}",
+      "summary": "Updates an existing Customer.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to update."
+        }
+      ],
+      "requestBodyType": "CustomerDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_Delete",
+      "method": "delete",
+      "path": "/v1/customers/{id}",
+      "summary": "Removes an existing Customer.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Customer to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_GetAccountTrans",
+      "method": "get",
+      "path": "/v1/customers/{itemId}/accountTrans",
+      "summary": "Returns a list of Customer's account transactions.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to return account transaction."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_GetOpeningBalance",
+      "method": "get",
+      "path": "/v1/customers/{itemId}/openingBalance",
+      "summary": "Returns a Customer's opening balances, calculated for the next periods: current month, one month old, two months old, three and more months old.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to return opening balances."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_GetOpeningBalanceList",
+      "method": "get",
+      "path": "/v1/customers/{itemId}/openingBalanceList",
+      "summary": "Returns a list of Customer's opening balance transactions.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to return opening balances transaction."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customers_GetQuotes",
+      "method": "get",
+      "path": "/v1/customers/{itemId}/quotes",
+      "summary": "Returns a list of Customer's quotes.",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Customer to return quotes."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Email_SendEmailStatement",
+      "method": "post",
+      "path": "/v1/email/sendEmailStatement",
+      "summary": "Sends a Statement email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Statement Customer's address.",
+      "tags": [
+        "Email"
+      ],
+      "parameters": [],
+      "requestBodyType": "EmailStatementDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Email_SendQuote",
+      "method": "post",
+      "path": "/v1/email/sendQuote",
+      "summary": "Sends a Quote email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Statement Customer's address.",
+      "tags": [
+        "Email"
+      ],
+      "parameters": [],
+      "requestBodyType": "EmailQuoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Email_SendSalesInvoice",
+      "method": "post",
+      "path": "/v1/email/sendSalesInvoice",
+      "summary": "Sends a Sales Invoice email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Sales Invoice Customer's address.",
+      "tags": [
+        "Email"
+      ],
+      "parameters": [],
+      "requestBodyType": "SalesInvoiceEmailInfoDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OwnerTypeGroups_Get",
+      "method": "get",
+      "path": "/v1/ownerTypeGroups",
+      "summary": "Returns a list of global Owner Type Groups. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "OwnerTypeGroups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OwnerTypes_Get",
+      "method": "get",
+      "path": "/v1/ownerTypes",
+      "summary": "Returns a list of global Owner Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "OwnerTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Payments_Get",
+      "method": "get",
+      "path": "/v1/payments",
+      "summary": "Returns a list of company's Payments. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Payments_Post",
+      "method": "post",
+      "path": "/v1/payments",
+      "summary": "Creates a new Payment.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [],
+      "requestBodyType": "PaymentDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Payments_ProcessBatch",
+      "method": "put",
+      "path": "/v1/payments/batch",
+      "summary": "Processes a batch of Payments.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_PaymentDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_payments_id",
+      "method": "get",
+      "path": "/v1/payments/{id}",
+      "summary": "Returns information about a single Payments.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Payment to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Payments_Put",
+      "method": "put",
+      "path": "/v1/payments/{id}",
+      "summary": "Updates an existing Payment.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Payment to update."
+        }
+      ],
+      "requestBodyType": "PaymentDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Payments_Delete",
+      "method": "delete",
+      "path": "/v1/payments/{id}",
+      "summary": "Removes an existing Payment.",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Payment to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Payment to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductTypes_Get",
+      "method": "get",
+      "path": "/v1/productTypes",
+      "summary": "Returns a list of global Product Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "ProductTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Products_Get",
+      "method": "get",
+      "path": "/v1/products",
+      "summary": "Returns a list of company's Products. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"stockCode\" fields.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Products_Post",
+      "method": "post",
+      "path": "/v1/products",
+      "summary": "Creates a new Product.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "ProductDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Products_ProcessBatch",
+      "method": "put",
+      "path": "/v1/products/batch",
+      "summary": "Processes a batch of Products.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_ProductDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_products_id",
+      "method": "get",
+      "path": "/v1/products/{id}",
+      "summary": "Returns information about a single Product.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Product to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Products_Put",
+      "method": "put",
+      "path": "/v1/products/{id}",
+      "summary": "Updates an existing Product.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Product to update."
+        }
+      ],
+      "requestBodyType": "ProductDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Products_Delete",
+      "method": "delete",
+      "path": "/v1/products/{id}",
+      "summary": "Removes an existing Product.",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Product to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Product to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Purchases_Get",
+      "method": "get",
+      "path": "/v1/purchases",
+      "summary": "Returns a list of company's Purchases. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Purchases_Post",
+      "method": "post",
+      "path": "/v1/purchases",
+      "summary": "Creates a new Purchase.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [],
+      "requestBodyType": "PurchaseDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Purchases_ProcessBatch",
+      "method": "put",
+      "path": "/v1/purchases/batch",
+      "summary": "Processes a batch of Purchases.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_PurchaseDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_purchases_id",
+      "method": "get",
+      "path": "/v1/purchases/{id}",
+      "summary": "Returns information about a single Purchases.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Purchase to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Purchases_Put",
+      "method": "put",
+      "path": "/v1/purchases/{id}",
+      "summary": "Updates an existing Purchase.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Purchase to update."
+        }
+      ],
+      "requestBodyType": "PurchaseDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Purchases_Delete",
+      "method": "delete",
+      "path": "/v1/purchases/{id}",
+      "summary": "Removes an existing Purchase.",
+      "tags": [
+        "Purchases"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Purchase to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Purchase to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Get",
+      "method": "get",
+      "path": "/v1/quotes",
+      "summary": "Returns a list of company's Quotes.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\".",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Post",
+      "method": "post",
+      "path": "/v1/quotes",
+      "summary": "Creates a new Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_ProcessBatch",
+      "method": "put",
+      "path": "/v1/quotes/batch",
+      "summary": "Processes a batch of Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_QuoteDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Close",
+      "method": "put",
+      "path": "/v1/quotes/close/{id}",
+      "summary": "Close a Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Quote to close"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Post_CreateQuoteWithGeneratingReference",
+      "method": "post",
+      "path": "/v1/quotes/createQuoteWithGeneratingReference",
+      "summary": "Creates a new Quote with auto generating reference.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Post_GenerateSaleInvoice",
+      "method": "post",
+      "path": "/v1/quotes/generateSaleInvoice",
+      "summary": "Generate a sale invoice from a Quote.\r\nWhen sale invoice is empty, new sale invoice will be generated from Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [],
+      "requestBodyType": "QuoteGeneratingInvoiceDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Reopen",
+      "method": "put",
+      "path": "/v1/quotes/reopen/{id}",
+      "summary": "Reopen a Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Quote to reopen"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_quotes_id",
+      "method": "get",
+      "path": "/v1/quotes/{id}",
+      "summary": "Returns information about a single Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sale Rep to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Put",
+      "method": "put",
+      "path": "/v1/quotes/{id}",
+      "summary": "Updates an existing Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Quote to update."
+        }
+      ],
+      "requestBodyType": "QuoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Quote_Delete",
+      "method": "delete",
+      "path": "/v1/quotes/{id}",
+      "summary": "Removes an existing Quote.",
+      "tags": [
+        "Quote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Quote to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Quote to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Sales_Get",
+      "method": "get",
+      "path": "/v1/sales",
+      "summary": "Returns a list of company's Sales Entries, Sales Invoices and Sales Credit Notes. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "Sales"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesCreditNotes_Get",
+      "method": "get",
+      "path": "/v1/salesCreditNotes",
+      "summary": "Returns a list of company's Sales Credit Notes. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesCreditNotes_Post",
+      "method": "post",
+      "path": "/v1/salesCreditNotes",
+      "summary": "Creates a new Sales Credit Note.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [],
+      "requestBodyType": "SalesInvoiceCreditNoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesCreditNotes_ProcessBatch",
+      "method": "put",
+      "path": "/v1/salesCreditNotes/batch",
+      "summary": "Processes a batch of Sales Credit Notes.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_SalesInvoiceCreditNoteDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_salesCreditNotes_id",
+      "method": "get",
+      "path": "/v1/salesCreditNotes/{id}",
+      "summary": "Returns information about a single Sales Credit Note.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Credit Note to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesCreditNotes_Put",
+      "method": "put",
+      "path": "/v1/salesCreditNotes/{id}",
+      "summary": "Updates an existing Sales Credit Note.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Credit Note to update."
+        }
+      ],
+      "requestBodyType": "SalesInvoiceCreditNoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesCreditNotes_Delete",
+      "method": "delete",
+      "path": "/v1/salesCreditNotes/{id}",
+      "summary": "Removes an existing Sales Credit Note.",
+      "tags": [
+        "SalesCreditNotes"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Credit Note to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Sales Credit Note to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesEntries_Get",
+      "method": "get",
+      "path": "/v1/salesEntries",
+      "summary": "Returns a list of company's Sales Entries. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesEntries_Post",
+      "method": "post",
+      "path": "/v1/salesEntries",
+      "summary": "Creates a new Sales Entry.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [],
+      "requestBodyType": "SalesEntryDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesEntries_ProcessBatch",
+      "method": "put",
+      "path": "/v1/salesEntries/batch",
+      "summary": "Processes a batch of Sales Entries.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_SalesEntryDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_salesEntries_id",
+      "method": "get",
+      "path": "/v1/salesEntries/{id}",
+      "summary": "Returns information about a single Sales Entry.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Entry to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesEntries_Put",
+      "method": "put",
+      "path": "/v1/salesEntries/{id}",
+      "summary": "Updates an existing Sales Entry.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Entry to update."
+        }
+      ],
+      "requestBodyType": "SalesEntryDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesEntries_Delete",
+      "method": "delete",
+      "path": "/v1/salesEntries/{id}",
+      "summary": "Removes an existing Sales Entry.",
+      "tags": [
+        "SalesEntries"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Entry to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Sales Entry to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_Get",
+      "method": "get",
+      "path": "/v1/salesInvoices",
+      "summary": "Returns a list of company's Sales Invoices. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_Post",
+      "method": "post",
+      "path": "/v1/salesInvoices",
+      "summary": "Creates a new Sales Invoice.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [],
+      "requestBodyType": "SalesInvoiceCreditNoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_ProcessBatch",
+      "method": "put",
+      "path": "/v1/salesInvoices/batch",
+      "summary": "Processes a batch of Sales Invoices.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_SalesInvoiceCreditNoteDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReference",
+      "method": "post",
+      "path": "/v1/salesInvoices/createSaleInvoiceWithGeneratingReference",
+      "summary": "Creates a new Sale Invoice with auto generating reference.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [],
+      "requestBodyType": "SalesInvoiceCreditNoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_salesInvoices_id",
+      "method": "get",
+      "path": "/v1/salesInvoices/{id}",
+      "summary": "Returns information about a single Sales Invoice.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Invoice to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_Put",
+      "method": "put",
+      "path": "/v1/salesInvoices/{id}",
+      "summary": "Updates an existing Sales Invoice.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Invoice to update."
+        }
+      ],
+      "requestBodyType": "SalesInvoiceCreditNoteDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesInvoices_Delete",
+      "method": "delete",
+      "path": "/v1/salesInvoices/{id}",
+      "summary": "Removes an existing Sales Invoice.",
+      "tags": [
+        "SalesInvoices"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sales Invoice to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Sales Invoice to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesRep_Get",
+      "method": "get",
+      "path": "/v1/salesReps",
+      "summary": "Returns a list of company's SaleRep.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\".",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesRep_Post",
+      "method": "post",
+      "path": "/v1/salesReps",
+      "summary": "Creates a new SaleRep.",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [],
+      "requestBodyType": "SaleRepsDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesRep_ProcessBatch",
+      "method": "put",
+      "path": "/v1/salesReps/batch",
+      "summary": "Processes a batch of Sale Rep.",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_SaleRepsDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_salesReps_id",
+      "method": "get",
+      "path": "/v1/salesReps/{id}",
+      "summary": "Returns information about a single SaleRep.",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sale Rep to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesRep_Put",
+      "method": "put",
+      "path": "/v1/salesReps/{id}",
+      "summary": "Updates an existing Sale Rep.",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sale Rep to update."
+        }
+      ],
+      "requestBodyType": "SaleRepsDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SalesRep_Delete",
+      "method": "delete",
+      "path": "/v1/salesReps/{id}",
+      "summary": "Removes an existing Sale Rep.",
+      "tags": [
+        "SalesRep"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Sale Rep to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Sale Rep to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_Get",
+      "method": "get",
+      "path": "/v1/suppliers",
+      "summary": "Returns a list of company's Suppliers. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_Post",
+      "method": "post",
+      "path": "/v1/suppliers",
+      "summary": "Creates a new Supplier.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [],
+      "requestBodyType": "SupplierDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_ProcessBatch",
+      "method": "put",
+      "path": "/v1/suppliers/batch",
+      "summary": "Processes a batch of Suppliers.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [],
+      "requestBodyType": "BatchItem_SupplierDto_[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_v1_suppliers_id",
+      "method": "get",
+      "path": "/v1/suppliers/{id}",
+      "summary": "Returns information about a single Supplier. You may specify that Supplier's ledger balance should be calculated.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to return."
+        },
+        {
+          "name": "needBalance",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If \"true\" then Supplier's ledger balance will be calculated; otherwise balance will be returned as 0."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_Put",
+      "method": "put",
+      "path": "/v1/suppliers/{id}",
+      "summary": "Updates an existing Supplier.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to update."
+        }
+      ],
+      "requestBodyType": "SupplierDto",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_Delete",
+      "method": "delete",
+      "path": "/v1/suppliers/{id}",
+      "summary": "Removes an existing Supplier.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to remove."
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Timestamp of Supplier to remove. Should be encoded in Base64."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_GetAccountTrans",
+      "method": "get",
+      "path": "/v1/suppliers/{itemId}/accountTrans",
+      "summary": "Returns a list of Supplier's account transactions.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to return account transaction."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_GetOpeningBalance",
+      "method": "get",
+      "path": "/v1/suppliers/{itemId}/openingBalance",
+      "summary": "Returns a Supplier's opening balances, calculated for the next periods: current month, one month old, two months old, three and more months old.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to return opening balances."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Suppliers_GetOpeningBalanceList",
+      "method": "get",
+      "path": "/v1/suppliers/{itemId}/openingBalanceList",
+      "summary": "Returns a list of Supplier's opening balance transactions.",
+      "tags": [
+        "Suppliers"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Id of Supplier to return opening balances transaction."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UserDefinedFields_Get",
+      "method": "get",
+      "path": "/v1/userDefinedFields",
+      "summary": "Returns a list of company's User Defined Fields. Supports OData querying protocol.\r\nFiltering is allowed by \"categoryTypeId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields.",
+      "tags": [
+        "UserDefinedFields"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatAnalysisTypes_Get",
+      "method": "get",
+      "path": "/v1/vatAnalysisTypes",
+      "summary": "Returns a list of global Vat Analysis Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "VatAnalysisTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatCategories_Get",
+      "method": "get",
+      "path": "/v1/vatCategories",
+      "summary": "Returns a list of global Vat Categories. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "VatCategories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatCategories_ProcessVatRates",
+      "method": "post",
+      "path": "/v1/vatCategories/vatRates",
+      "summary": "Process Vat Rates",
+      "tags": [
+        "VatCategories"
+      ],
+      "parameters": [],
+      "requestBodyType": "VatRatesByVatCategoryDto[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatRates_Get",
+      "method": "get",
+      "path": "/v1/vatRates",
+      "summary": "Returns a list of company's Vat Rates. Supports OData querying protocol.\r\nFiltering is allowed by \"vatCategoryId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields.",
+      "tags": [
+        "VatRates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatTypes_Get",
+      "method": "get",
+      "path": "/v1/vatTypes",
+      "summary": "Returns a list of global Vat Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field.",
+      "tags": [
+        "VatTypes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Accounts_Get": "/** Returns a list of company's Accounts. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields. */\nfunction Accounts_Get(params: void): Promise<any>;",
+    "AnalysisCategories_Get": "/** Returns a list of company's Analysis Categories. Supports OData querying protocol.\r\nFiltering is allowed by \"categoryTypeId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields. */\nfunction AnalysisCategories_Get(params: void): Promise<any>;",
+    "BankAccounts_Get": "/** Returns a list of company's Bank Account. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"acCode\" fields. */\nfunction BankAccounts_Get(params: void): Promise<any>;",
+    "BankAccounts_Post": "/** Creates a new Bank Account. */\nfunction BankAccounts_Post(params: void, body: BankAccountDto): Promise<any>;",
+    "BankAccounts_ProcessBatch": "/** Processes a batch of Bank Accounts. */\nfunction BankAccounts_ProcessBatch(params: void, body: BatchItem_BankAccountDto_[]): Promise<any>;",
+    "get_v1_bankAccounts_id": "/** Returns information about a single Bank Account. */\nfunction get_v1_bankAccounts_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "BankAccounts_Put": "/** Updates an existing Bank Account. */\nfunction BankAccounts_Put(params: {\n    id: number; // in path\n  }, body: BankAccountDto): Promise<any>;",
+    "BankAccounts_Delete": "/** Removes an existing Bank Account. */\nfunction BankAccounts_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "BookTranTypes_Get": "/** Returns a list of global Book Transactions' Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction BookTranTypes_Get(params: void): Promise<any>;",
+    "CashPayments_Get": "/** Returns a list of company's Cash Payments. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction CashPayments_Get(params: void): Promise<any>;",
+    "CashPayments_Post": "/** Creates a new Cash Payment. */\nfunction CashPayments_Post(params: void, body: CashPaymentDto): Promise<any>;",
+    "CashPayments_ProcessBatch": "/** Processes a batch of Cash Payments. */\nfunction CashPayments_ProcessBatch(params: void, body: BatchItem_CashPaymentDto_[]): Promise<any>;",
+    "get_v1_cashPayments_id": "/** Returns information about a single Cash Payment. */\nfunction get_v1_cashPayments_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "CashPayments_Put": "/** Updates an existing Cash Payment. */\nfunction CashPayments_Put(params: {\n    id: number; // in path\n  }, body: CashPaymentDto): Promise<any>;",
+    "CashPayments_Delete": "/** Removes an existing Cash Payment. */\nfunction CashPayments_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "CashReceipts_Get": "/** Returns a list of company's Cash Receipts. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction CashReceipts_Get(params: void): Promise<any>;",
+    "CashReceipts_Post": "/** Creates a new Cash Receipt. */\nfunction CashReceipts_Post(params: void, body: CashReceiptDto): Promise<any>;",
+    "CashReceipts_ProcessBatch": "/** Processes a batch of Cash Receipts. */\nfunction CashReceipts_ProcessBatch(params: void, body: BatchItem_CashReceiptDto_[]): Promise<any>;",
+    "get_v1_cashReceipts_id": "/** Returns information about a single Cash Receipt. */\nfunction get_v1_cashReceipts_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "CashReceipts_Put": "/** Updates an existing Cash Receipt. */\nfunction CashReceipts_Put(params: {\n    id: number; // in path\n  }, body: CashReceiptDto): Promise<any>;",
+    "CashReceipts_Delete": "/** Removes an existing Cash Receipt. */\nfunction CashReceipts_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "CategoryTypes_Get": "/** Returns a list of company's Category Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction CategoryTypes_Get(params: void): Promise<any>;",
+    "CompanySettings_Get": "/** Returns a list of company settings. Supports OData querying protocol.\r\nFiltering is forbidden. */\nfunction CompanySettings_Get(params: void): Promise<any>;",
+    "CompanySetupConfig_Get": "/** Returns the company configuration settings. */\nfunction CompanySetupConfig_Get(params: void): Promise<any>;",
+    "CompanySetupConfig_GetCompanyOptions": "/** Returns the company option setting. */\nfunction CompanySetupConfig_GetCompanyOptions(params: void): Promise<any>;",
+    "CompanySetupConfig_GetFinancialYear": "/** Returns the financial year. */\nfunction CompanySetupConfig_GetFinancialYear(params: void): Promise<any>;",
+    "Customers_Get": "/** Returns a list of company's Customers. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields. */\nfunction Customers_Get(params: void): Promise<any>;",
+    "Customers_Post": "/** Creates a new Customer. */\nfunction Customers_Post(params: void, body: CustomerDto): Promise<any>;",
+    "Customers_ProcessBatch": "/** Processes a batch of Customers. */\nfunction Customers_ProcessBatch(params: void, body: BatchItem_CustomerDto_[]): Promise<any>;",
+    "get_v1_customers_id": "/** Returns information about a single Customer. You may specify that Customer's ledger balance should be calculated. */\nfunction get_v1_customers_id(params: {\n    id: number; // in path\n    needBalance?: boolean; // in query\n  }): Promise<any>;",
+    "Customers_Put": "/** Updates an existing Customer. */\nfunction Customers_Put(params: {\n    id: number; // in path\n  }, body: CustomerDto): Promise<any>;",
+    "Customers_Delete": "/** Removes an existing Customer. */\nfunction Customers_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Customers_GetAccountTrans": "/** Returns a list of Customer's account transactions. */\nfunction Customers_GetAccountTrans(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Customers_GetOpeningBalance": "/** Returns a Customer's opening balances, calculated for the next periods: current month, one month old, two months old, three and more months old. */\nfunction Customers_GetOpeningBalance(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Customers_GetOpeningBalanceList": "/** Returns a list of Customer's opening balance transactions. */\nfunction Customers_GetOpeningBalanceList(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Customers_GetQuotes": "/** Returns a list of Customer's quotes. */\nfunction Customers_GetQuotes(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Email_SendEmailStatement": "/** Sends a Statement email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Statement Customer's address. */\nfunction Email_SendEmailStatement(params: void, body: EmailStatementDto): Promise<any>;",
+    "Email_SendQuote": "/** Sends a Quote email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Statement Customer's address. */\nfunction Email_SendQuote(params: void, body: EmailQuoteDto): Promise<any>;",
+    "Email_SendSalesInvoice": "/** Sends a Sales Invoice email.\r\nIf \"toAddress\" is not empty then email will be sent to this address. Otherwise email will be sent to Sales Invoice Customer's address. */\nfunction Email_SendSalesInvoice(params: void, body: SalesInvoiceEmailInfoDto): Promise<any>;",
+    "OwnerTypeGroups_Get": "/** Returns a list of global Owner Type Groups. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction OwnerTypeGroups_Get(params: void): Promise<any>;",
+    "OwnerTypes_Get": "/** Returns a list of global Owner Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction OwnerTypes_Get(params: void): Promise<any>;",
+    "Payments_Get": "/** Returns a list of company's Payments. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction Payments_Get(params: void): Promise<any>;",
+    "Payments_Post": "/** Creates a new Payment. */\nfunction Payments_Post(params: void, body: PaymentDto): Promise<any>;",
+    "Payments_ProcessBatch": "/** Processes a batch of Payments. */\nfunction Payments_ProcessBatch(params: void, body: BatchItem_PaymentDto_[]): Promise<any>;",
+    "get_v1_payments_id": "/** Returns information about a single Payments. */\nfunction get_v1_payments_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Payments_Put": "/** Updates an existing Payment. */\nfunction Payments_Put(params: {\n    id: number; // in path\n  }, body: PaymentDto): Promise<any>;",
+    "Payments_Delete": "/** Removes an existing Payment. */\nfunction Payments_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "ProductTypes_Get": "/** Returns a list of global Product Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction ProductTypes_Get(params: void): Promise<any>;",
+    "Products_Get": "/** Returns a list of company's Products. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"stockCode\" fields. */\nfunction Products_Get(params: void): Promise<any>;",
+    "Products_Post": "/** Creates a new Product. */\nfunction Products_Post(params: void, body: ProductDto): Promise<any>;",
+    "Products_ProcessBatch": "/** Processes a batch of Products. */\nfunction Products_ProcessBatch(params: void, body: BatchItem_ProductDto_[]): Promise<any>;",
+    "get_v1_products_id": "/** Returns information about a single Product. */\nfunction get_v1_products_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Products_Put": "/** Updates an existing Product. */\nfunction Products_Put(params: {\n    id: number; // in path\n  }, body: ProductDto): Promise<any>;",
+    "Products_Delete": "/** Removes an existing Product. */\nfunction Products_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Purchases_Get": "/** Returns a list of company's Purchases. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction Purchases_Get(params: void): Promise<any>;",
+    "Purchases_Post": "/** Creates a new Purchase. */\nfunction Purchases_Post(params: void, body: PurchaseDto): Promise<any>;",
+    "Purchases_ProcessBatch": "/** Processes a batch of Purchases. */\nfunction Purchases_ProcessBatch(params: void, body: BatchItem_PurchaseDto_[]): Promise<any>;",
+    "get_v1_purchases_id": "/** Returns information about a single Purchases. */\nfunction get_v1_purchases_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Purchases_Put": "/** Updates an existing Purchase. */\nfunction Purchases_Put(params: {\n    id: number; // in path\n  }, body: PurchaseDto): Promise<any>;",
+    "Purchases_Delete": "/** Removes an existing Purchase. */\nfunction Purchases_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Quote_Get": "/** Returns a list of company's Quotes.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\". */\nfunction Quote_Get(params: void): Promise<any>;",
+    "Quote_Post": "/** Creates a new Quote. */\nfunction Quote_Post(params: void): Promise<any>;",
+    "Quote_ProcessBatch": "/** Processes a batch of Quote. */\nfunction Quote_ProcessBatch(params: void, body: BatchItem_QuoteDto_[]): Promise<any>;",
+    "Quote_Close": "/** Close a Quote. */\nfunction Quote_Close(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Quote_Post_CreateQuoteWithGeneratingReference": "/** Creates a new Quote with auto generating reference. */\nfunction Quote_Post_CreateQuoteWithGeneratingReference(params: void): Promise<any>;",
+    "Quote_Post_GenerateSaleInvoice": "/** Generate a sale invoice from a Quote.\r\nWhen sale invoice is empty, new sale invoice will be generated from Quote. */\nfunction Quote_Post_GenerateSaleInvoice(params: void, body: QuoteGeneratingInvoiceDto): Promise<any>;",
+    "Quote_Reopen": "/** Reopen a Quote. */\nfunction Quote_Reopen(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "get_v1_quotes_id": "/** Returns information about a single Quote. */\nfunction get_v1_quotes_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Quote_Put": "/** Updates an existing Quote. */\nfunction Quote_Put(params: {\n    id: number; // in path\n  }, body: QuoteDto): Promise<any>;",
+    "Quote_Delete": "/** Removes an existing Quote. */\nfunction Quote_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Sales_Get": "/** Returns a list of company's Sales Entries, Sales Invoices and Sales Credit Notes. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction Sales_Get(params: void): Promise<any>;",
+    "SalesCreditNotes_Get": "/** Returns a list of company's Sales Credit Notes. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction SalesCreditNotes_Get(params: void): Promise<any>;",
+    "SalesCreditNotes_Post": "/** Creates a new Sales Credit Note. */\nfunction SalesCreditNotes_Post(params: void, body: SalesInvoiceCreditNoteDto): Promise<any>;",
+    "SalesCreditNotes_ProcessBatch": "/** Processes a batch of Sales Credit Notes. */\nfunction SalesCreditNotes_ProcessBatch(params: void, body: BatchItem_SalesInvoiceCreditNoteDto_[]): Promise<any>;",
+    "get_v1_salesCreditNotes_id": "/** Returns information about a single Sales Credit Note. */\nfunction get_v1_salesCreditNotes_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "SalesCreditNotes_Put": "/** Updates an existing Sales Credit Note. */\nfunction SalesCreditNotes_Put(params: {\n    id: number; // in path\n  }, body: SalesInvoiceCreditNoteDto): Promise<any>;",
+    "SalesCreditNotes_Delete": "/** Removes an existing Sales Credit Note. */\nfunction SalesCreditNotes_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "SalesEntries_Get": "/** Returns a list of company's Sales Entries. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction SalesEntries_Get(params: void): Promise<any>;",
+    "SalesEntries_Post": "/** Creates a new Sales Entry. */\nfunction SalesEntries_Post(params: void, body: SalesEntryDto): Promise<any>;",
+    "SalesEntries_ProcessBatch": "/** Processes a batch of Sales Entries. */\nfunction SalesEntries_ProcessBatch(params: void, body: BatchItem_SalesEntryDto_[]): Promise<any>;",
+    "get_v1_salesEntries_id": "/** Returns information about a single Sales Entry. */\nfunction get_v1_salesEntries_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "SalesEntries_Put": "/** Updates an existing Sales Entry. */\nfunction SalesEntries_Put(params: {\n    id: number; // in path\n  }, body: SalesEntryDto): Promise<any>;",
+    "SalesEntries_Delete": "/** Removes an existing Sales Entry. */\nfunction SalesEntries_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "SalesInvoices_Get": "/** Returns a list of company's Sales Invoices. Supports OData querying protocol.\r\nFiltering is allowed by \"entryDate\" field.\r\nOrdering is allowed by \"id\" field. */\nfunction SalesInvoices_Get(params: void): Promise<any>;",
+    "SalesInvoices_Post": "/** Creates a new Sales Invoice. */\nfunction SalesInvoices_Post(params: void, body: SalesInvoiceCreditNoteDto): Promise<any>;",
+    "SalesInvoices_ProcessBatch": "/** Processes a batch of Sales Invoices. */\nfunction SalesInvoices_ProcessBatch(params: void, body: BatchItem_SalesInvoiceCreditNoteDto_[]): Promise<any>;",
+    "SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReference": "/** Creates a new Sale Invoice with auto generating reference. */\nfunction SalesInvoices_Post_CreateSaleInvoiceWithGeneratingReference(params: void, body: SalesInvoiceCreditNoteDto): Promise<any>;",
+    "get_v1_salesInvoices_id": "/** Returns information about a single Sales Invoice. */\nfunction get_v1_salesInvoices_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "SalesInvoices_Put": "/** Updates an existing Sales Invoice. */\nfunction SalesInvoices_Put(params: {\n    id: number; // in path\n  }, body: SalesInvoiceCreditNoteDto): Promise<any>;",
+    "SalesInvoices_Delete": "/** Removes an existing Sales Invoice. */\nfunction SalesInvoices_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "SalesRep_Get": "/** Returns a list of company's SaleRep.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\". */\nfunction SalesRep_Get(params: void): Promise<any>;",
+    "SalesRep_Post": "/** Creates a new SaleRep. */\nfunction SalesRep_Post(params: void, body: SaleRepsDto): Promise<any>;",
+    "SalesRep_ProcessBatch": "/** Processes a batch of Sale Rep. */\nfunction SalesRep_ProcessBatch(params: void, body: BatchItem_SaleRepsDto_[]): Promise<any>;",
+    "get_v1_salesReps_id": "/** Returns information about a single SaleRep. */\nfunction get_v1_salesReps_id(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "SalesRep_Put": "/** Updates an existing Sale Rep. */\nfunction SalesRep_Put(params: {\n    id: number; // in path\n  }, body: SaleRepsDto): Promise<any>;",
+    "SalesRep_Delete": "/** Removes an existing Sale Rep. */\nfunction SalesRep_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Suppliers_Get": "/** Returns a list of company's Suppliers. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" and \"code\" fields. */\nfunction Suppliers_Get(params: void): Promise<any>;",
+    "Suppliers_Post": "/** Creates a new Supplier. */\nfunction Suppliers_Post(params: void, body: SupplierDto): Promise<any>;",
+    "Suppliers_ProcessBatch": "/** Processes a batch of Suppliers. */\nfunction Suppliers_ProcessBatch(params: void, body: BatchItem_SupplierDto_[]): Promise<any>;",
+    "get_v1_suppliers_id": "/** Returns information about a single Supplier. You may specify that Supplier's ledger balance should be calculated. */\nfunction get_v1_suppliers_id(params: {\n    id: number; // in path\n    needBalance?: boolean; // in query\n  }): Promise<any>;",
+    "Suppliers_Put": "/** Updates an existing Supplier. */\nfunction Suppliers_Put(params: {\n    id: number; // in path\n  }, body: SupplierDto): Promise<any>;",
+    "Suppliers_Delete": "/** Removes an existing Supplier. */\nfunction Suppliers_Delete(params: {\n    id: number; // in path\n    timestamp: string; // in query\n  }): Promise<any>;",
+    "Suppliers_GetAccountTrans": "/** Returns a list of Supplier's account transactions. */\nfunction Suppliers_GetAccountTrans(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Suppliers_GetOpeningBalance": "/** Returns a Supplier's opening balances, calculated for the next periods: current month, one month old, two months old, three and more months old. */\nfunction Suppliers_GetOpeningBalance(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "Suppliers_GetOpeningBalanceList": "/** Returns a list of Supplier's opening balance transactions. */\nfunction Suppliers_GetOpeningBalanceList(params: {\n    itemId: number; // in path\n  }): Promise<any>;",
+    "UserDefinedFields_Get": "/** Returns a list of company's User Defined Fields. Supports OData querying protocol.\r\nFiltering is allowed by \"categoryTypeId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields. */\nfunction UserDefinedFields_Get(params: void): Promise<any>;",
+    "VatAnalysisTypes_Get": "/** Returns a list of global Vat Analysis Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction VatAnalysisTypes_Get(params: void): Promise<any>;",
+    "VatCategories_Get": "/** Returns a list of global Vat Categories. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction VatCategories_Get(params: void): Promise<any>;",
+    "VatCategories_ProcessVatRates": "/** Process Vat Rates */\nfunction VatCategories_ProcessVatRates(params: void, body: VatRatesByVatCategoryDto[]): Promise<any>;",
+    "VatRates_Get": "/** Returns a list of company's Vat Rates. Supports OData querying protocol.\r\nFiltering is allowed by \"vatCategoryId\" field.\r\nOrdering is allowed by \"id\" and \"orderIndex\" fields. */\nfunction VatRates_Get(params: void): Promise<any>;",
+    "VatTypes_Get": "/** Returns a list of global Vat Types. Supports OData querying protocol.\r\nFiltering is forbidden.\r\nOrdering is allowed by \"id\" field. */\nfunction VatTypes_Get(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 66600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 66220,
+    "reductionPercent": 99.4,
+    "endpointCount": 111
+  },
+  "createdAt": "2026-11-21T18:21:58.326Z"
+}

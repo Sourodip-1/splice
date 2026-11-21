@@ -1,0 +1,1213 @@
+{
+  "name": "brex-io",
+  "version": "2021.12",
+  "title": "KYC API Documentation",
+  "description": "API Interface to retrieve company data and products from business registers",
+  "baseUrl": "https://api.kompany.com/",
+  "endpoints": [
+    {
+      "id": "CompanyAnnouncement",
+      "method": "get",
+      "path": "/api/v1/company/announcement/{id}",
+      "summary": "Retrieves announcement data",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "announcement hex ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyDeepsearchISIN",
+      "method": "post",
+      "path": "/api/v1/company/deepsearch/isin",
+      "summary": "Retrieves a list of stock exchange listings",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyDeepsearchLEI",
+      "method": "get",
+      "path": "/api/v1/company/deepsearch/lei/{number}",
+      "summary": "Retrieves a list of companies",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "lei number"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Pagination for the ISIN number results (1000 numbers per page)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyDeepsearchName",
+      "method": "get",
+      "path": "/api/v1/company/deepsearch/name/{country}/{name}",
+      "summary": "Retrieves a list of companies from the official business register",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyDeepsearchNumber",
+      "method": "get",
+      "path": "/api/v1/company/deepsearch/number/{country}/{number}",
+      "summary": "Retrieves a list of companies from the official business register",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        },
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company registration number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyMonitorChangeTypesList",
+      "method": "get",
+      "path": "/api/v1/company/monitoring/changeTypes",
+      "summary": "Get available ChangeTypes",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyMonitorList",
+      "method": "get",
+      "path": "/api/v1/company/monitoring/list",
+      "summary": "Retrieves a list of registered monitors",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyMonitorId",
+      "method": "get",
+      "path": "/api/v1/company/monitoring/list/{id}",
+      "summary": "Get monitor status for specific company id",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Company Hex ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyMonitorRegister",
+      "method": "post",
+      "path": "/api/v1/company/monitoring/register/{id}",
+      "summary": "Register a Company for monitoring",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Company Hex ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyMonitorUnregister",
+      "method": "post",
+      "path": "/api/v1/company/monitoring/unregister/{id}",
+      "summary": "Deactivates an active notification",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Registration id of monitoring request record"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyNotificationList",
+      "method": "get",
+      "path": "/api/v1/company/notification/list",
+      "summary": "Retrieves a list of registered notifications",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyNotificationId",
+      "method": "get",
+      "path": "/api/v1/company/notification/list/{id}",
+      "summary": "Retrieves a list of registered notifications",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Company Hex ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyNotificationRegister",
+      "method": "post",
+      "path": "/api/v1/company/notification/register/{id}",
+      "summary": "Creates a new notification",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Company Hex ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyNotificationUnregister",
+      "method": "post",
+      "path": "/api/v1/company/notification/unregister/{id}",
+      "summary": "Unregister a company from Monitoring",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Registration id of monitoring request record"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySearchName",
+      "method": "get",
+      "path": "/api/v1/company/search/name/{country}/{name}",
+      "summary": "Retrieves a list of companies from the KYC API company index",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company name"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of search results"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanySearchNumber",
+      "method": "get",
+      "path": "/api/v1/company/search/number/{country}/{number}",
+      "summary": "Retrieves a list of companies from the KYC API company index",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        },
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company registration number"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of search results"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyAlternativeSearch",
+      "method": "post",
+      "path": "/api/v1/company/search/{country}",
+      "summary": "Retrieves a list of companies from the KYC API company index",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyIdAnnouncements",
+      "method": "get",
+      "path": "/api/v1/company/{id}/announcements",
+      "summary": "Retrieves company announcements",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company hex ID"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "limit of announcements in response (default 10)"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "to paginate through results (default 0)"
+        },
+        {
+          "name": "data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If this parameter is set to false, you will only receive ids, and no additional data about announcements and no hits to the metric will be counted. (and potentially minimizing your costs)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyIdSuper",
+      "method": "get",
+      "path": "/api/v1/company/{id}/super/{country}",
+      "summary": "Retrieves structured data extracted from a company document",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company superdata by id"
+        },
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional data translation (only available in limited jurisdictions)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CompanyIdDataset",
+      "method": "get",
+      "path": "/api/v1/company/{id}/{dataset}",
+      "summary": "Retrieves company details",
+      "tags": [
+        "v1-company"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company master data by id"
+        },
+        {
+          "name": "check_stock_listing",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Try to retrieve additional stock information for this company. (Only available on refresh)"
+        },
+        {
+          "name": "dataset",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "company master data by id"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional data translation (only available in limited jurisdictions)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EinVerificationBasic",
+      "method": "get",
+      "path": "/api/v1/ein-verification/basic-check",
+      "summary": "Verifies an EIN number",
+      "tags": [
+        "v1-ein-verification"
+      ],
+      "parameters": [
+        {
+          "name": "ein",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Nine letter EIN number with or without hyphens"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EinVerificationComprehensive",
+      "method": "get",
+      "path": "/api/v1/ein-verification/comprehensive-check",
+      "summary": "Verifies EIN number and retrieves company data",
+      "tags": [
+        "v1-ein-verification"
+      ],
+      "parameters": [
+        {
+          "name": "ein",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Nine letter EIN number with or without hyphens"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EinVerificationLookup",
+      "method": "get",
+      "path": "/api/v1/ein-verification/lookup",
+      "summary": "Retrieves a list of EIN numbers",
+      "tags": [
+        "v1-ein-verification"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Business name of the company"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional state parameter to improve results. (Two letter code for example CA or US-CA for California)"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional zip code parameter to improve results. (Zip is preferred over state)"
+        },
+        {
+          "name": "tight",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Optional parameter to do tight matching. (Only the best match will be returned rather then the top 5)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "IbanBasic",
+      "method": "post",
+      "path": "/api/v1/iban-verification/check-iban",
+      "summary": "Checks validity of an IBAN number",
+      "tags": [
+        "v1-iban-verification"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "IbanComprehensive",
+      "method": "post",
+      "path": "/api/v1/iban-verification/comprehensive-check-iban",
+      "summary": "Checks validity of an IBAN number",
+      "tags": [
+        "v1-iban-verification"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "NifBasic",
+      "method": "post",
+      "path": "/api/v1/nif-verification/basic-check/{country}",
+      "summary": "Verifies a NIF number",
+      "tags": [
+        "v1-nif-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "NifComprehensive",
+      "method": "post",
+      "path": "/api/v1/nif-verification/comprehensive-check/{country}",
+      "summary": "Verifies a NIF number and retrieves company data",
+      "tags": [
+        "v1-nif-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PepMonitorList",
+      "method": "get",
+      "path": "/api/v1/pepsanction/monitor/list",
+      "summary": "Retrieves a list of monitor entries",
+      "tags": [
+        "v1-pepsanction"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PepMonitorUnregister",
+      "method": "post",
+      "path": "/api/v1/pepsanction/monitor/unregister/{id}",
+      "summary": "Deactive a pep sanction monitor",
+      "tags": [
+        "v1-pepsanction"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the Monitor"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PepMonitorUpdate",
+      "method": "post",
+      "path": "/api/v1/pepsanction/monitor/update/{id}",
+      "summary": "Update details of active Pep Sanction monitor",
+      "tags": [
+        "v1-pepsanction"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the Monitor"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PepOrder",
+      "method": "post",
+      "path": "/api/v1/pepsanction/order/{type}/{search}",
+      "summary": "Orders a new Pep Sanction Check Report",
+      "tags": [
+        "v1-pepsanction"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type (Business or Person) of the requested Pep Sanction Check"
+        },
+        {
+          "name": "search",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Search string for the Pep Sanction Check"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PepRetrieve",
+      "method": "get",
+      "path": "/api/v1/pepsanction/retrieve/{id}",
+      "summary": "Returns a json or pdf report",
+      "tags": [
+        "v1-pepsanction"
+      ],
+      "parameters": [
+        {
+          "name": "accept",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "The type (pdf or json) in which the check should be returned"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the ordered Pep Sanction Check (id as returned by orderPepSanction call)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductAvailability",
+      "method": "get",
+      "path": "/api/v1/product/availability/{sku}/{subjectId}",
+      "summary": "Retrieves a document availability result",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "sku",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SKU - 9 character value from a Product object"
+        },
+        {
+          "name": "subjectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Subject (e.g. Company) ID - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductCatalog",
+      "method": "get",
+      "path": "/api/v1/product/catalog/{country}",
+      "summary": "Returns a catalog of products",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "two letter country code in upper case"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductNotifier",
+      "method": "get",
+      "path": "/api/v1/product/notifier/{notifierId}",
+      "summary": "Returns metadata for a notifier",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "notifierId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the ProductOrderNotifier as returned from a /notifier POST call - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductNotifierCreate",
+      "method": "post",
+      "path": "/api/v1/product/notifier/{orderId}/{type}/{uri}",
+      "summary": "Creates a notifier for an order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the ProductOrder as returned from a /product/buy call - 32 character hex value"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of the notifier - indicates the action the notifier will perform. Currently GET and POST are supported which performs an http(s) GET/POST to the supplied uri with appended notifierId= and orderId= parameters when the order processing is completed. Upon the POST request the order object is sent as a JSON body"
+        },
+        {
+          "name": "uri",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "URI of the notifier for the 'complete' action. Currently only a GET method HTTP(s) URL is supported. 1 to 250 characters long. Every slash in the URI must be replaced by a ~"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductOrderConcierge",
+      "method": "post",
+      "path": "/api/v1/product/order/concierge",
+      "summary": "Places a concierge order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductOrderUbo",
+      "method": "post",
+      "path": "/api/v1/product/order/ubo",
+      "summary": "Places a UBO order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductOrderWithOption",
+      "method": "post",
+      "path": "/api/v1/product/order/{sku}/{option}/{subjectId}",
+      "summary": "Places a product order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "sku",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SKU - 9 character value from a Product object"
+        },
+        {
+          "name": "option",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Product option (e.g. Accounts year) from a previous Availability call"
+        },
+        {
+          "name": "subjectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Subject (e.g. Company) ID - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductOrder",
+      "method": "post",
+      "path": "/api/v1/product/order/{sku}/{subjectId}",
+      "summary": "Places a product order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "sku",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SKU - 9 character value from a Product object"
+        },
+        {
+          "name": "subjectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Subject (e.g. Company) ID - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductSearch",
+      "method": "get",
+      "path": "/api/v1/product/search/{subjectId}",
+      "summary": "Returns a list of products",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "subjectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Subject (e.g. Company) ID - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductStatus",
+      "method": "get",
+      "path": "/api/v1/product/status/{orderId}",
+      "summary": "Returns metadata for a order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the ProductOrder as returned from a /product/buy call - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductUpdateAction",
+      "method": "post",
+      "path": "/api/v1/product/update/{action}/{orderId}",
+      "summary": "Updates metadata of an order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "action",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The action you want to perform for the order"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the ProductOrder as returned from a /product/buy call - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ProductRetrieve",
+      "method": "get",
+      "path": "/api/v1/product/{orderId}",
+      "summary": "Retrieves the result of an order",
+      "tags": [
+        "v1-product"
+      ],
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the ProductOrder as returned from a /product/buy call - 32 character hex value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SystemCountries",
+      "method": "get",
+      "path": "/api/v1/system/countries",
+      "summary": "Returns a list of countries",
+      "tags": [
+        "v1-system"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HealthCheck",
+      "method": "get",
+      "path": "/api/v1/system/health",
+      "summary": "Returns the health information for the official business registers based on usage.",
+      "tags": [
+        "v1-system"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SystemPricelist",
+      "method": "get",
+      "path": "/api/v1/system/pricelist",
+      "summary": "Returns a list of products with prices",
+      "tags": [
+        "v1-system"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TinVerificationBasicCheck",
+      "method": "get",
+      "path": "/api/v1/tin-verification/basic-check",
+      "summary": "Verifies a TIN number",
+      "tags": [
+        "v1-tin-verification"
+      ],
+      "parameters": [
+        {
+          "name": "tin",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Nine letter TIN number with or without hyphens"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Company Name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TinVerificationComprehensiveCheck",
+      "method": "get",
+      "path": "/api/v1/tin-verification/comprehensive-check",
+      "summary": "EIN Name Lookup with TIN number and retrieves company data",
+      "tags": [
+        "v1-tin-verification"
+      ],
+      "parameters": [
+        {
+          "name": "tin",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Nine letter TIN number with or without hyphens"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Company Name"
+        },
+        {
+          "name": "threshold",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The percentage of minimum similarity threshold for company matching (optional, default: 70%)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TinVerificationNameLookup",
+      "method": "get",
+      "path": "/api/v1/tin-verification/name-lookup",
+      "summary": "EIN Name Lookup with TIN number",
+      "tags": [
+        "v1-tin-verification"
+      ],
+      "parameters": [
+        {
+          "name": "tin",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Nine letter TIN number with or without hyphens"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatBasic",
+      "method": "post",
+      "path": "/api/v1/vat-verification/basic-check/{country}",
+      "summary": "Returns a verification result",
+      "tags": [
+        "v1-vat-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatComprehensive",
+      "method": "post",
+      "path": "/api/v1/vat-verification/comprehensive-check/{country}",
+      "summary": "Returns a verification result and company data",
+      "tags": [
+        "v1-vat-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatLevelTwo",
+      "method": "post",
+      "path": "/api/v1/vat-verification/leveltwo-check/{country}",
+      "summary": "Returns a level two verification result",
+      "tags": [
+        "v1-vat-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "VatLookup",
+      "method": "post",
+      "path": "/api/v1/vat-verification/lookup/{country}",
+      "summary": "Returns a list of vat numbers with additional data",
+      "tags": [
+        "v1-vat-verification"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ISO_3166-1_alpha-2 representation of a country name - 2 chars"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "CompanyAnnouncement": "/** Retrieves announcement data */\nfunction CompanyAnnouncement(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyDeepsearchISIN": "/** Retrieves a list of stock exchange listings */\nfunction CompanyDeepsearchISIN(params: void): Promise<any>;",
+    "CompanyDeepsearchLEI": "/** Retrieves a list of companies */\nfunction CompanyDeepsearchLEI(params: {\n    number: string; // in path\n    page?: number; // in query\n  }): Promise<any>;",
+    "CompanyDeepsearchName": "/** Retrieves a list of companies from the official business register */\nfunction CompanyDeepsearchName(params: {\n    country: string; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "CompanyDeepsearchNumber": "/** Retrieves a list of companies from the official business register */\nfunction CompanyDeepsearchNumber(params: {\n    country: string; // in path\n    number: string; // in path\n  }): Promise<any>;",
+    "CompanyMonitorChangeTypesList": "/** Get available ChangeTypes */\nfunction CompanyMonitorChangeTypesList(params: void): Promise<any>;",
+    "CompanyMonitorList": "/** Retrieves a list of registered monitors */\nfunction CompanyMonitorList(params: void): Promise<any>;",
+    "CompanyMonitorId": "/** Get monitor status for specific company id */\nfunction CompanyMonitorId(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyMonitorRegister": "/** Register a Company for monitoring */\nfunction CompanyMonitorRegister(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyMonitorUnregister": "/** Deactivates an active notification */\nfunction CompanyMonitorUnregister(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyNotificationList": "/** Retrieves a list of registered notifications */\nfunction CompanyNotificationList(params: void): Promise<any>;",
+    "CompanyNotificationId": "/** Retrieves a list of registered notifications */\nfunction CompanyNotificationId(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyNotificationRegister": "/** Creates a new notification */\nfunction CompanyNotificationRegister(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanyNotificationUnregister": "/** Unregister a company from Monitoring */\nfunction CompanyNotificationUnregister(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "CompanySearchName": "/** Retrieves a list of companies from the KYC API company index */\nfunction CompanySearchName(params: {\n    country: string; // in path\n    name: string; // in path\n    limit?: number; // in query\n  }): Promise<any>;",
+    "CompanySearchNumber": "/** Retrieves a list of companies from the KYC API company index */\nfunction CompanySearchNumber(params: {\n    country: string; // in path\n    number: string; // in path\n    limit?: number; // in query\n  }): Promise<any>;",
+    "CompanyAlternativeSearch": "/** Retrieves a list of companies from the KYC API company index */\nfunction CompanyAlternativeSearch(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "CompanyIdAnnouncements": "/** Retrieves company announcements */\nfunction CompanyIdAnnouncements(params: {\n    id: string; // in path\n    limit?: number; // in query\n    offset?: number; // in query\n    data?: boolean; // in query\n  }): Promise<any>;",
+    "CompanyIdSuper": "/** Retrieves structured data extracted from a company document */\nfunction CompanyIdSuper(params: {\n    id: string; // in path\n    country: string; // in path\n    lang?: string; // in query\n  }): Promise<any>;",
+    "CompanyIdDataset": "/** Retrieves company details */\nfunction CompanyIdDataset(params: {\n    id: string; // in path\n    check_stock_listing?: boolean; // in query\n    dataset: string; // in path\n    lang?: string; // in query\n  }): Promise<any>;",
+    "EinVerificationBasic": "/** Verifies an EIN number */\nfunction EinVerificationBasic(params: {\n    ein: string; // in query\n  }): Promise<any>;",
+    "EinVerificationComprehensive": "/** Verifies EIN number and retrieves company data */\nfunction EinVerificationComprehensive(params: {\n    ein: string; // in query\n  }): Promise<any>;",
+    "EinVerificationLookup": "/** Retrieves a list of EIN numbers */\nfunction EinVerificationLookup(params: {\n    name: string; // in query\n    state?: string; // in query\n    zip?: string; // in query\n    tight?: boolean; // in query\n  }): Promise<any>;",
+    "IbanBasic": "/** Checks validity of an IBAN number */\nfunction IbanBasic(params: void): Promise<any>;",
+    "IbanComprehensive": "/** Checks validity of an IBAN number */\nfunction IbanComprehensive(params: void): Promise<any>;",
+    "NifBasic": "/** Verifies a NIF number */\nfunction NifBasic(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "NifComprehensive": "/** Verifies a NIF number and retrieves company data */\nfunction NifComprehensive(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "PepMonitorList": "/** Retrieves a list of monitor entries */\nfunction PepMonitorList(params: void): Promise<any>;",
+    "PepMonitorUnregister": "/** Deactive a pep sanction monitor */\nfunction PepMonitorUnregister(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "PepMonitorUpdate": "/** Update details of active Pep Sanction monitor */\nfunction PepMonitorUpdate(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "PepOrder": "/** Orders a new Pep Sanction Check Report */\nfunction PepOrder(params: {\n    type: string; // in path\n    search: string; // in path\n  }): Promise<any>;",
+    "PepRetrieve": "/** Returns a json or pdf report */\nfunction PepRetrieve(params: {\n    accept?: string; // in header\n    id: string; // in path\n  }): Promise<any>;",
+    "ProductAvailability": "/** Retrieves a document availability result */\nfunction ProductAvailability(params: {\n    sku: string; // in path\n    subjectId: string; // in path\n  }): Promise<any>;",
+    "ProductCatalog": "/** Returns a catalog of products */\nfunction ProductCatalog(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "ProductNotifier": "/** Returns metadata for a notifier */\nfunction ProductNotifier(params: {\n    notifierId: string; // in path\n  }): Promise<any>;",
+    "ProductNotifierCreate": "/** Creates a notifier for an order */\nfunction ProductNotifierCreate(params: {\n    orderId: string; // in path\n    type: string; // in path\n    uri: string; // in path\n  }): Promise<any>;",
+    "ProductOrderConcierge": "/** Places a concierge order */\nfunction ProductOrderConcierge(params: void): Promise<any>;",
+    "ProductOrderUbo": "/** Places a UBO order */\nfunction ProductOrderUbo(params: void): Promise<any>;",
+    "ProductOrderWithOption": "/** Places a product order */\nfunction ProductOrderWithOption(params: {\n    sku: string; // in path\n    option: string; // in path\n    subjectId: string; // in path\n  }): Promise<any>;",
+    "ProductOrder": "/** Places a product order */\nfunction ProductOrder(params: {\n    sku: string; // in path\n    subjectId: string; // in path\n  }): Promise<any>;",
+    "ProductSearch": "/** Returns a list of products */\nfunction ProductSearch(params: {\n    subjectId: string; // in path\n  }): Promise<any>;",
+    "ProductStatus": "/** Returns metadata for a order */\nfunction ProductStatus(params: {\n    orderId: string; // in path\n  }): Promise<any>;",
+    "ProductUpdateAction": "/** Updates metadata of an order */\nfunction ProductUpdateAction(params: {\n    action: string; // in path\n    orderId: string; // in path\n  }): Promise<any>;",
+    "ProductRetrieve": "/** Retrieves the result of an order */\nfunction ProductRetrieve(params: {\n    orderId: string; // in path\n  }): Promise<any>;",
+    "SystemCountries": "/** Returns a list of countries */\nfunction SystemCountries(params: void): Promise<any>;",
+    "HealthCheck": "/** Returns the health information for the official business registers based on usage. */\nfunction HealthCheck(params: void): Promise<any>;",
+    "SystemPricelist": "/** Returns a list of products with prices */\nfunction SystemPricelist(params: void): Promise<any>;",
+    "TinVerificationBasicCheck": "/** Verifies a TIN number */\nfunction TinVerificationBasicCheck(params: {\n    tin: string; // in query\n    name: string; // in query\n  }): Promise<any>;",
+    "TinVerificationComprehensiveCheck": "/** EIN Name Lookup with TIN number and retrieves company data */\nfunction TinVerificationComprehensiveCheck(params: {\n    tin: string; // in query\n    name: string; // in query\n    threshold?: number; // in query\n  }): Promise<any>;",
+    "TinVerificationNameLookup": "/** EIN Name Lookup with TIN number */\nfunction TinVerificationNameLookup(params: {\n    tin: string; // in query\n  }): Promise<any>;",
+    "VatBasic": "/** Returns a verification result */\nfunction VatBasic(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "VatComprehensive": "/** Returns a verification result and company data */\nfunction VatComprehensive(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "VatLevelTwo": "/** Returns a level two verification result */\nfunction VatLevelTwo(params: {\n    country: string; // in path\n  }): Promise<any>;",
+    "VatLookup": "/** Returns a list of vat numbers with additional data */\nfunction VatLookup(params: {\n    country: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 32400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 32020,
+    "reductionPercent": 98.8,
+    "endpointCount": 54
+  },
+  "createdAt": "2026-11-21T18:22:06.994Z"
+}

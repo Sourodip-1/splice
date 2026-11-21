@@ -1,0 +1,203 @@
+{
+  "name": "chompthis-com",
+  "version": "1.0.0-oas3",
+  "title": "Chomp Food Database API Documentation",
+  "description": "## Important\nAn **[API key](https://chompthis.com/api/)** is required for access to this API. Get yours at **[https://chompthis.com/api](https://chompthis.com/api/)**.\n\n### Getting Started\n  * **[Subscribe](https://chompthis.com/api/#pricing)** to the API.\n  * Scroll down and click the \"**Authorize**\" button.\n  * Enter your API key into the \"**value**\" input, click the \"**Authorize**\" button, then click the \"**Close**\" button.\n  * Scroll down to the section titled \"**default**\" and click on the API endpoint you wish to use.\n  * Click the \"**Try it out**\" button.\n  * Enter the information the endpoint requires.\n  * Click the \"**Execute**\" button.\n\n### Example \n  * Branded food response object: **[View example &raquo;](https://raw.githubusercontent.com/chompfoods/examples/master/branded-food-response-object.json)**\n  * Ingredient response object: **[View example &raquo;](https://raw.githubusercontent.com/chompfoods/examples/master/ingredient-response-object.json)**\n  * Error response object: **[View example &raquo;](https://raw.githubusercontent.com/chompfoods/examples/master/error-response-object.json)**\n\n### How Do I Find My API Key?\n  * Your API key was sent to the email address you used to create your subscription.\n  * You will also find your API key in the **[Client Center](https://chompthis.com/api/manage.php)**.\n  * Read **[this article](https://desk.zoho.com/portal/chompthis/kb/articles/how-do-i-find-my-api-key)** for more information.\n\n### Helpful Links\n  * **Help & Support**\n    * [Knowledge Base &raquo;](https://desk.zoho.com/portal/chompthis/kb/chomp)\n    * [Support &raquo;](https://chompthis.com/api/ticket-new.php)\n    * [Client Center &raquo;](https://chompthis.com/api/manage.php)\n  * **Pricing**\n    * [Subscription Options &raquo;](https://chompthis.com/api/)\n    * [Cost Calculator &raquo;](https://chompthis.com/api/cost-calculator.php)\n  * **Guidelines**\n    * [Terms & License &raquo;](https://chompthis.com/api/terms.php)\n    * [Attribution &raquo;](https://chompthis.com/api/docs/attribution.php)\n",
+  "baseUrl": "https://chompthis.com/api/v2",
+  "endpoints": [
+    {
+      "id": "get_food_branded_barcode_php",
+      "method": "get",
+      "path": "/food/branded/barcode.php",
+      "summary": "Get a branded food item using a barcode",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "#### UPC/EAN barcode"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_food_branded_name_php",
+      "method": "get",
+      "path": "/food/branded/name.php",
+      "summary": "Get a branded food item by name",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "#### Search for branded food items using a general food name keyword. This does not have to exactly match the \"official\" name for the food."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "#### Set maximum number of records you want the API to return. The default value is \"**10**.\""
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "#### This is how you paginate the search result. By default, you will see the first 10 records. You must increment the page number to access the next 10 records, and so on. The default value is \"**1**.\""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_food_branded_search_php",
+      "method": "get",
+      "path": "/food/branded/search.php",
+      "summary": "Get data for branded food items using various search parameters",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "allergen",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific allergen."
+        },
+        {
+          "name": "brand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that are owned by a specific brand."
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods from a specific category."
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that are sold in a specific country."
+        },
+        {
+          "name": "diet",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that are considered compatible with a specific diet."
+        },
+        {
+          "name": "ingredient",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific ingredient."
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that are associated with a specific keyword."
+        },
+        {
+          "name": "mineral",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific mineral."
+        },
+        {
+          "name": "nutrient",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific nutrient."
+        },
+        {
+          "name": "palm_oil",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific ingredient made using palm oil."
+        },
+        {
+          "name": "trace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "### Filter the search to only include branded foods that contain a specific trace ingredient."
+        },
+        {
+          "name": "vitamin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "#### Filter the search to only include branded foods that contain a specific vitamin."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "#### Set maximum number of records you want the API to return. The default value is \"**10**.\""
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "#### This is how you paginate the search result. By default, you will see the first 10 records. You must increment the page number to access the next 10 records, and so on. The default value is \"**1**.\""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_food_ingredient_search_php",
+      "method": "get",
+      "path": "/food/ingredient/search.php",
+      "summary": "Get raw/generic food ingredient item(s)",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "find",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Search our database for a single ingredient or a specific set of ingredients."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "#### Set maximum number of records you want the API to return, per search term. The default value is \"**1**.\""
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_food_branded_barcode_php": "/** Get a branded food item using a barcode */\nfunction get_food_branded_barcode_php(params: {\n    code: string; // in query\n  }): Promise<any>;",
+    "get_food_branded_name_php": "/** Get a branded food item by name */\nfunction get_food_branded_name_php(params: {\n    name: string; // in query\n    limit?: number; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "get_food_branded_search_php": "/** Get data for branded food items using various search parameters */\nfunction get_food_branded_search_php(params: {\n    allergen?: string; // in query\n    brand?: string; // in query\n    category?: string; // in query\n    country?: string; // in query\n    diet?: string; // in query\n    ingredient?: string; // in query\n    keyword?: string; // in query\n    mineral?: string; // in query\n    nutrient?: string; // in query\n    palm_oil?: string; // in query\n    trace?: string; // in query\n    vitamin?: string; // in query\n    limit?: number; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "get_food_ingredient_search_php": "/** Get raw/generic food ingredient item(s) */\nfunction get_food_ingredient_search_php(params: {\n    find: string; // in query\n    limit?: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2020,
+    "reductionPercent": 84.2,
+    "endpointCount": 4
+  },
+  "createdAt": "2026-11-21T18:22:23.006Z"
+}

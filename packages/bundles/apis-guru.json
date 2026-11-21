@@ -1,0 +1,110 @@
+{
+  "name": "apis-guru",
+  "version": "2.2.0",
+  "title": "APIs.guru",
+  "description": "Wikipedia for Web APIs. Repository of API definitions in OpenAPI format.\n**Warning**: If you want to be notified about changes in advance please join our [Slack channel](https://join.slack.com/t/mermade/shared_invite/zt-g78g7xir-MLE_CTCcXCdfJfG3CJe9qA).\nClient sample: [[Demo]](https://apis.guru/simple-ui) [[Repo]](https://github.com/APIs-guru/simple-ui)\n",
+  "baseUrl": "https://api.apis.guru/v2",
+  "endpoints": [
+    {
+      "id": "listAPIs",
+      "method": "get",
+      "path": "/list.json",
+      "summary": "List all APIs",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMetrics",
+      "method": "get",
+      "path": "/metrics.json",
+      "summary": "Get basic metrics",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProviders",
+      "method": "get",
+      "path": "/providers.json",
+      "summary": "List all providers",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAPI",
+      "method": "get",
+      "path": "/specs/{provider}/{api}.json",
+      "summary": "Retrieve one version of a particular API",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getServiceAPI",
+      "method": "get",
+      "path": "/specs/{provider}/{service}/{api}.json",
+      "summary": "Retrieve one version of a particular API with a serviceName.",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [
+        {
+          "name": "service",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProvider",
+      "method": "get",
+      "path": "/{provider}.json",
+      "summary": "List all APIs for a particular provider",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getServices",
+      "method": "get",
+      "path": "/{provider}/services.json",
+      "summary": "List all serviceNames for a particular provider",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "listAPIs": "/** List all APIs */\nfunction listAPIs(params: void): Promise<any>;",
+    "getMetrics": "/** Get basic metrics */\nfunction getMetrics(params: void): Promise<any>;",
+    "getProviders": "/** List all providers */\nfunction getProviders(params: void): Promise<any>;",
+    "getAPI": "/** Retrieve one version of a particular API */\nfunction getAPI(params: void): Promise<any>;",
+    "getServiceAPI": "/** Retrieve one version of a particular API with a serviceName. */\nfunction getServiceAPI(params: {\n    service: string; // in path\n  }): Promise<any>;",
+    "getProvider": "/** List all APIs for a particular provider */\nfunction getProvider(params: void): Promise<any>;",
+    "getServices": "/** List all serviceNames for a particular provider */\nfunction getServices(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3820,
+    "reductionPercent": 91,
+    "endpointCount": 7
+  },
+  "createdAt": "2026-11-21T18:21:25.399Z"
+}

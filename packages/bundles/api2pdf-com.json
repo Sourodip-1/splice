@@ -1,0 +1,199 @@
+{
+  "name": "api2pdf-com",
+  "version": "1.0.0",
+  "title": "Api2Pdf - PDF Generation, Powered by AWS Lambda",
+  "description": "\n# Introduction\n[Api2Pdf](https://www.api2pdf.com) is a powerful PDF generation API with no rate limits or file size constraints. Api2Pdf runs on AWS Lambda, a serverless architecture powered by Amazon to scale to millions of requests while being up to 90% cheaper than alternatives. **Supports wkhtmltopdf, Headless Chrome, LibreOffice, and PDF Merge.** You can also generate barcodes with ZXING (Zebra Crossing).\n# SDKs & Client Libraries\nWe've made a number of open source libraries available for the API\n- Python: [https://github.com/api2pdf/api2pdf.python](https://github.com/api2pdf/api2pdf.python)\n- .NET: [https://github.com/api2pdf/api2pdf.dotnet](https://github.com/api2pdf/api2pdf.dotnet)\n- Nodejs: [https://github.com/api2pdf/api2pdf.node](https://github.com/api2pdf/api2pdf.node)\n- PHP: [https://github.com/Api2Pdf/api2pdf.php](https://github.com/Api2Pdf/api2pdf.php)\n- Ruby: (Coming soon)\n# Authorization\nCreate an account at [portal.api2pdf.com](https://portal.api2pdf.com/register) to get an API key.\n\n**Authorize your API calls**\n- GET requests, include apikey=YOUR-API-KEY as a query string parameter\n- POST requests, add **Authorization** to your header.\n``` Authorization: YOUR-API-KEY ```\n\n# Quickstart\nIf you are looking for just a quick call to grab PDFs of a URL, you can do a GET request like:\n``` https://v2018.api2pdf.com/chrome/url?url={UrlToConvert}&apikey={YourApiKey} ```\n\nFor more advanced usage and settings, see the API specification below.\n",
+  "baseUrl": "https://v2018.api2pdf.com",
+  "endpoints": [
+    {
+      "id": "chromeFromHtmlPost",
+      "method": "post",
+      "path": "/chrome/html",
+      "summary": "Convert raw HTML to PDF",
+      "tags": [
+        "Headless Chrome"
+      ],
+      "parameters": [],
+      "requestBodyType": "ChromeHtmlToPdfRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "chromeFromUrlGET",
+      "method": "get",
+      "path": "/chrome/url",
+      "summary": "Convert URL to PDF",
+      "tags": [
+        "Headless Chrome"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Url of the page to convert to PDF. Must start with http:// or https://."
+        },
+        {
+          "name": "output",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify output=json to receive a JSON output. Defaults to PDF file."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "chromeFromUrlPost",
+      "method": "post",
+      "path": "/chrome/url",
+      "summary": "Convert URL to PDF",
+      "tags": [
+        "Headless Chrome"
+      ],
+      "parameters": [],
+      "requestBodyType": "ChromeUrlToPdfRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "libreConvertPost",
+      "method": "post",
+      "path": "/libreoffice/convert",
+      "summary": "Convert office document or image to PDF",
+      "tags": [
+        "LibreOffice"
+      ],
+      "parameters": [],
+      "requestBodyType": "LibreOfficeConvertRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "mergePost",
+      "method": "post",
+      "path": "/merge",
+      "summary": "Merge multiple PDFs together",
+      "tags": [
+        "Merge / Combine Pdfs"
+      ],
+      "parameters": [],
+      "requestBodyType": "MergeRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "wkhtmltopdfFromHtmlPost",
+      "method": "post",
+      "path": "/wkhtmltopdf/html",
+      "summary": "Convert raw HTML to PDF",
+      "tags": [
+        "wkhtmltopdf"
+      ],
+      "parameters": [],
+      "requestBodyType": "WkHtmlToPdfHtmlToPdfRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "wkhtmltopdfFromUrlGET",
+      "method": "get",
+      "path": "/wkhtmltopdf/url",
+      "summary": "Convert URL to PDF",
+      "tags": [
+        "wkhtmltopdf"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Url of the page to convert to PDF. Must start with http:// or https://."
+        },
+        {
+          "name": "output",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify output=json to receive a JSON output. Defaults to PDF file."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "wkhtmltopdfFromUrlPost",
+      "method": "post",
+      "path": "/wkhtmltopdf/url",
+      "summary": "Convert URL to PDF",
+      "tags": [
+        "wkhtmltopdf"
+      ],
+      "parameters": [],
+      "requestBodyType": "WkHtmlToPdfUrlToPdfRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "zebraGET",
+      "method": "get",
+      "path": "/zebra",
+      "summary": "Generate bar codes and QR codes with ZXING.",
+      "tags": [
+        "ZXING (Zebra Crossing) Bar Codes"
+      ],
+      "parameters": [
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Most common is CODE_39 or QR_CODE"
+        },
+        {
+          "name": "value",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Specify the text value you want to convert"
+        },
+        {
+          "name": "showlabel",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Show label of text below barcode"
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Height of the barcode generated image"
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Width of the barcode generated image"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "chromeFromHtmlPost": "/** Convert raw HTML to PDF */\nfunction chromeFromHtmlPost(params: void, body: ChromeHtmlToPdfRequest): Promise<any>;",
+    "chromeFromUrlGET": "/** Convert URL to PDF */\nfunction chromeFromUrlGET(params: {\n    url: string; // in query\n    output?: string; // in query\n  }): Promise<any>;",
+    "chromeFromUrlPost": "/** Convert URL to PDF */\nfunction chromeFromUrlPost(params: void, body: ChromeUrlToPdfRequest): Promise<any>;",
+    "libreConvertPost": "/** Convert office document or image to PDF */\nfunction libreConvertPost(params: void, body: LibreOfficeConvertRequest): Promise<any>;",
+    "mergePost": "/** Merge multiple PDFs together */\nfunction mergePost(params: void, body: MergeRequest): Promise<any>;",
+    "wkhtmltopdfFromHtmlPost": "/** Convert raw HTML to PDF */\nfunction wkhtmltopdfFromHtmlPost(params: void, body: WkHtmlToPdfHtmlToPdfRequest): Promise<any>;",
+    "wkhtmltopdfFromUrlGET": "/** Convert URL to PDF */\nfunction wkhtmltopdfFromUrlGET(params: {\n    url: string; // in query\n    output?: string; // in query\n  }): Promise<any>;",
+    "wkhtmltopdfFromUrlPost": "/** Convert URL to PDF */\nfunction wkhtmltopdfFromUrlPost(params: void, body: WkHtmlToPdfUrlToPdfRequest): Promise<any>;",
+    "zebraGET": "/** Generate bar codes and QR codes with ZXING. */\nfunction zebraGET(params: {\n    format: string; // in query\n    value: string; // in query\n    showlabel?: boolean; // in query\n    height?: number; // in query\n    width?: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 5400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 5020,
+    "reductionPercent": 93,
+    "endpointCount": 9
+  },
+  "createdAt": "2026-11-21T18:21:20.903Z"
+}

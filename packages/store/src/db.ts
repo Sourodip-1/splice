@@ -158,16 +158,22 @@ export async function getBundleFromDb(name: string): Promise<SpliceBundle | null
 /**
  * List all SpliceBundles from Neon Postgres
  */
-export async function listBundlesFromDb(): Promise<SpliceBundle[]> {
+export async function listBundlesFromDb(full = false): Promise<SpliceBundle[]> {
   const sql = getDb();
   if (!sql) return [];
 
   try {
-    const rows = await sql`
-      SELECT name, version, title, description, base_url as "baseUrl", endpoints, type_definitions as "typeDefinitions", metrics, created_at as "createdAt"
-      FROM splices
-      ORDER BY name ASC;
-    `;
+    const rows = full
+      ? await sql`
+          SELECT name, version, title, description, base_url as "baseUrl", endpoints, type_definitions as "typeDefinitions", metrics, created_at as "createdAt"
+          FROM splices
+          ORDER BY name ASC;
+        `
+      : await sql`
+          SELECT name, version, title, description, base_url as "baseUrl", jsonb_array_length(endpoints) as "endpointCount", metrics, created_at as "createdAt"
+          FROM splices
+          ORDER BY name ASC;
+        `;
 
     return rows.map((r: any) => ({
       name: r.name,
@@ -175,8 +181,12 @@ export async function listBundlesFromDb(): Promise<SpliceBundle[]> {
       title: r.title,
       description: r.description,
       baseUrl: r.baseUrl,
-      endpoints: typeof r.endpoints === 'string' ? JSON.parse(r.endpoints) : r.endpoints,
-      typeDefinitions: typeof r.typeDefinitions === 'string' ? JSON.parse(r.typeDefinitions) : r.typeDefinitions,
+      endpoints: full
+        ? (typeof r.endpoints === 'string' ? JSON.parse(r.endpoints) : r.endpoints)
+        : new Array(Number(r.endpointCount) || 0),
+      typeDefinitions: full
+        ? (typeof r.typeDefinitions === 'string' ? JSON.parse(r.typeDefinitions) : r.typeDefinitions)
+        : {},
       metrics: typeof r.metrics === 'string' ? JSON.parse(r.metrics) : r.metrics,
       createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
     })) as SpliceBundle[];
@@ -267,6 +277,80 @@ export async function saveCommunityMcp(mcp: {
     console.error(`[Splice Neon] Failed to save community MCP '${mcp.slug}':`, err.message);
     return false;
   }
+}
+
+/**
+ * Save multiple Community MCPs in high-speed batches
+ */
+export async function saveCommunityMcpsBatch(
+  mcps: Array<{
+    slug: string;
+    title: string;
+    description?: string;
+    githubUrl?: string;
+    installCmd?: string;
+    category?: string;
+    source?: string;
+    stars?: number;
+  }>,
+  batchSize = 35
+): Promise<number> {
+  const sql = getDb();
+  if (!sql || mcps.length === 0) return 0;
+
+  let totalSaved = 0;
+
+  for (let i = 0; i < mcps.length; i += batchSize) {
+    const chunk = mcps.slice(i, i + batchSize);
+    const values: string[] = [];
+    const params: any[] = [];
+    let pIdx = 1;
+
+    for (const m of chunk) {
+      const id = `comm_${m.slug.replace(/[^a-z0-9_-]/gi, '_')}`;
+      values.push(
+        `($${pIdx}, $${pIdx + 1}, $${pIdx + 2}, $${pIdx + 3}, $${pIdx + 4}, $${pIdx + 5}, $${pIdx + 6}, $${pIdx + 7}, $${pIdx + 8}, NOW())`
+      );
+      params.push(
+        id,
+        m.slug,
+        m.title,
+        m.description || '',
+        m.githubUrl || '',
+        m.installCmd || '',
+        m.category || 'General',
+        m.source || 'mcpmarket',
+        m.stars || 0
+      );
+      pIdx += 9;
+    }
+
+    const queryStr = `
+      INSERT INTO community_mcps (
+        id, slug, title, description, github_url, install_cmd, category, source, stars, updated_at
+      ) VALUES ${values.join(', ')}
+      ON CONFLICT (slug) DO UPDATE SET
+        title = EXCLUDED.title,
+        description = EXCLUDED.description,
+        github_url = EXCLUDED.github_url,
+        install_cmd = EXCLUDED.install_cmd,
+        category = EXCLUDED.category,
+        stars = EXCLUDED.stars,
+        updated_at = NOW();
+    `;
+
+    try {
+      await sql.query(queryStr, params);
+      totalSaved += chunk.length;
+    } catch (err: any) {
+      console.warn(`[Splice Neon] Batch query fallback for chunk:`, err.message);
+      for (const m of chunk) {
+        if (await saveCommunityMcp(m)) totalSaved++;
+      }
+    }
+  }
+
+  return totalSaved;
 }
 
 /**

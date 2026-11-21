@@ -1,0 +1,1961 @@
+{
+  "name": "bigoven-com",
+  "version": "partner",
+  "title": "1,000,000+ Recipe and Grocery List API (v2)",
+  "description": "#Documentation\r\n\r\nThis is the documentation for the partner endpoint of the BigOven Recipe and Grocery List API.\r\n\r\nThe update brings with it Swagger-based documentation. [Swagger](http://swagger.io) is an emerging standard for describing REST-based APIs, and with this Swagger-compliant endpoint (above), you can make ready-to-go interface libraries for your code via [swagger-codegen](https://github.com/swagger-api/swagger-codegen). For instance, it's easy to generate libraries for Node.js, Java, Ruby, ASP.NET MVC, jQuery, php and more!\r\n\r\nYou can also try out the endpoint calls with your own api_key right here on this page. Be sure to enter your api_key above to use the \"Try it out!\" buttons on this page.\r\n\r\n##Start Here\r\n\r\nDevelopers new to the BigOven API should start with this version, not with the legacy API. We'll be making improvements to this API over time, and doing only bug fixes on the v1 API.\r\n\r\n\r\n\r\nTo pretend you're a BigOven user (for instance, to get your recently viewed recipes or your grocery list), you need to pass in Basic Authentication information in the header, just as with the v1 API. We do now require that you make all calls via https. You need to pass your api_key in with every call, though this can now be done on the header (send a request header \"X-BigOven-API-Key\" set to your api_key value, e.g., Request[\"X-BigOven-API-Key\"]=\"your-key-here\".)\r\n\r\n##Migration Notes\r\n\r\nFor existing partners, we encourage you to [migrate](https://api2.bigoven.com), and while at this writing we have no hard-and-fast termination date for the v1 API, we strongly prefer that you migrate by January 1, 2017. While the changes aren't overly complex, there are several breaking changes, including refactoring of recipe search and results and removal of support for XML. This is not a simply plug-and-play replacement to the v1 API. With respect to an exclusive focus on JSON, the world has spoken, and it prefers JSON for REST-based API's. We've taken numerous steps to refactor the API to make it more REST-compliant. Note that this v2 API will be the preferred API from this point onward, so we encourage developers to migrate to this new format. We have put together some [migration notes](/web/documentation/migration-to-v2) that we encourage you to read carefully.\r\n\r\n##Photos\r\n\r\nSee our [photos documentation](https://api2.bigoven.com/web/documentation/recipe-images). \r\n\r\nFor more information on usage of this API, including features, pricing, rate limits, terms and conditions, please visit the [BigOven API website](https://api2.bigoven.com).",
+  "baseUrl": "https://api2.bigoven.com",
+  "endpoints": [
+    {
+      "id": "Collection_GetCollection",
+      "method": "get",
+      "path": "/collection/{id}",
+      "summary": "Gets a recipe collection. A recipe collection is a curated set of recipes.",
+      "tags": [
+        "Collection"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "the collection identifier"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "results per page"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "page number (starting with 1)"
+        },
+        {
+          "name": "test",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": ""
+        },
+        {
+          "name": "sessionForLogging",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Collection_GetCollectionMeta",
+      "method": "get",
+      "path": "/collection/{id}/meta",
+      "summary": "Gets a recipe collection metadata. A recipe collection is a curated set of recipes.",
+      "tags": [
+        "Collection"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "the collection identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Collection_Collections",
+      "method": "get",
+      "path": "/collections",
+      "summary": "Get the list of current, seasonal recipe collections. From here, you can use the /collection/{id} endpoint to retrieve the recipes in those collections.",
+      "tags": [
+        "Collection"
+      ],
+      "parameters": [
+        {
+          "name": "test",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_Get",
+      "method": "get",
+      "path": "/grocerylist",
+      "summary": "Get the user's grocery list.  User is determined by Basic Authentication.",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_Delete",
+      "method": "delete",
+      "path": "/grocerylist",
+      "summary": "Delete all the items on a grocery list; faster operation than a sync with deleted items.",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_GroceryListRemoveMarkedItems",
+      "method": "post",
+      "path": "/grocerylist/clearcheckedlines",
+      "summary": "Clears the checked lines.",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_Department",
+      "method": "post",
+      "path": "/grocerylist/department",
+      "summary": "Departmentalize a list of strings -- used for ad-hoc grocery list item addition",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.DepartmentModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_grocerylist_item",
+      "method": "post",
+      "path": "/grocerylist/item",
+      "summary": "Add a single line item to the grocery list",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.PostToGroceryListRecipeRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_GroceryListItemGuid",
+      "method": "put",
+      "path": "/grocerylist/item/{guid}",
+      "summary": "Update a grocery item by GUID",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [
+        {
+          "name": "guid",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.UpdateItemByGuidRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_DeleteItemByGuid",
+      "method": "delete",
+      "path": "/grocerylist/item/{guid}",
+      "summary": "/grocerylist/item/{guid}  DELETE will delete this item assuming you own it.",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [
+        {
+          "name": "guid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_Post",
+      "method": "post",
+      "path": "/grocerylist/line",
+      "summary": "Add a single line item to the grocery list",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.PostGroceryListAddLineRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_AddRecipe",
+      "method": "post",
+      "path": "/grocerylist/recipe",
+      "summary": "Add a Recipe to the grocery list.  In the request data, pass in recipeId, scale (scale=1.0 says to keep the recipe the same size as originally posted), markAsPending (true/false) to indicate that\r\n            the lines in the recipe should be marked in a \"pending\" (unconfirmed by user) state.",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.PostGroceryListRecipeRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroceryList_PostGroceryListSync",
+      "method": "post",
+      "path": "/grocerylist/sync",
+      "summary": "Synchronize the grocery list.  Call this with a POST to /grocerylist/sync",
+      "tags": [
+        "GroceryList"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Controllers.WebAPI.GroceryListController.PostGroceryListSyncRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_UploadUserAvatar",
+      "method": "post",
+      "path": "/image/avatar",
+      "summary": "POST: /image/avatar\r\n             \r\n            Testing with Postman (validated 11/20/2015):\r\n            1) Remove the Content-Type header; add authentication information\r\n            2) On the request, click Body and choose \"form-data\", then add a line item with \"key\" column set to \"file\" and on the right,\r\n            change the type of the input from Text to File.  Browse and choose a JPG.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_Index",
+      "method": "get",
+      "path": "/me",
+      "summary": "Indexes this instance.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_PutMe",
+      "method": "put",
+      "path": "/me",
+      "summary": "Puts me.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Models.BigOvenUser",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_PutMePersonal",
+      "method": "put",
+      "path": "/me/personal",
+      "summary": "Puts me personal.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Models.Personal",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_PutMePreferences",
+      "method": "put",
+      "path": "/me/preferences",
+      "summary": "Puts me preferences.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Models.Preference",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_GetOptions",
+      "method": "get",
+      "path": "/me/preferences/options",
+      "summary": "Gets the options.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_me_profile",
+      "method": "put",
+      "path": "/me/profile",
+      "summary": "Puts me.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "requestBodyType": "API2.Models.Profile",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Me_Skinny",
+      "method": "get",
+      "path": "/me/skinny",
+      "summary": "Skinnies this instance.",
+      "tags": [
+        "Me"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Post",
+      "method": "post",
+      "path": "/recipe",
+      "summary": "Add a new recipe",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Put",
+      "method": "put",
+      "path": "/recipe",
+      "summary": "Update a recipe",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_AutoComplete",
+      "method": "get",
+      "path": "/recipe/autocomplete",
+      "summary": "Given a query, return recipe titles starting with query. Query must be at least 3 chars in length.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_AutoCompleteAllRecipes",
+      "method": "get",
+      "path": "/recipe/autocomplete/all",
+      "summary": "Automatics the complete all recipes.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The query."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The limit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_AutoCompleteMyRecipes",
+      "method": "get",
+      "path": "/recipe/autocomplete/mine",
+      "summary": "Automatics the complete my recipes.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The query."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The limit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Categories",
+      "method": "get",
+      "path": "/recipe/categories",
+      "summary": "Get a list of recipe categories (the ID field can be used for include_cat in search parameters)",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetActiveRecipe",
+      "method": "get",
+      "path": "/recipe/get/active/recipe",
+      "summary": "Returns last active recipe for the user",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "userName",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetStep",
+      "method": "post",
+      "path": "/recipe/get/saved/step",
+      "summary": "Gets recipe single step as text",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "userName",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "recipeId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "stepId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetStepNumber",
+      "method": "post",
+      "path": "/recipe/get/step/number",
+      "summary": "Returns stored step number and number of steps in recipe",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "userName",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "recipeId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_GetPendingByUser",
+      "method": "get",
+      "path": "/recipe/photos/pending",
+      "summary": "Gets the pending by user.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetSteps",
+      "method": "post",
+      "path": "/recipe/post/step",
+      "summary": "Stores recipe step number and returns saved step data",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "userName",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "recipeId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "stepId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_PutReply",
+      "method": "put",
+      "path": "/recipe/review/replies/{replyId}",
+      "summary": "Update (PUT) a reply to a given review. Authenticated user must be the original one that posted the reply.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "replyId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_DeleteReply",
+      "method": "delete",
+      "path": "/recipe/review/replies/{replyId}",
+      "summary": "DELETE a reply to a given review. Authenticated user must be the one who originally posted the reply.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "replyId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_recipe_review_reviewId",
+      "method": "get",
+      "path": "/recipe/review/{reviewId}",
+      "summary": "Get a given review by string-style ID. This will return a payload with FeaturedReply, ReplyCount.\r\n            Recommended display is to list top-level reviews with one featured reply underneath. \r\n            Currently, the FeaturedReply is the most recent one for that rating.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_Put",
+      "method": "put",
+      "path": "/recipe/review/{reviewId}",
+      "summary": "Update a given top-level review.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_GetReplies",
+      "method": "get",
+      "path": "/recipe/review/{reviewId}/replies",
+      "summary": "Get a paged list of replies for a given review.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "the page (int), starting with 1"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "results per page (int)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_PostReply",
+      "method": "post",
+      "path": "/recipe/review/{reviewId}/replies",
+      "summary": "POST a reply to a given review. The date will be set by server. Note that replies no longer have star ratings, only top-level reviews do.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Scan",
+      "method": "post",
+      "path": "/recipe/scan",
+      "summary": "POST an image as a new RecipeScan request\r\n                1)  Fetch the filename -- DONE\r\n                2)  Copy it to the pics/scan folder - ENSURE NO NAMING COLLISIONS -- DONE\r\n                3)  Create 120 thumbnail size  in pics/scan/120 -- DONE\r\n                4)  Insert the CloudTasks record\r\n                5)  Create the HIT\r\n                6)  Update the CloudTasks record with the HIT ID\r\n                7)  Email the requesing user\r\n                8)  Call out to www.bigoven.com to fetch the image and re-create the thumbnail",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "test",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "devicetype",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "lng",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetRecipeWithSteps",
+      "method": "get",
+      "path": "/recipe/steps/{id}",
+      "summary": "Return full Recipe detail with steps. Returns 403 if the recipe is owned by someone else.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "the Recipe ID to retrieve"
+        },
+        {
+          "name": "prefetch",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Get",
+      "method": "get",
+      "path": "/recipe/{id}",
+      "summary": "Return full Recipe detail. Returns 403 if the recipe is owned by someone else.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Recipe ID to retrieve"
+        },
+        {
+          "name": "prefetch",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "The prefetch."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Delete",
+      "method": "delete",
+      "path": "/recipe/{id}",
+      "summary": "Delete a Recipe (you must be authenticated as an owner of the recipe)",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_ZapRecipe",
+      "method": "get",
+      "path": "/recipe/{id}/zap",
+      "summary": "Zaps the recipe.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Feedback",
+      "method": "post",
+      "path": "/recipe/{recipeId}/feedback",
+      "summary": "Feedback on a Recipe -- for internal BigOven editors",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "requestBodyType": "API2.Models.Recipes.FeedbackDTO",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_UploadRecipeImage",
+      "method": "post",
+      "path": "/recipe/{recipeId}/image",
+      "summary": "POST: /recipe/{recipeId}/image?lat=42&amp;lng=21&amp;caption=this%20is%20my%20caption\r\n             \r\n             Note that caption, lng and lat are all optional, but must go on the request URI as params because this endpoint\r\n             needs a multipart/mime content header and will not parse JSON in the body along with it.\r\n            \r\n             Testing with Postman (validated 11/20/2015):\r\n             1) Remove the Content-Type header; add authentication information\r\n             2) On the request, click Body and choose \"form-data\", then add a line item with \"key\" column set to \"file\" and on the right,\r\n             change the type of the input from Text to File.  Browse and choose a JPG.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "caption",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "lng",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_Get",
+      "method": "get",
+      "path": "/recipe/{recipeId}/images",
+      "summary": "Get all the images for a recipe. DEPRECATED. Please use /recipe/{recipeId}/photos.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Recipe ID (required)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Note_Post",
+      "method": "post",
+      "path": "/recipe/{recipeId}/note",
+      "summary": "HTTP POST a new note into the system.",
+      "tags": [
+        "Note"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipeId (int)"
+        }
+      ],
+      "requestBodyType": "API2.Controllers.WebAPI.NoteController.NoteRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Note_Get",
+      "method": "get",
+      "path": "/recipe/{recipeId}/note/{noteId}",
+      "summary": "Get a given note. Make sure you're passing authentication information in the header for the user who owns the note.",
+      "tags": [
+        "Note"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipe identifier (integer)"
+        },
+        {
+          "name": "noteId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The note ID (note -- it's not the RecipeID)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Note_Put",
+      "method": "put",
+      "path": "/recipe/{recipeId}/note/{noteId}",
+      "summary": "HTTP PUT (update) a Recipe note (RecipeNote).",
+      "tags": [
+        "Note"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "noteId",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "API2.Controllers.WebAPI.NoteController.NoteRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Note_Delete",
+      "method": "delete",
+      "path": "/recipe/{recipeId}/note/{noteId}",
+      "summary": "Delete a review\r\n                do a DELETE Http request of /note/{ID}",
+      "tags": [
+        "Note"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipeId (int)"
+        },
+        {
+          "name": "noteId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "noteId (int)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Note_GetNotes",
+      "method": "get",
+      "path": "/recipe/{recipeId}/notes",
+      "summary": "recipe/100/notes",
+      "tags": [
+        "Note"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipeId (int)"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "page (int, starting from 1)"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "recipeId"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_GetRecipePhotos",
+      "method": "get",
+      "path": "/recipe/{recipeId}/photos",
+      "summary": "Get all the photos for a recipe",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Recipe ID (required)"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Related",
+      "method": "get",
+      "path": "/recipe/{recipeId}/related",
+      "summary": "Get recipes related to the given recipeId",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The recipe id"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The results per page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_recipe_recipeId_review",
+      "method": "get",
+      "path": "/recipe/{recipeId}/review",
+      "summary": "Get *my* review for the recipe {recipeId}, where \"me\" is determined by standard authentication headers",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_Post",
+      "method": "post",
+      "path": "/recipe/{recipeId}/review",
+      "summary": "Add a new review. Only one review can be provided per {userId, recipeId} pair. Otherwise your review will be updated.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_Get",
+      "method": "get",
+      "path": "/recipe/{recipeId}/review/{reviewId}",
+      "summary": "Get a given review - DEPRECATED. See recipe/review/{reviewId} for the current usage.\r\n            Beginning in January 2017, BigOven moded from an integer-based ID system to a GUID-style string-based ID system for reviews and replies.\r\n            We are also supporting more of a \"Google Play\" style model for Reviews and Replies. That is, there are top-level Reviews and then\r\n            an unlimited list of replies (which do not carry star ratings) underneath existing reviews. Also, a given user can only have one review \r\n            per recipe. Existing legacy endpoints will continue to work, but we strongly recommend you migrate to using the newer endpoints listed\r\n            which do NOT carry the \"DEPRECATED\" flag.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "int"
+        },
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "int"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_PutLegacy",
+      "method": "put",
+      "path": "/recipe/{recipeId}/review/{reviewId}",
+      "summary": "HTTP PUT (update) a recipe review. DEPRECATED. Please see recipe/review/{reviewId} PUT for the new endpoint.\r\n            We are moving to a string-based primary key system, no longer integers, for reviews and replies.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "reviewId (int)"
+        },
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipeId (int)"
+        }
+      ],
+      "requestBodyType": "API2.Controllers.WebAPI.ReviewController.ReviewRequestLegacy",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_Delete",
+      "method": "delete",
+      "path": "/recipe/{recipeId}/review/{reviewId}",
+      "summary": "DEPRECATED! - Deletes a review by recipeId and reviewId. Please use recipe/review/{reviewId} instead.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "reviewId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Review_GetReviews",
+      "method": "get",
+      "path": "/recipe/{recipeId}/reviews",
+      "summary": "Get paged list of reviews for a recipe. Each review will have at most one FeaturedReply, as well as a ReplyCount.",
+      "tags": [
+        "Review"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "recipe id (int)"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "the page (int), starting with 1"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "results per page (int)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Images_GetScanImages",
+      "method": "get",
+      "path": "/recipe/{recipeId}/scans",
+      "summary": "Gets a list of RecipeScan images for the recipe. There will be at most 3 per recipe.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "recipeId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "the recipe identifier (int)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_RecipeSearch",
+      "method": "get",
+      "path": "/recipes",
+      "summary": "Search for recipes. There are many parameters that you can apply. Starting with the most common, use title_kw to search within a title.\r\n            Use any_kw to search across the entire recipe.\r\n            If you'd like to limit by course, set the parameter \"include_primarycat\" to one of (appetizers,bread,breakfast,dessert,drinks,maindish,salad,sidedish,soup,marinades,other).\r\n            If you'd like to exclude a category, set exclude_cat to one or more (comma-separated) list of those categories to exclude.\r\n            If you'd like to include a category, set include_cat to one or more (comma-separated) of those categories to include.\r\n            To explicitly include an ingredient in your search, set the parameter \"include_ing\" to a CSV of up to three ingredients, e.g.:include_ing=mustard,chicken,beef%20tips\r\n            To explicitly exclude an ingredient in your search, set the parameter \"exclude_ing\" to a CSV of up to three ingredients.\r\n            All searches must contain the paging parameters pg and rpp, which are integers, and represent the page number (1-based) and results per page (rpp).\r\n            So, to get the third page of a result set paged with 25 recipes per page, you'd pass pg=3&amp;rpp=25\r\n            If you'd like to target searches to just a single target user's recipes, set userId=the target userId (number).\r\n            Or, you can set username=theirusername\r\n            vtn;vgn;chs;glf;ntf;dyf;sff;slf;tnf;wmf;rmf;cps\r\n            cuisine\r\n            photos\r\n            filter=added,try,favorites,myrecipes\\r\\n\\r\\n\r\n            folder=FolderNameCaseSensitive\r\n            coll=ID of Collection",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "any_kw",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search anywhere in the recipe for the keyword"
+        },
+        {
+          "name": "folder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search in a specific folder name for the authenticated user"
+        },
+        {
+          "name": "coll",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit to a collection ID number"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "optionally set to either \"myrecipes\", \"try\", \"favorites\",\"added\" to filter to just the authenticated user's recipe set"
+        },
+        {
+          "name": "title_kw",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search just in the recipe title for the keyword"
+        },
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Set the target userid to search their public recipes"
+        },
+        {
+          "name": "username",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Set the target username to search their public recipes"
+        },
+        {
+          "name": "token",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "photos",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "if set to true, limit search results to photos only"
+        },
+        {
+          "name": "boostmine",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "if set to true, boost my own recipes in my folders so they show up high in the list (at the expense of other sort orders)"
+        },
+        {
+          "name": "include_cat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "integer of the subcategory you'd like to limit searches to (see the /recipe/categories endpoint for available id numbers). For instance, 58 is \"Main Dish &gt; Casseroles\"."
+        },
+        {
+          "name": "exclude_cat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "like include_cat, set this to an integer to exclude a specific category"
+        },
+        {
+          "name": "include_primarycat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "csv indicating up to three top-level categories -- valid values are [appetizers,bread,breakfast,desserts,drinks,maindish,salads,sidedish,soups,marinades,other]"
+        },
+        {
+          "name": "exclude_primarycat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "csv indicating integer values for up to 3 top-level categories -- valid values are 1...11 [appetizers,bread,breakfast,desserts,drinks,maindish,salads,sidedish,soups,marinades,other]"
+        },
+        {
+          "name": "include_ing",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A CSV representing up to 3 ingredients to include, e.g., tomatoes,corn%20%starch,chicken"
+        },
+        {
+          "name": "exclude_ing",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A CSV representing up to 3 ingredients to exclude  (Powersearch-capable plan required)"
+        },
+        {
+          "name": "cuisine",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit to a specific cuisine. Cooks can enter anything free-form, but the few dozen preconfigured values are Afghan,African,American,American-South,Asian,Australian,Brazilian,Cajun,Canadian,Caribbean,Chinese,Croatian,Cuban,Dessert,Eastern European,English,French,German,Greek,Hawaiian,Hungarian,India,Indian,Irish,Italian,Japanese,Jewish,Korean,Latin,Mediterranean,Mexican,Middle Eastern,Moroccan,Polish,Russian,Scandanavian,Seafood,Southern,Southwestern,Spanish,Tex-Mex,Thai,Vegan,Vegetarian,Vietnamese"
+        },
+        {
+          "name": "db",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "userset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set to a given username, it'll force the search to filter to just that username"
+        },
+        {
+          "name": "servingsMin",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Limit to yield of a given number size or greater. Note that cooks usually enter recipes by Servings, but sometimes they are posted by \"dozen\", etc. This parameter simply specifies the minimum number for that value entered in \"yield.\""
+        },
+        {
+          "name": "totalMins",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that can be made in {totalMins} or less. (Convert \"1 hour, 15 minutes\" to 75 before passing in.)"
+        },
+        {
+          "name": "maxIngredients",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that can be made with {maxIngredients} ingredients or less"
+        },
+        {
+          "name": "minIngredients",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that have at least {minIngredients}"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "integer; results per page"
+        },
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "integer: the page number"
+        },
+        {
+          "name": "vtn",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to vegetarian (Powersearch-capable plan required)"
+        },
+        {
+          "name": "vgn",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to vegan (Powersearch-capable plan required)"
+        },
+        {
+          "name": "chs",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to contains-cheese (Powersearch-capable plan required)"
+        },
+        {
+          "name": "glf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to gluten-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "ntf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to nut-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "dyf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to dairy-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "sff",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to seafood-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "slf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to shellfish-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "tnf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to tree-nut free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "wmf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to white-meat free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "rmf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to red-meat free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "cps",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, recipe contains pasta, set to 0 means contains no pasta (Powersearch-capable plan required)"
+        },
+        {
+          "name": "champion",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "optional. When set to 1, this will limit search results to \"best of\" recipes as determined by various internal editorial and programmatic algorithms. For the most comprehensive results, don't include this parameter."
+        },
+        {
+          "name": "synonyms",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "optional, default is false. When set to true, BigOven will attempt to apply synonyms in search (e.g., excluding pork will also exclude bacon)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetRandomRecipe",
+      "method": "get",
+      "path": "/recipes/random",
+      "summary": "Get a random, home-page-quality Recipe.",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_Raves",
+      "method": "get",
+      "path": "/recipes/raves",
+      "summary": "Get the recipe/comment tuples for those recipes with 4 or 5 star ratings",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "page, starting with 1"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "results per page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_RecentViews",
+      "method": "get",
+      "path": "/recipes/recentviews",
+      "summary": "Get a list of recipes that the authenticated user has most recently viewed",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "pg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number starting with 1"
+        },
+        {
+          "name": "rpp",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "results per page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_RecipeSearchRandom",
+      "method": "get",
+      "path": "/recipes/top25random",
+      "summary": "Search for recipes. There are many parameters that you can apply. Starting with the most common, use title_kw to search within a title.\r\n            Use any_kw to search across the entire recipe.\r\n            If you'd like to limit by course, set the parameter \"include_primarycat\" to one of (appetizers,bread,breakfast,dessert,drinks,maindish,salad,sidedish,soup,marinades,other).\r\n            If you'd like to exclude a category, set exclude_cat to one or more (comma-separated) list of those categories to exclude.\r\n            If you'd like to include a category, set include_cat to one or more (comma-separated) of those categories to include.\r\n            To explicitly include an ingredient in your search, set the parameter \"include_ing\" to a CSV of up to three ingredients, e.g.:include_ing=mustard,chicken,beef%20tips\r\n            To explicitly exclude an ingredient in your search, set the parameter \"exclude_ing\" to a CSV of up to three ingredients.\r\n            All searches must contain the paging parameters pg and rpp, which are integers, and represent the page number (1-based) and results per page (rpp).\r\n            So, to get the third page of a result set paged with 25 recipes per page, you'd pass pg=3&amp;rpp=25\r\n            If you'd like to target searches to just a single target user's recipes, set userId=the target userId (number).\r\n            Or, you can set username=theirusername\r\n            vtn;vgn;chs;glf;ntf;dyf;sff;slf;tnf;wmf;rmf;cps\r\n            cuisine\r\n            photos\r\n            filter=added,try,favorites,myrecipes\\r\\n\\r\\n\r\n            folder=FolderNameCaseSensitive\r\n            coll=ID of Collection",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "any_kw",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search anywhere in the recipe for the keyword"
+        },
+        {
+          "name": "folder",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search in a specific folder name for the authenticated user"
+        },
+        {
+          "name": "coll",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit to a collection ID number"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "optionally set to either \"myrecipes\", \"try\", \"favorites\",\"added\" to filter to just the authenticated user's recipe set"
+        },
+        {
+          "name": "title_kw",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search just in the recipe title for the keyword"
+        },
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Set the target userid to search their public recipes"
+        },
+        {
+          "name": "username",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Set the target username to search their public recipes"
+        },
+        {
+          "name": "token",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "photos",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "if set to true, limit search results to photos only"
+        },
+        {
+          "name": "boostmine",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "if set to true, boost my own recipes in my folders so they show up high in the list (at the expense of other sort orders)"
+        },
+        {
+          "name": "include_cat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "integer of the subcategory you'd like to limit searches to (see the /recipe/categories endpoint for available id numbers). For instance, 58 is \"Main Dish &gt; Casseroles\"."
+        },
+        {
+          "name": "exclude_cat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "like include_cat, set this to an integer to exclude a specific category"
+        },
+        {
+          "name": "include_primarycat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "csv indicating up to three top-level categories -- valid values are [appetizers,bread,breakfast,desserts,drinks,maindish,salads,sidedish,soups,marinades,other]"
+        },
+        {
+          "name": "exclude_primarycat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "csv indicating integer values for up to 3 top-level categories -- valid values are 1...11 [appetizers,bread,breakfast,desserts,drinks,maindish,salads,sidedish,soups,marinades,other]"
+        },
+        {
+          "name": "include_ing",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A CSV representing up to 3 ingredients to include, e.g., tomatoes,corn%20%starch,chicken"
+        },
+        {
+          "name": "exclude_ing",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A CSV representing up to 3 ingredients to exclude  (Powersearch-capable plan required)"
+        },
+        {
+          "name": "cuisine",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit to a specific cuisine. Cooks can enter anything free-form, but the few dozen preconfigured values are Afghan,African,American,American-South,Asian,Australian,Brazilian,Cajun,Canadian,Caribbean,Chinese,Croatian,Cuban,Dessert,Eastern European,English,French,German,Greek,Hawaiian,Hungarian,India,Indian,Irish,Italian,Japanese,Jewish,Korean,Latin,Mediterranean,Mexican,Middle Eastern,Moroccan,Polish,Russian,Scandanavian,Seafood,Southern,Southwestern,Spanish,Tex-Mex,Thai,Vegan,Vegetarian,Vietnamese"
+        },
+        {
+          "name": "db",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "userset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If set to a given username, it'll force the search to filter to just that username"
+        },
+        {
+          "name": "servingsMin",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Limit to yield of a given number size or greater. Note that cooks usually enter recipes by Servings, but sometimes they are posted by \"dozen\", etc. This parameter simply specifies the minimum number for that value entered in \"yield.\""
+        },
+        {
+          "name": "totalMins",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that can be made in {totalMins} or less. (Convert \"1 hour, 15 minutes\" to 75 before passing in.)"
+        },
+        {
+          "name": "maxIngredients",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that can be made with {maxIngredients} ingredients or less"
+        },
+        {
+          "name": "minIngredients",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional. If supplied, will restrict results to recipes that have at least {minIngredients}"
+        },
+        {
+          "name": "vtn",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to vegetarian (Powersearch-capable plan required)"
+        },
+        {
+          "name": "vgn",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to vegan (Powersearch-capable plan required)"
+        },
+        {
+          "name": "chs",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to contains-cheese (Powersearch-capable plan required)"
+        },
+        {
+          "name": "glf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to gluten-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "ntf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to nut-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "dyf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to dairy-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "sff",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to seafood-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "slf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to shellfish-free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "tnf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to tree-nut free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "wmf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to white-meat free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "rmf",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, limit to red-meat free (Powersearch-capable plan required)"
+        },
+        {
+          "name": "cps",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "when set to 1, recipe contains pasta, set to 0 means contains no pasta (Powersearch-capable plan required)"
+        },
+        {
+          "name": "champion",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "optional. When set to 1, this will limit search results to \"best of\" recipes as determined by various internal editorial and programmatic algorithms. For the most comprehensive results, don't include this parameter."
+        },
+        {
+          "name": "synonyms",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "optional, default is false. When set to true, BigOven will attempt to apply synonyms in search (e.g., excluding pork will also exclude bacon)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Recipe_GetV2",
+      "method": "get",
+      "path": "/recipes/{id}",
+      "summary": "Same as GET recipe but also includes the recipe videos (if any)",
+      "tags": [
+        "Recipe"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Recipe ID to retrieve"
+        },
+        {
+          "name": "prefetch",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "The prefetch."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Collection_GetCollection": "/** Gets a recipe collection. A recipe collection is a curated set of recipes. */\nfunction Collection_GetCollection(params: {\n    id: number; // in path\n    rpp?: number; // in query\n    pg?: number; // in query\n    test?: boolean; // in query\n    sessionForLogging?: string; // in query\n  }): Promise<any>;",
+    "Collection_GetCollectionMeta": "/** Gets a recipe collection metadata. A recipe collection is a curated set of recipes. */\nfunction Collection_GetCollectionMeta(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Collection_Collections": "/** Get the list of current, seasonal recipe collections. From here, you can use the /collection/{id} endpoint to retrieve the recipes in those collections. */\nfunction Collection_Collections(params: {\n    test?: string; // in query\n  }): Promise<any>;",
+    "GroceryList_Get": "/** Get the user's grocery list.  User is determined by Basic Authentication. */\nfunction GroceryList_Get(params: void): Promise<any>;",
+    "GroceryList_Delete": "/** Delete all the items on a grocery list; faster operation than a sync with deleted items. */\nfunction GroceryList_Delete(params: void): Promise<any>;",
+    "GroceryList_GroceryListRemoveMarkedItems": "/** Clears the checked lines. */\nfunction GroceryList_GroceryListRemoveMarkedItems(params: void): Promise<any>;",
+    "GroceryList_Department": "/** Departmentalize a list of strings -- used for ad-hoc grocery list item addition */\nfunction GroceryList_Department(params: void, body: API2.Controllers.WebAPI.GroceryListController.DepartmentModel): Promise<any>;",
+    "post_grocerylist_item": "/** Add a single line item to the grocery list */\nfunction post_grocerylist_item(params: void, body: API2.Controllers.WebAPI.GroceryListController.PostToGroceryListRecipeRequest): Promise<any>;",
+    "GroceryList_GroceryListItemGuid": "/** Update a grocery item by GUID */\nfunction GroceryList_GroceryListItemGuid(params: {\n    guid: string; // in path\n  }, body: API2.Controllers.WebAPI.GroceryListController.UpdateItemByGuidRequest): Promise<any>;",
+    "GroceryList_DeleteItemByGuid": "/** /grocerylist/item/{guid}  DELETE will delete this item assuming you own it. */\nfunction GroceryList_DeleteItemByGuid(params: {\n    guid: string; // in path\n  }): Promise<any>;",
+    "GroceryList_Post": "/** Add a single line item to the grocery list */\nfunction GroceryList_Post(params: void, body: API2.Controllers.WebAPI.GroceryListController.PostGroceryListAddLineRequest): Promise<any>;",
+    "GroceryList_AddRecipe": "/** Add a Recipe to the grocery list.  In the request data, pass in recipeId, scale (scale=1.0 says to keep the recipe the same size as originally posted), markAsPending (true/false) to indicate that\r\n            the lines in the recipe should be marked in a \"pending\" (unconfirmed by user) state. */\nfunction GroceryList_AddRecipe(params: void, body: API2.Controllers.WebAPI.GroceryListController.PostGroceryListRecipeRequest): Promise<any>;",
+    "GroceryList_PostGroceryListSync": "/** Synchronize the grocery list.  Call this with a POST to /grocerylist/sync */\nfunction GroceryList_PostGroceryListSync(params: void, body: API2.Controllers.WebAPI.GroceryListController.PostGroceryListSyncRequest): Promise<any>;",
+    "Images_UploadUserAvatar": "/** POST: /image/avatar\r\n             \r\n            Testing with Postman (validated 11/20/2015):\r\n            1) Remove the Content-Type header; add authentication information\r\n            2) On the request, click Body and choose \"form-data\", then add a line item with \"key\" column set to \"file\" and on the right,\r\n            change the type of the input from Text to File.  Browse and choose a JPG. */\nfunction Images_UploadUserAvatar(params: void): Promise<any>;",
+    "Me_Index": "/** Indexes this instance. */\nfunction Me_Index(params: void): Promise<any>;",
+    "Me_PutMe": "/** Puts me. */\nfunction Me_PutMe(params: void, body: API2.Models.BigOvenUser): Promise<any>;",
+    "Me_PutMePersonal": "/** Puts me personal. */\nfunction Me_PutMePersonal(params: void, body: API2.Models.Personal): Promise<any>;",
+    "Me_PutMePreferences": "/** Puts me preferences. */\nfunction Me_PutMePreferences(params: void, body: API2.Models.Preference): Promise<any>;",
+    "Me_GetOptions": "/** Gets the options. */\nfunction Me_GetOptions(params: void): Promise<any>;",
+    "put_me_profile": "/** Puts me. */\nfunction put_me_profile(params: void, body: API2.Models.Profile): Promise<any>;",
+    "Me_Skinny": "/** Skinnies this instance. */\nfunction Me_Skinny(params: void): Promise<any>;",
+    "Recipe_Post": "/** Add a new recipe */\nfunction Recipe_Post(params: void): Promise<any>;",
+    "Recipe_Put": "/** Update a recipe */\nfunction Recipe_Put(params: void): Promise<any>;",
+    "Recipe_AutoComplete": "/** Given a query, return recipe titles starting with query. Query must be at least 3 chars in length. */\nfunction Recipe_AutoComplete(params: {\n    query: string; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "Recipe_AutoCompleteAllRecipes": "/** Automatics the complete all recipes. */\nfunction Recipe_AutoCompleteAllRecipes(params: {\n    query: string; // in query\n    limit: number; // in query\n  }): Promise<any>;",
+    "Recipe_AutoCompleteMyRecipes": "/** Automatics the complete my recipes. */\nfunction Recipe_AutoCompleteMyRecipes(params: {\n    query: string; // in query\n    limit: number; // in query\n  }): Promise<any>;",
+    "Recipe_Categories": "/** Get a list of recipe categories (the ID field can be used for include_cat in search parameters) */\nfunction Recipe_Categories(params: void): Promise<any>;",
+    "Recipe_GetActiveRecipe": "/** Returns last active recipe for the user */\nfunction Recipe_GetActiveRecipe(params: {\n    userName: string; // in query\n  }): Promise<any>;",
+    "Recipe_GetStep": "/** Gets recipe single step as text */\nfunction Recipe_GetStep(params: {\n    userName: string; // in query\n    recipeId: number; // in query\n    stepId: number; // in query\n  }): Promise<any>;",
+    "Recipe_GetStepNumber": "/** Returns stored step number and number of steps in recipe */\nfunction Recipe_GetStepNumber(params: {\n    userName: string; // in query\n    recipeId: number; // in query\n  }): Promise<any>;",
+    "Images_GetPendingByUser": "/** Gets the pending by user. */\nfunction Images_GetPendingByUser(params: void): Promise<any>;",
+    "Recipe_GetSteps": "/** Stores recipe step number and returns saved step data */\nfunction Recipe_GetSteps(params: {\n    userName: string; // in query\n    recipeId: number; // in query\n    stepId: number; // in query\n  }): Promise<any>;",
+    "Review_PutReply": "/** Update (PUT) a reply to a given review. Authenticated user must be the original one that posted the reply. */\nfunction Review_PutReply(params: {\n    replyId: string; // in path\n  }): Promise<any>;",
+    "Review_DeleteReply": "/** DELETE a reply to a given review. Authenticated user must be the one who originally posted the reply. */\nfunction Review_DeleteReply(params: {\n    replyId: string; // in path\n  }): Promise<any>;",
+    "get_recipe_review_reviewId": "/** Get a given review by string-style ID. This will return a payload with FeaturedReply, ReplyCount.\r\n            Recommended display is to list top-level reviews with one featured reply underneath. \r\n            Currently, the FeaturedReply is the most recent one for that rating. */\nfunction get_recipe_review_reviewId(params: {\n    reviewId: string; // in path\n  }): Promise<any>;",
+    "Review_Put": "/** Update a given top-level review. */\nfunction Review_Put(params: {\n    reviewId: string; // in path\n  }): Promise<any>;",
+    "Review_GetReplies": "/** Get a paged list of replies for a given review. */\nfunction Review_GetReplies(params: {\n    reviewId: string; // in path\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Review_PostReply": "/** POST a reply to a given review. The date will be set by server. Note that replies no longer have star ratings, only top-level reviews do. */\nfunction Review_PostReply(params: {\n    reviewId: string; // in path\n  }): Promise<any>;",
+    "Recipe_Scan": "/** POST an image as a new RecipeScan request\r\n                1)  Fetch the filename -- DONE\r\n                2)  Copy it to the pics/scan folder - ENSURE NO NAMING COLLISIONS -- DONE\r\n                3)  Create 120 thumbnail size  in pics/scan/120 -- DONE\r\n                4)  Insert the CloudTasks record\r\n                5)  Create the HIT\r\n                6)  Update the CloudTasks record with the HIT ID\r\n                7)  Email the requesing user\r\n                8)  Call out to www.bigoven.com to fetch the image and re-create the thumbnail */\nfunction Recipe_Scan(params: {\n    test?: boolean; // in query\n    devicetype?: string; // in query\n    lat?: number; // in query\n    lng?: number; // in query\n  }): Promise<any>;",
+    "Recipe_GetRecipeWithSteps": "/** Return full Recipe detail with steps. Returns 403 if the recipe is owned by someone else. */\nfunction Recipe_GetRecipeWithSteps(params: {\n    id: number; // in path\n    prefetch?: boolean; // in query\n  }): Promise<any>;",
+    "Recipe_Get": "/** Return full Recipe detail. Returns 403 if the recipe is owned by someone else. */\nfunction Recipe_Get(params: {\n    id: number; // in path\n    prefetch?: boolean; // in query\n  }): Promise<any>;",
+    "Recipe_Delete": "/** Delete a Recipe (you must be authenticated as an owner of the recipe) */\nfunction Recipe_Delete(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Recipe_ZapRecipe": "/** Zaps the recipe. */\nfunction Recipe_ZapRecipe(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Recipe_Feedback": "/** Feedback on a Recipe -- for internal BigOven editors */\nfunction Recipe_Feedback(params: {\n    recipeId: number; // in path\n  }, body: API2.Models.Recipes.FeedbackDTO): Promise<any>;",
+    "Images_UploadRecipeImage": "/** POST: /recipe/{recipeId}/image?lat=42&amp;lng=21&amp;caption=this%20is%20my%20caption\r\n             \r\n             Note that caption, lng and lat are all optional, but must go on the request URI as params because this endpoint\r\n             needs a multipart/mime content header and will not parse JSON in the body along with it.\r\n            \r\n             Testing with Postman (validated 11/20/2015):\r\n             1) Remove the Content-Type header; add authentication information\r\n             2) On the request, click Body and choose \"form-data\", then add a line item with \"key\" column set to \"file\" and on the right,\r\n             change the type of the input from Text to File.  Browse and choose a JPG. */\nfunction Images_UploadRecipeImage(params: {\n    recipeId: string; // in path\n    caption?: string; // in query\n    lat?: number; // in query\n    lng?: number; // in query\n  }): Promise<any>;",
+    "Images_Get": "/** Get all the images for a recipe. DEPRECATED. Please use /recipe/{recipeId}/photos. */\nfunction Images_Get(params: {\n    recipeId: number; // in path\n  }): Promise<any>;",
+    "Note_Post": "/** HTTP POST a new note into the system. */\nfunction Note_Post(params: {\n    recipeId: number; // in path\n  }, body: API2.Controllers.WebAPI.NoteController.NoteRequest): Promise<any>;",
+    "Note_Get": "/** Get a given note. Make sure you're passing authentication information in the header for the user who owns the note. */\nfunction Note_Get(params: {\n    recipeId: number; // in path\n    noteId: number; // in path\n  }): Promise<any>;",
+    "Note_Put": "/** HTTP PUT (update) a Recipe note (RecipeNote). */\nfunction Note_Put(params: {\n    recipeId: number; // in path\n    noteId: number; // in path\n  }, body: API2.Controllers.WebAPI.NoteController.NoteRequest): Promise<any>;",
+    "Note_Delete": "/** Delete a review\r\n                do a DELETE Http request of /note/{ID} */\nfunction Note_Delete(params: {\n    recipeId: number; // in path\n    noteId: number; // in path\n  }): Promise<any>;",
+    "Note_GetNotes": "/** recipe/100/notes */\nfunction Note_GetNotes(params: {\n    recipeId: number; // in path\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Images_GetRecipePhotos": "/** Get all the photos for a recipe */\nfunction Images_GetRecipePhotos(params: {\n    recipeId: number; // in path\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Recipe_Related": "/** Get recipes related to the given recipeId */\nfunction Recipe_Related(params: {\n    recipeId: number; // in path\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "get_recipe_recipeId_review": "/** Get *my* review for the recipe {recipeId}, where \"me\" is determined by standard authentication headers */\nfunction get_recipe_recipeId_review(params: {\n    recipeId: number; // in path\n  }): Promise<any>;",
+    "Review_Post": "/** Add a new review. Only one review can be provided per {userId, recipeId} pair. Otherwise your review will be updated. */\nfunction Review_Post(params: {\n    recipeId: number; // in path\n  }): Promise<any>;",
+    "Review_Get": "/** Get a given review - DEPRECATED. See recipe/review/{reviewId} for the current usage.\r\n            Beginning in January 2017, BigOven moded from an integer-based ID system to a GUID-style string-based ID system for reviews and replies.\r\n            We are also supporting more of a \"Google Play\" style model for Reviews and Replies. That is, there are top-level Reviews and then\r\n            an unlimited list of replies (which do not carry star ratings) underneath existing reviews. Also, a given user can only have one review \r\n            per recipe. Existing legacy endpoints will continue to work, but we strongly recommend you migrate to using the newer endpoints listed\r\n            which do NOT carry the \"DEPRECATED\" flag. */\nfunction Review_Get(params: {\n    reviewId: number; // in path\n    recipeId: number; // in path\n  }): Promise<any>;",
+    "Review_PutLegacy": "/** HTTP PUT (update) a recipe review. DEPRECATED. Please see recipe/review/{reviewId} PUT for the new endpoint.\r\n            We are moving to a string-based primary key system, no longer integers, for reviews and replies. */\nfunction Review_PutLegacy(params: {\n    reviewId: number; // in path\n    recipeId: number; // in path\n  }, body: API2.Controllers.WebAPI.ReviewController.ReviewRequestLegacy): Promise<any>;",
+    "Review_Delete": "/** DEPRECATED! - Deletes a review by recipeId and reviewId. Please use recipe/review/{reviewId} instead. */\nfunction Review_Delete(params: {\n    recipeId: number; // in path\n    reviewId: number; // in path\n  }): Promise<any>;",
+    "Review_GetReviews": "/** Get paged list of reviews for a recipe. Each review will have at most one FeaturedReply, as well as a ReplyCount. */\nfunction Review_GetReviews(params: {\n    recipeId: number; // in path\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Images_GetScanImages": "/** Gets a list of RecipeScan images for the recipe. There will be at most 3 per recipe. */\nfunction Images_GetScanImages(params: {\n    recipeId: number; // in path\n  }): Promise<any>;",
+    "Recipe_RecipeSearch": "/** Search for recipes. There are many parameters that you can apply. Starting with the most common, use title_kw to search within a title.\r\n            Use any_kw to search across the entire recipe.\r\n            If you'd like to limit by course, set the parameter \"include_primarycat\" to one of (appetizers,bread,breakfast,dessert,drinks,maindish,salad,sidedish,soup,marinades,other).\r\n            If you'd like to exclude a category, set exclude_cat to one or more (comma-separated) list of those categories to exclude.\r\n            If you'd like to include a category, set include_cat to one or more (comma-separated) of those categories to include.\r\n            To explicitly include an ingredient in your search, set the parameter \"include_ing\" to a CSV of up to three ingredients, e.g.:include_ing=mustard,chicken,beef%20tips\r\n            To explicitly exclude an ingredient in your search, set the parameter \"exclude_ing\" to a CSV of up to three ingredients.\r\n            All searches must contain the paging parameters pg and rpp, which are integers, and represent the page number (1-based) and results per page (rpp).\r\n            So, to get the third page of a result set paged with 25 recipes per page, you'd pass pg=3&amp;rpp=25\r\n            If you'd like to target searches to just a single target user's recipes, set userId=the target userId (number).\r\n            Or, you can set username=theirusername\r\n            vtn;vgn;chs;glf;ntf;dyf;sff;slf;tnf;wmf;rmf;cps\r\n            cuisine\r\n            photos\r\n            filter=added,try,favorites,myrecipes\\r\\n\\r\\n\r\n            folder=FolderNameCaseSensitive\r\n            coll=ID of Collection */\nfunction Recipe_RecipeSearch(params: {\n    any_kw?: string; // in query\n    folder?: string; // in query\n    coll?: number; // in query\n    filter?: string; // in query\n    title_kw?: string; // in query\n    userId?: number; // in query\n    username?: string; // in query\n    token?: string; // in query\n    photos?: boolean; // in query\n    boostmine?: boolean; // in query\n    include_cat?: string; // in query\n    exclude_cat?: string; // in query\n    include_primarycat?: string; // in query\n    exclude_primarycat?: string; // in query\n    include_ing?: string; // in query\n    exclude_ing?: string; // in query\n    cuisine?: string; // in query\n    db?: string; // in query\n    userset?: string; // in query\n    servingsMin?: number; // in query\n    totalMins?: number; // in query\n    maxIngredients?: number; // in query\n    minIngredients?: number; // in query\n    rpp?: number; // in query\n    pg?: number; // in query\n    vtn?: number; // in query\n    vgn?: number; // in query\n    chs?: number; // in query\n    glf?: number; // in query\n    ntf?: number; // in query\n    dyf?: number; // in query\n    sff?: number; // in query\n    slf?: number; // in query\n    tnf?: number; // in query\n    wmf?: number; // in query\n    rmf?: number; // in query\n    cps?: number; // in query\n    champion?: number; // in query\n    synonyms?: boolean; // in query\n  }): Promise<any>;",
+    "Recipe_GetRandomRecipe": "/** Get a random, home-page-quality Recipe. */\nfunction Recipe_GetRandomRecipe(params: void): Promise<any>;",
+    "Recipe_Raves": "/** Get the recipe/comment tuples for those recipes with 4 or 5 star ratings */\nfunction Recipe_Raves(params: {\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Recipe_RecentViews": "/** Get a list of recipes that the authenticated user has most recently viewed */\nfunction Recipe_RecentViews(params: {\n    pg?: number; // in query\n    rpp?: number; // in query\n  }): Promise<any>;",
+    "Recipe_RecipeSearchRandom": "/** Search for recipes. There are many parameters that you can apply. Starting with the most common, use title_kw to search within a title.\r\n            Use any_kw to search across the entire recipe.\r\n            If you'd like to limit by course, set the parameter \"include_primarycat\" to one of (appetizers,bread,breakfast,dessert,drinks,maindish,salad,sidedish,soup,marinades,other).\r\n            If you'd like to exclude a category, set exclude_cat to one or more (comma-separated) list of those categories to exclude.\r\n            If you'd like to include a category, set include_cat to one or more (comma-separated) of those categories to include.\r\n            To explicitly include an ingredient in your search, set the parameter \"include_ing\" to a CSV of up to three ingredients, e.g.:include_ing=mustard,chicken,beef%20tips\r\n            To explicitly exclude an ingredient in your search, set the parameter \"exclude_ing\" to a CSV of up to three ingredients.\r\n            All searches must contain the paging parameters pg and rpp, which are integers, and represent the page number (1-based) and results per page (rpp).\r\n            So, to get the third page of a result set paged with 25 recipes per page, you'd pass pg=3&amp;rpp=25\r\n            If you'd like to target searches to just a single target user's recipes, set userId=the target userId (number).\r\n            Or, you can set username=theirusername\r\n            vtn;vgn;chs;glf;ntf;dyf;sff;slf;tnf;wmf;rmf;cps\r\n            cuisine\r\n            photos\r\n            filter=added,try,favorites,myrecipes\\r\\n\\r\\n\r\n            folder=FolderNameCaseSensitive\r\n            coll=ID of Collection */\nfunction Recipe_RecipeSearchRandom(params: {\n    any_kw?: string; // in query\n    folder?: string; // in query\n    coll?: number; // in query\n    filter?: string; // in query\n    title_kw?: string; // in query\n    userId?: number; // in query\n    username?: string; // in query\n    token?: string; // in query\n    photos?: boolean; // in query\n    boostmine?: boolean; // in query\n    include_cat?: string; // in query\n    exclude_cat?: string; // in query\n    include_primarycat?: string; // in query\n    exclude_primarycat?: string; // in query\n    include_ing?: string; // in query\n    exclude_ing?: string; // in query\n    cuisine?: string; // in query\n    db?: string; // in query\n    userset?: string; // in query\n    servingsMin?: number; // in query\n    totalMins?: number; // in query\n    maxIngredients?: number; // in query\n    minIngredients?: number; // in query\n    vtn?: number; // in query\n    vgn?: number; // in query\n    chs?: number; // in query\n    glf?: number; // in query\n    ntf?: number; // in query\n    dyf?: number; // in query\n    sff?: number; // in query\n    slf?: number; // in query\n    tnf?: number; // in query\n    wmf?: number; // in query\n    rmf?: number; // in query\n    cps?: number; // in query\n    champion?: number; // in query\n    synonyms?: boolean; // in query\n  }): Promise<any>;",
+    "Recipe_GetV2": "/** Same as GET recipe but also includes the recipe videos (if any) */\nfunction Recipe_GetV2(params: {\n    id: number; // in path\n    prefetch?: boolean; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 39600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 39220,
+    "reductionPercent": 99,
+    "endpointCount": 66
+  },
+  "createdAt": "2026-11-21T18:21:56.953Z"
+}

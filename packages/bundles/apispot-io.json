@@ -1,0 +1,154 @@
+{
+  "name": "apispot-io",
+  "version": "1.0",
+  "title": "Bulk WHOIS API",
+  "description": "Domain API (WHOIS, Check, Batch)",
+  "baseUrl": "http://localhost:5000",
+  "endpoints": [
+    {
+      "id": "getBatches",
+      "method": "get",
+      "path": "/batch",
+      "summary": "Get your batches",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createBatch",
+      "method": "post",
+      "path": "/batch",
+      "summary": "Create batch. Batch is then being processed until all provided items have been completed. At any time it can be `get` to provide current status with results optionally.",
+      "tags": [],
+      "parameters": [],
+      "requestBodyType": "{\n    domains: string[];\n    operation: string;\n    options?: {\n    format?: string;\n  };\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBatch",
+      "method": "get",
+      "path": "/batch/{id}",
+      "summary": "Get batch",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Batch ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteBatch",
+      "method": "delete",
+      "path": "/batch/{id}",
+      "summary": "Delete batch",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Batch ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "queryDb",
+      "method": "get",
+      "path": "/db",
+      "summary": "Query domain database",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Query (contact name, dns, domain etc)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "checkDomain",
+      "method": "get",
+      "path": "/domains/{domain}/check",
+      "summary": "Check domain availability",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "domain",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Domain"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "domainRank",
+      "method": "get",
+      "path": "/domains/{domain}/rank",
+      "summary": "Check domain rank (authority).",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "domain",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Domain"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "whois",
+      "method": "get",
+      "path": "/domains/{domain}/whois",
+      "summary": "WHOIS query for a domain",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "domain",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Domain"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getBatches": "/** Get your batches */\nfunction getBatches(params: void): Promise<any>;",
+    "createBatch": "/** Create batch. Batch is then being processed until all provided items have been completed. At any time it can be `get` to provide current status with results optionally. */\nfunction createBatch(params: void, body: {\n    domains: string[];\n    operation: string;\n    options?: {\n    format?: string;\n  };\n  }): Promise<any>;",
+    "getBatch": "/** Get batch */\nfunction getBatch(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "deleteBatch": "/** Delete batch */\nfunction deleteBatch(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "queryDb": "/** Query domain database */\nfunction queryDb(params: {\n    query: string; // in query\n  }): Promise<any>;",
+    "checkDomain": "/** Check domain availability */\nfunction checkDomain(params: {\n    domain: string; // in path\n  }): Promise<any>;",
+    "domainRank": "/** Check domain rank (authority). */\nfunction domainRank(params: {\n    domain: string; // in path\n  }): Promise<any>;",
+    "whois": "/** WHOIS query for a domain */\nfunction whois(params: {\n    domain: string; // in path\n    format?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2176,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1796,
+    "reductionPercent": 82.5,
+    "endpointCount": 8
+  },
+  "createdAt": "2026-11-21T18:21:26.441Z"
+}

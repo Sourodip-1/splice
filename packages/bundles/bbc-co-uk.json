@@ -1,0 +1,3852 @@
+{
+  "name": "bbc-co-uk",
+  "version": "1.0.0",
+  "title": "Radio & Music Services",
+  "description": "We encapsulate Radio & Music business logic for iPlayer Radio and BBC Music products on all platforms. We add value by reliably providing the right blend of metadata needed by clients.",
+  "baseUrl": "https://rms.api.bbc.co.uk/",
+  "endpoints": [
+    {
+      "id": "get_broadcasts",
+      "method": "get",
+      "path": "/broadcasts",
+      "summary": "Broadcasts",
+      "tags": [
+        "Broadcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "service_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by Service ID. E.g. bbc_radio_fourfm"
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by date. E.g. 2016-06-17"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_broadcasts_latest",
+      "method": "get",
+      "path": "/broadcasts/latest",
+      "summary": "Latest Broadcasts",
+      "tags": [
+        "Broadcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "service_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by Service ID. E.g. bbc_radio_fourfm"
+        },
+        {
+          "name": "on_air",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter what is on air. E.g. 'now' returns current programme being broadcasted."
+        },
+        {
+          "name": "next",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter what will be on air next in minutes. E.g. '240' returns programmes broadcasted in the next four hurs"
+        },
+        {
+          "name": "previous",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter what was on air previously in minutes. E.g. '240' returns programmes broadcasted in the previous four hurs"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBroadcastByPid",
+      "method": "get",
+      "path": "/broadcasts/{pid}",
+      "summary": "Broadcasts by PID",
+      "tags": [
+        "Broadcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_categories",
+      "method": "get",
+      "path": "/categories",
+      "summary": "List of categories",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by provided query. E.g. 'promoted' returns promoted categories"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_categories_id",
+      "method": "get",
+      "path": "/categories/{id}",
+      "summary": "Category by ID",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Retrieve information about the category. E.g. 'sport-football-europeanchampionship'"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCollectionMembers",
+      "method": "get",
+      "path": "/collections/{pid}/members",
+      "summary": "Collection Members",
+      "tags": [
+        "Collections"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getExperienceHomepage",
+      "method": "get",
+      "path": "/experience/homepage",
+      "summary": "Homepage Experience",
+      "tags": [
+        "Experience"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularArtists",
+      "method": "get",
+      "path": "/music/popular/artists",
+      "summary": "Popular Artists",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularArtistById",
+      "method": "get",
+      "path": "/music/popular/artists/{id}",
+      "summary": "Single Artist Popularity",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "MusicBrainz Id - Used to get single resource score"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularPlaylists",
+      "method": "get",
+      "path": "/music/popular/playlists",
+      "summary": "Popular Playlists",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularPlaylistById",
+      "method": "get",
+      "path": "/music/popular/playlists/{id}",
+      "summary": "Single Playlist Popularity",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "BBC Music Playlist Id - Used to get single resource score"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularTracks",
+      "method": "get",
+      "path": "/music/popular/tracks",
+      "summary": "Popular Tracks",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "network",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Return items with given Network ID"
+        },
+        {
+          "name": "programme",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Items with given Programme Pid"
+        },
+        {
+          "name": "artist",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "MusicBrainz artist ID"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPopularTrackById",
+      "method": "get",
+      "path": "/music/popular/tracks/{id}",
+      "summary": "Single Track Popularity",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given time period and now"
+        },
+        {
+          "name": "until",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 Date yyyy-mm-dd.  Returns items between given 'since' and 'until' date params"
+        },
+        {
+          "name": "network",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Return items with given Network ID"
+        },
+        {
+          "name": "programme",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Items with given Programme Pid"
+        },
+        {
+          "name": "artist",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "MusicBrainz artist ID"
+        },
+        {
+          "name": "decomposed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "BBC Music Track Id - Used to get single resource score"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_my_categories_follows",
+      "method": "get",
+      "path": "/my/categories/follows",
+      "summary": "List of followed categories",
+      "tags": [
+        "Personalised Categories"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_my_categories_follows",
+      "method": "post",
+      "path": "/my/categories/follows",
+      "summary": "Follow category",
+      "tags": [
+        "Personalised Categories"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "Body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_my_categories_follows",
+      "method": "delete",
+      "path": "/my/categories/follows",
+      "summary": "Unfollow category",
+      "tags": [
+        "Personalised Categories"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "Body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicExport",
+      "method": "get",
+      "path": "/my/music/export",
+      "summary": "Music Exports",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicExportJobs",
+      "method": "get",
+      "path": "/my/music/exports/jobs",
+      "summary": "Music Export Jobs",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "over16",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Boolean age check"
+        },
+        {
+          "name": "vendor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify Vendor Jobs"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postMusicExportJob",
+      "method": "post",
+      "path": "/my/music/exports/jobs",
+      "summary": "Music Export Jobs",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "over16",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Boolean age check"
+        },
+        {
+          "name": "vendor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify Vendor Jobs"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicExportTracks",
+      "method": "get",
+      "path": "/my/music/exports/tracks",
+      "summary": "Music Export Tracks",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "over16",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "Boolean age check"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "vendor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify Vendor Tracks"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify Track status"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFavourites",
+      "method": "get",
+      "path": "/my/music/favourites",
+      "summary": "Favourite Tracks or Clips",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedMusicFavouritesBatch",
+      "method": "post",
+      "path": "/my/music/favourites",
+      "summary": "Favourite Tracks or Clips",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedMusicFavouritesBatch",
+      "method": "put",
+      "path": "/my/music/favourites",
+      "summary": "Favourite Tracks or Clips",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFavouritesByType",
+      "method": "get",
+      "path": "/my/music/favourites/{type}",
+      "summary": "Favourite Tracks or Clips by Type",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music favourite types: Clips or Tracks"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFavouritesByTypeById",
+      "method": "get",
+      "path": "/my/music/favourites/{type}/{id}",
+      "summary": "Favourite Track or Clip",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music favourite types: Clips or Tracks"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Clip PID or Track ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedMusicFavouritesByTypeById",
+      "method": "post",
+      "path": "/my/music/favourites/{type}/{id}",
+      "summary": "Favourite Track or Clip",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music favourite types: Clips or Tracks"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Clip PID or Track ID"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedMusicFavouritesByTypeById",
+      "method": "put",
+      "path": "/my/music/favourites/{type}/{id}",
+      "summary": "Favourite Track or Clip",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music favourite types: Clips or Tracks"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Clip PID or Track ID"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deletePersonalisedMusicFavouritesByTypeById",
+      "method": "delete",
+      "path": "/my/music/favourites/{type}/{id}",
+      "summary": "Favourite Track or Clip",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music favourite types: Clips or Tracks"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Clip PID or Track ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFollows",
+      "method": "get",
+      "path": "/my/music/follows",
+      "summary": "Followed Networks, Categories, Artists, Playlists and Genres",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedMusicFollowsBatch",
+      "method": "post",
+      "path": "/my/music/follows",
+      "summary": "Followed Networks, Categories, Artists, Playlists and Genres",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedMusicFollowsBatch",
+      "method": "put",
+      "path": "/my/music/follows",
+      "summary": "Followed Networks, Categories, Artists, Playlists and Genres",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFollowsByType",
+      "method": "get",
+      "path": "/my/music/follows/{type}",
+      "summary": "Followed Networks, Categories, Artists, Playlists and Genres by Type",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music follows types: Playlists, Services, Genres & Artists"
+        },
+        {
+          "name": "action",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters activities based on the type of action"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedMusicFollowsByTypeById",
+      "method": "get",
+      "path": "/my/music/follows/{type}/{id}",
+      "summary": "Followed Network, Category, Artist, Playlist and Genre",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music follows types: Playlists, Services, Genres & Artists"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Playlists, Services, Networks, Genres, Categories or Artists ID"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedMusicFollowsByTypeById",
+      "method": "post",
+      "path": "/my/music/follows/{type}/{id}",
+      "summary": "Followed Network, Category, Artist, Playlist and Genre",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music follows types: Playlists, Services, Genres & Artists"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Playlists, Services, Networks, Genres, Categories or Artists ID"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedMusicFollowsByTypeById",
+      "method": "put",
+      "path": "/my/music/follows/{type}/{id}",
+      "summary": "Followed Network, Category, Artist, Playlist and Genre",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music follows types: Playlists, Services, Genres & Artists"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Playlists, Services, Networks, Genres, Categories or Artists ID"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deletePersonalisedMusicFollowsByTypeById",
+      "method": "delete",
+      "path": "/my/music/follows/{type}/{id}",
+      "summary": "Followed Network, Category, Artist, Playlist and Genre",
+      "tags": [
+        "Music"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Music follows types: Playlists, Services, Genres & Artists"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Playlists, Services, Networks, Genres, Categories or Artists ID"
+        },
+        {
+          "name": "music-data",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Omits music data from the response, defaults to true"
+        },
+        {
+          "name": "music_context",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specify context to be passed to Music API"
+        },
+        {
+          "name": "music_within_uk",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify location to be passed to Music API"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPreferencesExport",
+      "method": "get",
+      "path": "/my/music/preferences/export",
+      "summary": "Music Export Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postMusicPreferencesExport",
+      "method": "post",
+      "path": "/my/music/preferences/export",
+      "summary": "Music Export Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteMusicPreferencesExport",
+      "method": "delete",
+      "path": "/my/music/preferences/export",
+      "summary": "Music Export Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMusicPreferencesExportVendor",
+      "method": "get",
+      "path": "/my/music/preferences/export/{vendor}",
+      "summary": "Music Export Vendor Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "vendor",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported 3rd Party Vendor"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postMusicPreferencesExportVendor",
+      "method": "post",
+      "path": "/my/music/preferences/export/{vendor}",
+      "summary": "Music Export Vendor Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "vendor",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported 3rd Party Vendor"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putMusicPreferencesExportVendor",
+      "method": "put",
+      "path": "/my/music/preferences/export/{vendor}",
+      "summary": "Music Export Vendor Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "vendor",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported 3rd Party Vendor"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteMusicPreferencesExportVendor",
+      "method": "delete",
+      "path": "/my/music/preferences/export/{vendor}",
+      "summary": "Music Export Vendor Preferences",
+      "tags": [
+        "Music Export"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "vendor",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported 3rd Party Vendor"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_my_networks_follows",
+      "method": "get",
+      "path": "/my/networks/follows",
+      "summary": "List of followed networks",
+      "tags": [
+        "Personalised Networks"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_my_networks_follows",
+      "method": "post",
+      "path": "/my/networks/follows",
+      "summary": "Follow network",
+      "tags": [
+        "Personalised Networks"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "Body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_my_networks_follows",
+      "method": "delete",
+      "path": "/my/networks/follows",
+      "summary": "Unfollow network",
+      "tags": [
+        "Personalised Networks"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "Body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_my_plays",
+      "method": "post",
+      "path": "/my/plays",
+      "summary": "Write Play Event",
+      "tags": [
+        "Personalised Plays"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "Body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "suggestContainer",
+      "method": "get",
+      "path": "/my/playspace/containers/suggested",
+      "summary": "Suggested Playspace Container",
+      "tags": [
+        "Playspace"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "previous_pid",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Clip or Episode PID of the previous or first content item in the Playspace stream."
+        },
+        {
+          "name": "previous_container",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Container ID of the previous container in the Playspace stream."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContainer",
+      "method": "get",
+      "path": "/my/playspace/containers/{id}",
+      "summary": "Playspace Container by ID",
+      "tags": [
+        "Playspace"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Playspace Container ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRecommendations",
+      "method": "get",
+      "path": "/my/programmes/recommendations",
+      "summary": "Recommended Programmes",
+      "tags": [
+        "Programmes"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "rights",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Only return available results for the web/mobile."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioFavourites",
+      "method": "get",
+      "path": "/my/radio/favourites",
+      "summary": "Favourite Episodes and Clips",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Personalised Radio results"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedRadioBatch",
+      "method": "post",
+      "path": "/my/radio/favourites",
+      "summary": "Favourite Episodes and Clips",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedRadioBatch",
+      "method": "put",
+      "path": "/my/radio/favourites",
+      "summary": "Favourite Episodes and Clips",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioFavouritesByType",
+      "method": "get",
+      "path": "/my/radio/favourites/{type}",
+      "summary": "Favourite Episodes and Clips by Type",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio favourite types: Clips or Episodes"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Personalised Radio results"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioByActivityTypeById",
+      "method": "get",
+      "path": "/my/radio/favourites/{type}/{pid}",
+      "summary": "Favourite Episode or Clip",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio favourite types: Clips or Episodes"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedRadioByActivityTypeById",
+      "method": "post",
+      "path": "/my/radio/favourites/{type}/{pid}",
+      "summary": "Favourite Episode or Clip",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio favourite types: Clips or Episodes"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedRadioByActivityTypeById",
+      "method": "put",
+      "path": "/my/radio/favourites/{type}/{pid}",
+      "summary": "Favourite Episode or Clip",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio favourite types: Clips or Episodes"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action favourited or unfavourited"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deletePersonalisedRadioByActivityTypeById",
+      "method": "delete",
+      "path": "/my/radio/favourites/{type}/{pid}",
+      "summary": "Favourite Episode or Clip",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio favourite types: Clips or Episodes"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioFollows",
+      "method": "get",
+      "path": "/my/radio/follows",
+      "summary": "Followed Brands and Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Personalised Radio results"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedRadioFollowsBatch",
+      "method": "post",
+      "path": "/my/radio/follows",
+      "summary": "Followed Brands and Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedRadioFollowsBatch",
+      "method": "put",
+      "path": "/my/radio/follows",
+      "summary": "Followed Brands and Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioFollowsByType",
+      "method": "get",
+      "path": "/my/radio/follows/{type}",
+      "summary": "Followed Brands or Series by Type",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio follows types: Brands or Series"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Personalised Radio results"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioFollowsByTypeById",
+      "method": "get",
+      "path": "/my/radio/follows/{type}/{pid}",
+      "summary": "Followed Brand or Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio follows types: Brands or Series"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postPersonalisedRadioFollowsByTypeById",
+      "method": "post",
+      "path": "/my/radio/follows/{type}/{pid}",
+      "summary": "Followed Brand or Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio follows types: Brands or Series"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "putPersonalisedRadioFollowsByTypeById",
+      "method": "put",
+      "path": "/my/radio/follows/{type}/{pid}",
+      "summary": "Followed Brand or Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio follows types: Brands or Series"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Action followed or unfollowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deletePersonalisedRadioFollowsByTypeById",
+      "method": "delete",
+      "path": "/my/radio/follows/{type}/{pid}",
+      "summary": "Followed Brand or Series",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Supported Radio follows types: Brands or Series"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPersonalisedRadioPlays",
+      "method": "get",
+      "path": "/my/radio/plays",
+      "summary": "Played Episode or Clip",
+      "tags": [
+        "Radio"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Bearer OAUTH_TOKEN"
+        },
+        {
+          "name": "X-Authentication-Provider",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authentication type"
+        },
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Personalised Radio results"
+        },
+        {
+          "name": "show_all_activity",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include expired/unavailable items"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPodcasts",
+      "method": "get",
+      "path": "/podcasts",
+      "summary": "All Podcasts",
+      "tags": [
+        "Podcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order for Podcasts results"
+        },
+        {
+          "name": "network",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Network Master Brand ID (mid)"
+        },
+        {
+          "name": "network_url_key",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Network URL key"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Category ID"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search query String"
+        },
+        {
+          "name": "coverage",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Local, National or Regional Coverage"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPodcastsFeatured",
+      "method": "get",
+      "path": "/podcasts/featured",
+      "summary": "Featured Podcasts",
+      "tags": [
+        "Podcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPodcastByPid",
+      "method": "get",
+      "path": "/podcasts/{pid}",
+      "summary": "Podcast",
+      "tags": [
+        "Podcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPodcastEpisodes",
+      "method": "get",
+      "path": "/podcasts/{pid}/episodes",
+      "summary": "Podcast Episodes",
+      "tags": [
+        "Podcasts"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results offset"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Paginated results limit"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRadioNetworks",
+      "method": "get",
+      "path": "/radio/networks.json",
+      "summary": "Networks",
+      "tags": [
+        "Networks"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "preset",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Returns all networks needed for iPlayer Radio responsive web navigation"
+        },
+        {
+          "name": "international",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Returns all networks available internationally"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPopularEpisodesClips",
+      "method": "get",
+      "path": "/radio/popular",
+      "summary": "Popular Episodes & Clips",
+      "tags": [
+        "Programmes"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Programme type required. Accepts comma separated values"
+        },
+        {
+          "name": "distinct",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by deduplication rule. E.g. 'tleo' returns programmes with distinct top level episode objects"
+        },
+        {
+          "name": "network",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by network master brand ID (mid). Accepts comma separated values"
+        },
+        {
+          "name": "network_url_key",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by network URL key. Accepts comma separated values"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by category. Accepts comma separated values"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by format. Accepts comma separated values"
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by group. Accepts comma separated values"
+        },
+        {
+          "name": "media_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by programme media type. Accepts comma separated values"
+        },
+        {
+          "name": "container",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by container. Accepts any pid e.g. brand,series,episode"
+        },
+        {
+          "name": "media_set",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter by media set name. Accepts comma separated combinations of the following: pc,mobile-download,android-download-high,apple-ios-download-high,mobile-cellular-main,mobile-phone-main,iptv-all"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search query String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRadioProgrammes",
+      "method": "get",
+      "path": "/radio/programmes",
+      "summary": "Radio programmes",
+      "tags": [
+        "Programmes"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by provided query. E.g. 'tleo' returns top level objects, ie. brands, orphaned series, and orphaned episodes"
+        },
+        {
+          "name": "network",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by network master brand ID (mid). Accepts comma separated values"
+        },
+        {
+          "name": "network_url_key",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by network URL key. Accepts comma separated values"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by category id. Accepts comma separated values. See /category endpoint below for the type of response provided"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort by provided query. E.g. 'title' sorts in ascending order, and -title sorts in descending order"
+        },
+        {
+          "name": "container",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by container. Accepts any brand or series pid"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by programme type. Accepts comma separated values"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRadioProgrammesByPid",
+      "method": "get",
+      "path": "/radio/programmes/{pid}",
+      "summary": "Available radio programme by Pid",
+      "tags": [
+        "Programmes"
+      ],
+      "parameters": [
+        {
+          "name": "X-API-Key",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "API_KEY"
+        },
+        {
+          "name": "pid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pid"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_broadcasts": "/** Broadcasts */\nfunction get_broadcasts(params: {\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    service_id?: string; // in query\n    date?: string; // in query\n    sort?: string; // in query\n  }): Promise<any>;",
+    "get_broadcasts_latest": "/** Latest Broadcasts */\nfunction get_broadcasts_latest(params: {\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    service_id?: string; // in query\n    on_air?: string; // in query\n    next?: string; // in query\n    previous?: string; // in query\n    sort?: string; // in query\n  }): Promise<any>;",
+    "getBroadcastByPid": "/** Broadcasts by PID */\nfunction getBroadcastByPid(params: {\n    X-API-Key: string; // in header\n    pid: string; // in path\n  }): Promise<any>;",
+    "get_categories": "/** List of categories */\nfunction get_categories(params: {\n    X-API-Key: string; // in header\n    kind?: string; // in query\n  }): Promise<any>;",
+    "get_categories_id": "/** Category by ID */\nfunction get_categories_id(params: {\n    X-API-Key: string; // in header\n    id: string; // in path\n  }): Promise<any>;",
+    "getCollectionMembers": "/** Collection Members */\nfunction getCollectionMembers(params: {\n    X-API-Key: string; // in header\n    pid: string; // in path\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getExperienceHomepage": "/** Homepage Experience */\nfunction getExperienceHomepage(params: {\n    X-API-Key: string; // in header\n  }): Promise<any>;",
+    "getMusicPopularArtists": "/** Popular Artists */\nfunction getMusicPopularArtists(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    decomposed?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getMusicPopularArtistById": "/** Single Artist Popularity */\nfunction getMusicPopularArtistById(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    decomposed?: boolean; // in query\n    id: string; // in path\n  }): Promise<any>;",
+    "getMusicPopularPlaylists": "/** Popular Playlists */\nfunction getMusicPopularPlaylists(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    decomposed?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getMusicPopularPlaylistById": "/** Single Playlist Popularity */\nfunction getMusicPopularPlaylistById(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    decomposed?: boolean; // in query\n    id: string; // in path\n  }): Promise<any>;",
+    "getMusicPopularTracks": "/** Popular Tracks */\nfunction getMusicPopularTracks(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    network?: string; // in query\n    programme?: string; // in query\n    artist?: string; // in query\n    decomposed?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getMusicPopularTrackById": "/** Single Track Popularity */\nfunction getMusicPopularTrackById(params: {\n    X-API-Key: string; // in header\n    since?: string; // in query\n    until?: string; // in query\n    network?: string; // in query\n    programme?: string; // in query\n    artist?: string; // in query\n    decomposed?: boolean; // in query\n    id: string; // in path\n  }): Promise<any>;",
+    "get_my_categories_follows": "/** List of followed categories */\nfunction get_my_categories_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_my_categories_follows": "/** Follow category */\nfunction post_my_categories_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    Body: string; // in body\n  }): Promise<any>;",
+    "delete_my_categories_follows": "/** Unfollow category */\nfunction delete_my_categories_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    Body: string; // in body\n  }): Promise<any>;",
+    "getMusicExport": "/** Music Exports */\nfunction getMusicExport(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getMusicExportJobs": "/** Music Export Jobs */\nfunction getMusicExportJobs(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    over16: boolean; // in query\n    vendor?: string; // in query\n  }): Promise<any>;",
+    "postMusicExportJob": "/** Music Export Jobs */\nfunction postMusicExportJob(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    over16: boolean; // in query\n    vendor?: string; // in query\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getMusicExportTracks": "/** Music Export Tracks */\nfunction getMusicExportTracks(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    over16: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n    vendor?: string; // in query\n    status?: string; // in query\n  }): Promise<any>;",
+    "getPersonalisedMusicFavourites": "/** Favourite Tracks or Clips */\nfunction getPersonalisedMusicFavourites(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    action?: string; // in query\n    music-data?: boolean; // in query\n  }): Promise<any>;",
+    "postPersonalisedMusicFavouritesBatch": "/** Favourite Tracks or Clips */\nfunction postPersonalisedMusicFavouritesBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "putPersonalisedMusicFavouritesBatch": "/** Favourite Tracks or Clips */\nfunction putPersonalisedMusicFavouritesBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getPersonalisedMusicFavouritesByType": "/** Favourite Tracks or Clips by Type */\nfunction getPersonalisedMusicFavouritesByType(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    action?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getPersonalisedMusicFavouritesByTypeById": "/** Favourite Track or Clip */\nfunction getPersonalisedMusicFavouritesByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "postPersonalisedMusicFavouritesByTypeById": "/** Favourite Track or Clip */\nfunction postPersonalisedMusicFavouritesByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "putPersonalisedMusicFavouritesByTypeById": "/** Favourite Track or Clip */\nfunction putPersonalisedMusicFavouritesByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "deletePersonalisedMusicFavouritesByTypeById": "/** Favourite Track or Clip */\nfunction deletePersonalisedMusicFavouritesByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "getPersonalisedMusicFollows": "/** Followed Networks, Categories, Artists, Playlists and Genres */\nfunction getPersonalisedMusicFollows(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    action?: string; // in query\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "postPersonalisedMusicFollowsBatch": "/** Followed Networks, Categories, Artists, Playlists and Genres */\nfunction postPersonalisedMusicFollowsBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    action?: string; // in query\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    body: any[]; // in body\n  }): Promise<any>;",
+    "putPersonalisedMusicFollowsBatch": "/** Followed Networks, Categories, Artists, Playlists and Genres */\nfunction putPersonalisedMusicFollowsBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    action?: string; // in query\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getPersonalisedMusicFollowsByType": "/** Followed Networks, Categories, Artists, Playlists and Genres by Type */\nfunction getPersonalisedMusicFollowsByType(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    action?: string; // in query\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getPersonalisedMusicFollowsByTypeById": "/** Followed Network, Category, Artist, Playlist and Genre */\nfunction getPersonalisedMusicFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n  }): Promise<any>;",
+    "postPersonalisedMusicFollowsByTypeById": "/** Followed Network, Category, Artist, Playlist and Genre */\nfunction postPersonalisedMusicFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    body: string; // in body\n  }): Promise<any>;",
+    "putPersonalisedMusicFollowsByTypeById": "/** Followed Network, Category, Artist, Playlist and Genre */\nfunction putPersonalisedMusicFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n    body: string; // in body\n  }): Promise<any>;",
+    "deletePersonalisedMusicFollowsByTypeById": "/** Followed Network, Category, Artist, Playlist and Genre */\nfunction deletePersonalisedMusicFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    id: string; // in path\n    music-data?: boolean; // in query\n    music_context?: string; // in query\n    music_within_uk?: boolean; // in query\n  }): Promise<any>;",
+    "getMusicPreferencesExport": "/** Music Export Preferences */\nfunction getMusicPreferencesExport(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n  }): Promise<any>;",
+    "postMusicPreferencesExport": "/** Music Export Preferences */\nfunction postMusicPreferencesExport(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: string; // in body\n  }): Promise<any>;",
+    "deleteMusicPreferencesExport": "/** Music Export Preferences */\nfunction deleteMusicPreferencesExport(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n  }): Promise<any>;",
+    "getMusicPreferencesExportVendor": "/** Music Export Vendor Preferences */\nfunction getMusicPreferencesExportVendor(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    vendor: string; // in path\n  }): Promise<any>;",
+    "postMusicPreferencesExportVendor": "/** Music Export Vendor Preferences */\nfunction postMusicPreferencesExportVendor(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    vendor: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "putMusicPreferencesExportVendor": "/** Music Export Vendor Preferences */\nfunction putMusicPreferencesExportVendor(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    vendor: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "deleteMusicPreferencesExportVendor": "/** Music Export Vendor Preferences */\nfunction deleteMusicPreferencesExportVendor(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    vendor: string; // in path\n  }): Promise<any>;",
+    "get_my_networks_follows": "/** List of followed networks */\nfunction get_my_networks_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_my_networks_follows": "/** Follow network */\nfunction post_my_networks_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    Body: string; // in body\n  }): Promise<any>;",
+    "delete_my_networks_follows": "/** Unfollow network */\nfunction delete_my_networks_follows(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    Body: string; // in body\n  }): Promise<any>;",
+    "post_my_plays": "/** Write Play Event */\nfunction post_my_plays(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    Body: string; // in body\n  }): Promise<any>;",
+    "suggestContainer": "/** Suggested Playspace Container */\nfunction suggestContainer(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    previous_pid: string; // in query\n    previous_container?: string; // in query\n  }): Promise<any>;",
+    "getContainer": "/** Playspace Container by ID */\nfunction getContainer(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    id: string; // in path\n  }): Promise<any>;",
+    "getRecommendations": "/** Recommended Programmes */\nfunction getRecommendations(params: {\n    Authorization: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    rights: string; // in query\n  }): Promise<any>;",
+    "getPersonalisedRadioFavourites": "/** Favourite Episodes and Clips */\nfunction getPersonalisedRadioFavourites(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    sort?: string; // in query\n    show_all_activity?: boolean; // in query\n  }): Promise<any>;",
+    "postPersonalisedRadioBatch": "/** Favourite Episodes and Clips */\nfunction postPersonalisedRadioBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "putPersonalisedRadioBatch": "/** Favourite Episodes and Clips */\nfunction putPersonalisedRadioBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getPersonalisedRadioFavouritesByType": "/** Favourite Episodes and Clips by Type */\nfunction getPersonalisedRadioFavouritesByType(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    sort?: string; // in query\n    show_all_activity?: boolean; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getPersonalisedRadioByActivityTypeById": "/** Favourite Episode or Clip */\nfunction getPersonalisedRadioByActivityTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n    show_all_activity?: boolean; // in query\n  }): Promise<any>;",
+    "postPersonalisedRadioByActivityTypeById": "/** Favourite Episode or Clip */\nfunction postPersonalisedRadioByActivityTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "putPersonalisedRadioByActivityTypeById": "/** Favourite Episode or Clip */\nfunction putPersonalisedRadioByActivityTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "deletePersonalisedRadioByActivityTypeById": "/** Favourite Episode or Clip */\nfunction deletePersonalisedRadioByActivityTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n  }): Promise<any>;",
+    "getPersonalisedRadioFollows": "/** Followed Brands and Series */\nfunction getPersonalisedRadioFollows(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    sort?: string; // in query\n    show_all_activity?: boolean; // in query\n  }): Promise<any>;",
+    "postPersonalisedRadioFollowsBatch": "/** Followed Brands and Series */\nfunction postPersonalisedRadioFollowsBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "putPersonalisedRadioFollowsBatch": "/** Followed Brands and Series */\nfunction putPersonalisedRadioFollowsBatch(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getPersonalisedRadioFollowsByType": "/** Followed Brands or Series by Type */\nfunction getPersonalisedRadioFollowsByType(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    sort?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n    show_all_activity?: boolean; // in query\n  }): Promise<any>;",
+    "getPersonalisedRadioFollowsByTypeById": "/** Followed Brand or Series */\nfunction getPersonalisedRadioFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n  }): Promise<any>;",
+    "postPersonalisedRadioFollowsByTypeById": "/** Followed Brand or Series */\nfunction postPersonalisedRadioFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "putPersonalisedRadioFollowsByTypeById": "/** Followed Brand or Series */\nfunction putPersonalisedRadioFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "deletePersonalisedRadioFollowsByTypeById": "/** Followed Brand or Series */\nfunction deletePersonalisedRadioFollowsByTypeById(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    type: string; // in path\n    pid: string; // in path\n  }): Promise<any>;",
+    "getPersonalisedRadioPlays": "/** Played Episode or Clip */\nfunction getPersonalisedRadioPlays(params: {\n    Authorization: string; // in header\n    X-Authentication-Provider: string; // in header\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    sort?: string; // in query\n    show_all_activity?: boolean; // in query\n  }): Promise<any>;",
+    "getPodcasts": "/** All Podcasts */\nfunction getPodcasts(params: {\n    X-API-Key: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n    sort?: string; // in query\n    network?: string; // in query\n    network_url_key?: string; // in query\n    category?: string; // in query\n    q?: string; // in query\n    coverage?: string; // in query\n  }): Promise<any>;",
+    "getPodcastsFeatured": "/** Featured Podcasts */\nfunction getPodcastsFeatured(params: {\n    X-API-Key: string; // in header\n  }): Promise<any>;",
+    "getPodcastByPid": "/** Podcast */\nfunction getPodcastByPid(params: {\n    X-API-Key: string; // in header\n    pid: string; // in path\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getPodcastEpisodes": "/** Podcast Episodes */\nfunction getPodcastEpisodes(params: {\n    X-API-Key: string; // in header\n    pid: string; // in path\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "getRadioNetworks": "/** Networks */\nfunction getRadioNetworks(params: {\n    X-API-Key: string; // in header\n    preset?: boolean; // in query\n    international?: boolean; // in query\n  }): Promise<any>;",
+    "getPopularEpisodesClips": "/** Popular Episodes & Clips */\nfunction getPopularEpisodesClips(params: {\n    X-API-Key: string; // in header\n    type?: string; // in query\n    distinct?: string; // in query\n    network?: string; // in query\n    network_url_key?: string; // in query\n    category?: string; // in query\n    format?: string; // in query\n    group?: string; // in query\n    media_type?: string; // in query\n    container?: string; // in query\n    media_set?: any[]; // in query\n    q?: string; // in query\n  }): Promise<any>;",
+    "getRadioProgrammes": "/** Radio programmes */\nfunction getRadioProgrammes(params: {\n    X-API-Key: string; // in header\n    kind?: string; // in query\n    network?: string; // in query\n    network_url_key?: string; // in query\n    category?: string; // in query\n    sort?: string; // in query\n    container?: string; // in query\n    type?: string; // in query\n  }): Promise<any>;",
+    "getRadioProgrammesByPid": "/** Available radio programme by Pid */\nfunction getRadioProgrammesByPid(params: {\n    X-API-Key: string; // in header\n    pid: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 45000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 44620,
+    "reductionPercent": 99.2,
+    "endpointCount": 75
+  },
+  "createdAt": "2026-11-21T18:21:51.989Z"
+}

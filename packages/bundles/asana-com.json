@@ -1,0 +1,2788 @@
+{
+  "name": "asana-com",
+  "version": "1.0",
+  "title": "Asana",
+  "description": "This is the interface for interacting with the [Asana Platform](https://developers.asana.com). Our API reference is generated from our [OpenAPI spec] (https://raw.githubusercontent.com/Asana/developer-docs/master/defs/asana_oas.yaml).",
+  "baseUrl": "https://app.asana.com/api/1.0",
+  "endpoints": [
+    {
+      "id": "getAttachmentsForObject",
+      "method": "get",
+      "path": "/attachments",
+      "summary": "Get attachments from an object",
+      "tags": [
+        "Attachments"
+      ],
+      "parameters": [
+        {
+          "name": "parent",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for object to fetch statuses from. Must be a GID for a `project`, `project_brief`, or `task`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createAttachmentForObject",
+      "method": "post",
+      "path": "/attachments",
+      "summary": "Upload an attachment",
+      "tags": [
+        "Attachments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAttachment",
+      "method": "get",
+      "path": "/attachments/{attachment_gid}",
+      "summary": "Get an attachment",
+      "tags": [
+        "Attachments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteAttachment",
+      "method": "delete",
+      "path": "/attachments/{attachment_gid}",
+      "summary": "Delete an attachment",
+      "tags": [
+        "Attachments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createBatchRequest",
+      "method": "post",
+      "path": "/batch",
+      "summary": "Submit parallel requests",
+      "tags": [
+        "Batch API"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: BatchRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createCustomField",
+      "method": "post",
+      "path": "/custom_fields",
+      "summary": "Create a custom field",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: CustomFieldRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCustomField",
+      "method": "get",
+      "path": "/custom_fields/{custom_field_gid}",
+      "summary": "Get a custom field",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateCustomField",
+      "method": "put",
+      "path": "/custom_fields/{custom_field_gid}",
+      "summary": "Update a custom field",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: CustomFieldRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteCustomField",
+      "method": "delete",
+      "path": "/custom_fields/{custom_field_gid}",
+      "summary": "Delete a custom field",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createEnumOptionForCustomField",
+      "method": "post",
+      "path": "/custom_fields/{custom_field_gid}/enum_options",
+      "summary": "Create an enum option",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: EnumOptionRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "insertEnumOptionForCustomField",
+      "method": "post",
+      "path": "/custom_fields/{custom_field_gid}/enum_options/insert",
+      "summary": "Reorder a custom field's enum",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: EnumOptionInsertRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateEnumOption",
+      "method": "put",
+      "path": "/enum_options/{enum_option_gid}",
+      "summary": "Update an enum option",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [
+        {
+          "name": "enum_option_gid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for the enum option."
+        }
+      ],
+      "requestBodyType": "{\n    data?: EnumOptionRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEvents",
+      "method": "get",
+      "path": "/events",
+      "summary": "Get events on a resource",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "resource",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "A resource ID to subscribe to. The resource can be a task or project."
+        },
+        {
+          "name": "sync",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A sync token received from the last request, or none on first sync. Events will be returned from the point in time that the sync token was generated."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGoalRelationships",
+      "method": "get",
+      "path": "/goal_relationships",
+      "summary": "Get goal relationships",
+      "tags": [
+        "Goal relationships"
+      ],
+      "parameters": [
+        {
+          "name": "supported_goal",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for the supported goal in the goal relationship."
+        },
+        {
+          "name": "resource_subtype",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If provided, filter to goal relationships with a given resource_subtype."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGoalRelationship",
+      "method": "get",
+      "path": "/goal_relationships/{goal_relationship_gid}",
+      "summary": "Get a goal relationship",
+      "tags": [
+        "Goal relationships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateGoalRelationship",
+      "method": "put",
+      "path": "/goal_relationships/{goal_relationship_gid}",
+      "summary": "Update a goal relationship",
+      "tags": [
+        "Goal relationships"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalRelationshipRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGoals",
+      "method": "get",
+      "path": "/goals",
+      "summary": "Get goals",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [
+        {
+          "name": "portfolio",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for supporting portfolio."
+        },
+        {
+          "name": "project",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for supporting project."
+        },
+        {
+          "name": "is_workspace_level",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to goals with is_workspace_level set to query value. Must be used with the workspace parameter."
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for the team."
+        },
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for the workspace."
+        },
+        {
+          "name": "time_periods",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Globally unique identifiers for the time periods."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGoal",
+      "method": "post",
+      "path": "/goals",
+      "summary": "Create a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGoal",
+      "method": "get",
+      "path": "/goals/{goal_gid}",
+      "summary": "Get a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateGoal",
+      "method": "put",
+      "path": "/goals/{goal_gid}",
+      "summary": "Update a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteGoal",
+      "method": "delete",
+      "path": "/goals/{goal_gid}",
+      "summary": "Delete a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addFollowers",
+      "method": "post",
+      "path": "/goals/{goal_gid}/addFollowers",
+      "summary": "Add a collaborator to a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskAddFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addSupportingRelationship",
+      "method": "post",
+      "path": "/goals/{goal_gid}/addSupportingRelationship",
+      "summary": "Add a supporting goal relationship",
+      "tags": [
+        "Goal relationships"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalAddSupportingRelationshipRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getParentGoalsForGoal",
+      "method": "get",
+      "path": "/goals/{goal_gid}/parentGoals",
+      "summary": "Get parent goals from a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeFollowers",
+      "method": "post",
+      "path": "/goals/{goal_gid}/removeFollowers",
+      "summary": "Remove a collaborator from a goal",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskAddFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeSupportingRelationship",
+      "method": "post",
+      "path": "/goals/{goal_gid}/removeSupportingRelationship",
+      "summary": "Removes a supporting goal relationship",
+      "tags": [
+        "Goal relationships"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalRemoveSupportingRelationshipRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGoalMetric",
+      "method": "post",
+      "path": "/goals/{goal_gid}/setMetric",
+      "summary": "Create a goal metric",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalMetricRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateGoalMetric",
+      "method": "post",
+      "path": "/goals/{goal_gid}/setMetricCurrentValue",
+      "summary": "Update a goal metric",
+      "tags": [
+        "Goals"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: GoalMetricCurrentValueRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getJob",
+      "method": "get",
+      "path": "/jobs/{job_gid}",
+      "summary": "Get a job by id",
+      "tags": [
+        "Jobs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createOrganizationExport",
+      "method": "post",
+      "path": "/organization_exports",
+      "summary": "Create an organization export request",
+      "tags": [
+        "Organization exports"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: OrganizationExportRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getOrganizationExport",
+      "method": "get",
+      "path": "/organization_exports/{organization_export_gid}",
+      "summary": "Get details on an org export request",
+      "tags": [
+        "Organization exports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPortfolioMemberships",
+      "method": "get",
+      "path": "/portfolio_memberships",
+      "summary": "Get multiple portfolio memberships",
+      "tags": [
+        "Portfolio memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPortfolioMembership",
+      "method": "get",
+      "path": "/portfolio_memberships/{portfolio_membership_gid}",
+      "summary": "Get a portfolio membership",
+      "tags": [
+        "Portfolio memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPortfolios",
+      "method": "get",
+      "path": "/portfolios",
+      "summary": "Get multiple portfolios",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The workspace or organization to filter portfolios on."
+        },
+        {
+          "name": "owner",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The user who owns the portfolio. Currently, API users can only get a list of portfolios that they themselves own."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createPortfolio",
+      "method": "post",
+      "path": "/portfolios",
+      "summary": "Create a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: PortfolioRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPortfolio",
+      "method": "get",
+      "path": "/portfolios/{portfolio_gid}",
+      "summary": "Get a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePortfolio",
+      "method": "put",
+      "path": "/portfolios/{portfolio_gid}",
+      "summary": "Update a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: PortfolioRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deletePortfolio",
+      "method": "delete",
+      "path": "/portfolios/{portfolio_gid}",
+      "summary": "Delete a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addCustomFieldSettingForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/addCustomFieldSetting",
+      "summary": "Add a custom field to a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: AddCustomFieldSettingRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addItemForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/addItem",
+      "summary": "Add a portfolio item",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: PortfolioAddItemRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addMembersForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/addMembers",
+      "summary": "Add users to a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: AddMembersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCustomFieldSettingsForPortfolio",
+      "method": "get",
+      "path": "/portfolios/{portfolio_gid}/custom_field_settings",
+      "summary": "Get a portfolio's custom fields",
+      "tags": [
+        "Custom field settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemsForPortfolio",
+      "method": "get",
+      "path": "/portfolios/{portfolio_gid}/items",
+      "summary": "Get portfolio items",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPortfolioMembershipsForPortfolio",
+      "method": "get",
+      "path": "/portfolios/{portfolio_gid}/portfolio_memberships",
+      "summary": "Get memberships from a portfolio",
+      "tags": [
+        "Portfolio memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeCustomFieldSettingForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/removeCustomFieldSetting",
+      "summary": "Remove a custom field from a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: RemoveCustomFieldSettingRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeItemForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/removeItem",
+      "summary": "Remove a portfolio item",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: PortfolioRemoveItemRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeMembersForPortfolio",
+      "method": "post",
+      "path": "/portfolios/{portfolio_gid}/removeMembers",
+      "summary": "Remove users from a portfolio",
+      "tags": [
+        "Portfolios"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: RemoveMembersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectBrief",
+      "method": "get",
+      "path": "/project_briefs/{project_brief_gid}",
+      "summary": "Get a project brief",
+      "tags": [
+        "Project briefs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProjectBrief",
+      "method": "put",
+      "path": "/project_briefs/{project_brief_gid}",
+      "summary": "Update a project brief",
+      "tags": [
+        "Project briefs"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectBriefRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProjectBrief",
+      "method": "delete",
+      "path": "/project_briefs/{project_brief_gid}",
+      "summary": "Delete a project brief",
+      "tags": [
+        "Project briefs"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectMembership",
+      "method": "get",
+      "path": "/project_memberships/{project_membership_gid}",
+      "summary": "Get a project membership",
+      "tags": [
+        "Project memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectStatus",
+      "method": "get",
+      "path": "/project_statuses/{project_status_gid}",
+      "summary": "Get a project status",
+      "tags": [
+        "Project statuses"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProjectStatus",
+      "method": "delete",
+      "path": "/project_statuses/{project_status_gid}",
+      "summary": "Delete a project status",
+      "tags": [
+        "Project statuses"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectTemplates",
+      "method": "get",
+      "path": "/project_templates",
+      "summary": "Get multiple project templates",
+      "tags": [
+        "Project templates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectTemplate",
+      "method": "get",
+      "path": "/project_templates/{project_template_gid}",
+      "summary": "Get a project template",
+      "tags": [
+        "Project templates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "instantiateProject",
+      "method": "post",
+      "path": "/project_templates/{project_template_gid}/instantiateProject",
+      "summary": "Instantiate a project from a project template",
+      "tags": [
+        "Project templates"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectTemplateInstantiateProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjects",
+      "method": "get",
+      "path": "/projects",
+      "summary": "Get multiple projects",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The workspace or organization to filter projects on."
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The team to filter projects on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProject",
+      "method": "post",
+      "path": "/projects",
+      "summary": "Create a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProject",
+      "method": "get",
+      "path": "/projects/{project_gid}",
+      "summary": "Get a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProject",
+      "method": "put",
+      "path": "/projects/{project_gid}",
+      "summary": "Update a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProject",
+      "method": "delete",
+      "path": "/projects/{project_gid}",
+      "summary": "Delete a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addCustomFieldSettingForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/addCustomFieldSetting",
+      "summary": "Add a custom field to a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: AddCustomFieldSettingRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addFollowersForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/addFollowers",
+      "summary": "Add followers to a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: AddFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addMembersForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/addMembers",
+      "summary": "Add users to a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: AddMembersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCustomFieldSettingsForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/custom_field_settings",
+      "summary": "Get a project's custom fields",
+      "tags": [
+        "Custom field settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "duplicateProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/duplicate",
+      "summary": "Duplicate a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectDuplicateRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProjectBrief",
+      "method": "post",
+      "path": "/projects/{project_gid}/project_briefs",
+      "summary": "Create a project brief",
+      "tags": [
+        "Project briefs"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectBriefRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectMembershipsForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/project_memberships",
+      "summary": "Get memberships from a project",
+      "tags": [
+        "Project memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectStatusesForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/project_statuses",
+      "summary": "Get statuses from a project",
+      "tags": [
+        "Project statuses"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProjectStatusForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/project_statuses",
+      "summary": "Create a project status",
+      "tags": [
+        "Project statuses"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectStatusRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeCustomFieldSettingForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/removeCustomFieldSetting",
+      "summary": "Remove a custom field from a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: RemoveCustomFieldSettingRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeFollowersForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/removeFollowers",
+      "summary": "Remove followers from a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: RemoveFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeMembersForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/removeMembers",
+      "summary": "Remove users from a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: RemoveMembersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "projectSaveAsTemplate",
+      "method": "post",
+      "path": "/projects/{project_gid}/saveAsTemplate",
+      "summary": "Create a project template from a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectSaveAsTemplateRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSectionsForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/sections",
+      "summary": "Get sections in a project",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSectionForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/sections",
+      "summary": "Create a section in a project",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: SectionRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "insertSectionForProject",
+      "method": "post",
+      "path": "/projects/{project_gid}/sections/insert",
+      "summary": "Move or Insert sections",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectSectionInsertRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTaskCountsForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/task_counts",
+      "summary": "Get task count of a project",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTasksForProject",
+      "method": "get",
+      "path": "/projects/{project_gid}/tasks",
+      "summary": "Get tasks from a project",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSection",
+      "method": "get",
+      "path": "/sections/{section_gid}",
+      "summary": "Get a section",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSection",
+      "method": "put",
+      "path": "/sections/{section_gid}",
+      "summary": "Update a section",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: SectionRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSection",
+      "method": "delete",
+      "path": "/sections/{section_gid}",
+      "summary": "Delete a section",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTaskForSection",
+      "method": "post",
+      "path": "/sections/{section_gid}/addTask",
+      "summary": "Add task to section",
+      "tags": [
+        "Sections"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: SectionTaskInsertRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTasksForSection",
+      "method": "get",
+      "path": "/sections/{section_gid}/tasks",
+      "summary": "Get tasks from a section",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getStatusesForObject",
+      "method": "get",
+      "path": "/status_updates",
+      "summary": "Get status updates from an object",
+      "tags": [
+        "Status updates"
+      ],
+      "parameters": [
+        {
+          "name": "parent",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for object to fetch statuses from. Must be a GID for a project, portfolio, or goal."
+        },
+        {
+          "name": "created_since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only return statuses that have been created since the given time."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createStatusForObject",
+      "method": "post",
+      "path": "/status_updates",
+      "summary": "Create a status update",
+      "tags": [
+        "Status updates"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: StatusUpdateRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getStatus",
+      "method": "get",
+      "path": "/status_updates/{status_gid}",
+      "summary": "Get a status update",
+      "tags": [
+        "Status updates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteStatus",
+      "method": "delete",
+      "path": "/status_updates/{status_gid}",
+      "summary": "Delete a status update",
+      "tags": [
+        "Status updates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getStory",
+      "method": "get",
+      "path": "/stories/{story_gid}",
+      "summary": "Get a story",
+      "tags": [
+        "Stories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateStory",
+      "method": "put",
+      "path": "/stories/{story_gid}",
+      "summary": "Update a story",
+      "tags": [
+        "Stories"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: StoryRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteStory",
+      "method": "delete",
+      "path": "/stories/{story_gid}",
+      "summary": "Delete a story",
+      "tags": [
+        "Stories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTags",
+      "method": "get",
+      "path": "/tags",
+      "summary": "Get multiple tags",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The workspace to filter tags on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTag",
+      "method": "post",
+      "path": "/tags",
+      "summary": "Create a tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TagRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTag",
+      "method": "get",
+      "path": "/tags/{tag_gid}",
+      "summary": "Get a tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTag",
+      "method": "put",
+      "path": "/tags/{tag_gid}",
+      "summary": "Update a tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteTag",
+      "method": "delete",
+      "path": "/tags/{tag_gid}",
+      "summary": "Delete a tag",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTasksForTag",
+      "method": "get",
+      "path": "/tags/{tag_gid}/tasks",
+      "summary": "Get tasks from a tag",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTasks",
+      "method": "get",
+      "path": "/tasks",
+      "summary": "Get multiple tasks",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [
+        {
+          "name": "assignee",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The assignee to filter tasks on. If searching for unassigned tasks, assignee.any = null can be specified."
+        },
+        {
+          "name": "project",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The project to filter tasks on."
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The section to filter tasks on."
+        },
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The workspace to filter tasks on."
+        },
+        {
+          "name": "completed_since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only return tasks that are either incomplete or that have been completed since this time."
+        },
+        {
+          "name": "modified_since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only return tasks that have been modified since the given time."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTask",
+      "method": "post",
+      "path": "/tasks",
+      "summary": "Create a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}",
+      "summary": "Get a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTask",
+      "method": "put",
+      "path": "/tasks/{task_gid}",
+      "summary": "Update a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteTask",
+      "method": "delete",
+      "path": "/tasks/{task_gid}",
+      "summary": "Delete a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addDependenciesForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/addDependencies",
+      "summary": "Set dependencies for a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ModifyDependenciesRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addDependentsForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/addDependents",
+      "summary": "Set dependents for a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ModifyDependentsRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addFollowersForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/addFollowers",
+      "summary": "Add followers to a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskAddFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addProjectForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/addProject",
+      "summary": "Add a project to a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskAddProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTagForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/addTag",
+      "summary": "Add a tag to a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskAddTagRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDependenciesForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/dependencies",
+      "summary": "Get dependencies from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDependentsForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/dependents",
+      "summary": "Get dependents from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "duplicateTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/duplicate",
+      "summary": "Duplicate a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskDuplicateRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectsForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/projects",
+      "summary": "Get projects a task is in",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeDependenciesForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/removeDependencies",
+      "summary": "Unlink dependencies from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ModifyDependenciesRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeDependentsForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/removeDependents",
+      "summary": "Unlink dependents from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ModifyDependentsRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeFollowerForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/removeFollowers",
+      "summary": "Remove followers from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRemoveFollowersRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeProjectForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/removeProject",
+      "summary": "Remove a project from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRemoveProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeTagForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/removeTag",
+      "summary": "Remove a tag from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRemoveTagRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "setParentForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/setParent",
+      "summary": "Set the parent of a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskSetParentRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getStoriesForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/stories",
+      "summary": "Get stories from a task",
+      "tags": [
+        "Stories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createStoryForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/stories",
+      "summary": "Create a story on a task",
+      "tags": [
+        "Stories"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: StoryRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSubtasksForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/subtasks",
+      "summary": "Get subtasks from a task",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSubtaskForTask",
+      "method": "post",
+      "path": "/tasks/{task_gid}/subtasks",
+      "summary": "Create a subtask",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TaskRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTagsForTask",
+      "method": "get",
+      "path": "/tasks/{task_gid}/tags",
+      "summary": "Get a task's tags",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamMemberships",
+      "method": "get",
+      "path": "/team_memberships",
+      "summary": "Get team memberships",
+      "tags": [
+        "Team memberships"
+      ],
+      "parameters": [
+        {
+          "name": "team",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for the team."
+        },
+        {
+          "name": "user",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A string identifying a user. This can either be the string \"me\", an email, or the gid of a user. This parameter must be used with the workspace parameter."
+        },
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Globally unique identifier for the workspace. This parameter must be used with the user parameter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamMembership",
+      "method": "get",
+      "path": "/team_memberships/{team_membership_gid}",
+      "summary": "Get a team membership",
+      "tags": [
+        "Team memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTeam",
+      "method": "post",
+      "path": "/teams",
+      "summary": "Create a team",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TeamRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTeam",
+      "method": "put",
+      "path": "/teams",
+      "summary": "Update a team",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TeamRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeam",
+      "method": "get",
+      "path": "/teams/{team_gid}",
+      "summary": "Get a team",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addUserForTeam",
+      "method": "post",
+      "path": "/teams/{team_gid}/addUser",
+      "summary": "Add a user to a team",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TeamAddUserRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectTemplatesForTeam",
+      "method": "get",
+      "path": "/teams/{team_gid}/project_templates",
+      "summary": "Get a team's project templates",
+      "tags": [
+        "Project templates"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectsForTeam",
+      "method": "get",
+      "path": "/teams/{team_gid}/projects",
+      "summary": "Get a team's projects",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProjectForTeam",
+      "method": "post",
+      "path": "/teams/{team_gid}/projects",
+      "summary": "Create a project in a team",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeUserForTeam",
+      "method": "post",
+      "path": "/teams/{team_gid}/removeUser",
+      "summary": "Remove a user from a team",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TeamRemoveUserRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamMembershipsForTeam",
+      "method": "get",
+      "path": "/teams/{team_gid}/team_memberships",
+      "summary": "Get memberships from a team",
+      "tags": [
+        "Team memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUsersForTeam",
+      "method": "get",
+      "path": "/teams/{team_gid}/users",
+      "summary": "Get users in a team",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTimePeriods",
+      "method": "get",
+      "path": "/time_periods",
+      "summary": "Get time periods",
+      "tags": [
+        "Time periods"
+      ],
+      "parameters": [
+        {
+          "name": "start_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "end_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for the workspace."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTimePeriod",
+      "method": "get",
+      "path": "/time_periods/{time_period_gid}",
+      "summary": "Get a time period",
+      "tags": [
+        "Time periods"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserTaskList",
+      "method": "get",
+      "path": "/user_task_lists/{user_task_list_gid}",
+      "summary": "Get a user task list",
+      "tags": [
+        "User task lists"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTasksForUserTaskList",
+      "method": "get",
+      "path": "/user_task_lists/{user_task_list_gid}/tasks",
+      "summary": "Get tasks from a user task list",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUsers",
+      "method": "get",
+      "path": "/users",
+      "summary": "Get multiple users",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The workspace or organization ID to filter users on."
+        },
+        {
+          "name": "team",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The team ID to filter users on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUser",
+      "method": "get",
+      "path": "/users/{user_gid}",
+      "summary": "Get a user",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFavoritesForUser",
+      "method": "get",
+      "path": "/users/{user_gid}/favorites",
+      "summary": "Get a user's favorites",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "resource_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The resource type of favorites to be returned."
+        },
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The workspace in which to get favorites."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamMembershipsForUser",
+      "method": "get",
+      "path": "/users/{user_gid}/team_memberships",
+      "summary": "Get memberships from a user",
+      "tags": [
+        "Team memberships"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Globally unique identifier for the workspace."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamsForUser",
+      "method": "get",
+      "path": "/users/{user_gid}/teams",
+      "summary": "Get teams for a user",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [
+        {
+          "name": "organization",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The workspace or organization to filter teams on."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserTaskListForUser",
+      "method": "get",
+      "path": "/users/{user_gid}/user_task_list",
+      "summary": "Get a user's task list",
+      "tags": [
+        "User task lists"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The workspace in which to get the user task list."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWorkspaceMembershipsForUser",
+      "method": "get",
+      "path": "/users/{user_gid}/workspace_memberships",
+      "summary": "Get workspace memberships for a user",
+      "tags": [
+        "Workspace memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebhooks",
+      "method": "get",
+      "path": "/webhooks",
+      "summary": "Get multiple webhooks",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "workspace",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The workspace to query for webhooks in."
+        },
+        {
+          "name": "resource",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only return webhooks for the given resource."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createWebhook",
+      "method": "post",
+      "path": "/webhooks",
+      "summary": "Establish a webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: WebhookRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebhook",
+      "method": "get",
+      "path": "/webhooks/{webhook_gid}",
+      "summary": "Get a webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateWebhook",
+      "method": "put",
+      "path": "/webhooks/{webhook_gid}",
+      "summary": "Update a webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: WebhookUpdateRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteWebhook",
+      "method": "delete",
+      "path": "/webhooks/{webhook_gid}",
+      "summary": "Delete a webhook",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWorkspaceMembership",
+      "method": "get",
+      "path": "/workspace_memberships/{workspace_membership_gid}",
+      "summary": "Get a workspace membership",
+      "tags": [
+        "Workspace memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWorkspaces",
+      "method": "get",
+      "path": "/workspaces",
+      "summary": "Get multiple workspaces",
+      "tags": [
+        "Workspaces"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}",
+      "summary": "Get a workspace",
+      "tags": [
+        "Workspaces"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateWorkspace",
+      "method": "put",
+      "path": "/workspaces/{workspace_gid}",
+      "summary": "Update a workspace",
+      "tags": [
+        "Workspaces"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: WorkspaceRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addUserForWorkspace",
+      "method": "post",
+      "path": "/workspaces/{workspace_gid}/addUser",
+      "summary": "Add a user to a workspace or organization",
+      "tags": [
+        "Workspaces"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: WorkspaceAddUserRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAuditLogEvents",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/audit_log_events",
+      "summary": "Get audit log events",
+      "tags": [
+        "Audit log API"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCustomFieldsForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/custom_fields",
+      "summary": "Get a workspace's custom fields",
+      "tags": [
+        "Custom fields"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectsForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/projects",
+      "summary": "Get all projects in a workspace",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProjectForWorkspace",
+      "method": "post",
+      "path": "/workspaces/{workspace_gid}/projects",
+      "summary": "Create a project in a workspace",
+      "tags": [
+        "Projects"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: ProjectRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeUserForWorkspace",
+      "method": "post",
+      "path": "/workspaces/{workspace_gid}/removeUser",
+      "summary": "Remove a user from a workspace or organization",
+      "tags": [
+        "Workspaces"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: WorkspaceRemoveUserRequest;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTagsForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/tags",
+      "summary": "Get tags in a workspace",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTagForWorkspace",
+      "method": "post",
+      "path": "/workspaces/{workspace_gid}/tags",
+      "summary": "Create a tag in a workspace",
+      "tags": [
+        "Tags"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    data?: TagResponse;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchTasksForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/tasks/search",
+      "summary": "Search tasks in a workspace",
+      "tags": [
+        "Tasks"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Performs full-text search on both task name and description"
+        },
+        {
+          "name": "resource_subtype",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filters results by the task's resource_subtype"
+        },
+        {
+          "name": "assignee.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "assignee.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "portfolios.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of portfolio IDs"
+        },
+        {
+          "name": "projects.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of project IDs"
+        },
+        {
+          "name": "projects.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of project IDs"
+        },
+        {
+          "name": "projects.all",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of project IDs"
+        },
+        {
+          "name": "sections.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of section or column IDs"
+        },
+        {
+          "name": "sections.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of section or column IDs"
+        },
+        {
+          "name": "sections.all",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of section or column IDs"
+        },
+        {
+          "name": "tags.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of tag IDs"
+        },
+        {
+          "name": "tags.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of tag IDs"
+        },
+        {
+          "name": "tags.all",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of tag IDs"
+        },
+        {
+          "name": "teams.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of team IDs"
+        },
+        {
+          "name": "followers.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "created_by.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "created_by.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "assigned_by.any",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "assigned_by.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "liked_by.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "commented_on_by.not",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma-separated list of user identifiers"
+        },
+        {
+          "name": "due_on.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "due_on.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "due_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string or `null`"
+        },
+        {
+          "name": "due_at.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "due_at.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "start_on.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "start_on.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "start_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string or `null`"
+        },
+        {
+          "name": "created_on.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "created_on.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "created_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string or `null`"
+        },
+        {
+          "name": "created_at.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "created_at.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "completed_on.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "completed_on.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "completed_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string or `null`"
+        },
+        {
+          "name": "completed_at.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "completed_at.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "modified_on.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "modified_on.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string"
+        },
+        {
+          "name": "modified_on",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 date string or `null`"
+        },
+        {
+          "name": "modified_at.before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "modified_at.after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ISO 8601 datetime string"
+        },
+        {
+          "name": "is_blocking",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to incomplete tasks with dependents"
+        },
+        {
+          "name": "is_blocked",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to tasks with incomplete dependencies"
+        },
+        {
+          "name": "has_attachment",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to tasks with attachments"
+        },
+        {
+          "name": "completed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to completed tasks"
+        },
+        {
+          "name": "is_subtask",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter to subtasks"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "One of `due_date`, `created_at`, `completed_at`, `likes`, or `modified_at`, defaults to `modified_at`"
+        },
+        {
+          "name": "sort_ascending",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Default `false`"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTeamsForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/teams",
+      "summary": "Get teams in a workspace",
+      "tags": [
+        "Teams"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "typeaheadForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/typeahead",
+      "summary": "Get objects via typeahead",
+      "tags": [
+        "Typeahead"
+      ],
+      "parameters": [
+        {
+          "name": "resource_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The type of values the typeahead should return. You can choose from one of the following: `custom_field`, `project`, `project_template`, `portfolio`, `tag`, `task`, and `user`. Note that unlike in the names of endpoints, the types listed here are in singular form (e.g. `task`). Using multiple types is not yet supported."
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "*Deprecated: new integrations should prefer the resource_type field.*"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The string that will be used to search for relevant objects. If an empty string is passed in, the API will return results."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of results to return. The default is 20 if this parameter is omitted, with a minimum of 1 and a maximum of 100. If there are fewer results found than requested, all will be returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUsersForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/users",
+      "summary": "Get users in a workspace or organization",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWorkspaceMembershipsForWorkspace",
+      "method": "get",
+      "path": "/workspaces/{workspace_gid}/workspace_memberships",
+      "summary": "Get the workspace memberships for a workspace",
+      "tags": [
+        "Workspace memberships"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getAttachmentsForObject": "/** Get attachments from an object */\nfunction getAttachmentsForObject(params: {\n    parent: string; // in query\n  }): Promise<any>;",
+    "createAttachmentForObject": "/** Upload an attachment */\nfunction createAttachmentForObject(params: void): Promise<any>;",
+    "getAttachment": "/** Get an attachment */\nfunction getAttachment(params: void): Promise<any>;",
+    "deleteAttachment": "/** Delete an attachment */\nfunction deleteAttachment(params: void): Promise<any>;",
+    "createBatchRequest": "/** Submit parallel requests */\nfunction createBatchRequest(params: void, body: {\n    data?: BatchRequest;\n  }): Promise<any>;",
+    "createCustomField": "/** Create a custom field */\nfunction createCustomField(params: void, body: {\n    data?: CustomFieldRequest;\n  }): Promise<any>;",
+    "getCustomField": "/** Get a custom field */\nfunction getCustomField(params: void): Promise<any>;",
+    "updateCustomField": "/** Update a custom field */\nfunction updateCustomField(params: void, body: {\n    data?: CustomFieldRequest;\n  }): Promise<any>;",
+    "deleteCustomField": "/** Delete a custom field */\nfunction deleteCustomField(params: void): Promise<any>;",
+    "createEnumOptionForCustomField": "/** Create an enum option */\nfunction createEnumOptionForCustomField(params: void, body: {\n    data?: EnumOptionRequest;\n  }): Promise<any>;",
+    "insertEnumOptionForCustomField": "/** Reorder a custom field's enum */\nfunction insertEnumOptionForCustomField(params: void, body: {\n    data?: EnumOptionInsertRequest;\n  }): Promise<any>;",
+    "updateEnumOption": "/** Update an enum option */\nfunction updateEnumOption(params: {\n    enum_option_gid: string; // in path\n  }, body: {\n    data?: EnumOptionRequest;\n  }): Promise<any>;",
+    "getEvents": "/** Get events on a resource */\nfunction getEvents(params: {\n    resource: string; // in query\n    sync?: string; // in query\n  }): Promise<any>;",
+    "getGoalRelationships": "/** Get goal relationships */\nfunction getGoalRelationships(params: {\n    supported_goal: string; // in query\n    resource_subtype?: string; // in query\n  }): Promise<any>;",
+    "getGoalRelationship": "/** Get a goal relationship */\nfunction getGoalRelationship(params: void): Promise<any>;",
+    "updateGoalRelationship": "/** Update a goal relationship */\nfunction updateGoalRelationship(params: void, body: {\n    data?: GoalRelationshipRequest;\n  }): Promise<any>;",
+    "getGoals": "/** Get goals */\nfunction getGoals(params: {\n    portfolio?: string; // in query\n    project?: string; // in query\n    is_workspace_level?: boolean; // in query\n    team?: string; // in query\n    workspace?: string; // in query\n    time_periods?: any[]; // in query\n  }): Promise<any>;",
+    "createGoal": "/** Create a goal */\nfunction createGoal(params: void, body: {\n    data?: GoalRequest;\n  }): Promise<any>;",
+    "getGoal": "/** Get a goal */\nfunction getGoal(params: void): Promise<any>;",
+    "updateGoal": "/** Update a goal */\nfunction updateGoal(params: void, body: {\n    data?: GoalRequest;\n  }): Promise<any>;",
+    "deleteGoal": "/** Delete a goal */\nfunction deleteGoal(params: void): Promise<any>;",
+    "addFollowers": "/** Add a collaborator to a goal */\nfunction addFollowers(params: void, body: {\n    data?: TaskAddFollowersRequest;\n  }): Promise<any>;",
+    "addSupportingRelationship": "/** Add a supporting goal relationship */\nfunction addSupportingRelationship(params: void, body: {\n    data?: GoalAddSupportingRelationshipRequest;\n  }): Promise<any>;",
+    "getParentGoalsForGoal": "/** Get parent goals from a goal */\nfunction getParentGoalsForGoal(params: void): Promise<any>;",
+    "removeFollowers": "/** Remove a collaborator from a goal */\nfunction removeFollowers(params: void, body: {\n    data?: TaskAddFollowersRequest;\n  }): Promise<any>;",
+    "removeSupportingRelationship": "/** Removes a supporting goal relationship */\nfunction removeSupportingRelationship(params: void, body: {\n    data?: GoalRemoveSupportingRelationshipRequest;\n  }): Promise<any>;",
+    "createGoalMetric": "/** Create a goal metric */\nfunction createGoalMetric(params: void, body: {\n    data?: GoalMetricRequest;\n  }): Promise<any>;",
+    "updateGoalMetric": "/** Update a goal metric */\nfunction updateGoalMetric(params: void, body: {\n    data?: GoalMetricCurrentValueRequest;\n  }): Promise<any>;",
+    "getJob": "/** Get a job by id */\nfunction getJob(params: void): Promise<any>;",
+    "createOrganizationExport": "/** Create an organization export request */\nfunction createOrganizationExport(params: void, body: {\n    data?: OrganizationExportRequest;\n  }): Promise<any>;",
+    "getOrganizationExport": "/** Get details on an org export request */\nfunction getOrganizationExport(params: void): Promise<any>;",
+    "getPortfolioMemberships": "/** Get multiple portfolio memberships */\nfunction getPortfolioMemberships(params: void): Promise<any>;",
+    "getPortfolioMembership": "/** Get a portfolio membership */\nfunction getPortfolioMembership(params: void): Promise<any>;",
+    "getPortfolios": "/** Get multiple portfolios */\nfunction getPortfolios(params: {\n    workspace: string; // in query\n    owner: string; // in query\n  }): Promise<any>;",
+    "createPortfolio": "/** Create a portfolio */\nfunction createPortfolio(params: void, body: {\n    data?: PortfolioRequest;\n  }): Promise<any>;",
+    "getPortfolio": "/** Get a portfolio */\nfunction getPortfolio(params: void): Promise<any>;",
+    "updatePortfolio": "/** Update a portfolio */\nfunction updatePortfolio(params: void, body: {\n    data?: PortfolioRequest;\n  }): Promise<any>;",
+    "deletePortfolio": "/** Delete a portfolio */\nfunction deletePortfolio(params: void): Promise<any>;",
+    "addCustomFieldSettingForPortfolio": "/** Add a custom field to a portfolio */\nfunction addCustomFieldSettingForPortfolio(params: void, body: {\n    data?: AddCustomFieldSettingRequest;\n  }): Promise<any>;",
+    "addItemForPortfolio": "/** Add a portfolio item */\nfunction addItemForPortfolio(params: void, body: {\n    data?: PortfolioAddItemRequest;\n  }): Promise<any>;",
+    "addMembersForPortfolio": "/** Add users to a portfolio */\nfunction addMembersForPortfolio(params: void, body: {\n    data?: AddMembersRequest;\n  }): Promise<any>;",
+    "getCustomFieldSettingsForPortfolio": "/** Get a portfolio's custom fields */\nfunction getCustomFieldSettingsForPortfolio(params: void): Promise<any>;",
+    "getItemsForPortfolio": "/** Get portfolio items */\nfunction getItemsForPortfolio(params: void): Promise<any>;",
+    "getPortfolioMembershipsForPortfolio": "/** Get memberships from a portfolio */\nfunction getPortfolioMembershipsForPortfolio(params: void): Promise<any>;",
+    "removeCustomFieldSettingForPortfolio": "/** Remove a custom field from a portfolio */\nfunction removeCustomFieldSettingForPortfolio(params: void, body: {\n    data?: RemoveCustomFieldSettingRequest;\n  }): Promise<any>;",
+    "removeItemForPortfolio": "/** Remove a portfolio item */\nfunction removeItemForPortfolio(params: void, body: {\n    data?: PortfolioRemoveItemRequest;\n  }): Promise<any>;",
+    "removeMembersForPortfolio": "/** Remove users from a portfolio */\nfunction removeMembersForPortfolio(params: void, body: {\n    data?: RemoveMembersRequest;\n  }): Promise<any>;",
+    "getProjectBrief": "/** Get a project brief */\nfunction getProjectBrief(params: void): Promise<any>;",
+    "updateProjectBrief": "/** Update a project brief */\nfunction updateProjectBrief(params: void, body: {\n    data?: ProjectBriefRequest;\n  }): Promise<any>;",
+    "deleteProjectBrief": "/** Delete a project brief */\nfunction deleteProjectBrief(params: void): Promise<any>;",
+    "getProjectMembership": "/** Get a project membership */\nfunction getProjectMembership(params: void): Promise<any>;",
+    "getProjectStatus": "/** Get a project status */\nfunction getProjectStatus(params: void): Promise<any>;",
+    "deleteProjectStatus": "/** Delete a project status */\nfunction deleteProjectStatus(params: void): Promise<any>;",
+    "getProjectTemplates": "/** Get multiple project templates */\nfunction getProjectTemplates(params: void): Promise<any>;",
+    "getProjectTemplate": "/** Get a project template */\nfunction getProjectTemplate(params: void): Promise<any>;",
+    "instantiateProject": "/** Instantiate a project from a project template */\nfunction instantiateProject(params: void, body: {\n    data?: ProjectTemplateInstantiateProjectRequest;\n  }): Promise<any>;",
+    "getProjects": "/** Get multiple projects */\nfunction getProjects(params: {\n    workspace?: string; // in query\n    team?: string; // in query\n  }): Promise<any>;",
+    "createProject": "/** Create a project */\nfunction createProject(params: void, body: {\n    data?: ProjectRequest;\n  }): Promise<any>;",
+    "getProject": "/** Get a project */\nfunction getProject(params: void): Promise<any>;",
+    "updateProject": "/** Update a project */\nfunction updateProject(params: void, body: {\n    data?: ProjectRequest;\n  }): Promise<any>;",
+    "deleteProject": "/** Delete a project */\nfunction deleteProject(params: void): Promise<any>;",
+    "addCustomFieldSettingForProject": "/** Add a custom field to a project */\nfunction addCustomFieldSettingForProject(params: void, body: {\n    data?: AddCustomFieldSettingRequest;\n  }): Promise<any>;",
+    "addFollowersForProject": "/** Add followers to a project */\nfunction addFollowersForProject(params: void, body: {\n    data?: AddFollowersRequest;\n  }): Promise<any>;",
+    "addMembersForProject": "/** Add users to a project */\nfunction addMembersForProject(params: void, body: {\n    data?: AddMembersRequest;\n  }): Promise<any>;",
+    "getCustomFieldSettingsForProject": "/** Get a project's custom fields */\nfunction getCustomFieldSettingsForProject(params: void): Promise<any>;",
+    "duplicateProject": "/** Duplicate a project */\nfunction duplicateProject(params: void, body: {\n    data?: ProjectDuplicateRequest;\n  }): Promise<any>;",
+    "createProjectBrief": "/** Create a project brief */\nfunction createProjectBrief(params: void, body: {\n    data?: ProjectBriefRequest;\n  }): Promise<any>;",
+    "getProjectMembershipsForProject": "/** Get memberships from a project */\nfunction getProjectMembershipsForProject(params: void): Promise<any>;",
+    "getProjectStatusesForProject": "/** Get statuses from a project */\nfunction getProjectStatusesForProject(params: void): Promise<any>;",
+    "createProjectStatusForProject": "/** Create a project status */\nfunction createProjectStatusForProject(params: void, body: {\n    data?: ProjectStatusRequest;\n  }): Promise<any>;",
+    "removeCustomFieldSettingForProject": "/** Remove a custom field from a project */\nfunction removeCustomFieldSettingForProject(params: void, body: {\n    data?: RemoveCustomFieldSettingRequest;\n  }): Promise<any>;",
+    "removeFollowersForProject": "/** Remove followers from a project */\nfunction removeFollowersForProject(params: void, body: {\n    data?: RemoveFollowersRequest;\n  }): Promise<any>;",
+    "removeMembersForProject": "/** Remove users from a project */\nfunction removeMembersForProject(params: void, body: {\n    data?: RemoveMembersRequest;\n  }): Promise<any>;",
+    "projectSaveAsTemplate": "/** Create a project template from a project */\nfunction projectSaveAsTemplate(params: void, body: {\n    data?: ProjectSaveAsTemplateRequest;\n  }): Promise<any>;",
+    "getSectionsForProject": "/** Get sections in a project */\nfunction getSectionsForProject(params: void): Promise<any>;",
+    "createSectionForProject": "/** Create a section in a project */\nfunction createSectionForProject(params: void, body: {\n    data?: SectionRequest;\n  }): Promise<any>;",
+    "insertSectionForProject": "/** Move or Insert sections */\nfunction insertSectionForProject(params: void, body: {\n    data?: ProjectSectionInsertRequest;\n  }): Promise<any>;",
+    "getTaskCountsForProject": "/** Get task count of a project */\nfunction getTaskCountsForProject(params: void): Promise<any>;",
+    "getTasksForProject": "/** Get tasks from a project */\nfunction getTasksForProject(params: void): Promise<any>;",
+    "getSection": "/** Get a section */\nfunction getSection(params: void): Promise<any>;",
+    "updateSection": "/** Update a section */\nfunction updateSection(params: void, body: {\n    data?: SectionRequest;\n  }): Promise<any>;",
+    "deleteSection": "/** Delete a section */\nfunction deleteSection(params: void): Promise<any>;",
+    "addTaskForSection": "/** Add task to section */\nfunction addTaskForSection(params: void, body: {\n    data?: SectionTaskInsertRequest;\n  }): Promise<any>;",
+    "getTasksForSection": "/** Get tasks from a section */\nfunction getTasksForSection(params: void): Promise<any>;",
+    "getStatusesForObject": "/** Get status updates from an object */\nfunction getStatusesForObject(params: {\n    parent: string; // in query\n    created_since?: string; // in query\n  }): Promise<any>;",
+    "createStatusForObject": "/** Create a status update */\nfunction createStatusForObject(params: void, body: {\n    data?: StatusUpdateRequest;\n  }): Promise<any>;",
+    "getStatus": "/** Get a status update */\nfunction getStatus(params: void): Promise<any>;",
+    "deleteStatus": "/** Delete a status update */\nfunction deleteStatus(params: void): Promise<any>;",
+    "getStory": "/** Get a story */\nfunction getStory(params: void): Promise<any>;",
+    "updateStory": "/** Update a story */\nfunction updateStory(params: void, body: {\n    data?: StoryRequest;\n  }): Promise<any>;",
+    "deleteStory": "/** Delete a story */\nfunction deleteStory(params: void): Promise<any>;",
+    "getTags": "/** Get multiple tags */\nfunction getTags(params: {\n    workspace?: string; // in query\n  }): Promise<any>;",
+    "createTag": "/** Create a tag */\nfunction createTag(params: void, body: {\n    data?: TagRequest;\n  }): Promise<any>;",
+    "getTag": "/** Get a tag */\nfunction getTag(params: void): Promise<any>;",
+    "updateTag": "/** Update a tag */\nfunction updateTag(params: void): Promise<any>;",
+    "deleteTag": "/** Delete a tag */\nfunction deleteTag(params: void): Promise<any>;",
+    "getTasksForTag": "/** Get tasks from a tag */\nfunction getTasksForTag(params: void): Promise<any>;",
+    "getTasks": "/** Get multiple tasks */\nfunction getTasks(params: {\n    assignee?: string; // in query\n    project?: string; // in query\n    section?: string; // in query\n    workspace?: string; // in query\n    completed_since?: string; // in query\n    modified_since?: string; // in query\n  }): Promise<any>;",
+    "createTask": "/** Create a task */\nfunction createTask(params: void, body: {\n    data?: TaskRequest;\n  }): Promise<any>;",
+    "getTask": "/** Get a task */\nfunction getTask(params: void): Promise<any>;",
+    "updateTask": "/** Update a task */\nfunction updateTask(params: void, body: {\n    data?: TaskRequest;\n  }): Promise<any>;",
+    "deleteTask": "/** Delete a task */\nfunction deleteTask(params: void): Promise<any>;",
+    "addDependenciesForTask": "/** Set dependencies for a task */\nfunction addDependenciesForTask(params: void, body: {\n    data?: ModifyDependenciesRequest;\n  }): Promise<any>;",
+    "addDependentsForTask": "/** Set dependents for a task */\nfunction addDependentsForTask(params: void, body: {\n    data?: ModifyDependentsRequest;\n  }): Promise<any>;",
+    "addFollowersForTask": "/** Add followers to a task */\nfunction addFollowersForTask(params: void, body: {\n    data?: TaskAddFollowersRequest;\n  }): Promise<any>;",
+    "addProjectForTask": "/** Add a project to a task */\nfunction addProjectForTask(params: void, body: {\n    data?: TaskAddProjectRequest;\n  }): Promise<any>;",
+    "addTagForTask": "/** Add a tag to a task */\nfunction addTagForTask(params: void, body: {\n    data?: TaskAddTagRequest;\n  }): Promise<any>;",
+    "getDependenciesForTask": "/** Get dependencies from a task */\nfunction getDependenciesForTask(params: void): Promise<any>;",
+    "getDependentsForTask": "/** Get dependents from a task */\nfunction getDependentsForTask(params: void): Promise<any>;",
+    "duplicateTask": "/** Duplicate a task */\nfunction duplicateTask(params: void, body: {\n    data?: TaskDuplicateRequest;\n  }): Promise<any>;",
+    "getProjectsForTask": "/** Get projects a task is in */\nfunction getProjectsForTask(params: void): Promise<any>;",
+    "removeDependenciesForTask": "/** Unlink dependencies from a task */\nfunction removeDependenciesForTask(params: void, body: {\n    data?: ModifyDependenciesRequest;\n  }): Promise<any>;",
+    "removeDependentsForTask": "/** Unlink dependents from a task */\nfunction removeDependentsForTask(params: void, body: {\n    data?: ModifyDependentsRequest;\n  }): Promise<any>;",
+    "removeFollowerForTask": "/** Remove followers from a task */\nfunction removeFollowerForTask(params: void, body: {\n    data?: TaskRemoveFollowersRequest;\n  }): Promise<any>;",
+    "removeProjectForTask": "/** Remove a project from a task */\nfunction removeProjectForTask(params: void, body: {\n    data?: TaskRemoveProjectRequest;\n  }): Promise<any>;",
+    "removeTagForTask": "/** Remove a tag from a task */\nfunction removeTagForTask(params: void, body: {\n    data?: TaskRemoveTagRequest;\n  }): Promise<any>;",
+    "setParentForTask": "/** Set the parent of a task */\nfunction setParentForTask(params: void, body: {\n    data?: TaskSetParentRequest;\n  }): Promise<any>;",
+    "getStoriesForTask": "/** Get stories from a task */\nfunction getStoriesForTask(params: void): Promise<any>;",
+    "createStoryForTask": "/** Create a story on a task */\nfunction createStoryForTask(params: void, body: {\n    data?: StoryRequest;\n  }): Promise<any>;",
+    "getSubtasksForTask": "/** Get subtasks from a task */\nfunction getSubtasksForTask(params: void): Promise<any>;",
+    "createSubtaskForTask": "/** Create a subtask */\nfunction createSubtaskForTask(params: void, body: {\n    data?: TaskRequest;\n  }): Promise<any>;",
+    "getTagsForTask": "/** Get a task's tags */\nfunction getTagsForTask(params: void): Promise<any>;",
+    "getTeamMemberships": "/** Get team memberships */\nfunction getTeamMemberships(params: {\n    team?: string; // in query\n    user?: string; // in query\n    workspace?: string; // in query\n  }): Promise<any>;",
+    "getTeamMembership": "/** Get a team membership */\nfunction getTeamMembership(params: void): Promise<any>;",
+    "createTeam": "/** Create a team */\nfunction createTeam(params: void, body: {\n    data?: TeamRequest;\n  }): Promise<any>;",
+    "updateTeam": "/** Update a team */\nfunction updateTeam(params: void, body: {\n    data?: TeamRequest;\n  }): Promise<any>;",
+    "getTeam": "/** Get a team */\nfunction getTeam(params: void): Promise<any>;",
+    "addUserForTeam": "/** Add a user to a team */\nfunction addUserForTeam(params: void, body: {\n    data?: TeamAddUserRequest;\n  }): Promise<any>;",
+    "getProjectTemplatesForTeam": "/** Get a team's project templates */\nfunction getProjectTemplatesForTeam(params: void): Promise<any>;",
+    "getProjectsForTeam": "/** Get a team's projects */\nfunction getProjectsForTeam(params: void): Promise<any>;",
+    "createProjectForTeam": "/** Create a project in a team */\nfunction createProjectForTeam(params: void, body: {\n    data?: ProjectRequest;\n  }): Promise<any>;",
+    "removeUserForTeam": "/** Remove a user from a team */\nfunction removeUserForTeam(params: void, body: {\n    data?: TeamRemoveUserRequest;\n  }): Promise<any>;",
+    "getTeamMembershipsForTeam": "/** Get memberships from a team */\nfunction getTeamMembershipsForTeam(params: void): Promise<any>;",
+    "getUsersForTeam": "/** Get users in a team */\nfunction getUsersForTeam(params: void): Promise<any>;",
+    "getTimePeriods": "/** Get time periods */\nfunction getTimePeriods(params: {\n    start_on?: string; // in query\n    end_on?: string; // in query\n    workspace: string; // in query\n  }): Promise<any>;",
+    "getTimePeriod": "/** Get a time period */\nfunction getTimePeriod(params: void): Promise<any>;",
+    "getUserTaskList": "/** Get a user task list */\nfunction getUserTaskList(params: void): Promise<any>;",
+    "getTasksForUserTaskList": "/** Get tasks from a user task list */\nfunction getTasksForUserTaskList(params: void): Promise<any>;",
+    "getUsers": "/** Get multiple users */\nfunction getUsers(params: {\n    workspace?: string; // in query\n    team?: string; // in query\n  }): Promise<any>;",
+    "getUser": "/** Get a user */\nfunction getUser(params: void): Promise<any>;",
+    "getFavoritesForUser": "/** Get a user's favorites */\nfunction getFavoritesForUser(params: {\n    resource_type: string; // in query\n    workspace: string; // in query\n  }): Promise<any>;",
+    "getTeamMembershipsForUser": "/** Get memberships from a user */\nfunction getTeamMembershipsForUser(params: {\n    workspace: string; // in query\n  }): Promise<any>;",
+    "getTeamsForUser": "/** Get teams for a user */\nfunction getTeamsForUser(params: {\n    organization: string; // in query\n  }): Promise<any>;",
+    "getUserTaskListForUser": "/** Get a user's task list */\nfunction getUserTaskListForUser(params: {\n    workspace: string; // in query\n  }): Promise<any>;",
+    "getWorkspaceMembershipsForUser": "/** Get workspace memberships for a user */\nfunction getWorkspaceMembershipsForUser(params: void): Promise<any>;",
+    "getWebhooks": "/** Get multiple webhooks */\nfunction getWebhooks(params: {\n    workspace: string; // in query\n    resource?: string; // in query\n  }): Promise<any>;",
+    "createWebhook": "/** Establish a webhook */\nfunction createWebhook(params: void, body: {\n    data?: WebhookRequest;\n  }): Promise<any>;",
+    "getWebhook": "/** Get a webhook */\nfunction getWebhook(params: void): Promise<any>;",
+    "updateWebhook": "/** Update a webhook */\nfunction updateWebhook(params: void, body: {\n    data?: WebhookUpdateRequest;\n  }): Promise<any>;",
+    "deleteWebhook": "/** Delete a webhook */\nfunction deleteWebhook(params: void): Promise<any>;",
+    "getWorkspaceMembership": "/** Get a workspace membership */\nfunction getWorkspaceMembership(params: void): Promise<any>;",
+    "getWorkspaces": "/** Get multiple workspaces */\nfunction getWorkspaces(params: void): Promise<any>;",
+    "getWorkspace": "/** Get a workspace */\nfunction getWorkspace(params: void): Promise<any>;",
+    "updateWorkspace": "/** Update a workspace */\nfunction updateWorkspace(params: void, body: {\n    data?: WorkspaceRequest;\n  }): Promise<any>;",
+    "addUserForWorkspace": "/** Add a user to a workspace or organization */\nfunction addUserForWorkspace(params: void, body: {\n    data?: WorkspaceAddUserRequest;\n  }): Promise<any>;",
+    "getAuditLogEvents": "/** Get audit log events */\nfunction getAuditLogEvents(params: void): Promise<any>;",
+    "getCustomFieldsForWorkspace": "/** Get a workspace's custom fields */\nfunction getCustomFieldsForWorkspace(params: void): Promise<any>;",
+    "getProjectsForWorkspace": "/** Get all projects in a workspace */\nfunction getProjectsForWorkspace(params: void): Promise<any>;",
+    "createProjectForWorkspace": "/** Create a project in a workspace */\nfunction createProjectForWorkspace(params: void, body: {\n    data?: ProjectRequest;\n  }): Promise<any>;",
+    "removeUserForWorkspace": "/** Remove a user from a workspace or organization */\nfunction removeUserForWorkspace(params: void, body: {\n    data?: WorkspaceRemoveUserRequest;\n  }): Promise<any>;",
+    "getTagsForWorkspace": "/** Get tags in a workspace */\nfunction getTagsForWorkspace(params: void): Promise<any>;",
+    "createTagForWorkspace": "/** Create a tag in a workspace */\nfunction createTagForWorkspace(params: void, body: {\n    data?: TagResponse;\n  }): Promise<any>;",
+    "searchTasksForWorkspace": "/** Search tasks in a workspace */\nfunction searchTasksForWorkspace(params: {\n    text?: string; // in query\n    resource_subtype?: string; // in query\n    assignee.any?: string; // in query\n    assignee.not?: string; // in query\n    portfolios.any?: string; // in query\n    projects.any?: string; // in query\n    projects.not?: string; // in query\n    projects.all?: string; // in query\n    sections.any?: string; // in query\n    sections.not?: string; // in query\n    sections.all?: string; // in query\n    tags.any?: string; // in query\n    tags.not?: string; // in query\n    tags.all?: string; // in query\n    teams.any?: string; // in query\n    followers.not?: string; // in query\n    created_by.any?: string; // in query\n    created_by.not?: string; // in query\n    assigned_by.any?: string; // in query\n    assigned_by.not?: string; // in query\n    liked_by.not?: string; // in query\n    commented_on_by.not?: string; // in query\n    due_on.before?: string; // in query\n    due_on.after?: string; // in query\n    due_on?: string; // in query\n    due_at.before?: string; // in query\n    due_at.after?: string; // in query\n    start_on.before?: string; // in query\n    start_on.after?: string; // in query\n    start_on?: string; // in query\n    created_on.before?: string; // in query\n    created_on.after?: string; // in query\n    created_on?: string; // in query\n    created_at.before?: string; // in query\n    created_at.after?: string; // in query\n    completed_on.before?: string; // in query\n    completed_on.after?: string; // in query\n    completed_on?: string; // in query\n    completed_at.before?: string; // in query\n    completed_at.after?: string; // in query\n    modified_on.before?: string; // in query\n    modified_on.after?: string; // in query\n    modified_on?: string; // in query\n    modified_at.before?: string; // in query\n    modified_at.after?: string; // in query\n    is_blocking?: boolean; // in query\n    is_blocked?: boolean; // in query\n    has_attachment?: boolean; // in query\n    completed?: boolean; // in query\n    is_subtask?: boolean; // in query\n    sort_by?: string; // in query\n    sort_ascending?: boolean; // in query\n  }): Promise<any>;",
+    "getTeamsForWorkspace": "/** Get teams in a workspace */\nfunction getTeamsForWorkspace(params: void): Promise<any>;",
+    "typeaheadForWorkspace": "/** Get objects via typeahead */\nfunction typeaheadForWorkspace(params: {\n    resource_type: string; // in query\n    type?: string; // in query\n    query?: string; // in query\n    count?: number; // in query\n  }): Promise<any>;",
+    "getUsersForWorkspace": "/** Get users in a workspace or organization */\nfunction getUsersForWorkspace(params: void): Promise<any>;",
+    "getWorkspaceMembershipsForWorkspace": "/** Get the workspace memberships for a workspace */\nfunction getWorkspaceMembershipsForWorkspace(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 100200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 99820,
+    "reductionPercent": 99.6,
+    "endpointCount": 167
+  },
+  "createdAt": "2026-11-21T18:21:37.562Z"
+}

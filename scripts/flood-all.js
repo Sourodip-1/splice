@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const spliceTarget = process.argv[2] || '50';
-const communityTarget = process.argv[3] || '100';
+const spliceTarget = process.argv[2] || '120';
+const communityTarget = process.argv[3] || '800';
 
 function runScript(scriptPath, args) {
   return new Promise((resolve, reject) => {
@@ -34,8 +34,8 @@ async function main() {
     // 1. Flood OpenAPI Thin Splices
     await runScript(path.join(__dirname, 'flood-store.js'), [spliceTarget]);
 
-    // 2. Scrape & Ingest Community MCPs
-    await runScript(path.join(__dirname, 'scrape-community-mcps.js'), [communityTarget]);
+    // 2. Scrape & Ingest Community MCPs (Awesome MCP Servers + Core)
+    await runScript(path.join(__dirname, 'flood-awesome-mcps.js'), [communityTarget]);
 
     console.log('\n====================================================================');
     console.log('🎉 Full Store Flooding Complete! All MCPs synced to Neon Postgres.');
@@ -48,3 +48,4 @@ async function main() {
 }
 
 main();
+

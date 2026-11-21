@@ -1,0 +1,1189 @@
+{
+  "name": "brandlovers-com",
+  "version": "1.0.0",
+  "title": "BrandLovers Marketplace API V1",
+  "description": "Allows sellers to: 1) Load products definitions to the BrandLovers marktplace. 2) Receive and update orders status. 3) Receive and update shipping information. 4) Receive and update customer tickets. All requests consume and return application/json content. All request must be authenticated and use HTTPS.",
+  "baseUrl": "https://api.brandlovers.com/marketplace/v1",
+  "endpoints": [
+    {
+      "id": "get_order_orderId",
+      "method": "get",
+      "path": "/order/{orderId}",
+      "summary": "Returns all details of a order",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Id of this order."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_order_orderId_shipment_cancel",
+      "method": "post",
+      "path": "/order/{orderId}/shipment/cancel",
+      "summary": "Confirm shipment canceletion (when requested by the customer) or failure to deliver",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Order Id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_order_orderId_shipment_delivered",
+      "method": "post",
+      "path": "/order/{orderId}/shipment/delivered",
+      "summary": "Confirms that a shipment was delivered",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Order Id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_order_orderId_shipment_exchange",
+      "method": "post",
+      "path": "/order/{orderId}/shipment/exchange",
+      "summary": "Confirm item exchange",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Order Id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_order_orderId_shipment_return",
+      "method": "post",
+      "path": "/order/{orderId}/shipment/return",
+      "summary": "Confirm order item return and refund",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Order unique Id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_order_orderId_shipment_sent",
+      "method": "post",
+      "path": "/order/{orderId}/shipment/sent",
+      "summary": "Update new order to include shipment information",
+      "tags": [
+        "order"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Order Id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders",
+      "method": "get",
+      "path": "/orders",
+      "summary": "Returns orders details",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_shipments_delivered",
+      "method": "get",
+      "path": "/orders/shipments/delivered",
+      "summary": "Returns list of shipments",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Query by shippment status."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_orders_shipments_delivered",
+      "method": "post",
+      "path": "/orders/shipments/delivered",
+      "summary": "Bulk update of order shipments",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "ordersshipments",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "JSON body with list of shipments to be updated."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_shipments_shipped",
+      "method": "get",
+      "path": "/orders/shipments/shipped",
+      "summary": "Returns a list of shipments shipped",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Product status."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_orders_shipments_shipped",
+      "method": "post",
+      "path": "/orders/shipments/shipped",
+      "summary": "Bulk update of order shipments",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "ordersshipments",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "JSON payload with list of shippments of orders."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_approved",
+      "method": "get",
+      "path": "/orders/status/approved",
+      "summary": "Return list of approved orders",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 100, max 200. Use this in conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_canceled",
+      "method": "get",
+      "path": "/orders/status/canceled",
+      "summary": "Returns lists of canceled orders",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Default 100, max 250. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_delivered",
+      "method": "get",
+      "path": "/orders/status/delivered",
+      "summary": "Returns a list of orders successfully delivered associated with this seller.",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_new",
+      "method": "get",
+      "path": "/orders/status/new",
+      "summary": "Returns a list of orders flagged as new.",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 100. Max 250. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_partiallyDelivered",
+      "method": "get",
+      "path": "/orders/status/partiallyDelivered",
+      "summary": "Returns a list of partially deliverd orders",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 100. Max 250. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_partiallySent",
+      "method": "get",
+      "path": "/orders/status/partiallySent",
+      "summary": "Returns a list of orders partially fullfiled",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 100. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_orders_status_sent",
+      "method": "get",
+      "path": "/orders/status/sent",
+      "summary": "Returns a list with orders fully sent",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_product",
+      "method": "post",
+      "path": "/product",
+      "summary": "Create a new product to the marketplace",
+      "tags": [
+        "product"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "product",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "New Produt that will be create"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_product_skuSellerId",
+      "method": "get",
+      "path": "/product/{skuSellerId}",
+      "summary": "Returns details of a single product using the seller `skuSellerId`",
+      "tags": [
+        "product"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "skuSellerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SKU ID do Lojista."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_product_skuSellerId",
+      "method": "put",
+      "path": "/product/{skuSellerId}",
+      "summary": "Update product details",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "skuSellerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Product Id (SKU) in the seller system that will be updated."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "New product information."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_product_skuSellerId_prices",
+      "method": "put",
+      "path": "/product/{skuSellerId}/prices",
+      "summary": "Allows seller to update prices of a single SKU",
+      "tags": [
+        "product"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "skuSellerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Product SKU"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "JSON document with the SKU price"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_product_skuSellerId_status",
+      "method": "put",
+      "path": "/product/{skuSellerId}/status",
+      "summary": "Enable/disable a single product in the Marketplace",
+      "tags": [
+        "product"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "skuSellerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Product Id (SKU) in the seller system"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "Seller SKU that will be enabled or disabled"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_product_skuSellerId_stock",
+      "method": "put",
+      "path": "/product/{skuSellerId}/stock",
+      "summary": "Update a single product stock",
+      "tags": [
+        "product"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "skuSellerId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique Product Id (SKU) in the seller system that will be updated"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "New product inventory information"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products",
+      "method": "get",
+      "path": "/products",
+      "summary": "Returns a list of products loaded into BrandLovers Marketplace",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of items to retun. Defaults to 100. Max alowed is 200. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_products",
+      "method": "post",
+      "path": "/products",
+      "summary": "Allows new products from the seller to be loaded into the marketplace",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "products",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "JSON with a list of new products to be updloaded to the platform"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_products_prices",
+      "method": "put",
+      "path": "/products/prices",
+      "summary": "Allows bulk update of product prices.",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Data for bulk product price update"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products_status",
+      "method": "get",
+      "path": "/products/status",
+      "summary": "Returns seller products status in the marketplace",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of items to return in this query. Defaults to 250. Maximum 1000. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_products_status",
+      "method": "put",
+      "path": "/products/status",
+      "summary": "Bulk enable/disable products in the marketplace",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "List of seller products with new status information"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_products_status_selling",
+      "method": "get",
+      "path": "/products/status/selling",
+      "summary": "Returns products that are successfully listed for sale.",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_products_stocks",
+      "method": "put",
+      "path": "/products/stocks",
+      "summary": "Bulk product stock update",
+      "tags": [
+        "products"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array",
+          "description": "Array of product SKUs."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_ticket",
+      "method": "post",
+      "path": "/ticket",
+      "summary": "Creates a new trouble ticket",
+      "tags": [
+        "tickets"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "newTicket",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "JSON object with new trouble ticket"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_ticket_ticketId_message",
+      "method": "post",
+      "path": "/ticket/{ticketId}/message",
+      "summary": "Add new message to trouble ticket",
+      "tags": [
+        "tickets"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "ticketId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Trouble ticket ID."
+        },
+        {
+          "name": "message",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "New message object to append to trouble ticket."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_ticket_ticketId_messages",
+      "method": "get",
+      "path": "/ticket/{ticketId}/messages",
+      "summary": "Get trouble ticket messages",
+      "tags": [
+        "tickets"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "ticketId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Trouble ticket ID."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_ticket_ticketId_status",
+      "method": "put",
+      "path": "/ticket/{ticketId}/status",
+      "summary": "Update trouble ticket status",
+      "tags": [
+        "tickets"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "ticketId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Trouble ticket unique identification"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "New trouble ticket status"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_tickets",
+      "method": "get",
+      "path": "/tickets",
+      "summary": "Get customers trouble tickets",
+      "tags": [
+        "tickets"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Authorization token. The Authorization token can be found in your Admin console."
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Query by trouble ticket status"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to skip when executing query. List starts at zero. If omitted will default to zero. Use this conjuction with `limit` to paginate across the results."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number or items to return when executing query. Defaults to 10. Use this conjuction with `offset` to paginate across the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_order_orderId": "/** Returns all details of a order */\nfunction get_order_orderId(params: {\n    authorization: string; // in header\n    orderId: string; // in path\n  }): Promise<any>;",
+    "post_order_orderId_shipment_cancel": "/** Confirm shipment canceletion (when requested by the customer) or failure to deliver */\nfunction post_order_orderId_shipment_cancel(params: {\n    authorization: string; // in header\n    body: string; // in body\n    orderId: string; // in path\n  }): Promise<any>;",
+    "post_order_orderId_shipment_delivered": "/** Confirms that a shipment was delivered */\nfunction post_order_orderId_shipment_delivered(params: {\n    authorization: string; // in header\n    body: string; // in body\n    orderId: string; // in path\n  }): Promise<any>;",
+    "post_order_orderId_shipment_exchange": "/** Confirm item exchange */\nfunction post_order_orderId_shipment_exchange(params: {\n    authorization: string; // in header\n    body: string; // in body\n    orderId: string; // in path\n  }): Promise<any>;",
+    "post_order_orderId_shipment_return": "/** Confirm order item return and refund */\nfunction post_order_orderId_shipment_return(params: {\n    authorization: string; // in header\n    body: string; // in body\n    orderId: string; // in path\n  }): Promise<any>;",
+    "post_order_orderId_shipment_sent": "/** Update new order to include shipment information */\nfunction post_order_orderId_shipment_sent(params: {\n    authorization: string; // in header\n    body: string; // in body\n    orderId: string; // in path\n  }): Promise<any>;",
+    "get_orders": "/** Returns orders details */\nfunction get_orders(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_shipments_delivered": "/** Returns list of shipments */\nfunction get_orders_shipments_delivered(params: {\n    authorization: string; // in header\n    status?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_orders_shipments_delivered": "/** Bulk update of order shipments */\nfunction post_orders_shipments_delivered(params: {\n    authorization: string; // in header\n    ordersshipments: string; // in body\n  }): Promise<any>;",
+    "get_orders_shipments_shipped": "/** Returns a list of shipments shipped */\nfunction get_orders_shipments_shipped(params: {\n    authorization: string; // in header\n    status?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_orders_shipments_shipped": "/** Bulk update of order shipments */\nfunction post_orders_shipments_shipped(params: {\n    ordersshipments: string; // in body\n  }): Promise<any>;",
+    "get_orders_status_approved": "/** Return list of approved orders */\nfunction get_orders_status_approved(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_canceled": "/** Returns lists of canceled orders */\nfunction get_orders_status_canceled(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_delivered": "/** Returns a list of orders successfully delivered associated with this seller. */\nfunction get_orders_status_delivered(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_new": "/** Returns a list of orders flagged as new. */\nfunction get_orders_status_new(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_partiallyDelivered": "/** Returns a list of partially deliverd orders */\nfunction get_orders_status_partiallyDelivered(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_partiallySent": "/** Returns a list of orders partially fullfiled */\nfunction get_orders_status_partiallySent(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_orders_status_sent": "/** Returns a list with orders fully sent */\nfunction get_orders_status_sent(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_product": "/** Create a new product to the marketplace */\nfunction post_product(params: {\n    authorization: string; // in header\n    product: string; // in body\n  }): Promise<any>;",
+    "get_product_skuSellerId": "/** Returns details of a single product using the seller `skuSellerId` */\nfunction get_product_skuSellerId(params: {\n    authorization: string; // in header\n    skuSellerId: string; // in path\n  }): Promise<any>;",
+    "put_product_skuSellerId": "/** Update product details */\nfunction put_product_skuSellerId(params: {\n    authorization: string; // in header\n    skuSellerId: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "put_product_skuSellerId_prices": "/** Allows seller to update prices of a single SKU */\nfunction put_product_skuSellerId_prices(params: {\n    authorization: string; // in header\n    skuSellerId: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "put_product_skuSellerId_status": "/** Enable/disable a single product in the Marketplace */\nfunction put_product_skuSellerId_status(params: {\n    authorization: string; // in header\n    skuSellerId: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "put_product_skuSellerId_stock": "/** Update a single product stock */\nfunction put_product_skuSellerId_stock(params: {\n    authorization: string; // in header\n    skuSellerId: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_products": "/** Returns a list of products loaded into BrandLovers Marketplace */\nfunction get_products(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_products": "/** Allows new products from the seller to be loaded into the marketplace */\nfunction post_products(params: {\n    authorization: string; // in header\n    products: any[]; // in body\n  }): Promise<any>;",
+    "put_products_prices": "/** Allows bulk update of product prices. */\nfunction put_products_prices(params: {\n    authorization: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "get_products_status": "/** Returns seller products status in the marketplace */\nfunction get_products_status(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "put_products_status": "/** Bulk enable/disable products in the marketplace */\nfunction put_products_status(params: {\n    authorization: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "get_products_status_selling": "/** Returns products that are successfully listed for sale. */\nfunction get_products_status_selling(params: {\n    authorization: string; // in header\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "put_products_stocks": "/** Bulk product stock update */\nfunction put_products_stocks(params: {\n    authorization: string; // in header\n    body: any[]; // in body\n  }): Promise<any>;",
+    "post_ticket": "/** Creates a new trouble ticket */\nfunction post_ticket(params: {\n    authorization: string; // in header\n    newTicket: string; // in body\n  }): Promise<any>;",
+    "post_ticket_ticketId_message": "/** Add new message to trouble ticket */\nfunction post_ticket_ticketId_message(params: {\n    authorization: string; // in header\n    ticketId: string; // in path\n    message: string; // in body\n  }): Promise<any>;",
+    "get_ticket_ticketId_messages": "/** Get trouble ticket messages */\nfunction get_ticket_ticketId_messages(params: {\n    authorization: string; // in header\n    ticketId: string; // in path\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "put_ticket_ticketId_status": "/** Update trouble ticket status */\nfunction put_ticket_ticketId_status(params: {\n    authorization: string; // in header\n    ticketId: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "get_tickets": "/** Get customers trouble tickets */\nfunction get_tickets(params: {\n    authorization: string; // in header\n    status?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 21600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 21220,
+    "reductionPercent": 98.2,
+    "endpointCount": 36
+  },
+  "createdAt": "2026-11-21T18:22:06.808Z"
+}

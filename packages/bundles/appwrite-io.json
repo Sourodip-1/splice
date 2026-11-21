@@ -1,0 +1,1462 @@
+{
+  "name": "appwrite-io",
+  "version": "0.9.3",
+  "title": "Appwrite",
+  "description": "Appwrite backend as a service cuts up to 70% of the time and costs required for building a modern application. We abstract and simplify common development tasks behind a REST APIs, to help you develop your app in a fast and secure way. For full API documentation and tutorials go to [https://appwrite.io/docs](https://appwrite.io/docs)",
+  "baseUrl": "https://appwrite.io/v1",
+  "endpoints": [
+    {
+      "id": "accountGet",
+      "method": "get",
+      "path": "/account",
+      "summary": "Get Account",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreate",
+      "method": "post",
+      "path": "/account",
+      "summary": "Create Account",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    email: string;\n    name?: string;\n    password: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountDelete",
+      "method": "delete",
+      "path": "/account",
+      "summary": "Delete Account",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdateEmail",
+      "method": "patch",
+      "path": "/account/email",
+      "summary": "Update Account Email",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    email: string;\n    password: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateJWT",
+      "method": "post",
+      "path": "/account/jwt",
+      "summary": "Create Account JWT",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountGetLogs",
+      "method": "get",
+      "path": "/account/logs",
+      "summary": "Get Account Logs",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdateName",
+      "method": "patch",
+      "path": "/account/name",
+      "summary": "Update Account Name",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdatePassword",
+      "method": "patch",
+      "path": "/account/password",
+      "summary": "Update Account Password",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    oldPassword?: string;\n    password: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountGetPrefs",
+      "method": "get",
+      "path": "/account/prefs",
+      "summary": "Get Account Preferences",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdatePrefs",
+      "method": "patch",
+      "path": "/account/prefs",
+      "summary": "Update Account Preferences",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    prefs: {\n\n  };\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateRecovery",
+      "method": "post",
+      "path": "/account/recovery",
+      "summary": "Create Password Recovery",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    email: string;\n    url: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdateRecovery",
+      "method": "put",
+      "path": "/account/recovery",
+      "summary": "Complete Password Recovery",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    password: string;\n    passwordAgain: string;\n    secret: string;\n    userId: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountGetSessions",
+      "method": "get",
+      "path": "/account/sessions",
+      "summary": "Get Account Sessions",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateSession",
+      "method": "post",
+      "path": "/account/sessions",
+      "summary": "Create Account Session",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    email: string;\n    password: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountDeleteSessions",
+      "method": "delete",
+      "path": "/account/sessions",
+      "summary": "Delete All Account Sessions",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateAnonymousSession",
+      "method": "post",
+      "path": "/account/sessions/anonymous",
+      "summary": "Create Anonymous Session",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateOAuth2Session",
+      "method": "get",
+      "path": "/account/sessions/oauth2/{provider}",
+      "summary": "Create Account Session with OAuth2",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "provider",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "OAuth2 Provider. Currently, supported providers are: amazon, apple, bitbucket, bitly, box, discord, dropbox, facebook, github, gitlab, google, linkedin, microsoft, paypal, paypalSandbox, salesforce, slack, spotify, tradeshift, tradeshiftBox, twitch, vk, yahoo, yandex, wordpress."
+        },
+        {
+          "name": "success",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API."
+        },
+        {
+          "name": "failure",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API."
+        },
+        {
+          "name": "scopes",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountGetSession",
+      "method": "get",
+      "path": "/account/sessions/{sessionId}",
+      "summary": "Get Session By ID",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "sessionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Session unique ID. Use the string 'current' to get the current device session."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountDeleteSession",
+      "method": "delete",
+      "path": "/account/sessions/{sessionId}",
+      "summary": "Delete Account Session",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "sessionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Session unique ID. Use the string 'current' to delete the current device session."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountCreateVerification",
+      "method": "post",
+      "path": "/account/verification",
+      "summary": "Create Email Verification",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    url: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "accountUpdateVerification",
+      "method": "put",
+      "path": "/account/verification",
+      "summary": "Complete Email Verification",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    secret: string;\n    userId: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetBrowser",
+      "method": "get",
+      "path": "/avatars/browsers/{code}",
+      "summary": "Get Browser Icon",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Browser Code."
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetCreditCard",
+      "method": "get",
+      "path": "/avatars/credit-cards/{code}",
+      "summary": "Get Credit Card Icon",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Credit Card Code. Possible values: amex, argencard, cabal, censosud, diners, discover, elo, hipercard, jcb, mastercard, naranja, targeta-shopping, union-china-pay, visa, mir, maestro."
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetFavicon",
+      "method": "get",
+      "path": "/avatars/favicon",
+      "summary": "Get Favicon",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Website URL which you want to fetch the favicon from."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetFlag",
+      "method": "get",
+      "path": "/avatars/flags/{code}",
+      "summary": "Get Country Flag",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Country Code. ISO Alpha-2 country code format."
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image quality. Pass an integer between 0 to 100. Defaults to 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetImage",
+      "method": "get",
+      "path": "/avatars/image",
+      "summary": "Get Image from URL",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Image URL which you want to crop."
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Resize preview image width, Pass an integer between 0 to 2000."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Resize preview image height, Pass an integer between 0 to 2000."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetInitials",
+      "method": "get",
+      "path": "/avatars/initials",
+      "summary": "Get User Initials",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Full Name. When empty, current user name or email will be used. Max length: 128 chars."
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image width. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Image height. Pass an integer between 0 to 2000. Defaults to 100."
+        },
+        {
+          "name": "color",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Changes text color. By default a random color will be picked and stay will persistent to the given name."
+        },
+        {
+          "name": "background",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Changes background color. By default a random color will be picked and stay will persistent to the given name."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "avatarsGetQR",
+      "method": "get",
+      "path": "/avatars/qr",
+      "summary": "Get QR Code",
+      "tags": [
+        "avatars"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Plain text to be converted to QR code image."
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "QR code size. Pass an integer between 0 to 1000. Defaults to 400."
+        },
+        {
+          "name": "margin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Margin from edge. Pass an integer between 0 to 10. Defaults to 1."
+        },
+        {
+          "name": "download",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Return resulting image with 'Content-Disposition: attachment ' headers for the browser to start downloading it. Pass 0 for no header, or 1 for otherwise. Default value is set to 0."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databaseListDocuments",
+      "method": "get",
+      "path": "/database/collections/{collectionId}/documents",
+      "summary": "List Documents",
+      "tags": [
+        "database"
+      ],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection)."
+        },
+        {
+          "name": "filters",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Array of filter strings. Each filter is constructed from a key name, comparison operator (=, !=, >, <, <=, >=) and a value. You can also use a dot (.) separator in attribute names to filter by child document attributes. Examples: 'name=John Doe' or 'category.$id>=5bed2d152c362'."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of documents to return in response.  Use this value to manage pagination. By default will return maximum 25 results. Maximum of 100 results allowed per request."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset value. The default value is 0. Use this param to manage pagination."
+        },
+        {
+          "name": "orderField",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Document field that results will be sorted by."
+        },
+        {
+          "name": "orderType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order direction. Possible values are DESC for descending order, or ASC for ascending order."
+        },
+        {
+          "name": "orderCast",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order field type casting. Possible values are int, string, date, time or datetime. The database will attempt to cast the order field to the value you pass here. The default value is a string."
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search query. Enter any free text search. The database will try to find a match against all document attributes and children. Max length: 256 chars."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databaseCreateDocument",
+      "method": "post",
+      "path": "/database/collections/{collectionId}/documents",
+      "summary": "Create Document",
+      "tags": [
+        "database"
+      ],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection)."
+        }
+      ],
+      "requestBodyType": "{\n    data: {\n\n  };\n    parentDocument?: string;\n    parentProperty?: string;\n    parentPropertyType?: string;\n    read?: string[];\n    write?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databaseGetDocument",
+      "method": "get",
+      "path": "/database/collections/{collectionId}/documents/{documentId}",
+      "summary": "Get Document",
+      "tags": [
+        "database"
+      ],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection)."
+        },
+        {
+          "name": "documentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Document unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databaseDeleteDocument",
+      "method": "delete",
+      "path": "/database/collections/{collectionId}/documents/{documentId}",
+      "summary": "Delete Document",
+      "tags": [
+        "database"
+      ],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection)."
+        },
+        {
+          "name": "documentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Document unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "databaseUpdateDocument",
+      "method": "patch",
+      "path": "/database/collections/{collectionId}/documents/{documentId}",
+      "summary": "Update Document",
+      "tags": [
+        "database"
+      ],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Collection unique ID. You can create a new collection with validation rules using the Database service [server integration](/docs/server/database#createCollection)."
+        },
+        {
+          "name": "documentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Document unique ID."
+        }
+      ],
+      "requestBodyType": "{\n    data: {\n\n  };\n    read?: string[];\n    write?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functionsListExecutions",
+      "method": "get",
+      "path": "/functions/{functionId}/executions",
+      "summary": "List Executions",
+      "tags": [
+        "functions"
+      ],
+      "parameters": [
+        {
+          "name": "functionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Function unique ID."
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search term to filter your list results. Max length: 256 chars."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results offset. The default value is 0. Use this param to manage pagination."
+        },
+        {
+          "name": "orderType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order result by ASC or DESC order."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functionsCreateExecution",
+      "method": "post",
+      "path": "/functions/{functionId}/executions",
+      "summary": "Create Execution",
+      "tags": [
+        "functions"
+      ],
+      "parameters": [
+        {
+          "name": "functionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Function unique ID."
+        }
+      ],
+      "requestBodyType": "{\n    data?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "functionsGetExecution",
+      "method": "get",
+      "path": "/functions/{functionId}/executions/{executionId}",
+      "summary": "Get Execution",
+      "tags": [
+        "functions"
+      ],
+      "parameters": [
+        {
+          "name": "functionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Function unique ID."
+        },
+        {
+          "name": "executionId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Execution unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGet",
+      "method": "get",
+      "path": "/locale",
+      "summary": "Get User Locale",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetContinents",
+      "method": "get",
+      "path": "/locale/continents",
+      "summary": "List Continents",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetCountries",
+      "method": "get",
+      "path": "/locale/countries",
+      "summary": "List Countries",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetCountriesEU",
+      "method": "get",
+      "path": "/locale/countries/eu",
+      "summary": "List EU Countries",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetCountriesPhones",
+      "method": "get",
+      "path": "/locale/countries/phones",
+      "summary": "List Countries Phone Codes",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetCurrencies",
+      "method": "get",
+      "path": "/locale/currencies",
+      "summary": "List Currencies",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "localeGetLanguages",
+      "method": "get",
+      "path": "/locale/languages",
+      "summary": "List Languages",
+      "tags": [
+        "locale"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageListFiles",
+      "method": "get",
+      "path": "/storage/files",
+      "summary": "List Files",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search term to filter your list results. Max length: 256 chars."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results offset. The default value is 0. Use this param to manage pagination."
+        },
+        {
+          "name": "orderType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order result by ASC or DESC order."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageCreateFile",
+      "method": "post",
+      "path": "/storage/files",
+      "summary": "Create File",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageGetFile",
+      "method": "get",
+      "path": "/storage/files/{fileId}",
+      "summary": "Get File",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageUpdateFile",
+      "method": "put",
+      "path": "/storage/files/{fileId}",
+      "summary": "Update File",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID."
+        }
+      ],
+      "requestBodyType": "{\n    read: string[];\n    write: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageDeleteFile",
+      "method": "delete",
+      "path": "/storage/files/{fileId}",
+      "summary": "Delete File",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageGetFileDownload",
+      "method": "get",
+      "path": "/storage/files/{fileId}/download",
+      "summary": "Get File for Download",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageGetFilePreview",
+      "method": "get",
+      "path": "/storage/files/{fileId}/preview",
+      "summary": "Get File Preview",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID"
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Resize preview image width, Pass an integer between 0 to 4000."
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Resize preview image height, Pass an integer between 0 to 4000."
+        },
+        {
+          "name": "gravity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Image crop gravity. Can be one of center,top-left,top,top-right,left,right,bottom-left,bottom,bottom-right"
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Preview image quality. Pass an integer between 0 to 100. Defaults to 100."
+        },
+        {
+          "name": "borderWidth",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Preview image border in pixels. Pass an integer between 0 to 100. Defaults to 0."
+        },
+        {
+          "name": "borderColor",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Preview image border color. Use a valid HEX color, no # is needed for prefix."
+        },
+        {
+          "name": "borderRadius",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Preview image border radius in pixels. Pass an integer between 0 to 4000."
+        },
+        {
+          "name": "opacity",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Preview image opacity. Only works with images having an alpha channel (like png). Pass a number between 0 to 1."
+        },
+        {
+          "name": "rotation",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Preview image rotation in degrees. Pass an integer between 0 and 360."
+        },
+        {
+          "name": "background",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Preview image background color. Only works with transparent images (png). Use a valid HEX color, no # is needed for prefix."
+        },
+        {
+          "name": "output",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Output format type (jpeg, jpg, png, gif and webp)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "storageGetFileView",
+      "method": "get",
+      "path": "/storage/files/{fileId}/view",
+      "summary": "Get File for View",
+      "tags": [
+        "storage"
+      ],
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "File unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsList",
+      "method": "get",
+      "path": "/teams",
+      "summary": "List Teams",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search term to filter your list results. Max length: 256 chars."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results offset. The default value is 0. Use this param to manage pagination."
+        },
+        {
+          "name": "orderType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order result by ASC or DESC order."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsCreate",
+      "method": "post",
+      "path": "/teams",
+      "summary": "Create Team",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    name: string;\n    roles?: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsGet",
+      "method": "get",
+      "path": "/teams/{teamId}",
+      "summary": "Get Team",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsUpdate",
+      "method": "put",
+      "path": "/teams/{teamId}",
+      "summary": "Update Team",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        }
+      ],
+      "requestBodyType": "{\n    name: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsDelete",
+      "method": "delete",
+      "path": "/teams/{teamId}",
+      "summary": "Delete Team",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsGetMemberships",
+      "method": "get",
+      "path": "/teams/{teamId}/memberships",
+      "summary": "Get Team Memberships",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Search term to filter your list results. Max length: 256 chars."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results limit value. By default will return maximum 25 results. Maximum of 100 results allowed per request."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Results offset. The default value is 0. Use this param to manage pagination."
+        },
+        {
+          "name": "orderType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Order result by ASC or DESC order."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsCreateMembership",
+      "method": "post",
+      "path": "/teams/{teamId}/memberships",
+      "summary": "Create Team Membership",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        }
+      ],
+      "requestBodyType": "{\n    email: string;\n    name?: string;\n    roles: string[];\n    url: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsDeleteMembership",
+      "method": "delete",
+      "path": "/teams/{teamId}/memberships/{membershipId}",
+      "summary": "Delete Team Membership",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsUpdateMembershipRoles",
+      "method": "patch",
+      "path": "/teams/{teamId}/memberships/{membershipId}",
+      "summary": "Update Membership Roles",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Membership ID."
+        }
+      ],
+      "requestBodyType": "{\n    roles: string[];\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "teamsUpdateMembershipStatus",
+      "method": "patch",
+      "path": "/teams/{teamId}/memberships/{membershipId}/status",
+      "summary": "Update Team Membership Status",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [
+        {
+          "name": "teamId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Team unique ID."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Membership ID."
+        }
+      ],
+      "requestBodyType": "{\n    secret: string;\n    userId: string;\n  }",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "accountGet": "/** Get Account */\nfunction accountGet(params: void): Promise<any>;",
+    "accountCreate": "/** Create Account */\nfunction accountCreate(params: void, body: {\n    email: string;\n    name?: string;\n    password: string;\n  }): Promise<any>;",
+    "accountDelete": "/** Delete Account */\nfunction accountDelete(params: void): Promise<any>;",
+    "accountUpdateEmail": "/** Update Account Email */\nfunction accountUpdateEmail(params: void, body: {\n    email: string;\n    password: string;\n  }): Promise<any>;",
+    "accountCreateJWT": "/** Create Account JWT */\nfunction accountCreateJWT(params: void): Promise<any>;",
+    "accountGetLogs": "/** Get Account Logs */\nfunction accountGetLogs(params: void): Promise<any>;",
+    "accountUpdateName": "/** Update Account Name */\nfunction accountUpdateName(params: void, body: {\n    name: string;\n  }): Promise<any>;",
+    "accountUpdatePassword": "/** Update Account Password */\nfunction accountUpdatePassword(params: void, body: {\n    oldPassword?: string;\n    password: string;\n  }): Promise<any>;",
+    "accountGetPrefs": "/** Get Account Preferences */\nfunction accountGetPrefs(params: void): Promise<any>;",
+    "accountUpdatePrefs": "/** Update Account Preferences */\nfunction accountUpdatePrefs(params: void, body: {\n    prefs: {\n\n  };\n  }): Promise<any>;",
+    "accountCreateRecovery": "/** Create Password Recovery */\nfunction accountCreateRecovery(params: void, body: {\n    email: string;\n    url: string;\n  }): Promise<any>;",
+    "accountUpdateRecovery": "/** Complete Password Recovery */\nfunction accountUpdateRecovery(params: void, body: {\n    password: string;\n    passwordAgain: string;\n    secret: string;\n    userId: string;\n  }): Promise<any>;",
+    "accountGetSessions": "/** Get Account Sessions */\nfunction accountGetSessions(params: void): Promise<any>;",
+    "accountCreateSession": "/** Create Account Session */\nfunction accountCreateSession(params: void, body: {\n    email: string;\n    password: string;\n  }): Promise<any>;",
+    "accountDeleteSessions": "/** Delete All Account Sessions */\nfunction accountDeleteSessions(params: void): Promise<any>;",
+    "accountCreateAnonymousSession": "/** Create Anonymous Session */\nfunction accountCreateAnonymousSession(params: void): Promise<any>;",
+    "accountCreateOAuth2Session": "/** Create Account Session with OAuth2 */\nfunction accountCreateOAuth2Session(params: {\n    provider: string; // in path\n    success?: string; // in query\n    failure?: string; // in query\n    scopes?: any[]; // in query\n  }): Promise<any>;",
+    "accountGetSession": "/** Get Session By ID */\nfunction accountGetSession(params: {\n    sessionId: string; // in path\n  }): Promise<any>;",
+    "accountDeleteSession": "/** Delete Account Session */\nfunction accountDeleteSession(params: {\n    sessionId: string; // in path\n  }): Promise<any>;",
+    "accountCreateVerification": "/** Create Email Verification */\nfunction accountCreateVerification(params: void, body: {\n    url: string;\n  }): Promise<any>;",
+    "accountUpdateVerification": "/** Complete Email Verification */\nfunction accountUpdateVerification(params: void, body: {\n    secret: string;\n    userId: string;\n  }): Promise<any>;",
+    "avatarsGetBrowser": "/** Get Browser Icon */\nfunction avatarsGetBrowser(params: {\n    code: string; // in path\n    width?: number; // in query\n    height?: number; // in query\n    quality?: number; // in query\n  }): Promise<any>;",
+    "avatarsGetCreditCard": "/** Get Credit Card Icon */\nfunction avatarsGetCreditCard(params: {\n    code: string; // in path\n    width?: number; // in query\n    height?: number; // in query\n    quality?: number; // in query\n  }): Promise<any>;",
+    "avatarsGetFavicon": "/** Get Favicon */\nfunction avatarsGetFavicon(params: {\n    url: string; // in query\n  }): Promise<any>;",
+    "avatarsGetFlag": "/** Get Country Flag */\nfunction avatarsGetFlag(params: {\n    code: string; // in path\n    width?: number; // in query\n    height?: number; // in query\n    quality?: number; // in query\n  }): Promise<any>;",
+    "avatarsGetImage": "/** Get Image from URL */\nfunction avatarsGetImage(params: {\n    url: string; // in query\n    width?: number; // in query\n    height?: number; // in query\n  }): Promise<any>;",
+    "avatarsGetInitials": "/** Get User Initials */\nfunction avatarsGetInitials(params: {\n    name?: string; // in query\n    width?: number; // in query\n    height?: number; // in query\n    color?: string; // in query\n    background?: string; // in query\n  }): Promise<any>;",
+    "avatarsGetQR": "/** Get QR Code */\nfunction avatarsGetQR(params: {\n    text: string; // in query\n    size?: number; // in query\n    margin?: number; // in query\n    download?: boolean; // in query\n  }): Promise<any>;",
+    "databaseListDocuments": "/** List Documents */\nfunction databaseListDocuments(params: {\n    collectionId: string; // in path\n    filters?: any[]; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    orderField?: string; // in query\n    orderType?: string; // in query\n    orderCast?: string; // in query\n    search?: string; // in query\n  }): Promise<any>;",
+    "databaseCreateDocument": "/** Create Document */\nfunction databaseCreateDocument(params: {\n    collectionId: string; // in path\n  }, body: {\n    data: {\n\n  };\n    parentDocument?: string;\n    parentProperty?: string;\n    parentPropertyType?: string;\n    read?: string[];\n    write?: string[];\n  }): Promise<any>;",
+    "databaseGetDocument": "/** Get Document */\nfunction databaseGetDocument(params: {\n    collectionId: string; // in path\n    documentId: string; // in path\n  }): Promise<any>;",
+    "databaseDeleteDocument": "/** Delete Document */\nfunction databaseDeleteDocument(params: {\n    collectionId: string; // in path\n    documentId: string; // in path\n  }): Promise<any>;",
+    "databaseUpdateDocument": "/** Update Document */\nfunction databaseUpdateDocument(params: {\n    collectionId: string; // in path\n    documentId: string; // in path\n  }, body: {\n    data: {\n\n  };\n    read?: string[];\n    write?: string[];\n  }): Promise<any>;",
+    "functionsListExecutions": "/** List Executions */\nfunction functionsListExecutions(params: {\n    functionId: string; // in path\n    search?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    orderType?: string; // in query\n  }): Promise<any>;",
+    "functionsCreateExecution": "/** Create Execution */\nfunction functionsCreateExecution(params: {\n    functionId: string; // in path\n  }, body: {\n    data?: string;\n  }): Promise<any>;",
+    "functionsGetExecution": "/** Get Execution */\nfunction functionsGetExecution(params: {\n    functionId: string; // in path\n    executionId: string; // in path\n  }): Promise<any>;",
+    "localeGet": "/** Get User Locale */\nfunction localeGet(params: void): Promise<any>;",
+    "localeGetContinents": "/** List Continents */\nfunction localeGetContinents(params: void): Promise<any>;",
+    "localeGetCountries": "/** List Countries */\nfunction localeGetCountries(params: void): Promise<any>;",
+    "localeGetCountriesEU": "/** List EU Countries */\nfunction localeGetCountriesEU(params: void): Promise<any>;",
+    "localeGetCountriesPhones": "/** List Countries Phone Codes */\nfunction localeGetCountriesPhones(params: void): Promise<any>;",
+    "localeGetCurrencies": "/** List Currencies */\nfunction localeGetCurrencies(params: void): Promise<any>;",
+    "localeGetLanguages": "/** List Languages */\nfunction localeGetLanguages(params: void): Promise<any>;",
+    "storageListFiles": "/** List Files */\nfunction storageListFiles(params: {\n    search?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    orderType?: string; // in query\n  }): Promise<any>;",
+    "storageCreateFile": "/** Create File */\nfunction storageCreateFile(params: void): Promise<any>;",
+    "storageGetFile": "/** Get File */\nfunction storageGetFile(params: {\n    fileId: string; // in path\n  }): Promise<any>;",
+    "storageUpdateFile": "/** Update File */\nfunction storageUpdateFile(params: {\n    fileId: string; // in path\n  }, body: {\n    read: string[];\n    write: string[];\n  }): Promise<any>;",
+    "storageDeleteFile": "/** Delete File */\nfunction storageDeleteFile(params: {\n    fileId: string; // in path\n  }): Promise<any>;",
+    "storageGetFileDownload": "/** Get File for Download */\nfunction storageGetFileDownload(params: {\n    fileId: string; // in path\n  }): Promise<any>;",
+    "storageGetFilePreview": "/** Get File Preview */\nfunction storageGetFilePreview(params: {\n    fileId: string; // in path\n    width?: number; // in query\n    height?: number; // in query\n    gravity?: string; // in query\n    quality?: number; // in query\n    borderWidth?: number; // in query\n    borderColor?: string; // in query\n    borderRadius?: number; // in query\n    opacity?: number; // in query\n    rotation?: number; // in query\n    background?: string; // in query\n    output?: string; // in query\n  }): Promise<any>;",
+    "storageGetFileView": "/** Get File for View */\nfunction storageGetFileView(params: {\n    fileId: string; // in path\n  }): Promise<any>;",
+    "teamsList": "/** List Teams */\nfunction teamsList(params: {\n    search?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    orderType?: string; // in query\n  }): Promise<any>;",
+    "teamsCreate": "/** Create Team */\nfunction teamsCreate(params: void, body: {\n    name: string;\n    roles?: string[];\n  }): Promise<any>;",
+    "teamsGet": "/** Get Team */\nfunction teamsGet(params: {\n    teamId: string; // in path\n  }): Promise<any>;",
+    "teamsUpdate": "/** Update Team */\nfunction teamsUpdate(params: {\n    teamId: string; // in path\n  }, body: {\n    name: string;\n  }): Promise<any>;",
+    "teamsDelete": "/** Delete Team */\nfunction teamsDelete(params: {\n    teamId: string; // in path\n  }): Promise<any>;",
+    "teamsGetMemberships": "/** Get Team Memberships */\nfunction teamsGetMemberships(params: {\n    teamId: string; // in path\n    search?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    orderType?: string; // in query\n  }): Promise<any>;",
+    "teamsCreateMembership": "/** Create Team Membership */\nfunction teamsCreateMembership(params: {\n    teamId: string; // in path\n  }, body: {\n    email: string;\n    name?: string;\n    roles: string[];\n    url: string;\n  }): Promise<any>;",
+    "teamsDeleteMembership": "/** Delete Team Membership */\nfunction teamsDeleteMembership(params: {\n    teamId: string; // in path\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "teamsUpdateMembershipRoles": "/** Update Membership Roles */\nfunction teamsUpdateMembershipRoles(params: {\n    teamId: string; // in path\n    membershipId: string; // in path\n  }, body: {\n    roles: string[];\n  }): Promise<any>;",
+    "teamsUpdateMembershipStatus": "/** Update Team Membership Status */\nfunction teamsUpdateMembershipStatus(params: {\n    teamId: string; // in path\n    membershipId: string; // in path\n  }, body: {\n    secret: string;\n    userId: string;\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 36600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 36220,
+    "reductionPercent": 99,
+    "endpointCount": 61
+  },
+  "createdAt": "2026-11-21T18:21:32.039Z"
+}

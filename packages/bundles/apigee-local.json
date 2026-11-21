@@ -1,0 +1,1643 @@
+{
+  "name": "apigee-local",
+  "version": "0.0.1",
+  "title": "Registry API",
+  "description": "The Registry service allows teams to manage descriptions of APIs.",
+  "baseUrl": "http://apigee.local",
+  "endpoints": [
+    {
+      "id": "Registry_ListApis",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis",
+      "summary": "ListApis returns matching APIs.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of APIs to return. The service may return fewer than this value. If unspecified, at most 50 values will be returned. The maximum is 1000; values above 1000 will be coerced to 1000."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A page token, received from a previous `ListApis` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApis` must match the call that provided the page token."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An expression that can be used to filter the list. Filters use the Common Expression Language and can refer to all message fields."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_CreateApi",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis",
+      "summary": "CreateApi creates a specified API.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "apiId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Required. The ID to use for the api, which will become the final component of the api's resource name. This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/. Following AIP-162, IDs must not have the form of a UUID."
+        }
+      ],
+      "requestBodyType": "Api",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetApi",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}",
+      "summary": "GetApi returns a specified API.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApi",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}",
+      "summary": "DeleteApi removes a specified API and all of the resources that it",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_UpdateApi",
+      "method": "patch",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}",
+      "summary": "UpdateApi can be used to modify a specified API.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "updateMask",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The list of fields to be updated. If omitted, all fields are updated that are set in the request message (fields set to default values are ignored). If a \"*\" is specified, all fields are updated, including fields that are unspecified/default in the request."
+        },
+        {
+          "name": "allowMissing",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, and the api is not found, a new api_versions will be created. In this situation, `update_mask` is ignored."
+        }
+      ],
+      "requestBodyType": "Api",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListApiDeployments",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments",
+      "summary": "ListApiDeployments returns matching deployments.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of deployments to return. The service may return fewer than this value. If unspecified, at most 50 values will be returned. The maximum is 1000; values above 1000 will be coerced to 1000."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A page token, received from a previous `ListApiDeployments` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiDeployments` must match the call that provided the page token."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An expression that can be used to filter the list. Filters use the Common Expression Language and can refer to all message fields."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_CreateApiDeployment",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments",
+      "summary": "CreateApiDeployment creates a specified deployment.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "apiDeploymentId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Required. The ID to use for the deployment, which will become the final component of the deployment's resource name. This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/. Following AIP-162, IDs must not have the form of a UUID."
+        }
+      ],
+      "requestBodyType": "ApiDeployment",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetApiDeployment",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}",
+      "summary": "GetApiDeployment returns a specified deployment.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApiDeployment",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}",
+      "summary": "DeleteApiDeployment removes a specified deployment, all revisions, and all",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_UpdateApiDeployment",
+      "method": "patch",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}",
+      "summary": "UpdateApiDeployment can be used to modify a specified deployment.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        },
+        {
+          "name": "updateMask",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The list of fields to be updated. If omitted, all fields are updated that are set in the request message (fields set to default values are ignored). If a \"*\" is specified, all fields are updated, including fields that are unspecified/default in the request."
+        },
+        {
+          "name": "allowMissing",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, and the deployment is not found, a new deployment will be created. In this situation, `update_mask` is ignored."
+        }
+      ],
+      "requestBodyType": "ApiDeployment",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApiDeploymentRevision",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}:deleteRevision",
+      "summary": "DeleteApiDeploymentRevision deletes a revision of a deployment.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListApiDeploymentRevisions",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}:listRevisions",
+      "summary": "ListApiDeploymentRevisions lists all revisions of a deployment.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of revisions to return per page."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The page token, received from a previous ListApiDeploymentRevisions call. Provide this to retrieve the subsequent page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_RollbackApiDeployment",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}:rollback",
+      "summary": "RollbackApiDeployment sets the current revision to a specified prior",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        }
+      ],
+      "requestBodyType": "RollbackApiDeploymentRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_TagApiDeploymentRevision",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/deployments/{deployment}:tagRevision",
+      "summary": "TagApiDeploymentRevision adds a tag to a specified revision of a",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "deployment",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The deployment id."
+        }
+      ],
+      "requestBodyType": "TagApiDeploymentRevisionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListApiVersions",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions",
+      "summary": "ListApiVersions returns matching versions.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of versions to return. The service may return fewer than this value. If unspecified, at most 50 values will be returned. The maximum is 1000; values above 1000 will be coerced to 1000."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A page token, received from a previous `ListApiVersions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiVersions` must match the call that provided the page token."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An expression that can be used to filter the list. Filters use the Common Expression Language and can refer to all message fields."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_CreateApiVersion",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions",
+      "summary": "CreateApiVersion creates a specified version.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "apiVersionId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Required. The ID to use for the version, which will become the final component of the version's resource name. This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/. Following AIP-162, IDs must not have the form of a UUID."
+        }
+      ],
+      "requestBodyType": "ApiVersion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetApiVersion",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}",
+      "summary": "GetApiVersion returns a specified version.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApiVersion",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}",
+      "summary": "DeleteApiVersion removes a specified version and all of the resources that",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_UpdateApiVersion",
+      "method": "patch",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}",
+      "summary": "UpdateApiVersion can be used to modify a specified version.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "updateMask",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The list of fields to be updated. If omitted, all fields are updated that are set in the request message (fields set to default values are ignored). If a \"*\" is specified, all fields are updated, including fields that are unspecified/default in the request."
+        },
+        {
+          "name": "allowMissing",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, and the version is not found, a new version will be created. In this situation, `update_mask` is ignored."
+        }
+      ],
+      "requestBodyType": "ApiVersion",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListApiSpecs",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs",
+      "summary": "ListApiSpecs returns matching specs.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of specs to return. The service may return fewer than this value. If unspecified, at most 50 values will be returned. The maximum is 1000; values above 1000 will be coerced to 1000."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A page token, received from a previous `ListApiSpecs` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListApiSpecs` must match the call that provided the page token."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An expression that can be used to filter the list. Filters use the Common Expression Language and can refer to all message fields except contents."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_CreateApiSpec",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs",
+      "summary": "CreateApiSpec creates a specified spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "apiSpecId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Required. The ID to use for the spec, which will become the final component of the spec's resource name. This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/. Following AIP-162, IDs must not have the form of a UUID."
+        }
+      ],
+      "requestBodyType": "ApiSpec",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetApiSpec",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}",
+      "summary": "GetApiSpec returns a specified spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApiSpec",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}",
+      "summary": "DeleteApiSpec removes a specified spec, all revisions, and all child",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, any child resources will also be deleted. (Otherwise, the request will only work if there are no child resources.)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_UpdateApiSpec",
+      "method": "patch",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}",
+      "summary": "UpdateApiSpec can be used to modify a specified spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        },
+        {
+          "name": "updateMask",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The list of fields to be updated. If omitted, all fields are updated that are set in the request message (fields set to default values are ignored). If a \"*\" is specified, all fields are updated, including fields that are unspecified/default in the request."
+        },
+        {
+          "name": "allowMissing",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to true, and the spec is not found, a new spec will be created. In this situation, `update_mask` is ignored."
+        }
+      ],
+      "requestBodyType": "ApiSpec",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteApiSpecRevision",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}:deleteRevision",
+      "summary": "DeleteApiSpecRevision deletes a revision of a spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetApiSpecContents",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}:getContents",
+      "summary": "GetApiSpecContents returns the contents of a specified spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListApiSpecRevisions",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}:listRevisions",
+      "summary": "ListApiSpecRevisions lists all revisions of a spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of revisions to return per page."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The page token, received from a previous ListApiSpecRevisions call. Provide this to retrieve the subsequent page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_RollbackApiSpec",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}:rollback",
+      "summary": "RollbackApiSpec sets the current revision to a specified prior revision.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        }
+      ],
+      "requestBodyType": "RollbackApiSpecRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_TagApiSpecRevision",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}:tagRevision",
+      "summary": "TagApiSpecRevision adds a tag to a specified revision of a spec.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "api",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The api id."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The version id."
+        },
+        {
+          "name": "spec",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The spec id."
+        }
+      ],
+      "requestBodyType": "TagApiSpecRevisionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ListArtifacts",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts",
+      "summary": "ListArtifacts returns matching artifacts.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of artifacts to return. The service may return fewer than this value. If unspecified, at most 50 values will be returned. The maximum is 1000; values above 1000 will be coerced to 1000."
+        },
+        {
+          "name": "pageToken",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A page token, received from a previous `ListArtifacts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListArtifacts` must match the call that provided the page token."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An expression that can be used to filter the list. Filters use the Common Expression Language and can refer to all message fields except contents."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_CreateArtifact",
+      "method": "post",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts",
+      "summary": "CreateArtifact creates a specified artifact.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "artifactId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Required. The ID to use for the artifact, which will become the final component of the artifact's resource name. This value should be 4-63 characters, and valid characters are /[a-z][0-9]-/. Following AIP-162, IDs must not have the form of a UUID."
+        }
+      ],
+      "requestBodyType": "Artifact",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetArtifact",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts/{artifact}",
+      "summary": "GetArtifact returns a specified artifact.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "artifact",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_ReplaceArtifact",
+      "method": "put",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts/{artifact}",
+      "summary": "ReplaceArtifact can be used to replace a specified artifact.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "artifact",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact id."
+        }
+      ],
+      "requestBodyType": "Artifact",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_DeleteArtifact",
+      "method": "delete",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts/{artifact}",
+      "summary": "DeleteArtifact removes a specified artifact.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "artifact",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Registry_GetArtifactContents",
+      "method": "get",
+      "path": "/v1/projects/{project}/locations/{location}/artifacts/{artifact}:getContents",
+      "summary": "GetArtifactContents returns the contents of a specified artifact.",
+      "tags": [
+        "Registry"
+      ],
+      "parameters": [
+        {
+          "name": "project",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The project id."
+        },
+        {
+          "name": "location",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The location id."
+        },
+        {
+          "name": "artifact",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Registry_ListApis": "/** ListApis returns matching APIs. */\nfunction Registry_ListApis(params: {\n    project: string; // in path\n    location: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "Registry_CreateApi": "/** CreateApi creates a specified API. */\nfunction Registry_CreateApi(params: {\n    project: string; // in path\n    location: string; // in path\n    apiId?: string; // in query\n  }, body: Api): Promise<any>;",
+    "Registry_GetApi": "/** GetApi returns a specified API. */\nfunction Registry_GetApi(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n  }): Promise<any>;",
+    "Registry_DeleteApi": "/** DeleteApi removes a specified API and all of the resources that it */\nfunction Registry_DeleteApi(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "Registry_UpdateApi": "/** UpdateApi can be used to modify a specified API. */\nfunction Registry_UpdateApi(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    updateMask?: string; // in query\n    allowMissing?: boolean; // in query\n  }, body: Api): Promise<any>;",
+    "Registry_ListApiDeployments": "/** ListApiDeployments returns matching deployments. */\nfunction Registry_ListApiDeployments(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "Registry_CreateApiDeployment": "/** CreateApiDeployment creates a specified deployment. */\nfunction Registry_CreateApiDeployment(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    apiDeploymentId?: string; // in query\n  }, body: ApiDeployment): Promise<any>;",
+    "Registry_GetApiDeployment": "/** GetApiDeployment returns a specified deployment. */\nfunction Registry_GetApiDeployment(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n  }): Promise<any>;",
+    "Registry_DeleteApiDeployment": "/** DeleteApiDeployment removes a specified deployment, all revisions, and all */\nfunction Registry_DeleteApiDeployment(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "Registry_UpdateApiDeployment": "/** UpdateApiDeployment can be used to modify a specified deployment. */\nfunction Registry_UpdateApiDeployment(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n    updateMask?: string; // in query\n    allowMissing?: boolean; // in query\n  }, body: ApiDeployment): Promise<any>;",
+    "Registry_DeleteApiDeploymentRevision": "/** DeleteApiDeploymentRevision deletes a revision of a deployment. */\nfunction Registry_DeleteApiDeploymentRevision(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n  }): Promise<any>;",
+    "Registry_ListApiDeploymentRevisions": "/** ListApiDeploymentRevisions lists all revisions of a deployment. */\nfunction Registry_ListApiDeploymentRevisions(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n  }): Promise<any>;",
+    "Registry_RollbackApiDeployment": "/** RollbackApiDeployment sets the current revision to a specified prior */\nfunction Registry_RollbackApiDeployment(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n  }, body: RollbackApiDeploymentRequest): Promise<any>;",
+    "Registry_TagApiDeploymentRevision": "/** TagApiDeploymentRevision adds a tag to a specified revision of a */\nfunction Registry_TagApiDeploymentRevision(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    deployment: string; // in path\n  }, body: TagApiDeploymentRevisionRequest): Promise<any>;",
+    "Registry_ListApiVersions": "/** ListApiVersions returns matching versions. */\nfunction Registry_ListApiVersions(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "Registry_CreateApiVersion": "/** CreateApiVersion creates a specified version. */\nfunction Registry_CreateApiVersion(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    apiVersionId?: string; // in query\n  }, body: ApiVersion): Promise<any>;",
+    "Registry_GetApiVersion": "/** GetApiVersion returns a specified version. */\nfunction Registry_GetApiVersion(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "Registry_DeleteApiVersion": "/** DeleteApiVersion removes a specified version and all of the resources that */\nfunction Registry_DeleteApiVersion(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "Registry_UpdateApiVersion": "/** UpdateApiVersion can be used to modify a specified version. */\nfunction Registry_UpdateApiVersion(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    updateMask?: string; // in query\n    allowMissing?: boolean; // in query\n  }, body: ApiVersion): Promise<any>;",
+    "Registry_ListApiSpecs": "/** ListApiSpecs returns matching specs. */\nfunction Registry_ListApiSpecs(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "Registry_CreateApiSpec": "/** CreateApiSpec creates a specified spec. */\nfunction Registry_CreateApiSpec(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    apiSpecId?: string; // in query\n  }, body: ApiSpec): Promise<any>;",
+    "Registry_GetApiSpec": "/** GetApiSpec returns a specified spec. */\nfunction Registry_GetApiSpec(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n  }): Promise<any>;",
+    "Registry_DeleteApiSpec": "/** DeleteApiSpec removes a specified spec, all revisions, and all child */\nfunction Registry_DeleteApiSpec(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "Registry_UpdateApiSpec": "/** UpdateApiSpec can be used to modify a specified spec. */\nfunction Registry_UpdateApiSpec(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n    updateMask?: string; // in query\n    allowMissing?: boolean; // in query\n  }, body: ApiSpec): Promise<any>;",
+    "Registry_DeleteApiSpecRevision": "/** DeleteApiSpecRevision deletes a revision of a spec. */\nfunction Registry_DeleteApiSpecRevision(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n  }): Promise<any>;",
+    "Registry_GetApiSpecContents": "/** GetApiSpecContents returns the contents of a specified spec. */\nfunction Registry_GetApiSpecContents(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n  }): Promise<any>;",
+    "Registry_ListApiSpecRevisions": "/** ListApiSpecRevisions lists all revisions of a spec. */\nfunction Registry_ListApiSpecRevisions(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n  }): Promise<any>;",
+    "Registry_RollbackApiSpec": "/** RollbackApiSpec sets the current revision to a specified prior revision. */\nfunction Registry_RollbackApiSpec(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n  }, body: RollbackApiSpecRequest): Promise<any>;",
+    "Registry_TagApiSpecRevision": "/** TagApiSpecRevision adds a tag to a specified revision of a spec. */\nfunction Registry_TagApiSpecRevision(params: {\n    project: string; // in path\n    location: string; // in path\n    api: string; // in path\n    version: string; // in path\n    spec: string; // in path\n  }, body: TagApiSpecRevisionRequest): Promise<any>;",
+    "Registry_ListArtifacts": "/** ListArtifacts returns matching artifacts. */\nfunction Registry_ListArtifacts(params: {\n    project: string; // in path\n    location: string; // in path\n    pageSize?: number; // in query\n    pageToken?: string; // in query\n    filter?: string; // in query\n  }): Promise<any>;",
+    "Registry_CreateArtifact": "/** CreateArtifact creates a specified artifact. */\nfunction Registry_CreateArtifact(params: {\n    project: string; // in path\n    location: string; // in path\n    artifactId?: string; // in query\n  }, body: Artifact): Promise<any>;",
+    "Registry_GetArtifact": "/** GetArtifact returns a specified artifact. */\nfunction Registry_GetArtifact(params: {\n    project: string; // in path\n    location: string; // in path\n    artifact: string; // in path\n  }): Promise<any>;",
+    "Registry_ReplaceArtifact": "/** ReplaceArtifact can be used to replace a specified artifact. */\nfunction Registry_ReplaceArtifact(params: {\n    project: string; // in path\n    location: string; // in path\n    artifact: string; // in path\n  }, body: Artifact): Promise<any>;",
+    "Registry_DeleteArtifact": "/** DeleteArtifact removes a specified artifact. */\nfunction Registry_DeleteArtifact(params: {\n    project: string; // in path\n    location: string; // in path\n    artifact: string; // in path\n  }): Promise<any>;",
+    "Registry_GetArtifactContents": "/** GetArtifactContents returns the contents of a specified artifact. */\nfunction Registry_GetArtifactContents(params: {\n    project: string; // in path\n    location: string; // in path\n    artifact: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 21000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 20620,
+    "reductionPercent": 98.2,
+    "endpointCount": 35
+  },
+  "createdAt": "2026-11-21T18:21:23.213Z"
+}

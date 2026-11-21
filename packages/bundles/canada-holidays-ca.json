@@ -1,0 +1,172 @@
+{
+  "name": "canada-holidays-ca",
+  "version": "1.8.0",
+  "title": "Canada Holidays API",
+  "description": "This API lists all 31 public holidays for all 13 provinces and territories in Canada, including federal holidays.",
+  "baseUrl": "https://canada-holidays.ca",
+  "endpoints": [
+    {
+      "id": "Root",
+      "method": "get",
+      "path": "/api/v1",
+      "summary": "root",
+      "tags": [
+        "info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Holidays",
+      "method": "get",
+      "path": "/api/v1/holidays",
+      "summary": "Get all holidays",
+      "tags": [
+        "holidays"
+      ],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A calendar year"
+        },
+        {
+          "name": "federal",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A boolean parameter. If true or 1, will return only federal holidays. If false or 0, will return no federal holidays."
+        },
+        {
+          "name": "optional",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A boolean parameter. If false or 0 (default), will return only legislated holidays. If true or 1, will return optional holidays from Alberta and BC."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Holiday",
+      "method": "get",
+      "path": "/api/v1/holidays/{holidayId}",
+      "summary": "Get a holiday by id",
+      "tags": [
+        "holidays"
+      ],
+      "parameters": [
+        {
+          "name": "holidayId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Primary key for a holiday"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A calendar year"
+        },
+        {
+          "name": "optional",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A boolean parameter. If false or 0 (default), will return provinces for which this is a legislated holiday. If true or 1, will return provinces which optionally celebrate this holiday."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Provinces",
+      "method": "get",
+      "path": "/api/v1/provinces",
+      "summary": "Get all provinces",
+      "tags": [
+        "provinces"
+      ],
+      "parameters": [
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A calendar year"
+        },
+        {
+          "name": "optional",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A boolean parameter. If false or 0 (default), will return only legislated holidays. If true or 1, will return optional holidays from Alberta and BC."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Province",
+      "method": "get",
+      "path": "/api/v1/provinces/{provinceId}",
+      "summary": "Get a province or territory by abbreviation",
+      "tags": [
+        "provinces"
+      ],
+      "parameters": [
+        {
+          "name": "provinceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A Canadian province abbreviation"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A calendar year"
+        },
+        {
+          "name": "optional",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A boolean parameter (AB and BC only). If false or 0 (default), will return only legislated holidays. If true or 1, will return optional holidays from Alberta and BC."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Spec",
+      "method": "get",
+      "path": "/api/v1/spec",
+      "summary": "Get JSON schema",
+      "tags": [
+        "info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Root": "/** root */\nfunction Root(params: void): Promise<any>;",
+    "Holidays": "/** Get all holidays */\nfunction Holidays(params: {\n    year?: number; // in query\n    federal?: string; // in query\n    optional?: string; // in query\n  }): Promise<any>;",
+    "Holiday": "/** Get a holiday by id */\nfunction Holiday(params: {\n    holidayId: number; // in path\n    year?: number; // in query\n    optional?: string; // in query\n  }): Promise<any>;",
+    "Provinces": "/** Get all provinces */\nfunction Provinces(params: {\n    year?: number; // in query\n    optional?: string; // in query\n  }): Promise<any>;",
+    "Province": "/** Get a province or territory by abbreviation */\nfunction Province(params: {\n    provinceId: string; // in path\n    year?: number; // in query\n    optional?: string; // in query\n  }): Promise<any>;",
+    "Spec": "/** Get JSON schema */\nfunction Spec(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 3600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3220,
+    "reductionPercent": 89.4,
+    "endpointCount": 6
+  },
+  "createdAt": "2026-11-21T18:22:19.691Z"
+}

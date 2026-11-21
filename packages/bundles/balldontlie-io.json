@@ -1,0 +1,136 @@
+{
+  "name": "balldontlie-io",
+  "version": "1.0.0",
+  "title": "balldontlie",
+  "description": "Splice Code Mode MCP server for balldontlie",
+  "baseUrl": "https://balldontlie.io",
+  "endpoints": [
+    {
+      "id": "allGamesExampleParameters",
+      "method": "get",
+      "path": "/api/v1/games",
+      "summary": "all games (example parameters)",
+      "tags": [
+        "games"
+      ],
+      "parameters": [
+        {
+          "name": "seasons[]",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "team_ids[]",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "specificGame",
+      "method": "get",
+      "path": "/api/v1/games/32881",
+      "summary": "specific game",
+      "tags": [
+        "games"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allPlayersSearch",
+      "method": "get",
+      "path": "/api/v1/players",
+      "summary": "all players (search)",
+      "tags": [
+        "players"
+      ],
+      "parameters": [
+        {
+          "name": "search",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "specificPlayer",
+      "method": "get",
+      "path": "/api/v1/players/237",
+      "summary": "specific player",
+      "tags": [
+        "players"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allStatsExampleParameters",
+      "method": "get",
+      "path": "/api/v1/stats",
+      "summary": "all stats (example parameters)",
+      "tags": [
+        "stats"
+      ],
+      "parameters": [
+        {
+          "name": "season[]",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "player_ids[]",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "allTeams",
+      "method": "get",
+      "path": "/api/v1/teams",
+      "summary": "all teams",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "specificTeam",
+      "method": "get",
+      "path": "/api/v1/teams/1",
+      "summary": "specific team",
+      "tags": [
+        "teams"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "allGamesExampleParameters": "/** all games (example parameters) */\nfunction allGamesExampleParameters(params: {\n    seasons[]?: string; // in query\n    team_ids[]?: string; // in query\n  }): Promise<any>;",
+    "specificGame": "/** specific game */\nfunction specificGame(params: void): Promise<any>;",
+    "allPlayersSearch": "/** all players (search) */\nfunction allPlayersSearch(params: {\n    search?: string; // in query\n  }): Promise<any>;",
+    "specificPlayer": "/** specific player */\nfunction specificPlayer(params: void): Promise<any>;",
+    "allStatsExampleParameters": "/** all stats (example parameters) */\nfunction allStatsExampleParameters(params: {\n    season[]?: string; // in query\n    player_ids[]?: string; // in query\n  }): Promise<any>;",
+    "allTeams": "/** all teams */\nfunction allTeams(params: void): Promise<any>;",
+    "specificTeam": "/** specific team */\nfunction specificTeam(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1750,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1370,
+    "reductionPercent": 78.3,
+    "endpointCount": 7
+  },
+  "createdAt": "2026-11-21T18:21:50.859Z"
+}

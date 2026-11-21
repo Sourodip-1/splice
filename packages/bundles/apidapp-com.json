@@ -1,0 +1,787 @@
+{
+  "name": "apidapp-com",
+  "version": "2019-02-14T16:47:01Z",
+  "title": "ApiDapp",
+  "description": "Splice Code Mode MCP server for ApiDapp",
+  "baseUrl": "https://ethereum.apidapp.com/1",
+  "endpoints": [
+    {
+      "id": "options_",
+      "method": "options",
+      "path": "/",
+      "summary": "OPTIONS /",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_account",
+      "method": "post",
+      "path": "/account",
+      "summary": "Create new account",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_account",
+      "method": "options",
+      "path": "/account",
+      "summary": "OPTIONS /account",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_account_id",
+      "method": "get",
+      "path": "/account/{id}",
+      "summary": "Get account balance",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_account_id",
+      "method": "options",
+      "path": "/account/{id}",
+      "summary": "OPTIONS /account/{id}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_block",
+      "method": "get",
+      "path": "/block",
+      "summary": "Access detailed block information",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_block",
+      "method": "options",
+      "path": "/block",
+      "summary": "OPTIONS /block",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_block_id",
+      "method": "get",
+      "path": "/block/{id}",
+      "summary": "Get information about particular block",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_block_id",
+      "method": "options",
+      "path": "/block/{id}",
+      "summary": "OPTIONS /block/{id}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_block_id_transaction",
+      "method": "get",
+      "path": "/block/{id}/transaction",
+      "summary": "Get transaction count within block",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_block_id_transaction",
+      "method": "options",
+      "path": "/block/{id}/transaction",
+      "summary": "OPTIONS /block/{id}/transaction",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_block_id_transaction_index",
+      "method": "get",
+      "path": "/block/{id}/transaction/{index}",
+      "summary": "Get information about particular transaction within block",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "index",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_block_id_transaction_index",
+      "method": "options",
+      "path": "/block/{id}/transaction/{index}",
+      "summary": "OPTIONS /block/{id}/transaction/{index}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        },
+        {
+          "name": "index",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_blockchain",
+      "method": "get",
+      "path": "/blockchain",
+      "summary": "Get a list of supported blockchains",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_blockchain",
+      "method": "options",
+      "path": "/blockchain",
+      "summary": "OPTIONS /blockchain",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_blockchain_id",
+      "method": "get",
+      "path": "/blockchain/{id}",
+      "summary": "Get information about blockchain woth given id",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_blockchain_id",
+      "method": "options",
+      "path": "/blockchain/{id}",
+      "summary": "OPTIONS /blockchain/{id}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_contract",
+      "method": "post",
+      "path": "/contract",
+      "summary": "Create a new smart contract",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_contract",
+      "method": "options",
+      "path": "/contract",
+      "summary": "OPTIONS /contract",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_contract_id",
+      "method": "get",
+      "path": "/contract/{id}",
+      "summary": "Get contract balance",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_contract_id",
+      "method": "post",
+      "path": "/contract/{id}",
+      "summary": "Call the contract",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_contract_id",
+      "method": "options",
+      "path": "/contract/{id}",
+      "summary": "OPTIONS /contract/{id}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_echo",
+      "method": "options",
+      "path": "/echo",
+      "summary": "OPTIONS /echo",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_erc20",
+      "method": "get",
+      "path": "/erc20",
+      "summary": "Get token information such as name, total amount in circulation, etc",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_erc20",
+      "method": "post",
+      "path": "/erc20",
+      "summary": "POST /erc20",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_erc20",
+      "method": "options",
+      "path": "/erc20",
+      "summary": "OPTIONS /erc20",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_erc20_address",
+      "method": "get",
+      "path": "/erc20/{address}",
+      "summary": "Get information amout token balance in the account",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "address",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_erc20_address",
+      "method": "post",
+      "path": "/erc20/{address}",
+      "summary": "Transfer tokens to another account",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "address",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_erc20_address",
+      "method": "options",
+      "path": "/erc20/{address}",
+      "summary": "OPTIONS /erc20/{address}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "address",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_key",
+      "method": "get",
+      "path": "/key",
+      "summary": "GET /key",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "token",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_key",
+      "method": "post",
+      "path": "/key",
+      "summary": "POST /key",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_key",
+      "method": "options",
+      "path": "/key",
+      "summary": "OPTIONS /key",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_key_key",
+      "method": "delete",
+      "path": "/key/{key}",
+      "summary": "DELETE /key/{key}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_key_key",
+      "method": "options",
+      "path": "/key/{key}",
+      "summary": "OPTIONS /key/{key}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_transaction",
+      "method": "post",
+      "path": "/transaction",
+      "summary": "Create a new transaction. Transfer Ether between accounts",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_transaction",
+      "method": "options",
+      "path": "/transaction",
+      "summary": "OPTIONS /transaction",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_transaction_hash",
+      "method": "get",
+      "path": "/transaction/{hash}",
+      "summary": "Get information about transaction by the transaction hash value",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "hash",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_transaction_hash",
+      "method": "options",
+      "path": "/transaction/{hash}",
+      "summary": "OPTIONS /transaction/{hash}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "hash",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_transaction_hash_receipt",
+      "method": "get",
+      "path": "/transaction/{hash}/receipt",
+      "summary": "Get receipt detail information",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "hash",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_transaction_hash_receipt",
+      "method": "options",
+      "path": "/transaction/{hash}/receipt",
+      "summary": "OPTIONS /transaction/{hash}/receipt",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "hash",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_version",
+      "method": "get",
+      "path": "/version",
+      "summary": "Get API version info",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_version",
+      "method": "options",
+      "path": "/version",
+      "summary": "OPTIONS /version",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_wallet",
+      "method": "get",
+      "path": "/wallet",
+      "summary": "Get current account balance",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_wallet",
+      "method": "post",
+      "path": "/wallet",
+      "summary": "Create personal wallet",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_wallet",
+      "method": "options",
+      "path": "/wallet",
+      "summary": "OPTIONS /wallet",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_wallet_account",
+      "method": "get",
+      "path": "/wallet/account",
+      "summary": "GET /wallet/account",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_wallet_account",
+      "method": "post",
+      "path": "/wallet/account",
+      "summary": "POST /wallet/account",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_wallet_account",
+      "method": "options",
+      "path": "/wallet/account",
+      "summary": "OPTIONS /wallet/account",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_wallet_account_id",
+      "method": "get",
+      "path": "/wallet/account/{id}",
+      "summary": "Get account balance",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_wallet_account_id",
+      "method": "options",
+      "path": "/wallet/account/{id}",
+      "summary": "OPTIONS /wallet/account/{id}",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_wallet_account_id_contract",
+      "method": "post",
+      "path": "/wallet/account/{id}/contract",
+      "summary": "POST /wallet/account/{id}/contract",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_wallet_account_id_erc20",
+      "method": "post",
+      "path": "/wallet/account/{id}/erc20",
+      "summary": "POST /wallet/account/{id}/erc20",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_wallet_account_id_pay",
+      "method": "post",
+      "path": "/wallet/account/{id}/pay",
+      "summary": "Send payment from the account held within the wallet",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "options_wallet_account_id_pay",
+      "method": "options",
+      "path": "/wallet/account/{id}/pay",
+      "summary": "OPTIONS /wallet/account/{id}/pay",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Automatically added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "options_": "/** OPTIONS / */\nfunction options_(params: void): Promise<any>;",
+    "post_account": "/** Create new account */\nfunction post_account(params: void): Promise<any>;",
+    "options_account": "/** OPTIONS /account */\nfunction options_account(params: void): Promise<any>;",
+    "get_account_id": "/** Get account balance */\nfunction get_account_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_account_id": "/** OPTIONS /account/{id} */\nfunction options_account_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_block": "/** Access detailed block information */\nfunction get_block(params: void): Promise<any>;",
+    "options_block": "/** OPTIONS /block */\nfunction options_block(params: void): Promise<any>;",
+    "get_block_id": "/** Get information about particular block */\nfunction get_block_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_block_id": "/** OPTIONS /block/{id} */\nfunction options_block_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_block_id_transaction": "/** Get transaction count within block */\nfunction get_block_id_transaction(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_block_id_transaction": "/** OPTIONS /block/{id}/transaction */\nfunction options_block_id_transaction(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_block_id_transaction_index": "/** Get information about particular transaction within block */\nfunction get_block_id_transaction_index(params: {\n    index: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "options_block_id_transaction_index": "/** OPTIONS /block/{id}/transaction/{index} */\nfunction options_block_id_transaction_index(params: {\n    id: string; // in path\n    index: string; // in path\n  }): Promise<any>;",
+    "get_blockchain": "/** Get a list of supported blockchains */\nfunction get_blockchain(params: void): Promise<any>;",
+    "options_blockchain": "/** OPTIONS /blockchain */\nfunction options_blockchain(params: void): Promise<any>;",
+    "get_blockchain_id": "/** Get information about blockchain woth given id */\nfunction get_blockchain_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_blockchain_id": "/** OPTIONS /blockchain/{id} */\nfunction options_blockchain_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "post_contract": "/** Create a new smart contract */\nfunction post_contract(params: void): Promise<any>;",
+    "options_contract": "/** OPTIONS /contract */\nfunction options_contract(params: void): Promise<any>;",
+    "get_contract_id": "/** Get contract balance */\nfunction get_contract_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "post_contract_id": "/** Call the contract */\nfunction post_contract_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_contract_id": "/** OPTIONS /contract/{id} */\nfunction options_contract_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_echo": "/** OPTIONS /echo */\nfunction options_echo(params: void): Promise<any>;",
+    "get_erc20": "/** Get token information such as name, total amount in circulation, etc */\nfunction get_erc20(params: void): Promise<any>;",
+    "post_erc20": "/** POST /erc20 */\nfunction post_erc20(params: void): Promise<any>;",
+    "options_erc20": "/** OPTIONS /erc20 */\nfunction options_erc20(params: void): Promise<any>;",
+    "get_erc20_address": "/** Get information amout token balance in the account */\nfunction get_erc20_address(params: {\n    address: string; // in path\n  }): Promise<any>;",
+    "post_erc20_address": "/** Transfer tokens to another account */\nfunction post_erc20_address(params: {\n    address: string; // in path\n  }): Promise<any>;",
+    "options_erc20_address": "/** OPTIONS /erc20/{address} */\nfunction options_erc20_address(params: {\n    address: string; // in path\n  }): Promise<any>;",
+    "get_key": "/** GET /key */\nfunction get_key(params: {\n    token?: string; // in query\n  }): Promise<any>;",
+    "post_key": "/** POST /key */\nfunction post_key(params: void): Promise<any>;",
+    "options_key": "/** OPTIONS /key */\nfunction options_key(params: void): Promise<any>;",
+    "delete_key_key": "/** DELETE /key/{key} */\nfunction delete_key_key(params: {\n    key: string; // in path\n  }): Promise<any>;",
+    "options_key_key": "/** OPTIONS /key/{key} */\nfunction options_key_key(params: {\n    key: string; // in path\n  }): Promise<any>;",
+    "post_transaction": "/** Create a new transaction. Transfer Ether between accounts */\nfunction post_transaction(params: void): Promise<any>;",
+    "options_transaction": "/** OPTIONS /transaction */\nfunction options_transaction(params: void): Promise<any>;",
+    "get_transaction_hash": "/** Get information about transaction by the transaction hash value */\nfunction get_transaction_hash(params: {\n    hash: string; // in path\n  }): Promise<any>;",
+    "options_transaction_hash": "/** OPTIONS /transaction/{hash} */\nfunction options_transaction_hash(params: {\n    hash: string; // in path\n  }): Promise<any>;",
+    "get_transaction_hash_receipt": "/** Get receipt detail information */\nfunction get_transaction_hash_receipt(params: {\n    hash: string; // in path\n  }): Promise<any>;",
+    "options_transaction_hash_receipt": "/** OPTIONS /transaction/{hash}/receipt */\nfunction options_transaction_hash_receipt(params: {\n    hash: string; // in path\n  }): Promise<any>;",
+    "get_version": "/** Get API version info */\nfunction get_version(params: void): Promise<any>;",
+    "options_version": "/** OPTIONS /version */\nfunction options_version(params: void): Promise<any>;",
+    "get_wallet": "/** Get current account balance */\nfunction get_wallet(params: void): Promise<any>;",
+    "post_wallet": "/** Create personal wallet */\nfunction post_wallet(params: void): Promise<any>;",
+    "options_wallet": "/** OPTIONS /wallet */\nfunction options_wallet(params: void): Promise<any>;",
+    "get_wallet_account": "/** GET /wallet/account */\nfunction get_wallet_account(params: void): Promise<any>;",
+    "post_wallet_account": "/** POST /wallet/account */\nfunction post_wallet_account(params: void): Promise<any>;",
+    "options_wallet_account": "/** OPTIONS /wallet/account */\nfunction options_wallet_account(params: void): Promise<any>;",
+    "get_wallet_account_id": "/** Get account balance */\nfunction get_wallet_account_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_wallet_account_id": "/** OPTIONS /wallet/account/{id} */\nfunction options_wallet_account_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "post_wallet_account_id_contract": "/** POST /wallet/account/{id}/contract */\nfunction post_wallet_account_id_contract(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "post_wallet_account_id_erc20": "/** POST /wallet/account/{id}/erc20 */\nfunction post_wallet_account_id_erc20(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "post_wallet_account_id_pay": "/** Send payment from the account held within the wallet */\nfunction post_wallet_account_id_pay(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "options_wallet_account_id_pay": "/** OPTIONS /wallet/account/{id}/pay */\nfunction options_wallet_account_id_pay(params: {\n    id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 13500,
+    "spliceMcpTokens": 380,
+    "savedTokens": 13120,
+    "reductionPercent": 97.2,
+    "endpointCount": 54
+  },
+  "createdAt": "2026-11-21T18:21:23.124Z"
+}

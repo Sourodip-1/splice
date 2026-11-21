@@ -1,0 +1,3943 @@
+{
+  "name": "callfire-com",
+  "version": "V2",
+  "title": "CallFire API Documentation",
+  "description": "CallFire",
+  "baseUrl": "https://api.callfire.com/v2",
+  "endpoints": [
+    {
+      "id": "findCalls",
+      "method": "get",
+      "path": "/calls",
+      "summary": "Find calls",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Lists the Call ids to search for. If calls ids are specified then other query parameters can be ignored"
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An id of a campaign, queries for calls included to a particular campaign. Specify null for all campaigns and 0 for default campaign"
+        },
+        {
+          "name": "batchId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An id of a contact batch, queries for calls of a particular contact batch"
+        },
+        {
+          "name": "fromNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Phone number in E.164 format (11-digit) that call was from. Example: 12132000384"
+        },
+        {
+          "name": "toNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Phone number in E.164 format (11-digit) that call was sent to. Example: 12132000384"
+        },
+        {
+          "name": "label",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label for a specific call"
+        },
+        {
+          "name": "states",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Searches for all calls which correspond to statuses listed in a comma separated string. Available values: READY, SELECTED, CALLBACK, FINISHED, DISABLED, DNC, DUP, INVALID, TIMEOUT, PERIOD_LIMIT. See [call states and results](https://developers.callfire.com/results-responses-errors.html)"
+        },
+        {
+          "name": "results",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Searches for all calls with statuses listed in a comma separated string. Available values: SENT, RECEIVED, DNT, TOO_BIG, INTERNAL_ERROR, CARRIER_ERROR, CARRIER_TEMP_ERROR, UNDIALED. See [call states and results](https://developers.callfire.com/results-responses-errors.html)"
+        },
+        {
+          "name": "inbound",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filters inbound calls for \"true\" value and outbound calls for \"false\" value"
+        },
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendCalls",
+      "method": "post",
+      "path": "/calls",
+      "summary": "Send calls",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies a campaignId to send calls quickly on a previously created campaign"
+        },
+        {
+          "name": "defaultLiveMessage",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Text to be turned into a sound, this text will be played when the phone is answered. Parameter can be overridden for any particular CallRecipient"
+        },
+        {
+          "name": "defaultMachineMessage",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Text to be turned into a sound, this text will be played when answering machine is detected. Parameter can be overridden for any particular CallRecipient"
+        },
+        {
+          "name": "defaultLiveMessageSoundId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Id of sound file to play if phone is answered. Parameter can be overridden for any particular CallRecipient"
+        },
+        {
+          "name": "defaultMachineMessageSoundId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An id of a sound file to play if answering machine is detected. Parameter can be overridden for any particular CallRecipient"
+        },
+        {
+          "name": "defaultVoice",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The voice set by default for all text-to-speech messages defined in CallRecipient objects or as default *Message properties"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "requestBodyType": "CallRecipient[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findCallBroadcasts",
+      "method": "get",
+      "path": "/calls/broadcasts",
+      "summary": "Find call broadcasts",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "label",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label of a voice broadcast"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name of voice broadcast"
+        },
+        {
+          "name": "running",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify whether the campaigns should be running or not"
+        },
+        {
+          "name": "scheduled",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify whether the campaigns should be scheduled or not"
+        },
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createCallBroadcast",
+      "method": "post",
+      "path": "/calls/broadcasts",
+      "summary": "Create a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify whether to immediately start this campaign (not required)"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallBroadcast",
+      "method": "get",
+      "path": "/calls/broadcasts/{id}",
+      "summary": "Find a specific call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a CallBroadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateCallBroadcast",
+      "method": "put",
+      "path": "/calls/broadcasts/{id}",
+      "summary": "Update a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a voice broadcast"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "archiveVoiceBroadcast",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/archive",
+      "summary": "Archive voice broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a voice broadcast to archive"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallBroadcastBatches",
+      "method": "get",
+      "path": "/calls/broadcasts/{id}/batches",
+      "summary": "Find batches in a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addCallBroadcastBatch",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/batches",
+      "summary": "Add batches to a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call broadcast"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallBroadcastCalls",
+      "method": "get",
+      "path": "/calls/broadcasts/{id}/calls",
+      "summary": "Find calls in a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An Id of a call broadcast"
+        },
+        {
+          "name": "batchId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An id of a particular batch associated with broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addCallBroadcastRecipients",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/recipients",
+      "summary": "Add recipients to a call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "requestBodyType": "Recipient[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startVoiceBroadcast",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/start",
+      "summary": "Start voice broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of voice broadcast to start"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallBroadcastStats",
+      "method": "get",
+      "path": "/calls/broadcasts/{id}/stats",
+      "summary": "Get statistics on call broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "begin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the search time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the search time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "stopVoiceBroadcast",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/stop",
+      "summary": "Stop voice broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of voice broadcast to stop"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "toggleCallBroadcastRecipientsStatus",
+      "method": "post",
+      "path": "/calls/broadcasts/{id}/toggleRecipientsStatus",
+      "summary": "Disable/enable undialed recipients in broadcast",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a voice broadcast"
+        },
+        {
+          "name": "enable",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Flag which indicate what to do with calls (true will enable call in DISABLED status and vice versa)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallRecording",
+      "method": "get",
+      "path": "/calls/recordings/{id}",
+      "summary": "Get call recording by id",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "~"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallRecordingMp3",
+      "method": "get",
+      "path": "/calls/recordings/{id}.mp3",
+      "summary": "Get call recording in mp3 format",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCall",
+      "method": "get",
+      "path": "/calls/{id}",
+      "summary": "Find a specific call",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallRecordings",
+      "method": "get",
+      "path": "/calls/{id}/recordings",
+      "summary": "Get call recordings for a call",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallRecordingByName",
+      "method": "get",
+      "path": "/calls/{id}/recordings/{name}",
+      "summary": "Get call recording by name",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A name of a recording"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallRecordingMp3ByName",
+      "method": "get",
+      "path": "/calls/{id}/recordings/{name}.mp3",
+      "summary": "Get call mp3 recording by name",
+      "tags": [
+        "calls"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a call"
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A name of a recording"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCampaignBatch",
+      "method": "get",
+      "path": "/campaigns/batches/{id}",
+      "summary": "Find a specific batch",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a batch"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateCampaignBatch",
+      "method": "put",
+      "path": "/campaigns/batches/{id}",
+      "summary": "Update a batch",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a batch to update"
+        }
+      ],
+      "requestBodyType": "Batch",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findCampaignSounds",
+      "method": "get",
+      "path": "/campaigns/sounds",
+      "summary": "Find sounds",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "value to filter file names again; this value is used to check if the filename contains the filter value."
+        },
+        {
+          "name": "includeArchived",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Includes ARCHIVED sounds for \"true\" value"
+        },
+        {
+          "name": "includePending",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Includes UPLOAD/RECORDING sounds for \"true\" value"
+        },
+        {
+          "name": "includeScrubbed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Includes SCRUBBED sounds for \"true\" value"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postCallCampaignSound",
+      "method": "post",
+      "path": "/campaigns/sounds/calls",
+      "summary": "Add sound via call",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "requestBodyType": "CallCreateSound",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postFileCampaignSound",
+      "method": "post",
+      "path": "/campaigns/sounds/files",
+      "summary": "Add sound via file",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postTTSCampaignSound",
+      "method": "post",
+      "path": "/campaigns/sounds/tts",
+      "summary": "Add sound via text-to-speech",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "requestBodyType": "TextToSpeech",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCampaignSound",
+      "method": "get",
+      "path": "/campaigns/sounds/{id}",
+      "summary": "Find a specific sound",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a sound campaign"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteCampaignSound",
+      "method": "delete",
+      "path": "/campaigns/sounds/{id}",
+      "summary": "Delete a specific sound",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a campaign sound"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCampaignSoundDataMp3",
+      "method": "get",
+      "path": "/campaigns/sounds/{id}.mp3",
+      "summary": "Download a MP3 sound",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a campaign sound"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCampaignSoundDataWav",
+      "method": "get",
+      "path": "/campaigns/sounds/{id}.wav",
+      "summary": "Download a WAV sound",
+      "tags": [
+        "campaigns"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a campaign sound"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findContacts",
+      "method": "get",
+      "path": "/contacts",
+      "summary": "Find contacts",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A list of contact IDs. If the id parameter is included, the other query parameters are ignored."
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Multiple contact numbers can be specified. If the number parameter is included, the other query parameters are ignored."
+        },
+        {
+          "name": "contactListId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filters contacts by a particular contact list"
+        },
+        {
+          "name": "propertyName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Name of a contact property to search by"
+        },
+        {
+          "name": "propertyValue",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Value of a contact property to search by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createContacts",
+      "method": "post",
+      "path": "/contacts",
+      "summary": "Create contacts",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [],
+      "requestBodyType": "Contact[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findDoNotContacts",
+      "method": "get",
+      "path": "/contacts/dncs",
+      "summary": "Find do not contact (dnc) items",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "prefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Prefix (1-10 digits) of phone numbers"
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A campaign id which was used to send a message to a DNC number"
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A DNC source name to search for DNCs"
+        },
+        {
+          "name": "call",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Show only Do-Not-Call numbers"
+        },
+        {
+          "name": "text",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Show only Do-Not-Text numbers"
+        },
+        {
+          "name": "inboundCall",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "~"
+        },
+        {
+          "name": "inboundText",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "~"
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "~"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addDoNotContacts",
+      "method": "post",
+      "path": "/contacts/dncs",
+      "summary": "Add do not contact (dnc) numbers",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [],
+      "requestBodyType": "AddDoNotContactRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDoNotContactsBySource",
+      "method": "delete",
+      "path": "/contacts/dncs/sources/{source}",
+      "summary": "Delete do not contact (dnc) numbers contained in source.",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "source",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Source associated with Do Not Contact (DNC) entry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUniversalDoNotContacts",
+      "method": "get",
+      "path": "/contacts/dncs/universals/{toNumber}",
+      "summary": "Find universal do not contacts (udnc) associated with toNumber",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "toNumber",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A required destination phone number in E.164 format (11-digit). Example: 12132000384"
+        },
+        {
+          "name": "fromNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An optional destination/source number for DNC, specified in E.164 format (11-digit). Example: 12132000384"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDoNotContact",
+      "method": "get",
+      "path": "/contacts/dncs/{number}",
+      "summary": "Get do not contact (dnc)",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Number associated with Do Not Contact (DNC) entry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateDoNotContact",
+      "method": "put",
+      "path": "/contacts/dncs/{number}",
+      "summary": "Update an individual do not contact (dnc) number",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "~"
+        }
+      ],
+      "requestBodyType": "DoNotContact",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteDoNotContact",
+      "method": "delete",
+      "path": "/contacts/dncs/{number}",
+      "summary": "Delete do not contact (dnc) number. If number contains commas treat as list of numbers",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Number associated with Do Not Contact (DNC) entry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findContactLists",
+      "method": "get",
+      "path": "/contacts/lists",
+      "summary": "Find contact lists",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name or a partial name of a contact list"
+        },
+        {
+          "name": "exactMatch",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "~"
+        },
+        {
+          "name": "contactCount",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "~"
+        },
+        {
+          "name": "orderBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createContactList",
+      "method": "post",
+      "path": "/contacts/lists",
+      "summary": "Create contact lists",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "requestBodyType": "CreateContactListRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createContactListFromFile",
+      "method": "post",
+      "path": "/contacts/lists/upload",
+      "summary": "Create contact list from file",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContactList",
+      "method": "get",
+      "path": "/contacts/lists/{id}",
+      "summary": "Find a specific contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact list to return"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateContactList",
+      "method": "put",
+      "path": "/contacts/lists/{id}",
+      "summary": "Update a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of contact list to update"
+        }
+      ],
+      "requestBodyType": "UpdateContactListRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteContactList",
+      "method": "delete",
+      "path": "/contacts/lists/{id}",
+      "summary": "Delete a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of the contact list to be deleted"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContactListItems",
+      "method": "get",
+      "path": "/contacts/lists/{id}/items",
+      "summary": "Find contacts in a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact list"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addContactListItems",
+      "method": "post",
+      "path": "/contacts/lists/{id}/items",
+      "summary": "Add contacts to a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact list"
+        }
+      ],
+      "requestBodyType": "AddContactListContactsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeContactListItems",
+      "method": "delete",
+      "path": "/contacts/lists/{id}/items",
+      "summary": "Delete contacts from a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A id of a contact list"
+        },
+        {
+          "name": "contactId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "An id of a contact entity in the CallFire system"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeContactListItem",
+      "method": "delete",
+      "path": "/contacts/lists/{id}/items/{contactId}",
+      "summary": "Delete a contact from a contact list",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact list"
+        },
+        {
+          "name": "contactId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContact",
+      "method": "get",
+      "path": "/contacts/{id}",
+      "summary": "Find a specific contact",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateContact",
+      "method": "put",
+      "path": "/contacts/{id}",
+      "summary": "Update a contact",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a contact"
+        }
+      ],
+      "requestBodyType": "Contact",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteContact",
+      "method": "delete",
+      "path": "/contacts/{id}",
+      "summary": "Delete a contact",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An Id of a contact"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContactHistory",
+      "method": "get",
+      "path": "/contacts/{id}/history",
+      "summary": "Find a contact's history",
+      "tags": [
+        "contacts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An Id of a contact"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findKeywords",
+      "method": "get",
+      "path": "/keywords",
+      "summary": "Find keywords",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keywords",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A keyword to search for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findKeywordLeases",
+      "method": "get",
+      "path": "/keywords/leases",
+      "summary": "Find keyword leases",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by part of Keyword name or Label name of Keyword"
+        },
+        {
+          "name": "labelName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An exact label name to search by"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findKeywordLeaseConfigs",
+      "method": "get",
+      "path": "/keywords/leases/configs",
+      "summary": "Find keyword lease configs",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by part of Keyword name or Label name of Keyword"
+        },
+        {
+          "name": "labelName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An exact label name to search by"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getKeywordLeaseConfig",
+      "method": "get",
+      "path": "/keywords/leases/configs/{keyword}",
+      "summary": "Find a specific keyword lease config",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A Keyword to get KeywordConfig by"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateKeywordLeaseConfig",
+      "method": "put",
+      "path": "/keywords/leases/configs/{keyword}",
+      "summary": "Update a keyword lease config",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "To update a keyword lease config"
+        }
+      ],
+      "requestBodyType": "KeywordConfig",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getKeywordLeaseById",
+      "method": "get",
+      "path": "/keywords/leases/id/{id}",
+      "summary": "Find a keyword by id",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "~"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getKeywordLease",
+      "method": "get",
+      "path": "/keywords/leases/{keyword}",
+      "summary": "Find a specific lease",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Keyword text that a lease is desired for"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateKeywordLease",
+      "method": "put",
+      "path": "/keywords/leases/{keyword}",
+      "summary": "Update a lease",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "To update a keyword lease"
+        }
+      ],
+      "requestBodyType": "KeywordLease",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "isKeywordAvailable",
+      "method": "get",
+      "path": "/keywords/{keyword}/available",
+      "summary": "Check for a specific keyword",
+      "tags": [
+        "keywords"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "To specify a keyword to search for. Example: SUN, MOON"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccount",
+      "method": "get",
+      "path": "/me/account",
+      "summary": "Find account details",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findApiCredentials",
+      "method": "get",
+      "path": "/me/api/credentials",
+      "summary": "Find api credentials",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by name"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createApiCredential",
+      "method": "post",
+      "path": "/me/api/credentials",
+      "summary": "Create api credentials",
+      "tags": [
+        "me"
+      ],
+      "parameters": [],
+      "requestBodyType": "ApiCredential",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getApiCredential",
+      "method": "get",
+      "path": "/me/api/credentials/{id}",
+      "summary": "Find a specific api credential",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of an API credential"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteApiCredential",
+      "method": "delete",
+      "path": "/me/api/credentials/{id}",
+      "summary": "Delete api credentials",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of an API credential"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "disableApiCredentials",
+      "method": "post",
+      "path": "/me/api/credentials/{id}/disable",
+      "summary": "Disable specified API credentials",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of an API credential"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "enableApiCredentials",
+      "method": "post",
+      "path": "/me/api/credentials/{id}/enable",
+      "summary": "Enable specified API credentials",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of an API credential"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCreditUsage",
+      "method": "get",
+      "path": "/me/billing/credit-usage",
+      "summary": "Find credit usage",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Beginning of usage period formatted in unix time milliseconds. Example: 1473781817000"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of usage period formatted in unix time milliseconds. Example: 1473781817000"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBillingPlanUsage",
+      "method": "get",
+      "path": "/me/billing/plan-usage",
+      "summary": "Find plan usage",
+      "tags": [
+        "me"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCallerIds",
+      "method": "get",
+      "path": "/me/callerids",
+      "summary": "Find caller ids",
+      "tags": [
+        "me"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendVerificationCodeToCallerId",
+      "method": "post",
+      "path": "/me/callerids/{callerid}",
+      "summary": "Create a caller id",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "callerid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit) which needs to be verified. Example: 12132000384"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "verifyCallerId",
+      "method": "post",
+      "path": "/me/callerids/{callerid}/verification-code",
+      "summary": "Verify a caller id",
+      "tags": [
+        "me"
+      ],
+      "parameters": [
+        {
+          "name": "callerid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit) which needs to be verified. Example: 12132000384"
+        }
+      ],
+      "requestBodyType": "CallerIdVerificationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findMedia",
+      "method": "get",
+      "path": "/media",
+      "summary": "Find media",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "value to filter file names again; this value is used to check if the filename contains the filter value."
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createMedia",
+      "method": "post",
+      "path": "/media",
+      "summary": "Create media",
+      "tags": [
+        "media"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMediaDataByKey",
+      "method": "get",
+      "path": "/media/public/{key}.{extension}",
+      "summary": "Download media by extension",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "key",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A hash-key of a media resource"
+        },
+        {
+          "name": "extension",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Media file type, available types: bmp, gif, jpg, m4a, mp3, mp4, png, wav"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMedia",
+      "method": "get",
+      "path": "/media/{id}",
+      "summary": "Get a specific media",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a media resource"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMediaData",
+      "method": "get",
+      "path": "/media/{id}.{extension}",
+      "summary": "Download media by extension",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a media resource"
+        },
+        {
+          "name": "extension",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Media file type. Available types: bmp, gif, jpg, m4a, mp3, mp4, png, wav"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMediaDataBinary",
+      "method": "get",
+      "path": "/media/{id}/file",
+      "summary": "Download a MP3 media",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a media resource"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findNumberLeases",
+      "method": "get",
+      "path": "/numbers/leases",
+      "summary": "Find leases",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "prefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A 4-7 digit prefix"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A city name"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A two-letter state code. Example: CA, IL, etc."
+        },
+        {
+          "name": "zipcode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A five-digit Zipcode"
+        },
+        {
+          "name": "labelName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label name"
+        },
+        {
+          "name": "tollFree",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "~"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findNumberLeaseConfigs",
+      "method": "get",
+      "path": "/numbers/leases/configs",
+      "summary": "Find lease configs",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "prefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A 4-7 digit prefix"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A city name"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A two-letter state code. Example: CA, IL, etc."
+        },
+        {
+          "name": "zipcode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A five-digit Zipcode"
+        },
+        {
+          "name": "labelName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label name"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNumberLeaseConfig",
+      "method": "get",
+      "path": "/numbers/leases/configs/{number}",
+      "summary": "Find a specific lease config",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit). Example: 12132000384"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateNumberLeaseConfig",
+      "method": "put",
+      "path": "/numbers/leases/configs/{number}",
+      "summary": "Update a lease config",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit) which needs to be verified. Example: 12132000384"
+        }
+      ],
+      "requestBodyType": "NumberConfig",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNumberLease",
+      "method": "get",
+      "path": "/numbers/leases/{number}",
+      "summary": "Find a specific lease",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit). Example: 12132000384"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateNumberLease",
+      "method": "put",
+      "path": "/numbers/leases/{number}",
+      "summary": "Update a lease",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit). Example: 12132000384"
+        }
+      ],
+      "requestBodyType": "NumberLease",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findNumbersLocal",
+      "method": "get",
+      "path": "/numbers/local",
+      "summary": "Find local numbers",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "prefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A 4-7 digit prefix"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A city name"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A two-letter state code. Example: CA, IL, etc."
+        },
+        {
+          "name": "zipcode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A five-digit Zipcode"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findNumberRegions",
+      "method": "get",
+      "path": "/numbers/regions",
+      "summary": "Find number regions",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "prefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A 4-7 digit prefix"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A city name"
+        },
+        {
+          "name": "cityPrefix",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A two-letter state code. Example: CA, IL, etc."
+        },
+        {
+          "name": "zipcode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A five-digit Zipcode"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findNumbersTollfree",
+      "method": "get",
+      "path": "/numbers/tollfree",
+      "summary": "Find tollfree numbers",
+      "tags": [
+        "numbers"
+      ],
+      "parameters": [
+        {
+          "name": "pattern",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter toll free numbers by prefix, pattern must be 3 char long and should end with '*'. Examples: 8**, 85*, 87* (but 855 will fail because pattern must end with '*')."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findOrders",
+      "method": "get",
+      "path": "/orders",
+      "summary": "Find orders",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter by order status, accepts multiple values in comma separated string, available values: [PROCESSING, FINISHED, PAYMENT_ERROR, VOID, WAIT_FOR_PAYMENT, PARTIALLY_ADJUSTED, ADJUSTED]"
+        },
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the find time interval, formatted in unix time milliseconds. Example: 1473781817000"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the find time interval, formatted in unix time milliseconds. Example: 1473781817000"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "orderKeywords",
+      "method": "post",
+      "path": "/orders/keywords",
+      "summary": "Purchase keywords",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "requestBodyType": "KeywordPurchaseRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "orderNumbers",
+      "method": "post",
+      "path": "/orders/numbers",
+      "summary": "Purchase numbers",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "requestBodyType": "NumberPurchaseRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getOrder",
+      "method": "get",
+      "path": "/orders/{id}",
+      "summary": "Find a specific order",
+      "tags": [
+        "orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of an order"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDeliveryReports",
+      "method": "get",
+      "path": "/reports/delivery",
+      "summary": "Get delivery reports by ad hoc criteria",
+      "tags": [
+        "reports"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "~"
+        },
+        {
+          "name": "fromNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "toNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "deliveryCategory",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "deliveryState",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "carrier",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        },
+        {
+          "name": "messageText",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "~"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findTexts",
+      "method": "get",
+      "path": "/texts",
+      "summary": "Find texts",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "List of Text ids to search for, if ids specified other query params ignored"
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An id of a campaign, queries for texts inside a particular campaign. Specify null to list texts of all campaigns or 0 for a default campaign"
+        },
+        {
+          "name": "batchId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "An Id of a contact batch, queries for texts which are used in the particular contact batch"
+        },
+        {
+          "name": "fromNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit). Example: 12132000384, 67076"
+        },
+        {
+          "name": "toNumber",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A phone number in E.164 format (11-digit). Example: 12132000384, 67076"
+        },
+        {
+          "name": "label",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label of a text message"
+        },
+        {
+          "name": "states",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Expected text statuses in comma separated string, available values: READY, SELECTED, CALLBACK, FINISHED, DISABLED, DNC, DUP, INVALID, TIMEOUT, PERIOD_LIMIT. See [call states and results](https://developers.callfire.com/results-responses-errors.html)"
+        },
+        {
+          "name": "results",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Expected text results in comma separated string, available values: SENT, RECEIVED, DNT, TOO_BIG, INTERNAL_ERROR, CARRIER_ERROR, CARRIER_TEMP_ERROR, UNDIALED. See [call states and results](https://developers.callfire.com/results-responses-errors.html)"
+        },
+        {
+          "name": "inbound",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify true for inbound or false for outbounds. Do not specify this parameter if you need to get both inbound and outbound texts listed in response"
+        },
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the find time interval, formatted in unix time milliseconds. Example: 1473781817000"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the find time interval, formatted in unix time milliseconds. Example: 1473781817000"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendTexts",
+      "method": "post",
+      "path": "/texts",
+      "summary": "Send texts",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "campaignId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies a campaignId to send texts through a previously created campaign"
+        },
+        {
+          "name": "defaultMessage",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Text message can be overridden by TextRecipient.message field. If multiple recipients have the same text message to a different recipients it is better to specify a single default message and do not duplicate it in each recipient."
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients"
+        }
+      ],
+      "requestBodyType": "TextRecipient[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findTextAutoReplys",
+      "method": "get",
+      "path": "/texts/auto-replys",
+      "summary": "Find auto replies",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "number",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Phone number in E.164 format (11-digit) which contains a TextAutoReply. Example: 12132000384. If number is empty then operator returns all autoreplies configured for the user's account"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTextAutoReply",
+      "method": "post",
+      "path": "/texts/auto-replys",
+      "summary": "Create an auto reply",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [],
+      "requestBodyType": "TextAutoReply",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTextAutoReply",
+      "method": "get",
+      "path": "/texts/auto-replys/{id}",
+      "summary": "Find a specific auto reply",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text auto reply"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteTextAutoReply",
+      "method": "delete",
+      "path": "/texts/auto-replys/{id}",
+      "summary": "Delete an auto reply",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text auto reply"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findTextBroadcasts",
+      "method": "get",
+      "path": "/texts/broadcasts",
+      "summary": "Find text broadcasts",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name of text broadcast"
+        },
+        {
+          "name": "label",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A label of a text broadcast"
+        },
+        {
+          "name": "running",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Returns broadcasts only in running state."
+        },
+        {
+          "name": "scheduled",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specify whether the campaigns should be scheduled or not"
+        },
+        {
+          "name": "intervalBegin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "intervalEnd",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of the find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createTextBroadcast",
+      "method": "post",
+      "path": "/texts/broadcasts",
+      "summary": "Create a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true then starts the campaign immediately (not required)."
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTextBroadcast",
+      "method": "get",
+      "path": "/texts/broadcasts/{id}",
+      "summary": "Find a specific text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTextBroadcast",
+      "method": "put",
+      "path": "/texts/broadcasts/{id}",
+      "summary": "Update a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "archiveTextBroadcast",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/archive",
+      "summary": "Archive text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast to archive"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTextBroadcastBatches",
+      "method": "get",
+      "path": "/texts/broadcasts/{id}/batches",
+      "summary": "Find batches in a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTextBroadcastBatch",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/batches",
+      "summary": "Add batches to a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTextBroadcastRecipients",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/recipients",
+      "summary": "Add recipients to a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "strictValidation",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Turns on strict validation for recipients. System will reply with BAD_REQUEST(400) if strictValidation = true and one of numbers didn't pass validation"
+        }
+      ],
+      "requestBodyType": "TextRecipient[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startTextBroadcast",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/start",
+      "summary": "Start text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast to start"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTextBroadcastStats",
+      "method": "get",
+      "path": "/texts/broadcasts/{id}/stats",
+      "summary": "Get statistics on text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "begin",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Start of a search find time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "End of a search time interval, formatted in unix time milliseconds. Example: 1473781817000 for Sat, 05 Jan 1985 14:03:37 GMT"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "stopTextBroadcast",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/stop",
+      "summary": "Stop text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An Id of a text broadcast. To stop the broadcast"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTextBroadcastTexts",
+      "method": "get",
+      "path": "/texts/broadcasts/{id}/texts",
+      "summary": "Find texts in a text broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "batchId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "~"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "toggleTextBroadcastRecipientsStatus",
+      "method": "post",
+      "path": "/texts/broadcasts/{id}/toggleRecipientsStatus",
+      "summary": "Disable/enable undialed recipients in broadcast",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text broadcast"
+        },
+        {
+          "name": "enable",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Flag which indicate what to do with texts (true will enable texts in DISABLED status and vice versa)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getText",
+      "method": "get",
+      "path": "/texts/{id}",
+      "summary": "Find a specific text",
+      "tags": [
+        "texts"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a text"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findWebhooks",
+      "method": "get",
+      "path": "/webhooks",
+      "summary": "Find webhooks",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "To set the maximum number of records to return in a paged list response. The default is 100"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Offset to the start of a given page. The default is 0. Check [pagination](https://developers.callfire.com/docs.html#pagination) page for more information about pagination in CallFire API."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name of a webhook"
+        },
+        {
+          "name": "resource",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name of a resource, available values: 'CccCampaign', 'CallBroadcast', 'TextBroadcast',  'OutboundCall', 'OutboundText', 'InboundCall', 'InboundText', 'ContactList'"
+        },
+        {
+          "name": "event",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A name of event, available values: 'started', 'stopped', 'finished'"
+        },
+        {
+          "name": "callback",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A callback URL"
+        },
+        {
+          "name": "enabled",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Specifies whether webhook is enabled"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createWebhook",
+      "method": "post",
+      "path": "/webhooks",
+      "summary": "Create a webhook",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "findWebhookResources",
+      "method": "get",
+      "path": "/webhooks/resources",
+      "summary": "Find webhook resources",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebhookResource",
+      "method": "get",
+      "path": "/webhooks/resources/{resource}",
+      "summary": "Find specific webhook resource",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "resource",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "A name of a webhook resource. Available resources include 'CccCampaign': ['started', 'stopped', 'finished'], 'CallBroadcast': ['started', 'stopped', 'finished'], 'TextBroadcast': ['started', 'stopped', 'finished'], 'OutboundCall': ['finished'], 'InboundCall': ['finished'], 'OutboundText': ['finished'], 'InboundText': ['finished'], 'ContactList': ['validationFinished', 'validationFailed'], 'MonthlyRenewal': ['failed', 'finished'], 'LowBalance': ['failed', 'finished']"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebhook",
+      "method": "get",
+      "path": "/webhooks/{id}",
+      "summary": "Find a specific webhook",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a webhook"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Limit fields received in response. E.g. fields: id, name or fields items (id, name), see more at [partial response](https://developers.callfire.com/docs.html#partial-response) page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateWebhook",
+      "method": "put",
+      "path": "/webhooks/{id}",
+      "summary": "Update a webhook",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An id of a webhook"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteWebhook",
+      "method": "delete",
+      "path": "/webhooks/{id}",
+      "summary": "Delete a webhook",
+      "tags": [
+        "webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "An Id of a webhook"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "findCalls": "/** Find calls */\nfunction findCalls(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    id?: any[]; // in query\n    campaignId?: number; // in query\n    batchId?: number; // in query\n    fromNumber?: string; // in query\n    toNumber?: string; // in query\n    label?: string; // in query\n    states?: string; // in query\n    results?: string; // in query\n    inbound?: boolean; // in query\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n  }): Promise<any>;",
+    "sendCalls": "/** Send calls */\nfunction sendCalls(params: {\n    fields?: string; // in query\n    campaignId?: number; // in query\n    defaultLiveMessage?: string; // in query\n    defaultMachineMessage?: string; // in query\n    defaultLiveMessageSoundId?: number; // in query\n    defaultMachineMessageSoundId?: number; // in query\n    defaultVoice?: string; // in query\n    strictValidation?: boolean; // in query\n  }, body: CallRecipient[]): Promise<any>;",
+    "findCallBroadcasts": "/** Find call broadcasts */\nfunction findCallBroadcasts(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    label?: string; // in query\n    name?: string; // in query\n    running?: boolean; // in query\n    scheduled?: boolean; // in query\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n  }): Promise<any>;",
+    "createCallBroadcast": "/** Create a call broadcast */\nfunction createCallBroadcast(params: {\n    start?: boolean; // in query\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "getCallBroadcast": "/** Find a specific call broadcast */\nfunction getCallBroadcast(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateCallBroadcast": "/** Update a call broadcast */\nfunction updateCallBroadcast(params: {\n    id: number; // in path\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "archiveVoiceBroadcast": "/** Archive voice broadcast */\nfunction archiveVoiceBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCallBroadcastBatches": "/** Find batches in a call broadcast */\nfunction getCallBroadcastBatches(params: {\n    id: number; // in path\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "addCallBroadcastBatch": "/** Add batches to a call broadcast */\nfunction addCallBroadcastBatch(params: {\n    id: number; // in path\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "getCallBroadcastCalls": "/** Find calls in a call broadcast */\nfunction getCallBroadcastCalls(params: {\n    id: number; // in path\n    batchId?: number; // in query\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "addCallBroadcastRecipients": "/** Add recipients to a call broadcast */\nfunction addCallBroadcastRecipients(params: {\n    id: number; // in path\n    fields?: string; // in query\n    strictValidation?: boolean; // in query\n  }, body: Recipient[]): Promise<any>;",
+    "startVoiceBroadcast": "/** Start voice broadcast */\nfunction startVoiceBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCallBroadcastStats": "/** Get statistics on call broadcast */\nfunction getCallBroadcastStats(params: {\n    id: number; // in path\n    fields?: string; // in query\n    begin?: number; // in query\n    end?: number; // in query\n  }): Promise<any>;",
+    "stopVoiceBroadcast": "/** Stop voice broadcast */\nfunction stopVoiceBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "toggleCallBroadcastRecipientsStatus": "/** Disable/enable undialed recipients in broadcast */\nfunction toggleCallBroadcastRecipientsStatus(params: {\n    id: number; // in path\n    enable?: boolean; // in query\n  }): Promise<any>;",
+    "getCallRecording": "/** Get call recording by id */\nfunction getCallRecording(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getCallRecordingMp3": "/** Get call recording in mp3 format */\nfunction getCallRecordingMp3(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCall": "/** Find a specific call */\nfunction getCall(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getCallRecordings": "/** Get call recordings for a call */\nfunction getCallRecordings(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getCallRecordingByName": "/** Get call recording by name */\nfunction getCallRecordingByName(params: {\n    id: number; // in path\n    name: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getCallRecordingMp3ByName": "/** Get call mp3 recording by name */\nfunction getCallRecordingMp3ByName(params: {\n    id: number; // in path\n    name: string; // in path\n  }): Promise<any>;",
+    "getCampaignBatch": "/** Find a specific batch */\nfunction getCampaignBatch(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateCampaignBatch": "/** Update a batch */\nfunction updateCampaignBatch(params: {\n    id: number; // in path\n  }, body: Batch): Promise<any>;",
+    "findCampaignSounds": "/** Find sounds */\nfunction findCampaignSounds(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    filter?: string; // in query\n    includeArchived?: boolean; // in query\n    includePending?: boolean; // in query\n    includeScrubbed?: boolean; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "postCallCampaignSound": "/** Add sound via call */\nfunction postCallCampaignSound(params: {\n    fields?: string; // in query\n  }, body: CallCreateSound): Promise<any>;",
+    "postFileCampaignSound": "/** Add sound via file */\nfunction postFileCampaignSound(params: {\n    fields?: string; // in query\n  }): Promise<any>;",
+    "postTTSCampaignSound": "/** Add sound via text-to-speech */\nfunction postTTSCampaignSound(params: {\n    fields?: string; // in query\n  }, body: TextToSpeech): Promise<any>;",
+    "getCampaignSound": "/** Find a specific sound */\nfunction getCampaignSound(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "deleteCampaignSound": "/** Delete a specific sound */\nfunction deleteCampaignSound(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCampaignSoundDataMp3": "/** Download a MP3 sound */\nfunction getCampaignSoundDataMp3(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCampaignSoundDataWav": "/** Download a WAV sound */\nfunction getCampaignSoundDataWav(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "findContacts": "/** Find contacts */\nfunction findContacts(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    id?: any[]; // in query\n    number?: any[]; // in query\n    contactListId?: number; // in query\n    propertyName?: string; // in query\n    propertyValue?: string; // in query\n  }): Promise<any>;",
+    "createContacts": "/** Create contacts */\nfunction createContacts(params: void, body: Contact[]): Promise<any>;",
+    "findDoNotContacts": "/** Find do not contact (dnc) items */\nfunction findDoNotContacts(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    prefix?: string; // in query\n    campaignId?: number; // in query\n    source?: string; // in query\n    call?: boolean; // in query\n    text?: boolean; // in query\n    inboundCall?: boolean; // in query\n    inboundText?: boolean; // in query\n    number?: any[]; // in query\n  }): Promise<any>;",
+    "addDoNotContacts": "/** Add do not contact (dnc) numbers */\nfunction addDoNotContacts(params: void, body: AddDoNotContactRequest): Promise<any>;",
+    "deleteDoNotContactsBySource": "/** Delete do not contact (dnc) numbers contained in source. */\nfunction deleteDoNotContactsBySource(params: {\n    source: string; // in path\n  }): Promise<any>;",
+    "getUniversalDoNotContacts": "/** Find universal do not contacts (udnc) associated with toNumber */\nfunction getUniversalDoNotContacts(params: {\n    toNumber: string; // in path\n    fromNumber?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getDoNotContact": "/** Get do not contact (dnc) */\nfunction getDoNotContact(params: {\n    number: string; // in path\n  }): Promise<any>;",
+    "updateDoNotContact": "/** Update an individual do not contact (dnc) number */\nfunction updateDoNotContact(params: {\n    number: string; // in path\n  }, body: DoNotContact): Promise<any>;",
+    "deleteDoNotContact": "/** Delete do not contact (dnc) number. If number contains commas treat as list of numbers */\nfunction deleteDoNotContact(params: {\n    number: string; // in path\n  }): Promise<any>;",
+    "findContactLists": "/** Find contact lists */\nfunction findContactLists(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    name?: string; // in query\n    exactMatch?: boolean; // in query\n    contactCount?: number; // in query\n    orderBy?: string; // in query\n  }): Promise<any>;",
+    "createContactList": "/** Create contact lists */\nfunction createContactList(params: {\n    fields?: string; // in query\n  }, body: CreateContactListRequest): Promise<any>;",
+    "createContactListFromFile": "/** Create contact list from file */\nfunction createContactListFromFile(params: void): Promise<any>;",
+    "getContactList": "/** Find a specific contact list */\nfunction getContactList(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateContactList": "/** Update a contact list */\nfunction updateContactList(params: {\n    id: number; // in path\n  }, body: UpdateContactListRequest): Promise<any>;",
+    "deleteContactList": "/** Delete a contact list */\nfunction deleteContactList(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getContactListItems": "/** Find contacts in a contact list */\nfunction getContactListItems(params: {\n    id: number; // in path\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "addContactListItems": "/** Add contacts to a contact list */\nfunction addContactListItems(params: {\n    id: number; // in path\n  }, body: AddContactListContactsRequest): Promise<any>;",
+    "removeContactListItems": "/** Delete contacts from a contact list */\nfunction removeContactListItems(params: {\n    id: number; // in path\n    contactId?: any[]; // in query\n  }): Promise<any>;",
+    "removeContactListItem": "/** Delete a contact from a contact list */\nfunction removeContactListItem(params: {\n    id: number; // in path\n    contactId: number; // in path\n  }): Promise<any>;",
+    "getContact": "/** Find a specific contact */\nfunction getContact(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateContact": "/** Update a contact */\nfunction updateContact(params: {\n    id: number; // in path\n  }, body: Contact): Promise<any>;",
+    "deleteContact": "/** Delete a contact */\nfunction deleteContact(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getContactHistory": "/** Find a contact's history */\nfunction getContactHistory(params: {\n    id: number; // in path\n    limit?: number; // in query\n    offset?: number; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findKeywords": "/** Find keywords */\nfunction findKeywords(params: {\n    keywords?: any[]; // in query\n  }): Promise<any>;",
+    "findKeywordLeases": "/** Find keyword leases */\nfunction findKeywordLeases(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    filter?: string; // in query\n    labelName?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findKeywordLeaseConfigs": "/** Find keyword lease configs */\nfunction findKeywordLeaseConfigs(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    filter?: string; // in query\n    labelName?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getKeywordLeaseConfig": "/** Find a specific keyword lease config */\nfunction getKeywordLeaseConfig(params: {\n    keyword: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateKeywordLeaseConfig": "/** Update a keyword lease config */\nfunction updateKeywordLeaseConfig(params: {\n    keyword: string; // in path\n  }, body: KeywordConfig): Promise<any>;",
+    "getKeywordLeaseById": "/** Find a keyword by id */\nfunction getKeywordLeaseById(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getKeywordLease": "/** Find a specific lease */\nfunction getKeywordLease(params: {\n    keyword: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateKeywordLease": "/** Update a lease */\nfunction updateKeywordLease(params: {\n    keyword: string; // in path\n  }, body: KeywordLease): Promise<any>;",
+    "isKeywordAvailable": "/** Check for a specific keyword */\nfunction isKeywordAvailable(params: {\n    keyword: string; // in path\n  }): Promise<any>;",
+    "getAccount": "/** Find account details */\nfunction getAccount(params: {\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findApiCredentials": "/** Find api credentials */\nfunction findApiCredentials(params: {\n    name?: string; // in query\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "createApiCredential": "/** Create api credentials */\nfunction createApiCredential(params: void, body: ApiCredential): Promise<any>;",
+    "getApiCredential": "/** Find a specific api credential */\nfunction getApiCredential(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "deleteApiCredential": "/** Delete api credentials */\nfunction deleteApiCredential(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "disableApiCredentials": "/** Disable specified API credentials */\nfunction disableApiCredentials(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "enableApiCredentials": "/** Enable specified API credentials */\nfunction enableApiCredentials(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getCreditUsage": "/** Find credit usage */\nfunction getCreditUsage(params: {\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n  }): Promise<any>;",
+    "getBillingPlanUsage": "/** Find plan usage */\nfunction getBillingPlanUsage(params: void): Promise<any>;",
+    "getCallerIds": "/** Find caller ids */\nfunction getCallerIds(params: void): Promise<any>;",
+    "sendVerificationCodeToCallerId": "/** Create a caller id */\nfunction sendVerificationCodeToCallerId(params: {\n    callerid: string; // in path\n  }): Promise<any>;",
+    "verifyCallerId": "/** Verify a caller id */\nfunction verifyCallerId(params: {\n    callerid: string; // in path\n  }, body: CallerIdVerificationRequest): Promise<any>;",
+    "findMedia": "/** Find media */\nfunction findMedia(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    filter?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "createMedia": "/** Create media */\nfunction createMedia(params: void): Promise<any>;",
+    "getMediaDataByKey": "/** Download media by extension */\nfunction getMediaDataByKey(params: {\n    key: string; // in path\n    extension: string; // in path\n  }): Promise<any>;",
+    "getMedia": "/** Get a specific media */\nfunction getMedia(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getMediaData": "/** Download media by extension */\nfunction getMediaData(params: {\n    id: number; // in path\n    extension: string; // in path\n  }): Promise<any>;",
+    "getMediaDataBinary": "/** Download a MP3 media */\nfunction getMediaDataBinary(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "findNumberLeases": "/** Find leases */\nfunction findNumberLeases(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    prefix?: string; // in query\n    city?: string; // in query\n    state?: string; // in query\n    zipcode?: string; // in query\n    labelName?: string; // in query\n    tollFree?: boolean; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findNumberLeaseConfigs": "/** Find lease configs */\nfunction findNumberLeaseConfigs(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    prefix?: string; // in query\n    city?: string; // in query\n    state?: string; // in query\n    zipcode?: string; // in query\n    labelName?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getNumberLeaseConfig": "/** Find a specific lease config */\nfunction getNumberLeaseConfig(params: {\n    number: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateNumberLeaseConfig": "/** Update a lease config */\nfunction updateNumberLeaseConfig(params: {\n    number: string; // in path\n  }, body: NumberConfig): Promise<any>;",
+    "getNumberLease": "/** Find a specific lease */\nfunction getNumberLease(params: {\n    number: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateNumberLease": "/** Update a lease */\nfunction updateNumberLease(params: {\n    number: string; // in path\n  }, body: NumberLease): Promise<any>;",
+    "findNumbersLocal": "/** Find local numbers */\nfunction findNumbersLocal(params: {\n    limit?: number; // in query\n    prefix?: string; // in query\n    city?: string; // in query\n    state?: string; // in query\n    zipcode?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findNumberRegions": "/** Find number regions */\nfunction findNumberRegions(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    prefix?: string; // in query\n    city?: string; // in query\n    cityPrefix?: string; // in query\n    state?: string; // in query\n    zipcode?: string; // in query\n    country?: string; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findNumbersTollfree": "/** Find tollfree numbers */\nfunction findNumbersTollfree(params: {\n    pattern?: string; // in query\n    limit?: number; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findOrders": "/** Find orders */\nfunction findOrders(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    fields?: string; // in query\n    status?: any[]; // in query\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n  }): Promise<any>;",
+    "orderKeywords": "/** Purchase keywords */\nfunction orderKeywords(params: {\n    fields?: string; // in query\n  }, body: KeywordPurchaseRequest): Promise<any>;",
+    "orderNumbers": "/** Purchase numbers */\nfunction orderNumbers(params: {\n    fields?: string; // in query\n  }, body: NumberPurchaseRequest): Promise<any>;",
+    "getOrder": "/** Find a specific order */\nfunction getOrder(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getDeliveryReports": "/** Get delivery reports by ad hoc criteria */\nfunction getDeliveryReports(params: {\n    startDate?: string; // in query\n    endDate?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    campaignId?: number; // in query\n    fromNumber?: string; // in query\n    toNumber?: string; // in query\n    deliveryCategory?: string; // in query\n    deliveryState?: string; // in query\n    carrier?: string; // in query\n    messageText?: string; // in query\n  }): Promise<any>;",
+    "findTexts": "/** Find texts */\nfunction findTexts(params: {\n    id?: any[]; // in query\n    campaignId?: number; // in query\n    batchId?: number; // in query\n    fromNumber?: string; // in query\n    toNumber?: string; // in query\n    label?: string; // in query\n    states?: string; // in query\n    results?: string; // in query\n    inbound?: boolean; // in query\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "sendTexts": "/** Send texts */\nfunction sendTexts(params: {\n    fields?: string; // in query\n    campaignId?: number; // in query\n    defaultMessage?: string; // in query\n    strictValidation?: boolean; // in query\n  }, body: TextRecipient[]): Promise<any>;",
+    "findTextAutoReplys": "/** Find auto replies */\nfunction findTextAutoReplys(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    number?: string; // in query\n  }): Promise<any>;",
+    "createTextAutoReply": "/** Create an auto reply */\nfunction createTextAutoReply(params: void, body: TextAutoReply): Promise<any>;",
+    "getTextAutoReply": "/** Find a specific auto reply */\nfunction getTextAutoReply(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "deleteTextAutoReply": "/** Delete an auto reply */\nfunction deleteTextAutoReply(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "findTextBroadcasts": "/** Find text broadcasts */\nfunction findTextBroadcasts(params: {\n    name?: string; // in query\n    label?: string; // in query\n    running?: boolean; // in query\n    scheduled?: boolean; // in query\n    intervalBegin?: number; // in query\n    intervalEnd?: number; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    fields?: string; // in query\n  }): Promise<any>;",
+    "createTextBroadcast": "/** Create a text broadcast */\nfunction createTextBroadcast(params: {\n    start?: boolean; // in query\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "getTextBroadcast": "/** Find a specific text broadcast */\nfunction getTextBroadcast(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateTextBroadcast": "/** Update a text broadcast */\nfunction updateTextBroadcast(params: {\n    id: number; // in path\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "archiveTextBroadcast": "/** Archive text broadcast */\nfunction archiveTextBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getTextBroadcastBatches": "/** Find batches in a text broadcast */\nfunction getTextBroadcastBatches(params: {\n    id: number; // in path\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "addTextBroadcastBatch": "/** Add batches to a text broadcast */\nfunction addTextBroadcastBatch(params: {\n    id: number; // in path\n    strictValidation?: boolean; // in query\n  }): Promise<any>;",
+    "addTextBroadcastRecipients": "/** Add recipients to a text broadcast */\nfunction addTextBroadcastRecipients(params: {\n    id: number; // in path\n    fields?: string; // in query\n    strictValidation?: boolean; // in query\n  }, body: TextRecipient[]): Promise<any>;",
+    "startTextBroadcast": "/** Start text broadcast */\nfunction startTextBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getTextBroadcastStats": "/** Get statistics on text broadcast */\nfunction getTextBroadcastStats(params: {\n    id: number; // in path\n    fields?: string; // in query\n    begin?: number; // in query\n    end?: number; // in query\n  }): Promise<any>;",
+    "stopTextBroadcast": "/** Stop text broadcast */\nfunction stopTextBroadcast(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "getTextBroadcastTexts": "/** Find texts in a text broadcast */\nfunction getTextBroadcastTexts(params: {\n    id: number; // in path\n    batchId?: number; // in query\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n  }): Promise<any>;",
+    "toggleTextBroadcastRecipientsStatus": "/** Disable/enable undialed recipients in broadcast */\nfunction toggleTextBroadcastRecipientsStatus(params: {\n    id: number; // in path\n    enable?: boolean; // in query\n  }): Promise<any>;",
+    "getText": "/** Find a specific text */\nfunction getText(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "findWebhooks": "/** Find webhooks */\nfunction findWebhooks(params: {\n    fields?: string; // in query\n    limit?: number; // in query\n    offset?: number; // in query\n    name?: string; // in query\n    resource?: string; // in query\n    event?: string; // in query\n    callback?: string; // in query\n    enabled?: boolean; // in query\n  }): Promise<any>;",
+    "createWebhook": "/** Create a webhook */\nfunction createWebhook(params: void): Promise<any>;",
+    "findWebhookResources": "/** Find webhook resources */\nfunction findWebhookResources(params: {\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getWebhookResource": "/** Find specific webhook resource */\nfunction getWebhookResource(params: {\n    resource: string; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "getWebhook": "/** Find a specific webhook */\nfunction getWebhook(params: {\n    id: number; // in path\n    fields?: string; // in query\n  }): Promise<any>;",
+    "updateWebhook": "/** Update a webhook */\nfunction updateWebhook(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "deleteWebhook": "/** Delete a webhook */\nfunction deleteWebhook(params: {\n    id: number; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 73200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 72820,
+    "reductionPercent": 99.5,
+    "endpointCount": 122
+  },
+  "createdAt": "2026-11-21T18:22:16.218Z"
+}

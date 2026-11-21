@@ -1,0 +1,487 @@
+{
+  "name": "bufferapp-com",
+  "version": "1",
+  "title": "Bufferapp",
+  "description": "Social media management for marketers and agencies",
+  "baseUrl": "https://api.bufferapp.com/1/",
+  "endpoints": [
+    {
+      "id": "get_info_configuration_mediaTypeExtension",
+      "method": "get",
+      "path": "/info/configuration{mediaTypeExtension}",
+      "summary": "Returns an object with the current configuration that Buffer is using, including supported services, their icons and the varying limits of character and schedules.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_links_shares_mediaTypeExtension",
+      "method": "get",
+      "path": "/links/shares{mediaTypeExtension}",
+      "summary": "Returns an object with a the numbers of shares a link has had using Buffer.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "URL-encoded URL of the page for which the number of shares is requested."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_profiles_id_schedules_update_mediaTypeExtension",
+      "method": "post",
+      "path": "/profiles/{id}/schedules/update{mediaTypeExtension}",
+      "summary": "\"Set the posting schedules for the specified social media profile.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_id_schedules_mediaTypeExtension",
+      "method": "get",
+      "path": "/profiles/{id}/schedules{mediaTypeExtension}",
+      "summary": "Returns details of the posting schedules associated with a social media profile.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_id_updates_pending_mediaTypeExtension",
+      "method": "get",
+      "path": "/profiles/{id}/updates/pending{mediaTypeExtension}",
+      "summary": "\"Returns an array of updates that are currently in the buffer for an individual social media profile.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page of status updates to receive. If not specified the first page of results will be returned."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the number of status updates to receive. If provided, must be between 1 and 100."
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies a unix timestamp which only status updates created after this time will be retrieved."
+        },
+        {
+          "name": "utc",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If utc is set times will be returned relative to UTC rather than the users associated timezone."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_profiles_id_updates_reorder_mediaTypeExtension",
+      "method": "post",
+      "path": "/profiles/{id}/updates/reorder{mediaTypeExtension}",
+      "summary": "Edit the order at which statuses for the specified social media profile will be sent out of the buffer.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_id_updates_sent_mediaTypeExtension",
+      "method": "get",
+      "path": "/profiles/{id}/updates/sent{mediaTypeExtension}",
+      "summary": "Returns an array of updates that have been sent from the buffer for an individual social media profile.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page of status updates to receive. If not specified the first page of results will be returned."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the number of status updates to receive. If provided, must be between 1 and 100."
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies a unix timestamp which only status updates created after this time will be retrieved."
+        },
+        {
+          "name": "utc",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If utc is set times will be returned relative to UTC rather than the users associated timezone."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_profiles_id_updates_shuffle_mediaTypeExtension",
+      "method": "post",
+      "path": "/profiles/{id}/updates/shuffle{mediaTypeExtension}",
+      "summary": "Randomize the order at which statuses for the specified social media profile will be sent out of the buffer.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_id_mediaTypeExtension",
+      "method": "get",
+      "path": "/profiles/{id}{mediaTypeExtension}",
+      "summary": "Returns details of the single specified social media profile.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_mediaTypeExtension",
+      "method": "get",
+      "path": "/profiles{mediaTypeExtension}",
+      "summary": "Returns an array of social media profiles connected to a users account.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_updates_create_mediaTypeExtension",
+      "method": "post",
+      "path": "/updates/create{mediaTypeExtension}",
+      "summary": "Create one or more new status updates.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_updates_id_destroy_mediaTypeExtension",
+      "method": "post",
+      "path": "/updates/{id}/destroy{mediaTypeExtension}",
+      "summary": "Permanently delete an existing status update.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_updates_id_interactions_mediaTypeExtension",
+      "method": "get",
+      "path": "/updates/{id}/interactions{mediaTypeExtension}",
+      "summary": "Returns the detailed information on individual interactions with the social media update such as favorites, retweets and likes.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "event",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Specifies a type of event to be retrieved, for example \"retweet\", \"like\", \"comment\", \"mention\" or \"reshare\". They can also be plural (e.g., \"reshares\"). Plurality has no effect other than visual semantics. See /info/configuration for more information on supported interaction events."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page of status updates to receive. If not specified the first page of results will be returned."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the number of status updates to receive. If provided, must be between 1 and 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_updates_id_move_to_top_mediaTypeExtension",
+      "method": "post",
+      "path": "/updates/{id}/move_to_top{mediaTypeExtension}",
+      "summary": "Move an existing status update to the top of the queue and recalculate times for all updates in the queue. Returns the update with its new posting time.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_updates_id_share_mediaTypeExtension",
+      "method": "post",
+      "path": "/updates/{id}/share{mediaTypeExtension}",
+      "summary": "Immediately shares a single pending update and recalculates times for updates remaining in the queue.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_updates_id_update_mediaTypeExtension",
+      "method": "post",
+      "path": "/updates/{id}/update{mediaTypeExtension}",
+      "summary": "Edit an existing, individual status update.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_updates_id_mediaTypeExtension",
+      "method": "get",
+      "path": "/updates/{id}{mediaTypeExtension}",
+      "summary": "Returns a single social media update.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_user_mediaTypeExtension",
+      "method": "get",
+      "path": "/user{mediaTypeExtension}",
+      "summary": "Returns a single user.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "mediaTypeExtension",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_info_configuration_mediaTypeExtension": "/** Returns an object with the current configuration that Buffer is using, including supported services, their icons and the varying limits of character and schedules. */\nfunction get_info_configuration_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_links_shares_mediaTypeExtension": "/** Returns an object with a the numbers of shares a link has had using Buffer. */\nfunction get_links_shares_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n    url: string; // in query\n  }): Promise<any>;",
+    "post_profiles_id_schedules_update_mediaTypeExtension": "/** \"Set the posting schedules for the specified social media profile. */\nfunction post_profiles_id_schedules_update_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_profiles_id_schedules_mediaTypeExtension": "/** Returns details of the posting schedules associated with a social media profile. */\nfunction get_profiles_id_schedules_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_profiles_id_updates_pending_mediaTypeExtension": "/** \"Returns an array of updates that are currently in the buffer for an individual social media profile. */\nfunction get_profiles_id_updates_pending_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n    page?: number; // in query\n    count?: number; // in query\n    since?: string; // in query\n    utc?: boolean; // in query\n  }): Promise<any>;",
+    "post_profiles_id_updates_reorder_mediaTypeExtension": "/** Edit the order at which statuses for the specified social media profile will be sent out of the buffer. */\nfunction post_profiles_id_updates_reorder_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_profiles_id_updates_sent_mediaTypeExtension": "/** Returns an array of updates that have been sent from the buffer for an individual social media profile. */\nfunction get_profiles_id_updates_sent_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n    page?: number; // in query\n    count?: number; // in query\n    since?: string; // in query\n    utc?: boolean; // in query\n  }): Promise<any>;",
+    "post_profiles_id_updates_shuffle_mediaTypeExtension": "/** Randomize the order at which statuses for the specified social media profile will be sent out of the buffer. */\nfunction post_profiles_id_updates_shuffle_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_profiles_id_mediaTypeExtension": "/** Returns details of the single specified social media profile. */\nfunction get_profiles_id_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "get_profiles_mediaTypeExtension": "/** Returns an array of social media profiles connected to a users account. */\nfunction get_profiles_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "post_updates_create_mediaTypeExtension": "/** Create one or more new status updates. */\nfunction post_updates_create_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "post_updates_id_destroy_mediaTypeExtension": "/** Permanently delete an existing status update. */\nfunction post_updates_id_destroy_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_updates_id_interactions_mediaTypeExtension": "/** Returns the detailed information on individual interactions with the social media update such as favorites, retweets and likes. */\nfunction get_updates_id_interactions_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n    event: string; // in query\n    page?: number; // in query\n    count?: number; // in query\n  }): Promise<any>;",
+    "post_updates_id_move_to_top_mediaTypeExtension": "/** Move an existing status update to the top of the queue and recalculate times for all updates in the queue. Returns the update with its new posting time. */\nfunction post_updates_id_move_to_top_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "post_updates_id_share_mediaTypeExtension": "/** Immediately shares a single pending update and recalculates times for updates remaining in the queue. */\nfunction post_updates_id_share_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "post_updates_id_update_mediaTypeExtension": "/** Edit an existing, individual status update. */\nfunction post_updates_id_update_mediaTypeExtension(params: {\n    id: string; // in path\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;",
+    "get_updates_id_mediaTypeExtension": "/** Returns a single social media update. */\nfunction get_updates_id_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n    id: string; // in path\n  }): Promise<any>;",
+    "get_user_mediaTypeExtension": "/** Returns a single user. */\nfunction get_user_mediaTypeExtension(params: {\n    mediaTypeExtension: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 10420,
+    "reductionPercent": 96.5,
+    "endpointCount": 18
+  },
+  "createdAt": "2026-11-21T18:22:09.880Z"
+}

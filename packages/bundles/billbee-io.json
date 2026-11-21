@@ -1,0 +1,1725 @@
+{
+  "name": "billbee-io",
+  "version": "v1",
+  "title": "Billbee API",
+  "description": "Documentation of the Billbee REST API to connect a Billbee account to external aplications.\n\n## Endpoint\n\nThe Billbee API endpoint base url is https://api.billbee.io/api/v1 \n\n## Activation\n\nYou have to enable the API in the settings of your Billbee account. In addition you need a Billbee API Key identifying the application you develop. To get an API key, send a mail to support@billbee.io and send us a short note about what you are building.\n\n## Authorization & security\n\nBecause you can access private data with the Billbee API, every request has to be sent over https and must\n\n* Contain a valid API Key identifying the application/developer. It has to be sent as the HTTP header X-Billbee-Api-Key\n* Contain a valid user login with billbee username and api password in form of a basic auth HTTP header\n\n## Throttling\n\nEach endpoint has a throttle of max 2 requests per second per combination of API Key and Billbee user.\n\nWhen you exceed these 2 calls, the API will return a HTTP 429 status code\n\n",
+  "baseUrl": "https://app.billbee.io",
+  "endpoints": [
+    {
+      "id": "AutomaticProvisioning_CreateAccount",
+      "method": "post",
+      "path": "/api/v1/automaticprovision/createaccount",
+      "summary": "Creates a new Billbee user account with the data passed",
+      "tags": [
+        "Provisioning"
+      ],
+      "parameters": [],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.AutomaticProvisioningController.CreateAccountContainer",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AutomaticProvisioning_TermsInfo",
+      "method": "get",
+      "path": "/api/v1/automaticprovision/termsinfo",
+      "summary": "Returns infos about Billbee terms and conditions",
+      "tags": [
+        "Provisioning"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CloudStorageApi_GetList",
+      "method": "get",
+      "path": "/api/v1/cloudstorages",
+      "summary": "Gets a list of all connected cloud storage devices",
+      "tags": [
+        "CloudStorage"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CustomerAddresses_GetAll",
+      "method": "get",
+      "path": "/api/v1/customer-addresses",
+      "summary": "Get a list of all customer addresses",
+      "tags": [
+        "CustomerAddresses"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The current page to request starting with 1 (default is 1)"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page size for the result list. Values between 1 and 250 are allowed. (default is 50)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CustomerAddresses_Create",
+      "method": "post",
+      "path": "/api/v1/customer-addresses",
+      "summary": "Creates a new customer address",
+      "tags": [
+        "CustomerAddresses"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CustomerAddresses_GetOne",
+      "method": "get",
+      "path": "/api/v1/customer-addresses/{id}",
+      "summary": "Queries a single customer address by id",
+      "tags": [
+        "CustomerAddresses"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the address to query"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CustomerAddresses_Update",
+      "method": "put",
+      "path": "/api/v1/customer-addresses/{id}",
+      "summary": "Updates a customer address by id",
+      "tags": [
+        "CustomerAddresses"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the address"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_GetAll",
+      "method": "get",
+      "path": "/api/v1/customers",
+      "summary": "Get a list of all customers",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The current page to request starting with 1"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The pagesize for the result list. Values between 1 and 250 are allowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_Create",
+      "method": "post",
+      "path": "/api/v1/customers",
+      "summary": "Creates a new customer",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.CreateCustomerApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_GetCustomerAddress",
+      "method": "get",
+      "path": "/api/v1/customers/addresses/{id}",
+      "summary": "Queries a single address from a customer",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the address"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_UpdateAddress",
+      "method": "put",
+      "path": "/api/v1/customers/addresses/{id}",
+      "summary": "Updates all fields of an address",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the address"
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.CustomerAddressApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_PatchAddress",
+      "method": "patch",
+      "path": "/api/v1/customers/addresses/{id}",
+      "summary": "Updates one or more fields of an address",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the address"
+        }
+      ],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_GetOne",
+      "method": "get",
+      "path": "/api/v1/customers/{id}",
+      "summary": "Queries a single customer by id",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the customer to query"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_Update",
+      "method": "put",
+      "path": "/api/v1/customers/{id}",
+      "summary": "Updates a customer by id",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the customer"
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.CustomerApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_GetCustomerAddresses",
+      "method": "get",
+      "path": "/api/v1/customers/{id}/addresses",
+      "summary": "Queries a list of addresses from a customer",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the customer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The current page to request starting with 1"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The pagesize for the result list. Values between 1 and 250 are allowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_AddCustomerAddress",
+      "method": "post",
+      "path": "/api/v1/customers/{id}/addresses",
+      "summary": "Adds a new address to a customer",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "CustomerId to attach the new address to."
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.CustomerAddressApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Customer_GetCustomerOrders",
+      "method": "get",
+      "path": "/api/v1/customers/{id}/orders",
+      "summary": "Queries a list of orders from a customer",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the customer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The current page to request starting with 1"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The pagesize for the result list. Values between 1 and 250 are allowed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnumApi_GetOrderStates",
+      "method": "get",
+      "path": "/api/v1/enums/orderstates",
+      "summary": "Returns a list with all defined orderstates",
+      "tags": [
+        "EnumApi"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnumApi_GetPaymentTypes",
+      "method": "get",
+      "path": "/api/v1/enums/paymenttypes",
+      "summary": "Returns a list with all defined paymenttypes",
+      "tags": [
+        "EnumApi"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnumApi_GetShipmentTypes",
+      "method": "get",
+      "path": "/api/v1/enums/shipmenttypes",
+      "summary": "Returns a list with all defined shipmenttypes",
+      "tags": [
+        "EnumApi"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnumApi_GetShippingCarriers",
+      "method": "get",
+      "path": "/api/v1/enums/shippingcarriers",
+      "summary": "Returns a list with all defined shippingcarriers",
+      "tags": [
+        "EnumApi"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EventApi_GetList",
+      "method": "get",
+      "path": "/api/v1/events",
+      "summary": "Get a list of all events optionally filtered by date. This request is extra throttled to 2 calls per page per hour.",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "minDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the oldest date to include in the response"
+        },
+        {
+          "name": "maxDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the newest date to include in the response"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page to request"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the pagesize. Defaults to 50, max value is 250"
+        },
+        {
+          "name": "typeId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter for specific event types"
+        },
+        {
+          "name": "orderId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter for specific order id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "LayoutApi_GetList",
+      "method": "get",
+      "path": "/api/v1/layouts",
+      "summary": "GET /api/v1/layouts",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_GetList",
+      "method": "get",
+      "path": "/api/v1/orders",
+      "summary": "Get a list of all orders optionally filtered by date",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "minOrderDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the oldest order date to include in the response"
+        },
+        {
+          "name": "maxOrderDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the newest order date to include in the response"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page to request"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the pagesize. Defaults to 50, max value is 250"
+        },
+        {
+          "name": "shopId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specifies a list of shop ids for which invoices should be included"
+        },
+        {
+          "name": "orderStateId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specifies a list of state ids to include in the response"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specifies a list of tags the order must have attached to be included in the response"
+        },
+        {
+          "name": "minimumBillBeeOrderId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "If given, all delivered orders have an Id greater than or equal to the given minimumOrderId"
+        },
+        {
+          "name": "modifiedAtMin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If given, the last modification has to be newer than the given date"
+        },
+        {
+          "name": "modifiedAtMax",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If given, the last modification has to be older or equal than the given date."
+        },
+        {
+          "name": "articleTitleSource",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The source field for the article title. 0 = Order Position (default), 1 = Article Title, 2 = Article Invoice Text"
+        },
+        {
+          "name": "excludeTags",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true the list of tags passed to the call are used to filter orders to not include these tags"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_PostNewOrder",
+      "method": "post",
+      "path": "/api/v1/orders",
+      "summary": "Creates a new order in the Billbee account",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "shopId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Deprecated, if orderData.ApiAccountId is set, it will be used instead of 'shopId'"
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.Order",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_CreateDeliveryNote",
+      "method": "post",
+      "path": "/api/v1/orders/CreateDeliveryNote/{id}",
+      "summary": "Create an delivery note for an existing order. This request is extra throttled by order and api key to a maximum of 1 per 5 minutes.",
+      "tags": [
+        "Orders",
+        "DeliveryNote"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal billbee id of the order"
+        },
+        {
+          "name": "includePdf",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true, the PDF is included in the response as base64 encoded string"
+        },
+        {
+          "name": "sendToCloudId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optionally specify the id of a billbee connected cloud device to send the pdf to"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_CreateInvoice",
+      "method": "post",
+      "path": "/api/v1/orders/CreateInvoice/{id}",
+      "summary": "Create an invoice for an existing order. This request is extra throttled by order and api key to a maximum of 1 per 5 minutes.",
+      "tags": [
+        "Orders",
+        "Invoice"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal billbee id of the order"
+        },
+        {
+          "name": "includeInvoicePdf",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true, the PDF is included in the response as base64 encoded string"
+        },
+        {
+          "name": "templateId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "You can pass the id of an invoice template to overwrite the assigned template for invoice creation"
+        },
+        {
+          "name": "sendToCloudId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "You can pass the id of a connected cloud printer/storage to send the invoice to it"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_GetPatchableFields",
+      "method": "get",
+      "path": "/api/v1/orders/PatchableFields",
+      "summary": "Returns a list of fields which can be updated with the orders/{id} patch call",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_Find",
+      "method": "get",
+      "path": "/api/v1/orders/find/{id}/{partner}",
+      "summary": "Find a single order by its external id (order number)",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The order id from the external system"
+        },
+        {
+          "name": "partner",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Optional the name of the shop/marketplace the order was imported from"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_GetByExtRef",
+      "method": "get",
+      "path": "/api/v1/orders/findbyextref/{extRef}",
+      "summary": "Get a single order by its external order number",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "extRef",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The extern order number of the order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_GetInvoiceList",
+      "method": "get",
+      "path": "/api/v1/orders/invoices",
+      "summary": "Get a list of all invoices optionally filtered by date. This request ist throttled to 1 per 1 minute for same page and minInvoiceDate",
+      "tags": [
+        "Orders",
+        "Invoice"
+      ],
+      "parameters": [
+        {
+          "name": "minInvoiceDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the oldest invoice date to include"
+        },
+        {
+          "name": "maxInvoiceDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the newest invoice date to include"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page to request"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the pagesize. Defaults to 50, max value is 250"
+        },
+        {
+          "name": "shopId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specifies a list of shop ids for which invoices should be included"
+        },
+        {
+          "name": "orderStateId",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Specifies a list of state ids to include in the response"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "array"
+        },
+        {
+          "name": "minPayDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "maxPayDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "includePositions",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "excludeTags",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true the list of tags passed to the call are used to filter orders to not include these tags"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_Get",
+      "method": "get",
+      "path": "/api/v1/orders/{id}",
+      "summary": "Get a single order by its internal billbee id. This request is throttled to 6 calls per order in one minute",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal billbee id of the order"
+        },
+        {
+          "name": "articleTitleSource",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The source field for the article title. 0 = Order Position (default), 1 = Article Title, 2 = Article Invoice Text"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_PatchOrder",
+      "method": "patch",
+      "path": "/api/v1/orders/{id}",
+      "summary": "Updates one or more fields of an order",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_UpdateState",
+      "method": "put",
+      "path": "/api/v1/orders/{id}/orderstate",
+      "summary": "Changes the main state of a single order",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal id of the order"
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.OrderStateUpdate",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_ParsePlaceholders",
+      "method": "post",
+      "path": "/api/v1/orders/{id}/parse-placeholders",
+      "summary": "Parses a text and replaces all placeholders",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the order"
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.ParseTextContainer",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_SendMessage",
+      "method": "post",
+      "path": "/api/v1/orders/{id}/send-message",
+      "summary": "Sends a message to the buyer",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the order"
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.SendMessageModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_AddShipment",
+      "method": "post",
+      "path": "/api/v1/orders/{id}/shipment",
+      "summary": "Add a shipment to a given order",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal billbee id of the order"
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.ApiAddShipmentToOrderModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_TagsCreate",
+      "method": "post",
+      "path": "/api/v1/orders/{id}/tags",
+      "summary": "Attach one or more tags to an order",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal id of the order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_TagsUpdate",
+      "method": "put",
+      "path": "/api/v1/orders/{id}/tags",
+      "summary": "Sets the tags attached to an order",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The internal id of the order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OrderApi_TriggerEvent",
+      "method": "post",
+      "path": "/api/v1/orders/{id}/trigger-event",
+      "summary": "Triggers a rule event",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the order"
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.TriggerEventContainer",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetList",
+      "method": "get",
+      "path": "/api/v1/products",
+      "summary": "Get a list of all products",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The current page to request starting with 1"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The pagesize for the result list. Values between 1 and 250 are allowed"
+        },
+        {
+          "name": "minCreatedAt",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optional the oldest create date of the articles to be returned"
+        },
+        {
+          "name": "minimumBillBeeArticleId",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "maximumBillBeeArticleId",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_CreateArticle",
+      "method": "post",
+      "path": "/api/v1/products",
+      "summary": "Creates a new product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.ArticleApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetPatchableFields",
+      "method": "get",
+      "path": "/api/v1/products/PatchableFields",
+      "summary": "Returns a list of fields which can be updated with the patch call",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetCategory",
+      "method": "get",
+      "path": "/api/v1/products/category",
+      "summary": "GEts a list of all defined categories",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetCustomFields",
+      "method": "get",
+      "path": "/api/v1/products/custom-fields",
+      "summary": "Queries a list of all custom fields",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetCustomField",
+      "method": "get",
+      "path": "/api/v1/products/custom-fields/{id}",
+      "summary": "Queries a single custom field",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the custom field to query"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_DeleteImages",
+      "method": "post",
+      "path": "/api/v1/products/images/delete",
+      "summary": "Delete multiple images by id",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "number[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetImage",
+      "method": "get",
+      "path": "/api/v1/products/images/{imageId}",
+      "summary": "Returns a single image by id",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Id of the image"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_DeleteImage",
+      "method": "delete",
+      "path": "/api/v1/products/images/{imageId}",
+      "summary": "Deletes a single image by id",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The image id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetReservedAmount",
+      "method": "get",
+      "path": "/api/v1/products/reservedamount",
+      "summary": "Queries the reserved amount for a single article by id or by sku",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The id or the sku of the article to query"
+        },
+        {
+          "name": "lookupBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Either the value id or the value sku to specify the meaning of the id parameter"
+        },
+        {
+          "name": "stockId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Optional the stock id if the multi stock feature is enabled"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetStocks",
+      "method": "get",
+      "path": "/api/v1/products/stocks",
+      "summary": "Query all defined stock locations",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_UpdateStock",
+      "method": "post",
+      "path": "/api/v1/products/updatestock",
+      "summary": "Update the stock qty of an article",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.UpdateStockApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_UpdateStockCode",
+      "method": "post",
+      "path": "/api/v1/products/updatestockcode",
+      "summary": "Update the stock code of an article",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.UpdateStockCodeApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_UpdateStockMultiple",
+      "method": "post",
+      "path": "/api/v1/products/updatestockmultiple",
+      "summary": "Update the stock qty for multiple articles at once",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.UpdateStockApiModel[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetArticle",
+      "method": "get",
+      "path": "/api/v1/products/{id}",
+      "summary": "Queries a single article by id or by sku",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id or the sku of the article to query"
+        },
+        {
+          "name": "lookupBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Either the value id, ean or the value sku to specify the meaning of the id parameter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_DeleteArticle",
+      "method": "delete",
+      "path": "/api/v1/products/{id}",
+      "summary": "Deletes a product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the Product"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_PatchArticle",
+      "method": "patch",
+      "path": "/api/v1/products/{id}",
+      "summary": "Updates one or more fields of a product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the Product"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetImages",
+      "method": "get",
+      "path": "/api/v1/products/{productId}/images",
+      "summary": "Returns a list of all images of the product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Id of the product"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_PutImages",
+      "method": "put",
+      "path": "/api/v1/products/{productId}/images",
+      "summary": "Add multiple images to a product or replace the product images by the given images",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the product"
+        },
+        {
+          "name": "replace",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If you pass true, the images will be replaced by the passed images. Otherwise the passed images will be appended to the product."
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.ArticleImageRelationApiModel[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_GetImageFromProduct",
+      "method": "get",
+      "path": "/api/v1/products/{productId}/images/{imageId}",
+      "summary": "Returns a single image by id",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Id of the product"
+        },
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Id of the image"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_PutImage",
+      "method": "put",
+      "path": "/api/v1/products/{productId}/images/{imageId}",
+      "summary": "Add or update an existing image of a product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The product id"
+        },
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The image id. If you pass 0, the image will be added"
+        }
+      ],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.ArticleImageRelationApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Article_DeleteImageFromProduct",
+      "method": "delete",
+      "path": "/api/v1/products/{productId}/images/{imageId}",
+      "summary": "Deletes a single image from a product",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The product id"
+        },
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The image id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_Search",
+      "method": "post",
+      "path": "/api/v1/search",
+      "summary": "Search for products, customers and orders.\r\nType can be \"order\", \"product\" and / or \"customer\"\r\nTerm can contains lucene query syntax",
+      "tags": [
+        "Products",
+        "Customers",
+        "Orders"
+      ],
+      "parameters": [],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.SearchController.SearchModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_GetPing",
+      "method": "get",
+      "path": "/api/v1/shipment/ping",
+      "summary": "GET /api/v1/shipment/ping",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_PostShipment",
+      "method": "post",
+      "path": "/api/v1/shipment/shipment",
+      "summary": "Creates a new shipment with the selected Shippingprovider",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [],
+      "requestBodyType": "Billbee.Interfaces.BillbeeAPI.Model.CreateShipmentApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_GetList",
+      "method": "get",
+      "path": "/api/v1/shipment/shipments",
+      "summary": "Get a list of all shipments optionally filtered by date. All parameters are optional.",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the page to request."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the pagesize. Defaults to 50, max value is 250"
+        },
+        {
+          "name": "createdAtMin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the oldest shipment date to include in the response"
+        },
+        {
+          "name": "createdAtMax",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the newest shipment date to include in the response"
+        },
+        {
+          "name": "orderId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Get shipments for this order only."
+        },
+        {
+          "name": "minimumShipmentId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Get Shipments with a shipment greater or equal than this id. New shipments have a greater id than older shipments."
+        },
+        {
+          "name": "shippingProviderId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Get Shippings for the specified shipping provider only. <seealso cref=\"M:Rechnungsdruck.WebApp.Controllers.Api.ShipmentController.GetShippingproviders\" />"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_GetShippingCarrier",
+      "method": "get",
+      "path": "/api/v1/shipment/shippingcarriers",
+      "summary": "Queries the currently available shipping carriers.",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_GetShippingproviders",
+      "method": "get",
+      "path": "/api/v1/shipment/shippingproviders",
+      "summary": "Query all defined shipping providers",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Shipment_ShipWithLabel",
+      "method": "post",
+      "path": "/api/v1/shipment/shipwithlabel",
+      "summary": "Creates a shipment for an order in billbee",
+      "tags": [
+        "Shipments"
+      ],
+      "parameters": [],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.ShipmentWithLabel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_Get",
+      "method": "get",
+      "path": "/api/v1/webhooks",
+      "summary": "Gets all registered WebHooks for a given user.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_Post",
+      "method": "post",
+      "path": "/api/v1/webhooks",
+      "summary": "Registers a new WebHook for a given user.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.WebHookApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_DeleteAll",
+      "method": "delete",
+      "path": "/api/v1/webhooks",
+      "summary": "Deletes all existing WebHook registrations.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_GetFilters",
+      "method": "get",
+      "path": "/api/v1/webhooks/filters",
+      "summary": "Returns a list of all known filters you can use to register webhooks",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_Lookup",
+      "method": "get",
+      "path": "/api/v1/webhooks/{id}",
+      "summary": "Looks up a registered WebHook with the given {id} for a given user.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_Put",
+      "method": "put",
+      "path": "/api/v1/webhooks/{id}",
+      "summary": "Updates an existing WebHook registration.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The WebHook ID."
+        }
+      ],
+      "requestBodyType": "Rechnungsdruck.WebApp.Controllers.Api.WebHookApiModel",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "WebHookManagement_Delete",
+      "method": "delete",
+      "path": "/api/v1/webhooks/{id}",
+      "summary": "Deletes an existing WebHook registration.",
+      "tags": [
+        "Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The WebHook ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "AutomaticProvisioning_CreateAccount": "/** Creates a new Billbee user account with the data passed */\nfunction AutomaticProvisioning_CreateAccount(params: void, body: Rechnungsdruck.WebApp.Controllers.Api.AutomaticProvisioningController.CreateAccountContainer): Promise<any>;",
+    "AutomaticProvisioning_TermsInfo": "/** Returns infos about Billbee terms and conditions */\nfunction AutomaticProvisioning_TermsInfo(params: void): Promise<any>;",
+    "CloudStorageApi_GetList": "/** Gets a list of all connected cloud storage devices */\nfunction CloudStorageApi_GetList(params: void): Promise<any>;",
+    "CustomerAddresses_GetAll": "/** Get a list of all customer addresses */\nfunction CustomerAddresses_GetAll(params: {\n    page?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "CustomerAddresses_Create": "/** Creates a new customer address */\nfunction CustomerAddresses_Create(params: void): Promise<any>;",
+    "CustomerAddresses_GetOne": "/** Queries a single customer address by id */\nfunction CustomerAddresses_GetOne(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "CustomerAddresses_Update": "/** Updates a customer address by id */\nfunction CustomerAddresses_Update(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Customer_GetAll": "/** Get a list of all customers */\nfunction Customer_GetAll(params: {\n    page?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "Customer_Create": "/** Creates a new customer */\nfunction Customer_Create(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.CreateCustomerApiModel): Promise<any>;",
+    "Customer_GetCustomerAddress": "/** Queries a single address from a customer */\nfunction Customer_GetCustomerAddress(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Customer_UpdateAddress": "/** Updates all fields of an address */\nfunction Customer_UpdateAddress(params: {\n    id: number; // in path\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.CustomerAddressApiModel): Promise<any>;",
+    "Customer_PatchAddress": "/** Updates one or more fields of an address */\nfunction Customer_PatchAddress(params: {\n    id: number; // in path\n  }, body: {\n\n  }): Promise<any>;",
+    "Customer_GetOne": "/** Queries a single customer by id */\nfunction Customer_GetOne(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Customer_Update": "/** Updates a customer by id */\nfunction Customer_Update(params: {\n    id: number; // in path\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.CustomerApiModel): Promise<any>;",
+    "Customer_GetCustomerAddresses": "/** Queries a list of addresses from a customer */\nfunction Customer_GetCustomerAddresses(params: {\n    id: number; // in path\n    page?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "Customer_AddCustomerAddress": "/** Adds a new address to a customer */\nfunction Customer_AddCustomerAddress(params: {\n    id: number; // in path\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.CustomerAddressApiModel): Promise<any>;",
+    "Customer_GetCustomerOrders": "/** Queries a list of orders from a customer */\nfunction Customer_GetCustomerOrders(params: {\n    id: number; // in path\n    page?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "EnumApi_GetOrderStates": "/** Returns a list with all defined orderstates */\nfunction EnumApi_GetOrderStates(params: void): Promise<any>;",
+    "EnumApi_GetPaymentTypes": "/** Returns a list with all defined paymenttypes */\nfunction EnumApi_GetPaymentTypes(params: void): Promise<any>;",
+    "EnumApi_GetShipmentTypes": "/** Returns a list with all defined shipmenttypes */\nfunction EnumApi_GetShipmentTypes(params: void): Promise<any>;",
+    "EnumApi_GetShippingCarriers": "/** Returns a list with all defined shippingcarriers */\nfunction EnumApi_GetShippingCarriers(params: void): Promise<any>;",
+    "EventApi_GetList": "/** Get a list of all events optionally filtered by date. This request is extra throttled to 2 calls per page per hour. */\nfunction EventApi_GetList(params: {\n    minDate?: string; // in query\n    maxDate?: string; // in query\n    page?: number; // in query\n    pageSize?: number; // in query\n    typeId?: any[]; // in query\n    orderId?: number; // in query\n  }): Promise<any>;",
+    "LayoutApi_GetList": "/** GET /api/v1/layouts */\nfunction LayoutApi_GetList(params: void): Promise<any>;",
+    "OrderApi_GetList": "/** Get a list of all orders optionally filtered by date */\nfunction OrderApi_GetList(params: {\n    minOrderDate?: string; // in query\n    maxOrderDate?: string; // in query\n    page?: number; // in query\n    pageSize?: number; // in query\n    shopId?: any[]; // in query\n    orderStateId?: any[]; // in query\n    tag?: any[]; // in query\n    minimumBillBeeOrderId?: number; // in query\n    modifiedAtMin?: string; // in query\n    modifiedAtMax?: string; // in query\n    articleTitleSource?: number; // in query\n    excludeTags?: boolean; // in query\n  }): Promise<any>;",
+    "OrderApi_PostNewOrder": "/** Creates a new order in the Billbee account */\nfunction OrderApi_PostNewOrder(params: {\n    shopId?: number; // in query\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.Order): Promise<any>;",
+    "OrderApi_CreateDeliveryNote": "/** Create an delivery note for an existing order. This request is extra throttled by order and api key to a maximum of 1 per 5 minutes. */\nfunction OrderApi_CreateDeliveryNote(params: {\n    id: number; // in path\n    includePdf?: boolean; // in query\n    sendToCloudId?: number; // in query\n  }): Promise<any>;",
+    "OrderApi_CreateInvoice": "/** Create an invoice for an existing order. This request is extra throttled by order and api key to a maximum of 1 per 5 minutes. */\nfunction OrderApi_CreateInvoice(params: {\n    id: number; // in path\n    includeInvoicePdf?: boolean; // in query\n    templateId?: number; // in query\n    sendToCloudId?: number; // in query\n  }): Promise<any>;",
+    "OrderApi_GetPatchableFields": "/** Returns a list of fields which can be updated with the orders/{id} patch call */\nfunction OrderApi_GetPatchableFields(params: void): Promise<any>;",
+    "OrderApi_Find": "/** Find a single order by its external id (order number) */\nfunction OrderApi_Find(params: {\n    id: string; // in path\n    partner: string; // in path\n  }): Promise<any>;",
+    "OrderApi_GetByExtRef": "/** Get a single order by its external order number */\nfunction OrderApi_GetByExtRef(params: {\n    extRef: string; // in path\n  }): Promise<any>;",
+    "OrderApi_GetInvoiceList": "/** Get a list of all invoices optionally filtered by date. This request ist throttled to 1 per 1 minute for same page and minInvoiceDate */\nfunction OrderApi_GetInvoiceList(params: {\n    minInvoiceDate?: string; // in query\n    maxInvoiceDate?: string; // in query\n    page?: number; // in query\n    pageSize?: number; // in query\n    shopId?: any[]; // in query\n    orderStateId?: any[]; // in query\n    tag?: any[]; // in query\n    minPayDate?: string; // in query\n    maxPayDate?: string; // in query\n    includePositions?: boolean; // in query\n    excludeTags?: boolean; // in query\n  }): Promise<any>;",
+    "OrderApi_Get": "/** Get a single order by its internal billbee id. This request is throttled to 6 calls per order in one minute */\nfunction OrderApi_Get(params: {\n    id: number; // in path\n    articleTitleSource?: number; // in query\n  }): Promise<any>;",
+    "OrderApi_PatchOrder": "/** Updates one or more fields of an order */\nfunction OrderApi_PatchOrder(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "OrderApi_UpdateState": "/** Changes the main state of a single order */\nfunction OrderApi_UpdateState(params: {\n    id: number; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.OrderStateUpdate): Promise<any>;",
+    "OrderApi_ParsePlaceholders": "/** Parses a text and replaces all placeholders */\nfunction OrderApi_ParsePlaceholders(params: {\n    id: number; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.ParseTextContainer): Promise<any>;",
+    "OrderApi_SendMessage": "/** Sends a message to the buyer */\nfunction OrderApi_SendMessage(params: {\n    id: number; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.SendMessageModel): Promise<any>;",
+    "OrderApi_AddShipment": "/** Add a shipment to a given order */\nfunction OrderApi_AddShipment(params: {\n    id: number; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.ApiAddShipmentToOrderModel): Promise<any>;",
+    "OrderApi_TagsCreate": "/** Attach one or more tags to an order */\nfunction OrderApi_TagsCreate(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "OrderApi_TagsUpdate": "/** Sets the tags attached to an order */\nfunction OrderApi_TagsUpdate(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "OrderApi_TriggerEvent": "/** Triggers a rule event */\nfunction OrderApi_TriggerEvent(params: {\n    id: number; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.OrderApiController.TriggerEventContainer): Promise<any>;",
+    "Article_GetList": "/** Get a list of all products */\nfunction Article_GetList(params: {\n    page?: number; // in query\n    pageSize?: number; // in query\n    minCreatedAt?: string; // in query\n    minimumBillBeeArticleId?: number; // in query\n    maximumBillBeeArticleId?: number; // in query\n  }): Promise<any>;",
+    "Article_CreateArticle": "/** Creates a new product */\nfunction Article_CreateArticle(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.ArticleApiModel): Promise<any>;",
+    "Article_GetPatchableFields": "/** Returns a list of fields which can be updated with the patch call */\nfunction Article_GetPatchableFields(params: void): Promise<any>;",
+    "Article_GetCategory": "/** GEts a list of all defined categories */\nfunction Article_GetCategory(params: void): Promise<any>;",
+    "Article_GetCustomFields": "/** Queries a list of all custom fields */\nfunction Article_GetCustomFields(params: {\n    page?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "Article_GetCustomField": "/** Queries a single custom field */\nfunction Article_GetCustomField(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Article_DeleteImages": "/** Delete multiple images by id */\nfunction Article_DeleteImages(params: void, body: number[]): Promise<any>;",
+    "Article_GetImage": "/** Returns a single image by id */\nfunction Article_GetImage(params: {\n    imageId: number; // in path\n  }): Promise<any>;",
+    "Article_DeleteImage": "/** Deletes a single image by id */\nfunction Article_DeleteImage(params: {\n    imageId: number; // in path\n  }): Promise<any>;",
+    "Article_GetReservedAmount": "/** Queries the reserved amount for a single article by id or by sku */\nfunction Article_GetReservedAmount(params: {\n    id: string; // in query\n    lookupBy?: string; // in query\n    stockId?: number; // in query\n  }): Promise<any>;",
+    "Article_GetStocks": "/** Query all defined stock locations */\nfunction Article_GetStocks(params: void): Promise<any>;",
+    "Article_UpdateStock": "/** Update the stock qty of an article */\nfunction Article_UpdateStock(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.UpdateStockApiModel): Promise<any>;",
+    "Article_UpdateStockCode": "/** Update the stock code of an article */\nfunction Article_UpdateStockCode(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.UpdateStockCodeApiModel): Promise<any>;",
+    "Article_UpdateStockMultiple": "/** Update the stock qty for multiple articles at once */\nfunction Article_UpdateStockMultiple(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.UpdateStockApiModel[]): Promise<any>;",
+    "Article_GetArticle": "/** Queries a single article by id or by sku */\nfunction Article_GetArticle(params: {\n    id: string; // in path\n    lookupBy?: string; // in query\n  }): Promise<any>;",
+    "Article_DeleteArticle": "/** Deletes a product */\nfunction Article_DeleteArticle(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Article_PatchArticle": "/** Updates one or more fields of a product */\nfunction Article_PatchArticle(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "Article_GetImages": "/** Returns a list of all images of the product */\nfunction Article_GetImages(params: {\n    productId: number; // in path\n  }): Promise<any>;",
+    "Article_PutImages": "/** Add multiple images to a product or replace the product images by the given images */\nfunction Article_PutImages(params: {\n    productId: number; // in path\n    replace?: boolean; // in query\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.ArticleImageRelationApiModel[]): Promise<any>;",
+    "Article_GetImageFromProduct": "/** Returns a single image by id */\nfunction Article_GetImageFromProduct(params: {\n    productId: number; // in path\n    imageId: number; // in path\n  }): Promise<any>;",
+    "Article_PutImage": "/** Add or update an existing image of a product */\nfunction Article_PutImage(params: {\n    productId: number; // in path\n    imageId: number; // in path\n  }, body: Billbee.Interfaces.BillbeeAPI.Model.ArticleImageRelationApiModel): Promise<any>;",
+    "Article_DeleteImageFromProduct": "/** Deletes a single image from a product */\nfunction Article_DeleteImageFromProduct(params: {\n    productId: number; // in path\n    imageId: number; // in path\n  }): Promise<any>;",
+    "Search_Search": "/** Search for products, customers and orders.\r\nType can be \"order\", \"product\" and / or \"customer\"\r\nTerm can contains lucene query syntax */\nfunction Search_Search(params: void, body: Rechnungsdruck.WebApp.Controllers.Api.SearchController.SearchModel): Promise<any>;",
+    "Shipment_GetPing": "/** GET /api/v1/shipment/ping */\nfunction Shipment_GetPing(params: void): Promise<any>;",
+    "Shipment_PostShipment": "/** Creates a new shipment with the selected Shippingprovider */\nfunction Shipment_PostShipment(params: void, body: Billbee.Interfaces.BillbeeAPI.Model.CreateShipmentApiModel): Promise<any>;",
+    "Shipment_GetList": "/** Get a list of all shipments optionally filtered by date. All parameters are optional. */\nfunction Shipment_GetList(params: {\n    page?: number; // in query\n    pageSize?: number; // in query\n    createdAtMin?: string; // in query\n    createdAtMax?: string; // in query\n    orderId?: number; // in query\n    minimumShipmentId?: number; // in query\n    shippingProviderId?: number; // in query\n  }): Promise<any>;",
+    "Shipment_GetShippingCarrier": "/** Queries the currently available shipping carriers. */\nfunction Shipment_GetShippingCarrier(params: void): Promise<any>;",
+    "Shipment_GetShippingproviders": "/** Query all defined shipping providers */\nfunction Shipment_GetShippingproviders(params: void): Promise<any>;",
+    "Shipment_ShipWithLabel": "/** Creates a shipment for an order in billbee */\nfunction Shipment_ShipWithLabel(params: void, body: Rechnungsdruck.WebApp.Controllers.Api.ShipmentWithLabel): Promise<any>;",
+    "WebHookManagement_Get": "/** Gets all registered WebHooks for a given user. */\nfunction WebHookManagement_Get(params: void): Promise<any>;",
+    "WebHookManagement_Post": "/** Registers a new WebHook for a given user. */\nfunction WebHookManagement_Post(params: void, body: Rechnungsdruck.WebApp.Controllers.Api.WebHookApiModel): Promise<any>;",
+    "WebHookManagement_DeleteAll": "/** Deletes all existing WebHook registrations. */\nfunction WebHookManagement_DeleteAll(params: void): Promise<any>;",
+    "WebHookManagement_GetFilters": "/** Returns a list of all known filters you can use to register webhooks */\nfunction WebHookManagement_GetFilters(params: void): Promise<any>;",
+    "WebHookManagement_Lookup": "/** Looks up a registered WebHook with the given {id} for a given user. */\nfunction WebHookManagement_Lookup(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "WebHookManagement_Put": "/** Updates an existing WebHook registration. */\nfunction WebHookManagement_Put(params: {\n    id: string; // in path\n  }, body: Rechnungsdruck.WebApp.Controllers.Api.WebHookApiModel): Promise<any>;",
+    "WebHookManagement_Delete": "/** Deletes an existing WebHook registration. */\nfunction WebHookManagement_Delete(params: {\n    id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 45600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 45220,
+    "reductionPercent": 99.2,
+    "endpointCount": 76
+  },
+  "createdAt": "2026-11-21T18:21:58.416Z"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "calorieninjas-com",
+  "version": "1.0.0",
+  "title": "CalorieNinjas",
+  "description": "Natural language nutrition API to extract nutrition data from any text.",
+  "baseUrl": "api.calorieninjas.com",
+  "endpoints": [
+    {
+      "id": "get_v1_nutrition",
+      "method": "get",
+      "path": "/v1/nutrition",
+      "summary": "Get nutrition text for an input string containing food and beverage words.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input query containing food and/or beverage words."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_v1_nutrition": "/** Get nutrition text for an input string containing food and beverage words. */\nfunction get_v1_nutrition(params: {\n    query: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 220,
+    "reductionPercent": 36.7,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T18:22:16.190Z"
+}

@@ -1,0 +1,1374 @@
+{
+  "name": "autodealerdata-com",
+  "version": "1.0",
+  "title": "CIS Automotive API",
+  "description": "<div style=\"\">This API provides access to our Automotive Data. Use of this API is subject to our <a href=\"https://autodealerdata.com/tos\">Terms of Service</a></div>\n&nbsp;\n<h3 style=\"\">For a quick start guide <a href=\"/APIQuickStart\">click here</a></h3>\n&nbsp;\n<div> If you signed up through RapidAPI make your test calls <a href=\"https://rapidapi.com/competitive-intelligence-solutions-llc-competitive-intelligence-solutions-llc-default/api/cis-automotive\">here</a></div>\n&nbsp;\n<div>The general workflow is to: <br/>&nbsp;<div><strong>1.</strong> Authenticate with your CIS Automotive API Keys to get a Json Web Token (JWT). Do not use RapidAPI keys.</div>\n<div><div><strong>2.</strong> Then use that token as an argument when calling other endpoints.</div>\n&nbsp;\n<div>Equivalent HTTP GET and POST methods are available for some endpoints. </div>\n&nbsp;\n<div>Endpoints may appear more than once on this page if they are associated with multiple tags. eg \"Sales Data\", \"Premium\", \"Pro Plan or Greater\" To see which endpoints are included in different\nplans look under the \"X Plan or Greater\" tags for the respective plan name.</div>\n&nbsp;\n<h3>If you signed up for our API through RapidAPI you can make your test calls <a href=\"https://rapidapi.com/competitive-intelligence-solutions-llc-competitive-intelligence-solutions-llc-default/api/cis-automotive\">on their platform</a>. \nYour RapidAPI credentials will not work on this page.</h3><h3> Do not use your RapidAPI keys on this page.</h3>\n<h3>If you signed up with us and have an account, you must first authenticate with your API Keys \nand retrieve a Json Web Token (JWT) from the /getToken endpoint to access the other endpoints.</h3> \n\n<h3>Your JWT is a required argument to all endpoints.</h3></div>",
+  "baseUrl": "https://api.example.com",
+  "endpoints": [
+    {
+      "id": "daysSupply_daysSupply_get",
+      "method": "get",
+      "path": "/daysSupply",
+      "summary": "Days worth of supply left on dealer lots",
+      "tags": [
+        "Supply Data",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "daysToSell_daysToSell_get",
+      "method": "get",
+      "path": "/daysToSell",
+      "summary": "Days a vehicle takes to sell",
+      "tags": [
+        "Supply Data",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBrandNames_getBrands_get",
+      "method": "get",
+      "path": "/getBrands",
+      "summary": "Get a list of brand names",
+      "tags": [
+        "Static Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealers_getDealers_get",
+      "method": "get",
+      "path": "/getDealers",
+      "summary": "Premium. Dealers in a zip code.",
+      "tags": [
+        "Dealership Data",
+        "Premium",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "zipCode",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealers_getDealersByID_get",
+      "method": "get",
+      "path": "/getDealersByID",
+      "summary": "Premium. Dealers by ID",
+      "tags": [
+        "Dealership Data",
+        "Premium",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dealerID",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealers_getDealersByRegion_get",
+      "method": "get",
+      "path": "/getDealersByRegion",
+      "summary": "Premium. Dealers in a region.",
+      "tags": [
+        "Dealership Data",
+        "Premium",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getModelNamesAll_getInactiveModels_get",
+      "method": "get",
+      "path": "/getInactiveModels",
+      "summary": "Get a list of model names including discontinued models",
+      "tags": [
+        "Static Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getModelNames_getModels_get",
+      "method": "get",
+      "path": "/getModels",
+      "summary": "Get a list of model names",
+      "tags": [
+        "Static Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRegionBrandMarketShare_getRegionBrandMarketShare_get",
+      "method": "get",
+      "path": "/getRegionBrandMarketShare",
+      "summary": "Market share of a brand in region",
+      "tags": [
+        "Sales Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRegionMarketShare_getRegionMarketShare_get",
+      "method": "get",
+      "path": "/getRegionMarketShare",
+      "summary": "Market share of all brands in region",
+      "tags": [
+        "Sales Data",
+        "Premium",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRegions_getRegions_get",
+      "method": "get",
+      "path": "/getRegions",
+      "summary": "Get a list of region names",
+      "tags": [
+        "Static Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSubUserKeys_getSubUserKeys_get",
+      "method": "get",
+      "path": "/getSubUserKeys",
+      "summary": "Get all Sub User Keys associated with your account.",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "apiID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "makeToken_getToken_get",
+      "method": "get",
+      "path": "/getToken",
+      "summary": "Get a JWT from your API credentials",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "apiID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "makeToken_getToken_post",
+      "method": "post",
+      "path": "/getToken",
+      "summary": "Get a JWT from your API credentials",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "apiID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAvgListPrice_listPrice_get",
+      "method": "get",
+      "path": "/listPrice",
+      "summary": "Stats on ask price of new vehicles",
+      "tags": [
+        "Pricing Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListingsByDealer_listings_get",
+      "method": "get",
+      "path": "/listings",
+      "summary": "Listings by Dealer ID",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dealerID",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListings2_listings2_get",
+      "method": "get",
+      "path": "/listings2",
+      "summary": "Flexible Listing Search",
+      "tags": [
+        "Vehicle Data",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dealerID",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "zipCode",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "modelYear",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "mileageLow",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "mileageHigh",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "daysBack",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "extendedSearch",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListingsByDealer_listingsByDate_get",
+      "method": "get",
+      "path": "/listingsByDate",
+      "summary": "Listings by Dealer ID and Date",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dealerID",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListingsByRegion_listingsByRegion_get",
+      "method": "get",
+      "path": "/listingsByRegion",
+      "summary": "Listings by Region",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "daysBack",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListingsByRegionAndDate_listingsByRegionAndDate_get",
+      "method": "get",
+      "path": "/listingsByRegionAndDate",
+      "summary": "Listings by Region and Date",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listingsByZipCode_listingsByZipCode_get",
+      "method": "get",
+      "path": "/listingsByZipCode",
+      "summary": "Listings by ZipCode",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "zipCode",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listingsByZipCodeAndDate_listingsByZipCodeAndDate_get",
+      "method": "get",
+      "path": "/listingsByZipCodeAndDate",
+      "summary": "Listings by ZipCode and Date",
+      "tags": [
+        "Vehicle Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "zipCode",
+          "in": "query",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "makeSubUserKey_makeSubUserKey_post",
+      "method": "post",
+      "path": "/makeSubUserKey",
+      "summary": "Generate a Sub User Key that can be used by your users to make API calls in frontend applications.",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "apiID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "siteName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "EndpointList",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getModelUsedDist_modelYearDist_get",
+      "method": "get",
+      "path": "/modelYearDist",
+      "summary": "Used market share of model year by model",
+      "tags": [
+        "Sales Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealerSales_regionDailySales_get",
+      "method": "get",
+      "path": "/regionDailySales",
+      "summary": "Brand sales by region and Day",
+      "tags": [
+        "Sales Data",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "day",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealerSales_regionSales_get",
+      "method": "get",
+      "path": "/regionSales",
+      "summary": "Premium. Brand sales by region and month",
+      "tags": [
+        "Sales Data",
+        "Premium",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "revokeSubUserKey_revokeSubUserKey_put",
+      "method": "put",
+      "path": "/revokeSubUserKey",
+      "summary": "Revoke a Sub User Key associated with your account.",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "apiID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "apiKey",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "subUserKeyUUID",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAvgSalePrice_salePrice_get",
+      "method": "get",
+      "path": "/salePrice",
+      "summary": "Stats on sale price of new vehicles",
+      "tags": [
+        "Pricing Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getModelSaleBuckets_salePriceHistogram_get",
+      "method": "get",
+      "path": "/salePriceHistogram",
+      "summary": "Histogram of sales price of new vehicles by model",
+      "tags": [
+        "Pricing Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "modelName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brandName",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMarket3_similarSalePrice_get",
+      "method": "get",
+      "path": "/similarSalePrice",
+      "summary": "Premium. Simple Vehicle Market Report",
+      "tags": [
+        "Vehicle Data",
+        "Premium",
+        "Pricing Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "daysBack",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "sameYear",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTopModels_topModels_get",
+      "method": "get",
+      "path": "/topModels",
+      "summary": "Top models in a given region",
+      "tags": [
+        "Sales Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMarket4_valuation_get",
+      "method": "get",
+      "path": "/valuation",
+      "summary": "Premium. Simple Vehicle Market Report Over Arbitrary Locations and Vehicles.",
+      "tags": [
+        "Vehicle Data",
+        "Premium",
+        "Pricing Data",
+        "Developer Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "dealerID",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "zipCode",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "regionName",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "mileageLow",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "mileageHigh",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "daysBack",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "newCars",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "extendedSearch",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "sameYear",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getHistory2_vehicleHistory_get",
+      "method": "get",
+      "path": "/vehicleHistory",
+      "summary": "Premium. Simple Vehicle History Report",
+      "tags": [
+        "Vehicle Data",
+        "Premium",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getVehicleSeen_vehicleSeen_get",
+      "method": "get",
+      "path": "/vehicleSeen",
+      "summary": "Checks if a VIN appeared on the market on or after a given date.",
+      "tags": [
+        "Vehicle Data",
+        "Application Acceleration",
+        "Analyst Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "afterDate",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "vinDecode_vinDecode_get",
+      "method": "get",
+      "path": "/vinDecode",
+      "summary": "Vin decoder and Recall Info",
+      "tags": [
+        "Vehicle Data",
+        "Starter Plan Or Greater"
+      ],
+      "parameters": [
+        {
+          "name": "jwt",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "passEmpty",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "includeRecall",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "daysSupply_daysSupply_get": "/** Days worth of supply left on dealer lots */\nfunction daysSupply_daysSupply_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "daysToSell_daysToSell_get": "/** Days a vehicle takes to sell */\nfunction daysToSell_daysToSell_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getBrandNames_getBrands_get": "/** Get a list of brand names */\nfunction getBrandNames_getBrands_get(params: {\n    jwt: string; // in query\n  }): Promise<any>;",
+    "getDealers_getDealers_get": "/** Premium. Dealers in a zip code. */\nfunction getDealers_getDealers_get(params: {\n    jwt: string; // in query\n    zipCode: number; // in query\n  }): Promise<any>;",
+    "getDealers_getDealersByID_get": "/** Premium. Dealers by ID */\nfunction getDealers_getDealersByID_get(params: {\n    jwt: string; // in query\n    dealerID: number; // in query\n  }): Promise<any>;",
+    "getDealers_getDealersByRegion_get": "/** Premium. Dealers in a region. */\nfunction getDealers_getDealersByRegion_get(params: {\n    jwt: string; // in query\n    regionName?: string; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "getModelNamesAll_getInactiveModels_get": "/** Get a list of model names including discontinued models */\nfunction getModelNamesAll_getInactiveModels_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n  }): Promise<any>;",
+    "getModelNames_getModels_get": "/** Get a list of model names */\nfunction getModelNames_getModels_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n  }): Promise<any>;",
+    "getRegionBrandMarketShare_getRegionBrandMarketShare_get": "/** Market share of a brand in region */\nfunction getRegionBrandMarketShare_getRegionBrandMarketShare_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getRegionMarketShare_getRegionMarketShare_get": "/** Market share of all brands in region */\nfunction getRegionMarketShare_getRegionMarketShare_get(params: {\n    jwt: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getRegions_getRegions_get": "/** Get a list of region names */\nfunction getRegions_getRegions_get(params: {\n    jwt: string; // in query\n  }): Promise<any>;",
+    "getSubUserKeys_getSubUserKeys_get": "/** Get all Sub User Keys associated with your account. */\nfunction getSubUserKeys_getSubUserKeys_get(params: {\n    apiID: string; // in query\n    apiKey: string; // in query\n  }): Promise<any>;",
+    "makeToken_getToken_get": "/** Get a JWT from your API credentials */\nfunction makeToken_getToken_get(params: {\n    apiID: string; // in query\n    apiKey: string; // in query\n  }): Promise<any>;",
+    "makeToken_getToken_post": "/** Get a JWT from your API credentials */\nfunction makeToken_getToken_post(params: {\n    apiID: string; // in query\n    apiKey: string; // in query\n  }): Promise<any>;",
+    "getAvgListPrice_listPrice_get": "/** Stats on ask price of new vehicles */\nfunction getAvgListPrice_listPrice_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getListingsByDealer_listings_get": "/** Listings by Dealer ID */\nfunction getListingsByDealer_listings_get(params: {\n    jwt: string; // in query\n    dealerID: number; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n  }): Promise<any>;",
+    "getListings2_listings2_get": "/** Flexible Listing Search */\nfunction getListings2_listings2_get(params: {\n    jwt: string; // in query\n    dealerID?: number; // in query\n    zipCode?: number; // in query\n    latitude?: number; // in query\n    longitude?: number; // in query\n    radius?: number; // in query\n    regionName?: string; // in query\n    brandName?: string; // in query\n    modelName?: string; // in query\n    modelYear?: number; // in query\n    mileageLow?: number; // in query\n    mileageHigh?: number; // in query\n    startDate?: string; // in query\n    endDate?: string; // in query\n    daysBack?: number; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n    extendedSearch?: boolean; // in query\n  }): Promise<any>;",
+    "getListingsByDealer_listingsByDate_get": "/** Listings by Dealer ID and Date */\nfunction getListingsByDealer_listingsByDate_get(params: {\n    jwt: string; // in query\n    dealerID: number; // in query\n    startDate: string; // in query\n    endDate: string; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n  }): Promise<any>;",
+    "getListingsByRegion_listingsByRegion_get": "/** Listings by Region */\nfunction getListingsByRegion_listingsByRegion_get(params: {\n    jwt: string; // in query\n    regionName: string; // in query\n    modelName: string; // in query\n    daysBack?: number; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n  }): Promise<any>;",
+    "getListingsByRegionAndDate_listingsByRegionAndDate_get": "/** Listings by Region and Date */\nfunction getListingsByRegionAndDate_listingsByRegionAndDate_get(params: {\n    jwt: string; // in query\n    regionName: string; // in query\n    modelName: string; // in query\n    startDate: string; // in query\n    endDate: string; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n  }): Promise<any>;",
+    "listingsByZipCode_listingsByZipCode_get": "/** Listings by ZipCode */\nfunction listingsByZipCode_listingsByZipCode_get(params: {\n    jwt: string; // in query\n    zipCode: number; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n    modelName?: string; // in query\n  }): Promise<any>;",
+    "listingsByZipCodeAndDate_listingsByZipCodeAndDate_get": "/** Listings by ZipCode and Date */\nfunction listingsByZipCodeAndDate_listingsByZipCodeAndDate_get(params: {\n    jwt: string; // in query\n    zipCode: number; // in query\n    startDate: string; // in query\n    endDate: string; // in query\n    page?: number; // in query\n    newCars?: boolean; // in query\n    modelName?: string; // in query\n  }): Promise<any>;",
+    "makeSubUserKey_makeSubUserKey_post": "/** Generate a Sub User Key that can be used by your users to make API calls in frontend applications. */\nfunction makeSubUserKey_makeSubUserKey_post(params: {\n    apiID: string; // in query\n    apiKey: string; // in query\n    siteName?: string; // in query\n  }, body: EndpointList): Promise<any>;",
+    "getModelUsedDist_modelYearDist_get": "/** Used market share of model year by model */\nfunction getModelUsedDist_modelYearDist_get(params: {\n    jwt: string; // in query\n    modelName: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getDealerSales_regionDailySales_get": "/** Brand sales by region and Day */\nfunction getDealerSales_regionDailySales_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName: string; // in query\n    day: string; // in query\n  }): Promise<any>;",
+    "getDealerSales_regionSales_get": "/** Premium. Brand sales by region and month */\nfunction getDealerSales_regionSales_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName: string; // in query\n    month: string; // in query\n  }): Promise<any>;",
+    "revokeSubUserKey_revokeSubUserKey_put": "/** Revoke a Sub User Key associated with your account. */\nfunction revokeSubUserKey_revokeSubUserKey_put(params: {\n    apiID: string; // in query\n    apiKey: string; // in query\n    subUserKeyUUID: string; // in query\n  }): Promise<any>;",
+    "getAvgSalePrice_salePrice_get": "/** Stats on sale price of new vehicles */\nfunction getAvgSalePrice_salePrice_get(params: {\n    jwt: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getModelSaleBuckets_salePriceHistogram_get": "/** Histogram of sales price of new vehicles by model */\nfunction getModelSaleBuckets_salePriceHistogram_get(params: {\n    jwt: string; // in query\n    modelName: string; // in query\n    brandName: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getMarket3_similarSalePrice_get": "/** Premium. Simple Vehicle Market Report */\nfunction getMarket3_similarSalePrice_get(params: {\n    jwt: string; // in query\n    vin: string; // in query\n    regionName?: string; // in query\n    daysBack?: number; // in query\n    sameYear?: boolean; // in query\n  }): Promise<any>;",
+    "getTopModels_topModels_get": "/** Top models in a given region */\nfunction getTopModels_topModels_get(params: {\n    jwt: string; // in query\n    regionName?: string; // in query\n  }): Promise<any>;",
+    "getMarket4_valuation_get": "/** Premium. Simple Vehicle Market Report Over Arbitrary Locations and Vehicles. */\nfunction getMarket4_valuation_get(params: {\n    jwt: string; // in query\n    vin: string; // in query\n    dealerID?: number; // in query\n    zipCode?: number; // in query\n    latitude?: number; // in query\n    longitude?: number; // in query\n    radius?: number; // in query\n    regionName?: string; // in query\n    mileageLow?: number; // in query\n    mileageHigh?: number; // in query\n    startDate?: string; // in query\n    endDate?: string; // in query\n    daysBack?: number; // in query\n    newCars?: boolean; // in query\n    extendedSearch?: boolean; // in query\n    sameYear?: boolean; // in query\n  }): Promise<any>;",
+    "getHistory2_vehicleHistory_get": "/** Premium. Simple Vehicle History Report */\nfunction getHistory2_vehicleHistory_get(params: {\n    jwt: string; // in query\n    vin: string; // in query\n  }): Promise<any>;",
+    "getVehicleSeen_vehicleSeen_get": "/** Checks if a VIN appeared on the market on or after a given date. */\nfunction getVehicleSeen_vehicleSeen_get(params: {\n    jwt: string; // in query\n    vin: string; // in query\n    afterDate: string; // in query\n  }): Promise<any>;",
+    "vinDecode_vinDecode_get": "/** Vin decoder and Recall Info */\nfunction vinDecode_vinDecode_get(params: {\n    jwt: string; // in query\n    vin: string; // in query\n    passEmpty?: boolean; // in query\n    includeRecall?: boolean; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 21000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 20620,
+    "reductionPercent": 98.2,
+    "endpointCount": 35
+  },
+  "createdAt": "2026-11-21T18:21:44.874Z"
+}

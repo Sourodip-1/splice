@@ -1,0 +1,659 @@
+{
+  "name": "cenit-io",
+  "version": "v1",
+  "title": "Cenit IO - REST API Specification",
+  "description": "Cenit IO is an Open Platform for Data and Business Integration (iPaaS)\n",
+  "baseUrl": "https://cenit.io/api/v1",
+  "endpoints": [
+    {
+      "id": "get_setup_connection",
+      "method": "get",
+      "path": "/setup/connection",
+      "summary": "Returns a list of connections",
+      "tags": [
+        "Connection"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_connection",
+      "method": "post",
+      "path": "/setup/connection",
+      "summary": "Create or update a connection",
+      "tags": [
+        "Connection"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_connection_id",
+      "method": "get",
+      "path": "/setup/connection/{id}",
+      "summary": "Retrieve an existing connection",
+      "tags": [
+        "Connection"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Connection ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_connection_id",
+      "method": "delete",
+      "path": "/setup/connection/{id}",
+      "summary": "Delete a connection",
+      "tags": [
+        "Connection"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Connection ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_connection_role",
+      "method": "get",
+      "path": "/setup/connection_role",
+      "summary": "Returns a list of connection roles",
+      "tags": [
+        "Connection Role"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_connection_role",
+      "method": "post",
+      "path": "/setup/connection_role",
+      "summary": "Create or update a connection role",
+      "tags": [
+        "Connection Role"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_connection_role_id",
+      "method": "get",
+      "path": "/setup/connection_role/{id}",
+      "summary": "Return a connection role",
+      "tags": [
+        "Connection Role"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Connection role ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_connection_role_id",
+      "method": "delete",
+      "path": "/setup/connection_role/{id}",
+      "summary": "Delete a connection role.",
+      "tags": [
+        "Connection Role"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Connection role ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_data_type",
+      "method": "get",
+      "path": "/setup/data_type/",
+      "summary": "Returns a list of data types",
+      "tags": [
+        "Data Type"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_data_type",
+      "method": "post",
+      "path": "/setup/data_type/",
+      "summary": "Create or update a data type",
+      "tags": [
+        "Data Type"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_data_type_id",
+      "method": "get",
+      "path": "/setup/data_type/{id}",
+      "summary": "Retrieve a data type",
+      "tags": [
+        "Data Type"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "data type ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_data_type_id",
+      "method": "delete",
+      "path": "/setup/data_type/{id}",
+      "summary": "Delete a data type",
+      "tags": [
+        "Data Type"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "data type ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_flow",
+      "method": "get",
+      "path": "/setup/flow/",
+      "summary": "Returns a list of flows",
+      "tags": [
+        "Flow"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_flow",
+      "method": "post",
+      "path": "/setup/flow/",
+      "summary": "Create or update a flow",
+      "tags": [
+        "Flow"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_flow_id",
+      "method": "get",
+      "path": "/setup/flow/{id}",
+      "summary": "Retrieve an existing flow",
+      "tags": [
+        "Flow"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Flow ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_flow_id",
+      "method": "delete",
+      "path": "/setup/flow/{id}",
+      "summary": "Delete a flow.",
+      "tags": [
+        "Flow"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Flow ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_namespace",
+      "method": "get",
+      "path": "/setup/namespace/",
+      "summary": "Returns a list of namespaces",
+      "tags": [
+        "Namespace"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_namespace",
+      "method": "post",
+      "path": "/setup/namespace/",
+      "summary": "Create or update a namespace",
+      "tags": [
+        "Namespace"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_namespace_id",
+      "method": "get",
+      "path": "/setup/namespace/{id}",
+      "summary": "Retrieve an existing namespace",
+      "tags": [
+        "Namespace"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_namespace_id",
+      "method": "delete",
+      "path": "/setup/namespace/{id}",
+      "summary": "Delete a namespace",
+      "tags": [
+        "Namespace"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Namespace ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_observer",
+      "method": "get",
+      "path": "/setup/observer/",
+      "summary": "Returns a list of events",
+      "tags": [
+        "Data Event"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_observer",
+      "method": "post",
+      "path": "/setup/observer/",
+      "summary": "Create or update an event",
+      "tags": [
+        "Data Event"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_observer_id",
+      "method": "get",
+      "path": "/setup/observer/{id}",
+      "summary": "Retrieve an existing event",
+      "tags": [
+        "Data Event"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Observer ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_observer_id",
+      "method": "delete",
+      "path": "/setup/observer/{id}",
+      "summary": "Delete an event",
+      "tags": [
+        "Data Event"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Observer ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_scheduler",
+      "method": "get",
+      "path": "/setup/scheduler/",
+      "summary": "Returns a list of schedulers",
+      "tags": [
+        "Scheduler"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_scheduler",
+      "method": "post",
+      "path": "/setup/scheduler/",
+      "summary": "Create or update an scheduler",
+      "tags": [
+        "Scheduler"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_scheduler_id",
+      "method": "get",
+      "path": "/setup/scheduler/{id}",
+      "summary": "Retrieve an existing schedule",
+      "tags": [
+        "Scheduler"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scheduler ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_scheduler_id",
+      "method": "delete",
+      "path": "/setup/scheduler/{id}",
+      "summary": "Delete an schedule",
+      "tags": [
+        "Scheduler"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Scheduler ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_schema",
+      "method": "get",
+      "path": "/setup/schema/",
+      "summary": "Returns a list of schemas",
+      "tags": [
+        "Schema"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_schema",
+      "method": "post",
+      "path": "/setup/schema/",
+      "summary": "Create or update an schema",
+      "tags": [
+        "Schema"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_schema_id",
+      "method": "get",
+      "path": "/setup/schema/{id}",
+      "summary": "Retrieve an existing schema",
+      "tags": [
+        "Schema"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Schema ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_schema_id",
+      "method": "delete",
+      "path": "/setup/schema/{id}",
+      "summary": "Delete an schema.",
+      "tags": [
+        "Schema"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Schema ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_translator",
+      "method": "get",
+      "path": "/setup/translator/",
+      "summary": "Returns a list of translators",
+      "tags": [
+        "Translator"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_translator",
+      "method": "post",
+      "path": "/setup/translator/",
+      "summary": "Create or update a translator",
+      "tags": [
+        "Translator"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_translator_id",
+      "method": "get",
+      "path": "/setup/translator/{id}",
+      "summary": "Retrieve an existing translator",
+      "tags": [
+        "Translator"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Translator ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_translator_id",
+      "method": "delete",
+      "path": "/setup/translator/{id}",
+      "summary": "Delete a translator",
+      "tags": [
+        "Translator"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Translator ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_webhook",
+      "method": "get",
+      "path": "/setup/webhook/",
+      "summary": "Returns a list of webhooks",
+      "tags": [
+        "Webhook"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_setup_webhook",
+      "method": "post",
+      "path": "/setup/webhook/",
+      "summary": "Create or update a webhook",
+      "tags": [
+        "Webhook"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_setup_webhook_id",
+      "method": "get",
+      "path": "/setup/webhook/{id}",
+      "summary": "Retrieve an existing webhook",
+      "tags": [
+        "Webhook"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Webhook ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_setup_webhook_id",
+      "method": "delete",
+      "path": "/setup/webhook/{id}",
+      "summary": "Delete a webhook",
+      "tags": [
+        "Webhook"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Webhook ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_setup_connection": "/** Returns a list of connections */\nfunction get_setup_connection(params: void): Promise<any>;",
+    "post_setup_connection": "/** Create or update a connection */\nfunction post_setup_connection(params: void): Promise<any>;",
+    "get_setup_connection_id": "/** Retrieve an existing connection */\nfunction get_setup_connection_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_connection_id": "/** Delete a connection */\nfunction delete_setup_connection_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_connection_role": "/** Returns a list of connection roles */\nfunction get_setup_connection_role(params: void): Promise<any>;",
+    "post_setup_connection_role": "/** Create or update a connection role */\nfunction post_setup_connection_role(params: void): Promise<any>;",
+    "get_setup_connection_role_id": "/** Return a connection role */\nfunction get_setup_connection_role_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_connection_role_id": "/** Delete a connection role. */\nfunction delete_setup_connection_role_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_data_type": "/** Returns a list of data types */\nfunction get_setup_data_type(params: void): Promise<any>;",
+    "post_setup_data_type": "/** Create or update a data type */\nfunction post_setup_data_type(params: void): Promise<any>;",
+    "get_setup_data_type_id": "/** Retrieve a data type */\nfunction get_setup_data_type_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_data_type_id": "/** Delete a data type */\nfunction delete_setup_data_type_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_flow": "/** Returns a list of flows */\nfunction get_setup_flow(params: void): Promise<any>;",
+    "post_setup_flow": "/** Create or update a flow */\nfunction post_setup_flow(params: void): Promise<any>;",
+    "get_setup_flow_id": "/** Retrieve an existing flow */\nfunction get_setup_flow_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_flow_id": "/** Delete a flow. */\nfunction delete_setup_flow_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_namespace": "/** Returns a list of namespaces */\nfunction get_setup_namespace(params: void): Promise<any>;",
+    "post_setup_namespace": "/** Create or update a namespace */\nfunction post_setup_namespace(params: void): Promise<any>;",
+    "get_setup_namespace_id": "/** Retrieve an existing namespace */\nfunction get_setup_namespace_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_namespace_id": "/** Delete a namespace */\nfunction delete_setup_namespace_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_observer": "/** Returns a list of events */\nfunction get_setup_observer(params: void): Promise<any>;",
+    "post_setup_observer": "/** Create or update an event */\nfunction post_setup_observer(params: void): Promise<any>;",
+    "get_setup_observer_id": "/** Retrieve an existing event */\nfunction get_setup_observer_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_observer_id": "/** Delete an event */\nfunction delete_setup_observer_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_scheduler": "/** Returns a list of schedulers */\nfunction get_setup_scheduler(params: void): Promise<any>;",
+    "post_setup_scheduler": "/** Create or update an scheduler */\nfunction post_setup_scheduler(params: void): Promise<any>;",
+    "get_setup_scheduler_id": "/** Retrieve an existing schedule */\nfunction get_setup_scheduler_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_scheduler_id": "/** Delete an schedule */\nfunction delete_setup_scheduler_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_schema": "/** Returns a list of schemas */\nfunction get_setup_schema(params: void): Promise<any>;",
+    "post_setup_schema": "/** Create or update an schema */\nfunction post_setup_schema(params: void): Promise<any>;",
+    "get_setup_schema_id": "/** Retrieve an existing schema */\nfunction get_setup_schema_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_schema_id": "/** Delete an schema. */\nfunction delete_setup_schema_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_translator": "/** Returns a list of translators */\nfunction get_setup_translator(params: void): Promise<any>;",
+    "post_setup_translator": "/** Create or update a translator */\nfunction post_setup_translator(params: void): Promise<any>;",
+    "get_setup_translator_id": "/** Retrieve an existing translator */\nfunction get_setup_translator_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_translator_id": "/** Delete a translator */\nfunction delete_setup_translator_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "get_setup_webhook": "/** Returns a list of webhooks */\nfunction get_setup_webhook(params: void): Promise<any>;",
+    "post_setup_webhook": "/** Create or update a webhook */\nfunction post_setup_webhook(params: void): Promise<any>;",
+    "get_setup_webhook_id": "/** Retrieve an existing webhook */\nfunction get_setup_webhook_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_setup_webhook_id": "/** Delete a webhook */\nfunction delete_setup_webhook_id(params: {\n    id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 9620,
+    "reductionPercent": 96.2,
+    "endpointCount": 40
+  },
+  "createdAt": "2026-11-21T18:22:21.469Z"
+}

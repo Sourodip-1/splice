@@ -1,0 +1,66 @@
+{
+  "name": "bintable-com",
+  "version": "1.0.0-oas3",
+  "title": "BIN Lookup API",
+  "description": "BIN lookup API, the free api service from bintable.com to lookup card information using it's BIN. the service maintains updated database based on the comunity and other third party services to make sure all BINs in the database are accurate and up to date.",
+  "baseUrl": "https://api.bintable.com/v1",
+  "endpoints": [
+    {
+      "id": "balanceLookup",
+      "method": "get",
+      "path": "/balance",
+      "summary": "Check Balance",
+      "tags": [
+        "Balance"
+      ],
+      "parameters": [
+        {
+          "name": "api_key",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The API key, which you can get from bintable.com website."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "binLookup",
+      "method": "get",
+      "path": "/{bin}",
+      "summary": "Lookup for bin",
+      "tags": [
+        "Lookup"
+      ],
+      "parameters": [
+        {
+          "name": "bin",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "pass the required BIN code"
+        },
+        {
+          "name": "api_key",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The API key, which you can get from bintable.com website."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "balanceLookup": "/** Check Balance */\nfunction balanceLookup(params: {\n    api_key: string; // in query\n  }): Promise<any>;",
+    "binLookup": "/** Lookup for bin */\nfunction binLookup(params: {\n    bin: string; // in path\n    api_key: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 820,
+    "reductionPercent": 68.3,
+    "endpointCount": 2
+  },
+  "createdAt": "2026-11-21T18:22:01.914Z"
+}

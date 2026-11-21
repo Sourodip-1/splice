@@ -1,0 +1,973 @@
+{
+  "name": "channel4-com",
+  "version": "1.0.0",
+  "title": "Channel 4 API",
+  "description": "This is the place to come for all the technical details you need to power your applications with Channel 4's deep programmes data.",
+  "baseUrl": "http://channel4.com/pmlsd",
+  "endpoints": [
+    {
+      "id": "4oD_Browse_by_Date_Feed",
+      "method": "get",
+      "path": "/4od/episode-list/date/{yyyy}/{mm}/{dd}.atom",
+      "summary": "4oD Browse by Date Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [
+        {
+          "name": "yyyy",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The date for which you wish to see programming information"
+        },
+        {
+          "name": "mm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The date for which you wish to see programming information"
+        },
+        {
+          "name": "dd",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The date for which you wish to see programming information"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Most_Popular_Episodes_Feed",
+      "method": "get",
+      "path": "/4od/episode-list/popular.atom",
+      "summary": "4oD Most Popular Episodes Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Clips_Catch_Up_Feed",
+      "method": "get",
+      "path": "/4od/recently-added/videos.atom",
+      "summary": "4oD Clips Catch Up Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "A_to_Z_Landing_Feed",
+      "method": "get",
+      "path": "/atoz.atom",
+      "summary": "A to Z Landing Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "A_to_Z_Letter_Feed",
+      "method": "get",
+      "path": "/atoz/{start_letter}.atom",
+      "summary": "A to Z Letter Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "A_to_Z_Letter_Feed(2)",
+      "method": "get",
+      "path": "/atoz/{start_letter}/page-{pageno}.atom",
+      "summary": "A to Z Letter Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Title_All_Brands_Feed",
+      "method": "get",
+      "path": "/brands/4od.atom",
+      "summary": "4oD Title All Brands Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Title_All_Brands_Feed(2)",
+      "method": "get",
+      "path": "/brands/4od/page-{pageno}.atom",
+      "summary": "4oD Title All Brands Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Popular_All_Brands_Feed",
+      "method": "get",
+      "path": "/brands/4od/popular.atom",
+      "summary": "4oD Popular All Brands Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Popular_All_Brands_Feed(2)",
+      "method": "get",
+      "path": "/brands/4od/popular/page-{pageno}.atom",
+      "summary": "4oD Popular All Brands Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Popular_Brands_Feed",
+      "method": "get",
+      "path": "/brands/popular.atom",
+      "summary": "Popular Brands Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Popular_Brands_Feed(2)",
+      "method": "get",
+      "path": "/brands/popular/page-{pageno}.atom",
+      "summary": "Popular Brands Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Categories_Landing_Feed",
+      "method": "get",
+      "path": "/categories.atom",
+      "summary": "Categories Landing Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date",
+      "method": "get",
+      "path": "/categories/{category}.atom",
+      "summary": "All Programmes by TX Date",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date",
+      "method": "get",
+      "path": "/categories/{category}/4od.atom",
+      "summary": "4oD Programmes by TX Date",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date(4)",
+      "method": "get",
+      "path": "/categories/{category}/4od/page-{pageno}.atom",
+      "summary": "4oD Programmes by TX Date(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed",
+      "method": "get",
+      "path": "/categories/{category}/4od/popular.atom",
+      "summary": "Most Popular Brands Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(5)",
+      "method": "get",
+      "path": "/categories/{category}/4od/popular/page-{pageno}.atom",
+      "summary": "Most Popular Brands Feed(5)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title",
+      "method": "get",
+      "path": "/categories/{category}/4od/title.atom",
+      "summary": "4oD Programmes by Title",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title(4)",
+      "method": "get",
+      "path": "/categories/{category}/4od/title/page-{pageno}.atom",
+      "summary": "4oD Programmes by Title(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date(2)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}.atom",
+      "summary": "All Programmes by TX Date(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date(2)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od.atom",
+      "summary": "4oD Programmes by TX Date(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date(5)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od/page-{pageno}.atom",
+      "summary": "4oD Programmes by TX Date(5)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(3)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od/popular.atom",
+      "summary": "Most Popular Brands Feed(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(7)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od/popular/page-{pageno}.atom",
+      "summary": "Most Popular Brands Feed(7)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title(2)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od/title.atom",
+      "summary": "4oD Programmes by Title(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title(5)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/4od/title/page-{pageno}.atom",
+      "summary": "4oD Programmes by Title(5)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date(5)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/page-{pageno}.atom",
+      "summary": "All Programmes by TX Date(5)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title(2)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/title.atom",
+      "summary": "All Programmes by Title(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title(5)",
+      "method": "get",
+      "path": "/categories/{category}/channel/{channel}/title/page-{pageno}.atom",
+      "summary": "All Programmes by Title(5)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date(3)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad.atom",
+      "summary": "All Programmes by TX Date(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date(3)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od.atom",
+      "summary": "4oD Programmes by TX Date(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_TX_Date(6)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od/page-{pageno}.atom",
+      "summary": "4oD Programmes by TX Date(6)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(4)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od/popular.atom",
+      "summary": "Most Popular Brands Feed(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(8)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od/popular/page-{pageno}.atom",
+      "summary": "Most Popular Brands Feed(8)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title(3)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od/title.atom",
+      "summary": "4oD Programmes by Title(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Programmes_by_Title(6)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/4od/title/page-{pageno}.atom",
+      "summary": "4oD Programmes by Title(6)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date(6)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/page-{pageno}.atom",
+      "summary": "All Programmes by TX Date(6)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title(3)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/title.atom",
+      "summary": "All Programmes by Title(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title(6)",
+      "method": "get",
+      "path": "/categories/{category}/derived/ad/title/page-{pageno}.atom",
+      "summary": "All Programmes by Title(6)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_TX_Date(4)",
+      "method": "get",
+      "path": "/categories/{category}/page-{pageno}.atom",
+      "summary": "All Programmes by TX Date(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(2)",
+      "method": "get",
+      "path": "/categories/{category}/popular.atom",
+      "summary": "Most Popular Brands Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Most_Popular_Brands_Feed(6)",
+      "method": "get",
+      "path": "/categories/{category}/popular/page-{pageno}.atom",
+      "summary": "Most Popular Brands Feed(6)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title",
+      "method": "get",
+      "path": "/categories/{category}/title.atom",
+      "summary": "All Programmes by Title",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "All_Programmes_by_Title(4)",
+      "method": "get",
+      "path": "/categories/{category}/title/page-{pageno}.atom",
+      "summary": "All Programmes by Title(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Collections_Feed(2)",
+      "method": "get",
+      "path": "/collections/{collection_name}.atom",
+      "summary": "Collections Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Collections_Feed",
+      "method": "get",
+      "path": "/collections/{collection_name}/4od.atom",
+      "summary": "Collections Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Flattened_Collection_Feed(2)",
+      "method": "get",
+      "path": "/collections/{collection_name}/flattened.atom",
+      "summary": "Flattened Collection Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Flattened_Collection_Feed",
+      "method": "get",
+      "path": "/collections/{collection_name}/flattened/4od.atom",
+      "summary": "Flattened Collection Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Coming_Soon_feed",
+      "method": "get",
+      "path": "/coming-soon.atom",
+      "summary": "Coming Soon feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Coming_Soon_feed(2)",
+      "method": "get",
+      "path": "/coming-soon/{category}.atom",
+      "summary": "Coming Soon feed(2)",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "category",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The category websafe_title to filter the coming soon programmes on TV."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Programme_Feed",
+      "method": "get",
+      "path": "/programme/{programme-id}.atom",
+      "summary": "Programme Feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "programme-id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The websafe programme identifier for the episode for which you seek on-demand content"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_Feed",
+      "method": "get",
+      "path": "/search.atom",
+      "summary": "Search Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_Feed(3)",
+      "method": "get",
+      "path": "/search/page-{pageno}.atom",
+      "summary": "Search Feed(3)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_Feed(2)",
+      "method": "get",
+      "path": "/search/{q}.atom",
+      "summary": "Search Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_Feed(4)",
+      "method": "get",
+      "path": "/search/{q}/page-{pageno}.atom",
+      "summary": "Search Feed(4)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TV_Listings_Feed",
+      "method": "get",
+      "path": "/tv-listings/daily/{yyyy}/{mm}/{dd}.atom",
+      "summary": "TV Listings Feed",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TV_Listings_Feed(2)",
+      "method": "get",
+      "path": "/tv-listings/daily/{yyyy}/{mm}/{dd}/{channel}.atom",
+      "summary": "TV Listings Feed(2)",
+      "tags": [
+        "discoveryresources"
+      ],
+      "parameters": [
+        {
+          "name": "channel",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The EPG for a specific channel (c4, e4, m4, 4m, f4, 4s)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Hub_Feed",
+      "method": "get",
+      "path": "/{brand-web-safe-title}.atom",
+      "summary": "Hub Feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The title of the programme for which you seek associated data"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "4oD_Feed",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/4od.atom",
+      "summary": "4oD Feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The title of the programme for which you seek on-demand content"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Brand_EPG_Atom_Feed",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/epg.atom",
+      "summary": "Brand EPG Atom Feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Title of the programme for which you seek EPG information"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Episode_Guide_Feed_Series_Landing",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/episode-guide.atom",
+      "summary": "Episode Guide Feed Series Landing",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The title of the programme for which you seek episode-guide information"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Episode_Guide_Feed_Series_Detail",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/episode-guide/series-{series_number}.atom",
+      "summary": "Episode Guide Feed Series Detail",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The title of the programme for which you seek series-related information"
+        },
+        {
+          "name": "series_number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique enumerated identifier of the series within its brand"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Episode_Guide_Feed_Episode_Detail",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/episode-guide/series-{series_number}/episode-{episode_number}.atom",
+      "summary": "Episode Guide Feed Episode Detail",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Title of the brand to which the episode belongs"
+        },
+        {
+          "name": "series_number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique enumerated identifier of the series within its brand to which the episode belongs"
+        },
+        {
+          "name": "episode_number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique enumerated identifier of the episode within its series"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Clips_Landing_Feed_Brand_Series_and_Episode_Levels",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/videos/all.atom",
+      "summary": "Clips Landing Feed Brand Series and Episode Levels",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Clips_Landing_Feed_Brand_Series_and_Episode_Levels(2)",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/videos/series-{series_number}.atom",
+      "summary": "Clips Landing Feed Brand Series and Episode Levels(2)",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Clips_Landing_Feed_Brand_Series_and_Episode_Levels(3)",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/videos/series-{series_number}/episode-{episode_number}.atom",
+      "summary": "Clips Landing Feed Brand Series and Episode Levels(3)",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "episode_number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique identifier of episode to which clips belong"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Clip_Detail_Atom_Feed",
+      "method": "get",
+      "path": "/{brand-web-safe-title}/videos/{clip-asset-id}.atom",
+      "summary": "Clip Detail Atom Feed",
+      "tags": [
+        "metadataresources"
+      ],
+      "parameters": [
+        {
+          "name": "brand-web-safe-title",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Title of the brand for which you seek a clip"
+        },
+        {
+          "name": "clip-asset-id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Asset id for this clip"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "4oD_Browse_by_Date_Feed": "/** 4oD Browse by Date Feed */\nfunction 4oD_Browse_by_Date_Feed(params: {\n    yyyy: string; // in path\n    mm: string; // in path\n    dd: string; // in path\n  }): Promise<any>;",
+    "4oD_Most_Popular_Episodes_Feed": "/** 4oD Most Popular Episodes Feed */\nfunction 4oD_Most_Popular_Episodes_Feed(params: void): Promise<any>;",
+    "4oD_Clips_Catch_Up_Feed": "/** 4oD Clips Catch Up Feed */\nfunction 4oD_Clips_Catch_Up_Feed(params: void): Promise<any>;",
+    "A_to_Z_Landing_Feed": "/** A to Z Landing Feed */\nfunction A_to_Z_Landing_Feed(params: void): Promise<any>;",
+    "A_to_Z_Letter_Feed": "/** A to Z Letter Feed */\nfunction A_to_Z_Letter_Feed(params: void): Promise<any>;",
+    "A_to_Z_Letter_Feed(2)": "/** A to Z Letter Feed(2) */\nfunction A_to_Z_Letter_Feed(2)(params: void): Promise<any>;",
+    "4oD_Title_All_Brands_Feed": "/** 4oD Title All Brands Feed */\nfunction 4oD_Title_All_Brands_Feed(params: void): Promise<any>;",
+    "4oD_Title_All_Brands_Feed(2)": "/** 4oD Title All Brands Feed(2) */\nfunction 4oD_Title_All_Brands_Feed(2)(params: void): Promise<any>;",
+    "4oD_Popular_All_Brands_Feed": "/** 4oD Popular All Brands Feed */\nfunction 4oD_Popular_All_Brands_Feed(params: void): Promise<any>;",
+    "4oD_Popular_All_Brands_Feed(2)": "/** 4oD Popular All Brands Feed(2) */\nfunction 4oD_Popular_All_Brands_Feed(2)(params: void): Promise<any>;",
+    "Popular_Brands_Feed": "/** Popular Brands Feed */\nfunction Popular_Brands_Feed(params: void): Promise<any>;",
+    "Popular_Brands_Feed(2)": "/** Popular Brands Feed(2) */\nfunction Popular_Brands_Feed(2)(params: void): Promise<any>;",
+    "Categories_Landing_Feed": "/** Categories Landing Feed */\nfunction Categories_Landing_Feed(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date": "/** All Programmes by TX Date */\nfunction All_Programmes_by_TX_Date(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date": "/** 4oD Programmes by TX Date */\nfunction 4oD_Programmes_by_TX_Date(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date(4)": "/** 4oD Programmes by TX Date(4) */\nfunction 4oD_Programmes_by_TX_Date(4)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed": "/** Most Popular Brands Feed */\nfunction Most_Popular_Brands_Feed(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(5)": "/** Most Popular Brands Feed(5) */\nfunction Most_Popular_Brands_Feed(5)(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title": "/** 4oD Programmes by Title */\nfunction 4oD_Programmes_by_Title(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title(4)": "/** 4oD Programmes by Title(4) */\nfunction 4oD_Programmes_by_Title(4)(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date(2)": "/** All Programmes by TX Date(2) */\nfunction All_Programmes_by_TX_Date(2)(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date(2)": "/** 4oD Programmes by TX Date(2) */\nfunction 4oD_Programmes_by_TX_Date(2)(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date(5)": "/** 4oD Programmes by TX Date(5) */\nfunction 4oD_Programmes_by_TX_Date(5)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(3)": "/** Most Popular Brands Feed(3) */\nfunction Most_Popular_Brands_Feed(3)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(7)": "/** Most Popular Brands Feed(7) */\nfunction Most_Popular_Brands_Feed(7)(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title(2)": "/** 4oD Programmes by Title(2) */\nfunction 4oD_Programmes_by_Title(2)(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title(5)": "/** 4oD Programmes by Title(5) */\nfunction 4oD_Programmes_by_Title(5)(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date(5)": "/** All Programmes by TX Date(5) */\nfunction All_Programmes_by_TX_Date(5)(params: void): Promise<any>;",
+    "All_Programmes_by_Title(2)": "/** All Programmes by Title(2) */\nfunction All_Programmes_by_Title(2)(params: void): Promise<any>;",
+    "All_Programmes_by_Title(5)": "/** All Programmes by Title(5) */\nfunction All_Programmes_by_Title(5)(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date(3)": "/** All Programmes by TX Date(3) */\nfunction All_Programmes_by_TX_Date(3)(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date(3)": "/** 4oD Programmes by TX Date(3) */\nfunction 4oD_Programmes_by_TX_Date(3)(params: void): Promise<any>;",
+    "4oD_Programmes_by_TX_Date(6)": "/** 4oD Programmes by TX Date(6) */\nfunction 4oD_Programmes_by_TX_Date(6)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(4)": "/** Most Popular Brands Feed(4) */\nfunction Most_Popular_Brands_Feed(4)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(8)": "/** Most Popular Brands Feed(8) */\nfunction Most_Popular_Brands_Feed(8)(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title(3)": "/** 4oD Programmes by Title(3) */\nfunction 4oD_Programmes_by_Title(3)(params: void): Promise<any>;",
+    "4oD_Programmes_by_Title(6)": "/** 4oD Programmes by Title(6) */\nfunction 4oD_Programmes_by_Title(6)(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date(6)": "/** All Programmes by TX Date(6) */\nfunction All_Programmes_by_TX_Date(6)(params: void): Promise<any>;",
+    "All_Programmes_by_Title(3)": "/** All Programmes by Title(3) */\nfunction All_Programmes_by_Title(3)(params: void): Promise<any>;",
+    "All_Programmes_by_Title(6)": "/** All Programmes by Title(6) */\nfunction All_Programmes_by_Title(6)(params: void): Promise<any>;",
+    "All_Programmes_by_TX_Date(4)": "/** All Programmes by TX Date(4) */\nfunction All_Programmes_by_TX_Date(4)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(2)": "/** Most Popular Brands Feed(2) */\nfunction Most_Popular_Brands_Feed(2)(params: void): Promise<any>;",
+    "Most_Popular_Brands_Feed(6)": "/** Most Popular Brands Feed(6) */\nfunction Most_Popular_Brands_Feed(6)(params: void): Promise<any>;",
+    "All_Programmes_by_Title": "/** All Programmes by Title */\nfunction All_Programmes_by_Title(params: void): Promise<any>;",
+    "All_Programmes_by_Title(4)": "/** All Programmes by Title(4) */\nfunction All_Programmes_by_Title(4)(params: void): Promise<any>;",
+    "Collections_Feed(2)": "/** Collections Feed(2) */\nfunction Collections_Feed(2)(params: void): Promise<any>;",
+    "Collections_Feed": "/** Collections Feed */\nfunction Collections_Feed(params: void): Promise<any>;",
+    "Flattened_Collection_Feed(2)": "/** Flattened Collection Feed(2) */\nfunction Flattened_Collection_Feed(2)(params: void): Promise<any>;",
+    "Flattened_Collection_Feed": "/** Flattened Collection Feed */\nfunction Flattened_Collection_Feed(params: void): Promise<any>;",
+    "Coming_Soon_feed": "/** Coming Soon feed */\nfunction Coming_Soon_feed(params: void): Promise<any>;",
+    "Coming_Soon_feed(2)": "/** Coming Soon feed(2) */\nfunction Coming_Soon_feed(2)(params: {\n    category: string; // in path\n  }): Promise<any>;",
+    "Programme_Feed": "/** Programme Feed */\nfunction Programme_Feed(params: {\n    programme-id: string; // in path\n  }): Promise<any>;",
+    "Search_Feed": "/** Search Feed */\nfunction Search_Feed(params: void): Promise<any>;",
+    "Search_Feed(3)": "/** Search Feed(3) */\nfunction Search_Feed(3)(params: void): Promise<any>;",
+    "Search_Feed(2)": "/** Search Feed(2) */\nfunction Search_Feed(2)(params: void): Promise<any>;",
+    "Search_Feed(4)": "/** Search Feed(4) */\nfunction Search_Feed(4)(params: void): Promise<any>;",
+    "TV_Listings_Feed": "/** TV Listings Feed */\nfunction TV_Listings_Feed(params: void): Promise<any>;",
+    "TV_Listings_Feed(2)": "/** TV Listings Feed(2) */\nfunction TV_Listings_Feed(2)(params: {\n    channel: string; // in path\n  }): Promise<any>;",
+    "Hub_Feed": "/** Hub Feed */\nfunction Hub_Feed(params: {\n    brand-web-safe-title: string; // in path\n  }): Promise<any>;",
+    "4oD_Feed": "/** 4oD Feed */\nfunction 4oD_Feed(params: {\n    brand-web-safe-title: string; // in path\n  }): Promise<any>;",
+    "Brand_EPG_Atom_Feed": "/** Brand EPG Atom Feed */\nfunction Brand_EPG_Atom_Feed(params: {\n    brand-web-safe-title: string; // in path\n  }): Promise<any>;",
+    "Episode_Guide_Feed_Series_Landing": "/** Episode Guide Feed Series Landing */\nfunction Episode_Guide_Feed_Series_Landing(params: {\n    brand-web-safe-title: string; // in path\n  }): Promise<any>;",
+    "Episode_Guide_Feed_Series_Detail": "/** Episode Guide Feed Series Detail */\nfunction Episode_Guide_Feed_Series_Detail(params: {\n    brand-web-safe-title: string; // in path\n    series_number: string; // in path\n  }): Promise<any>;",
+    "Episode_Guide_Feed_Episode_Detail": "/** Episode Guide Feed Episode Detail */\nfunction Episode_Guide_Feed_Episode_Detail(params: {\n    brand-web-safe-title: string; // in path\n    series_number: string; // in path\n    episode_number: string; // in path\n  }): Promise<any>;",
+    "Clips_Landing_Feed_Brand_Series_and_Episode_Levels": "/** Clips Landing Feed Brand Series and Episode Levels */\nfunction Clips_Landing_Feed_Brand_Series_and_Episode_Levels(params: void): Promise<any>;",
+    "Clips_Landing_Feed_Brand_Series_and_Episode_Levels(2)": "/** Clips Landing Feed Brand Series and Episode Levels(2) */\nfunction Clips_Landing_Feed_Brand_Series_and_Episode_Levels(2)(params: void): Promise<any>;",
+    "Clips_Landing_Feed_Brand_Series_and_Episode_Levels(3)": "/** Clips Landing Feed Brand Series and Episode Levels(3) */\nfunction Clips_Landing_Feed_Brand_Series_and_Episode_Levels(3)(params: {\n    episode_number: string; // in path\n  }): Promise<any>;",
+    "Clip_Detail_Atom_Feed": "/** Clip Detail Atom Feed */\nfunction Clip_Detail_Atom_Feed(params: {\n    brand-web-safe-title: string; // in path\n    clip-asset-id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 35428,
+    "spliceMcpTokens": 380,
+    "savedTokens": 35048,
+    "reductionPercent": 98.9,
+    "endpointCount": 68
+  },
+  "createdAt": "2026-11-21T18:22:21.211Z"
+}

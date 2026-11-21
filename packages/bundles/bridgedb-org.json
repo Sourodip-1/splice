@@ -1,0 +1,419 @@
+{
+  "name": "bridgedb-org",
+  "version": "0.9.0",
+  "title": "bridgedb webservices",
+  "description": "Splice Code Mode MCP server for bridgedb webservices",
+  "baseUrl": "https://webservice.bridgedb.org",
+  "endpoints": [
+    {
+      "id": "get_organism_attributeSearch_query",
+      "method": "get",
+      "path": "/{organism}/attributeSearch/{query}",
+      "summary": "Returns a list of xrefs and associated attributes that contain the query string for a given organism. Results are not restricted to exact matches. Optionally limit results to a specified number per data source, or by the type of attribute. See possible attribute types via /{organism}/attributeSet.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "query",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Text to find in attributes"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results"
+        },
+        {
+          "name": "attrName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Restrict search by attribute name (case sensitive). Use GET /{organism}/attributeSet to find out which attributes are supported."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_attributeSet",
+      "method": "get",
+      "path": "/{organism}/attributeSet",
+      "summary": "Returns the supported attributes to the given Organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_attributes_systemCode_identifier",
+      "method": "get",
+      "path": "/{organism}/attributes/{systemCode}/{identifier}",
+      "summary": "Returns the attributes for a given identifier, data source, organism. Optionally display only a specified attribute",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "systemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "System"
+        },
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Identifier"
+        },
+        {
+          "name": "attrName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Type of attribute"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_isFreeSearchSupported",
+      "method": "get",
+      "path": "/{organism}/isFreeSearchSupported",
+      "summary": "Returns `true` or `false` based on whether or not /{organism}/search/{query} is supported for a given organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_isMappingSupported_sourceSystemCode_targetSystemCode",
+      "method": "get",
+      "path": "/{organism}/isMappingSupported/{sourceSystemCode}/{targetSystemCode}",
+      "summary": "Returns `true` or `false` based on whether or not /{organism}/xrefs/{systemCode}/{identifier} would possibly return a {targetSystemCode} result given a {sourceSystemCode} query. This function basically combines the results of /{organism}/sourceDataSources and /{organism}/targetDataSources into a single boolean result.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "sourceSystemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "[System code](http://vocabularies.bridgedb.org/#systemCode) for source (input/query) data source"
+        },
+        {
+          "name": "targetSystemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "[System code](http://vocabularies.bridgedb.org/#systemCode) for target (output/result) data source"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_properties",
+      "method": "get",
+      "path": "/{organism}/properties",
+      "summary": "Returns the list of properties available for a given organism",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_search_query",
+      "method": "get",
+      "path": "/{organism}/search/{query}",
+      "summary": "Returns a list of xrefs with identifiers that contain the query string for a given organism. Results are not restricted to exact matches. Optionally limit results to a specified number per data source.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "query",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Identifier query"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of results per data source"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_sourceDataSources",
+      "method": "get",
+      "path": "/{organism}/sourceDataSources",
+      "summary": "Returns a list of data sources available as xref sources for a given organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_targetDataSources",
+      "method": "get",
+      "path": "/{organism}/targetDataSources",
+      "summary": "Returns a list of data sources available as xref targets for a given organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_xrefExists_systemCode_identifier",
+      "method": "get",
+      "path": "/{organism}/xrefExists/{systemCode}/{identifier}",
+      "summary": "Returns `true` or `false` based on whether or not an xref exists in the database given an identifier, data source, and organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "systemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Source (input) data source [system code](https://bridgedb.github.io/pages/system-codes.html)"
+        },
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organism_xrefs_systemCode_identifier",
+      "method": "get",
+      "path": "/{organism}/xrefs/{systemCode}/{identifier}",
+      "summary": "Returns a list of xrefs that map to a given identifier, data source, and organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "dataSource",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Restrict results by data source [system code](https://bridgedb.github.io/pages/system-codes.html)"
+        },
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "systemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Source (input) data source [system code](https://bridgedb.github.io/pages/system-codes.html)"
+        },
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_organism_xrefsBatch",
+      "method": "post",
+      "path": "/{organism}/xrefsBatch",
+      "summary": "Returns a list of xrefs, per identifier, that maps to a given list of identifiers an data source given an organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "dataSource",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Restrict results by data source [system code](https://bridgedb.github.io/pages/system-codes.html)"
+        },
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "List of tab separated values: id<tab>systemcode\\n"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_organism_xrefsBatch_systemCode",
+      "method": "post",
+      "path": "/{organism}/xrefsBatch/{systemCode}",
+      "summary": "Returns a list of xrefs, that maps to a given list of identifiers to a given data source and organism.",
+      "tags": [
+        "Identifiers (Genes, proteins, metabolites, interactions)"
+      ],
+      "parameters": [
+        {
+          "name": "dataSource",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Restrict results by data source [system code](https://bridgedb.github.io/pages/system-codes.html)"
+        },
+        {
+          "name": "organism",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Organism [Latin name](http://vocabularies.bridgedb.org/#latinName) or [short name](http://vocabularies.bridgedb.org/#shortName)."
+        },
+        {
+          "name": "systemCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Source (input) data source [system code](http://vocabularies.bridgedb.org/#systemCode)"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "List of identifiers. The separator is a new line (\\n)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_organism_attributeSearch_query": "/** Returns a list of xrefs and associated attributes that contain the query string for a given organism. Results are not restricted to exact matches. Optionally limit results to a specified number per data source, or by the type of attribute. See possible attribute types via /{organism}/attributeSet. */\nfunction get_organism_attributeSearch_query(params: {\n    organism: string; // in path\n    query: string; // in path\n    limit?: number; // in query\n    attrName?: string; // in query\n  }): Promise<any>;",
+    "get_organism_attributeSet": "/** Returns the supported attributes to the given Organism. */\nfunction get_organism_attributeSet(params: {\n    organism: string; // in path\n  }): Promise<any>;",
+    "get_organism_attributes_systemCode_identifier": "/** Returns the attributes for a given identifier, data source, organism. Optionally display only a specified attribute */\nfunction get_organism_attributes_systemCode_identifier(params: {\n    organism: string; // in path\n    systemCode: string; // in path\n    identifier: string; // in path\n    attrName?: string; // in query\n  }): Promise<any>;",
+    "get_organism_isFreeSearchSupported": "/** Returns `true` or `false` based on whether or not /{organism}/search/{query} is supported for a given organism. */\nfunction get_organism_isFreeSearchSupported(params: {\n    organism: string; // in path\n  }): Promise<any>;",
+    "get_organism_isMappingSupported_sourceSystemCode_targetSystemCode": "/** Returns `true` or `false` based on whether or not /{organism}/xrefs/{systemCode}/{identifier} would possibly return a {targetSystemCode} result given a {sourceSystemCode} query. This function basically combines the results of /{organism}/sourceDataSources and /{organism}/targetDataSources into a single boolean result. */\nfunction get_organism_isMappingSupported_sourceSystemCode_targetSystemCode(params: {\n    organism: string; // in path\n    sourceSystemCode: string; // in path\n    targetSystemCode: string; // in path\n  }): Promise<any>;",
+    "get_organism_properties": "/** Returns the list of properties available for a given organism */\nfunction get_organism_properties(params: {\n    organism: string; // in path\n  }): Promise<any>;",
+    "get_organism_search_query": "/** Returns a list of xrefs with identifiers that contain the query string for a given organism. Results are not restricted to exact matches. Optionally limit results to a specified number per data source. */\nfunction get_organism_search_query(params: {\n    organism: string; // in path\n    query: string; // in path\n    limit?: number; // in query\n  }): Promise<any>;",
+    "get_organism_sourceDataSources": "/** Returns a list of data sources available as xref sources for a given organism. */\nfunction get_organism_sourceDataSources(params: {\n    organism: string; // in path\n  }): Promise<any>;",
+    "get_organism_targetDataSources": "/** Returns a list of data sources available as xref targets for a given organism. */\nfunction get_organism_targetDataSources(params: {\n    organism: string; // in path\n  }): Promise<any>;",
+    "get_organism_xrefExists_systemCode_identifier": "/** Returns `true` or `false` based on whether or not an xref exists in the database given an identifier, data source, and organism. */\nfunction get_organism_xrefExists_systemCode_identifier(params: {\n    organism: string; // in path\n    systemCode: string; // in path\n    identifier: string; // in path\n  }): Promise<any>;",
+    "get_organism_xrefs_systemCode_identifier": "/** Returns a list of xrefs that map to a given identifier, data source, and organism. */\nfunction get_organism_xrefs_systemCode_identifier(params: {\n    dataSource?: string; // in query\n    organism: string; // in path\n    systemCode: string; // in path\n    identifier: string; // in path\n  }): Promise<any>;",
+    "post_organism_xrefsBatch": "/** Returns a list of xrefs, per identifier, that maps to a given list of identifiers an data source given an organism. */\nfunction post_organism_xrefsBatch(params: {\n    dataSource?: string; // in query\n    organism: string; // in path\n    body: string; // in body\n  }): Promise<any>;",
+    "post_organism_xrefsBatch_systemCode": "/** Returns a list of xrefs, that maps to a given list of identifiers to a given data source and organism. */\nfunction post_organism_xrefsBatch_systemCode(params: {\n    dataSource?: string; // in query\n    organism: string; // in path\n    systemCode: string; // in path\n    body: string; // in body\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 7800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 7420,
+    "reductionPercent": 95.1,
+    "endpointCount": 13
+  },
+  "createdAt": "2026-11-21T18:22:09.651Z"
+}

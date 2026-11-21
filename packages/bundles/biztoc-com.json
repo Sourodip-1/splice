@@ -1,0 +1,37 @@
+{
+  "name": "biztoc-com",
+  "version": "v1",
+  "title": "BizToc",
+  "description": "Get the latest business news articles.",
+  "baseUrl": "https://ai.biztoc.com",
+  "endpoints": [
+    {
+      "id": "getNews",
+      "method": "get",
+      "path": "/ai/news",
+      "summary": "Retrieves the latest news whose content contains the query string.",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Used to query news articles on their title and body. For example, ?query=apple will return news stories that have 'apple' in their title or body."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getNews": "/** Retrieves the latest news whose content contains the query string. */\nfunction getNews(params: {\n    query?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 315,
+    "spliceMcpTokens": 380,
+    "savedTokens": 0,
+    "reductionPercent": 0,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T18:22:01.301Z"
+}

@@ -61,8 +61,38 @@ export default function StoreCatalog({
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [search, setSearch] = useState('');
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [displayLimit, setDisplayLimit] = useState<number>(48);
 
-  const categories = ['All', 'Database', 'DevOps & Cloud', 'Browser Automation', 'Search', 'AI & Memory', 'Productivity', 'Development'];
+  // Dynamic top categories based on real data
+  const categories = React.useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const c of communityMcps) {
+      if (c.category) {
+        counts[c.category] = (counts[c.category] || 0) + 1;
+      }
+    }
+    const top = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([cat]) => cat)
+      .slice(0, 10);
+    return ['All', ...top];
+  }, [communityMcps]);
+
+  // Reset display limit when filters change
+  const handleTabChange = (tab: 'all' | 'splices' | 'community') => {
+    setActiveTab(tab);
+    setDisplayLimit(48);
+  };
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    setDisplayLimit(48);
+  };
+
+  const handleSearchChange = (q: string) => {
+    setSearch(q);
+    setDisplayLimit(48);
+  };
 
   // Map thin splice names for easy matching with community MCPs
   const thinSpliceNames = new Set(bundles.map(b => b.name.toLowerCase()));
@@ -98,6 +128,15 @@ export default function StoreCatalog({
     (activeTab === 'all' || activeTab === 'splices' ? filteredSplices.length : 0) +
     (activeTab === 'all' || activeTab === 'community' ? filteredCommunity.length : 0);
 
+  const displayedSplices = (activeTab === 'all' || activeTab === 'splices')
+    ? filteredSplices.slice(0, displayLimit)
+    : [];
+
+  const remainingLimit = Math.max(0, displayLimit - displayedSplices.length);
+  const displayedCommunity = (activeTab === 'all' || activeTab === 'community')
+    ? (activeTab === 'community' ? filteredCommunity.slice(0, displayLimit) : filteredCommunity.slice(0, remainingLimit))
+    : [];
+
   return (
     <div>
       {/* Search Bar & Type Tabs */}
@@ -105,7 +144,7 @@ export default function StoreCatalog({
         {/* Tabs */}
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 self-start">
           <button
-            onClick={() => setActiveTab('all')}
+            onClick={() => handleTabChange('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'all'
                 ? 'bg-indigo-600 text-white shadow'
@@ -115,7 +154,7 @@ export default function StoreCatalog({
             All MCPs ({bundles.length + communityMcps.length})
           </button>
           <button
-            onClick={() => setActiveTab('splices')}
+            onClick={() => handleTabChange('splices')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'splices'
                 ? 'bg-indigo-600 text-white shadow'
@@ -126,7 +165,7 @@ export default function StoreCatalog({
             <span>⚡ Thin Splices ({bundles.length})</span>
           </button>
           <button
-            onClick={() => setActiveTab('community')}
+            onClick={() => handleTabChange('community')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
               activeTab === 'community'
                 ? 'bg-indigo-600 text-white shadow'
@@ -144,8 +183,8 @@ export default function StoreCatalog({
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search 100+ MCP servers..."
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
             className="w-full rounded-xl border border-slate-700 bg-slate-900/90 pl-10 pr-4 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-500 font-sans"
           />
         </div>
@@ -157,7 +196,7 @@ export default function StoreCatalog({
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategoryChange(cat)}
               className={`px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition border ${
                 activeCategory === cat
                   ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300'
@@ -174,7 +213,7 @@ export default function StoreCatalog({
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* 1. Thin Splices */}
         {(activeTab === 'all' || activeTab === 'splices') &&
-          filteredSplices.map((bundle) => {
+          displayedSplices.map((bundle) => {
             const logo = getLogo(bundle.name);
             const isCopied = copiedSlug === bundle.name;
 
@@ -243,7 +282,7 @@ export default function StoreCatalog({
 
         {/* 2. Community MCPs */}
         {(activeTab === 'all' || activeTab === 'community') &&
-          filteredCommunity.map((mcp) => {
+          displayedCommunity.map((mcp) => {
             const logo = getLogo(mcp.slug);
             const isCopied = copiedSlug === mcp.slug;
             const hasThinAlternative = thinSpliceNames.has(mcp.slug.toLowerCase().replace(/[^a-z0-9]/g, ''));
@@ -320,6 +359,24 @@ export default function StoreCatalog({
             );
           })}
       </div>
+
+      {/* Pagination / Load More Controls */}
+      {totalVisible > displayLimit && (
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            onClick={() => setDisplayLimit((prev) => prev + 48)}
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition"
+          >
+            Load More (+48)
+          </button>
+          <button
+            onClick={() => setDisplayLimit(99999)}
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-300 text-xs font-medium transition"
+          >
+            Show All ({totalVisible})
+          </button>
+        </div>
+      )}
     </div>
   );
 }

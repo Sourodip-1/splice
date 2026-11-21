@@ -1,0 +1,195 @@
+{
+  "name": "aucklandmuseum-com",
+  "version": "2.0.0",
+  "title": "Auckland Museum API",
+  "description": "This is technical documentation for the Auckland Museum API\n",
+  "baseUrl": "https://api.aucklandmuseum.com",
+  "endpoints": [
+    {
+      "id": "get media",
+      "method": "get",
+      "path": "/id/media/{path}",
+      "summary": "Retrieve media associated with Collections and Cenotaph subjects in Auckland Museum",
+      "tags": [
+        "media"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The media `identifier`"
+        },
+        {
+          "name": "rendering",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The desired media `rendering`"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get subject",
+      "method": "get",
+      "path": "/id/{identifier}",
+      "summary": "Explore details about a given subject node",
+      "tags": [
+        "subject"
+      ],
+      "parameters": [
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier path of the `subject` you're looking for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get search",
+      "method": "get",
+      "path": "/search/{index}/{operation}",
+      "summary": "Perform simple search queries over Auckland Museum Collections and Cenotaph data",
+      "tags": [
+        "search"
+      ],
+      "parameters": [
+        {
+          "name": "index",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "search index name"
+        },
+        {
+          "name": "operation",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "One of the supported elasticsearch operations like `_search` or `_suggest`"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "One of the supported elasticsearch query parameter values for key `q`"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post search",
+      "method": "post",
+      "path": "/search/{index}/{operation}",
+      "summary": "Perform complex search queries over Auckland Museum Collections and Cenotaph data",
+      "tags": [
+        "search"
+      ],
+      "parameters": [
+        {
+          "name": "index",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "search index name"
+        },
+        {
+          "name": "operation",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "One of the supported elasticsearch operations like `_search` or `_suggest`"
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "required": false,
+          "type": "object",
+          "description": "body"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get sparql",
+      "method": "get",
+      "path": "/sparql",
+      "summary": "Auckland Museum SPARQL endpoint",
+      "tags": [
+        "sparql"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "sparql query"
+        },
+        {
+          "name": "callback",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The [JSON-P](http://json-p.org/) callback parameter"
+        },
+        {
+          "name": "infer",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Whether to get inferred results in the response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post sparql",
+      "method": "post",
+      "path": "/sparql",
+      "summary": "Auckland Museum SPARQL endpoint",
+      "tags": [
+        "sparql"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "sparql query"
+        },
+        {
+          "name": "infer",
+          "in": "formData",
+          "required": false,
+          "type": "boolean",
+          "description": "Whether to get inferred results in the response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get media": "/** Retrieve media associated with Collections and Cenotaph subjects in Auckland Museum */\nfunction get media(params: {\n    path: string; // in path\n    rendering?: string; // in query\n  }): Promise<any>;",
+    "get subject": "/** Explore details about a given subject node */\nfunction get subject(params: {\n    identifier: string; // in path\n  }): Promise<any>;",
+    "get search": "/** Perform simple search queries over Auckland Museum Collections and Cenotaph data */\nfunction get search(params: {\n    index: string; // in path\n    operation: string; // in path\n    q?: string; // in query\n  }): Promise<any>;",
+    "post search": "/** Perform complex search queries over Auckland Museum Collections and Cenotaph data */\nfunction post search(params: {\n    index: string; // in path\n    operation: string; // in path\n    body?: string; // in body\n  }): Promise<any>;",
+    "get sparql": "/** Auckland Museum SPARQL endpoint */\nfunction get sparql(params: {\n    query: string; // in query\n    callback?: string; // in query\n    infer?: boolean; // in query\n  }): Promise<any>;",
+    "post sparql": "/** Auckland Museum SPARQL endpoint */\nfunction post sparql(params: {\n    query: string; // in formData\n    infer?: boolean; // in formData\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2778,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2398,
+    "reductionPercent": 86.3,
+    "endpointCount": 6
+  },
+  "createdAt": "2026-11-21T18:21:38.941Z"
+}

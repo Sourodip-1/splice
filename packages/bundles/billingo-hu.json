@@ -1,0 +1,688 @@
+{
+  "name": "billingo-hu",
+  "version": "3.0.7",
+  "title": "Billingo API v3",
+  "description": "This is a Billingo API v3 documentation. Our API based on REST software architectural style. API has resource-oriented URLs, accepts JSON-encoded request bodies and returns JSON-encoded responses. To use this API you have to generate a new API key on our [site](https://app.billingo.hu/api-key). After that, you can test your API key on this page.",
+  "baseUrl": "https://api.billingo.hu/v3",
+  "endpoints": [
+    {
+      "id": "ListBankAccount",
+      "method": "get",
+      "path": "/bank-accounts",
+      "summary": "List all bank account",
+      "tags": [
+        "BankAccount"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateBankAccount",
+      "method": "post",
+      "path": "/bank-accounts",
+      "summary": "Create a bank account",
+      "tags": [
+        "BankAccount"
+      ],
+      "parameters": [],
+      "requestBodyType": "BankAccount",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetBankAccount",
+      "method": "get",
+      "path": "/bank-accounts/{id}",
+      "summary": "Retrieve a bank account",
+      "tags": [
+        "BankAccount"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdateBankAccount",
+      "method": "put",
+      "path": "/bank-accounts/{id}",
+      "summary": "Update a bank account",
+      "tags": [
+        "BankAccount"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "BankAccount",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteBankAccount",
+      "method": "delete",
+      "path": "/bank-accounts/{id}",
+      "summary": "Delete a bank account",
+      "tags": [
+        "BankAccount"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetConversionRate",
+      "method": "get",
+      "path": "/currencies",
+      "summary": "Get currencies exchange rate.",
+      "tags": [
+        "Currency"
+      ],
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListDocumentBlock",
+      "method": "get",
+      "path": "/document-blocks",
+      "summary": "List all document blocks",
+      "tags": [
+        "DocumentBlock"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListDocument",
+      "method": "get",
+      "path": "/documents",
+      "summary": "List all documents",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "block_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter documents by the identifier of your DocumentBlock."
+        },
+        {
+          "name": "partner_id",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter documents by the identifier of your Partner."
+        },
+        {
+          "name": "payment_method",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter documents by PaymentMethod value."
+        },
+        {
+          "name": "payment_status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter documents by PaymentStatus value."
+        },
+        {
+          "name": "start_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter documents by date."
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter documents by date."
+        },
+        {
+          "name": "start_number",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Starting number of the document, should not contain year or any other formatting. Required if `start_year` given"
+        },
+        {
+          "name": "end_number",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Ending number of the document, should not contain year or any other formatting. Required if `end_year` given"
+        },
+        {
+          "name": "start_year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Year for `start_number` parameter. Required if `start_number` given."
+        },
+        {
+          "name": "end_year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Year for `end_number` parameter. Required if `end_number` given."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateDocument",
+      "method": "post",
+      "path": "/documents",
+      "summary": "Create a document",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [],
+      "requestBodyType": "DocumentInsert",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetDocument",
+      "method": "get",
+      "path": "/documents/{id}",
+      "summary": "Retrieve a document",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CancelDocument",
+      "method": "post",
+      "path": "/documents/{id}/cancel",
+      "summary": "Cancel a document",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateDocumentFromProforma",
+      "method": "post",
+      "path": "/documents/{id}/create-from-proforma",
+      "summary": "Create a document from proforma.",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DownloadDocument",
+      "method": "get",
+      "path": "/documents/{id}/download",
+      "summary": "Download a document in PDF format.",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOnlineSzamlaStatus",
+      "method": "get",
+      "path": "/documents/{id}/online-szamla",
+      "summary": "Retrieve a document Online Számla status",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPayment",
+      "method": "get",
+      "path": "/documents/{id}/payments",
+      "summary": "Retrieve a payment histroy",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdatePayment",
+      "method": "put",
+      "path": "/documents/{id}/payments",
+      "summary": "Update payment history",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "PaymentHistory[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeletePayment",
+      "method": "delete",
+      "path": "/documents/{id}/payments",
+      "summary": "Delete all payment history on document",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPublicUrl",
+      "method": "get",
+      "path": "/documents/{id}/public-url",
+      "summary": "Retrieve a document download public url.",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SendDocument",
+      "method": "post",
+      "path": "/documents/{id}/send",
+      "summary": "Send invoice to given email adresses.",
+      "tags": [
+        "Document"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "SendDocument",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrganizationData",
+      "method": "get",
+      "path": "/organization",
+      "summary": "Retrieve a organization data.",
+      "tags": [
+        "Organization"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListPartner",
+      "method": "get",
+      "path": "/partners",
+      "summary": "List all partners",
+      "tags": [
+        "Partner"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreatePartner",
+      "method": "post",
+      "path": "/partners",
+      "summary": "Create a partner",
+      "tags": [
+        "Partner"
+      ],
+      "parameters": [],
+      "requestBodyType": "PartnerUpsert",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPartner",
+      "method": "get",
+      "path": "/partners/{id}",
+      "summary": "Retrieve a partner",
+      "tags": [
+        "Partner"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdatePartner",
+      "method": "put",
+      "path": "/partners/{id}",
+      "summary": "Update a partner",
+      "tags": [
+        "Partner"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "PartnerUpsert",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeletePartner",
+      "method": "delete",
+      "path": "/partners/{id}",
+      "summary": "Delete a partner",
+      "tags": [
+        "Partner"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ListProduct",
+      "method": "get",
+      "path": "/products",
+      "summary": "List all product",
+      "tags": [
+        "Product"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateProduct",
+      "method": "post",
+      "path": "/products",
+      "summary": "Create a product",
+      "tags": [
+        "Product"
+      ],
+      "parameters": [],
+      "requestBodyType": "Product",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetProduct",
+      "method": "get",
+      "path": "/products/{id}",
+      "summary": "Retrieve a product",
+      "tags": [
+        "Product"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdateProduct",
+      "method": "put",
+      "path": "/products/{id}",
+      "summary": "Update a product",
+      "tags": [
+        "Product"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "requestBodyType": "Product",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteProduct",
+      "method": "delete",
+      "path": "/products/{id}",
+      "summary": "Delete a product",
+      "tags": [
+        "Product"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetId",
+      "method": "get",
+      "path": "/utils/convert-legacy-id/{id}",
+      "summary": "Convert legacy ID to v3 ID.",
+      "tags": [
+        "Util"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "ListBankAccount": "/** List all bank account */\nfunction ListBankAccount(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n  }): Promise<any>;",
+    "CreateBankAccount": "/** Create a bank account */\nfunction CreateBankAccount(params: void, body: BankAccount): Promise<any>;",
+    "GetBankAccount": "/** Retrieve a bank account */\nfunction GetBankAccount(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "UpdateBankAccount": "/** Update a bank account */\nfunction UpdateBankAccount(params: {\n    id: number; // in path\n  }, body: BankAccount): Promise<any>;",
+    "DeleteBankAccount": "/** Delete a bank account */\nfunction DeleteBankAccount(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GetConversionRate": "/** Get currencies exchange rate. */\nfunction GetConversionRate(params: {\n    from: string; // in query\n    to: string; // in query\n  }): Promise<any>;",
+    "ListDocumentBlock": "/** List all document blocks */\nfunction ListDocumentBlock(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n  }): Promise<any>;",
+    "ListDocument": "/** List all documents */\nfunction ListDocument(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n    block_id?: number; // in query\n    partner_id?: number; // in query\n    payment_method?: string; // in query\n    payment_status?: string; // in query\n    start_date?: string; // in query\n    end_date?: string; // in query\n    start_number?: number; // in query\n    end_number?: number; // in query\n    start_year?: number; // in query\n    end_year?: number; // in query\n  }): Promise<any>;",
+    "CreateDocument": "/** Create a document */\nfunction CreateDocument(params: void, body: DocumentInsert): Promise<any>;",
+    "GetDocument": "/** Retrieve a document */\nfunction GetDocument(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "CancelDocument": "/** Cancel a document */\nfunction CancelDocument(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "CreateDocumentFromProforma": "/** Create a document from proforma. */\nfunction CreateDocumentFromProforma(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "DownloadDocument": "/** Download a document in PDF format. */\nfunction DownloadDocument(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GetOnlineSzamlaStatus": "/** Retrieve a document Online Számla status */\nfunction GetOnlineSzamlaStatus(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GetPayment": "/** Retrieve a payment histroy */\nfunction GetPayment(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "UpdatePayment": "/** Update payment history */\nfunction UpdatePayment(params: {\n    id: number; // in path\n  }, body: PaymentHistory[]): Promise<any>;",
+    "DeletePayment": "/** Delete all payment history on document */\nfunction DeletePayment(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GetPublicUrl": "/** Retrieve a document download public url. */\nfunction GetPublicUrl(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "SendDocument": "/** Send invoice to given email adresses. */\nfunction SendDocument(params: {\n    id: number; // in path\n  }, body: SendDocument): Promise<any>;",
+    "GetOrganizationData": "/** Retrieve a organization data. */\nfunction GetOrganizationData(params: void): Promise<any>;",
+    "ListPartner": "/** List all partners */\nfunction ListPartner(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n  }): Promise<any>;",
+    "CreatePartner": "/** Create a partner */\nfunction CreatePartner(params: void, body: PartnerUpsert): Promise<any>;",
+    "GetPartner": "/** Retrieve a partner */\nfunction GetPartner(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "UpdatePartner": "/** Update a partner */\nfunction UpdatePartner(params: {\n    id: number; // in path\n  }, body: PartnerUpsert): Promise<any>;",
+    "DeletePartner": "/** Delete a partner */\nfunction DeletePartner(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "ListProduct": "/** List all product */\nfunction ListProduct(params: {\n    page?: number; // in query\n    per_page?: number; // in query\n  }): Promise<any>;",
+    "CreateProduct": "/** Create a product */\nfunction CreateProduct(params: void, body: Product): Promise<any>;",
+    "GetProduct": "/** Retrieve a product */\nfunction GetProduct(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "UpdateProduct": "/** Update a product */\nfunction UpdateProduct(params: {\n    id: number; // in path\n  }, body: Product): Promise<any>;",
+    "DeleteProduct": "/** Delete a product */\nfunction DeleteProduct(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "GetId": "/** Convert legacy ID to v3 ID. */\nfunction GetId(params: {\n    id: number; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 18600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 18220,
+    "reductionPercent": 98,
+    "endpointCount": 31
+  },
+  "createdAt": "2026-11-21T18:21:58.341Z"
+}

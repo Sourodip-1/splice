@@ -1,0 +1,271 @@
+{
+  "name": "bclaws-ca",
+  "version": "1.0.0",
+  "title": "BC Laws",
+  "description": "BC Laws is an electronic library providing free public access to the laws of British Columbia. BC Laws is hosted by the Queen's Printer of British Columbia and published in partnership with the Ministry of Justice and the Law Clerk of the Legislative Assembly.BC Laws contains a comprehensive collection of BC legislation and related materials. It is available on the internet in two forms:First: The library is available as a web site in which users can browse and search the laws of British Columbia.Second: The library is available as a portal to legislation in raw XML data format, accessible via the BC Laws API2. This direct access to raw data is intended to enable third parties to build or add their own custom applications based on the structure of the data and all the associated search functionality inherent in that structure. The BC Laws website itself is an example of one such application. \n\nPlease note that you may experience issues when submitting requests to the delivery or test environment if using this [OpenAPI specification](https://github.com/bcgov/api-specs) in other API console viewers.",
+  "baseUrl": "http://www.bclaws.ca/civix",
+  "endpoints": [
+    {
+      "id": "get_content_aspectId",
+      "method": "get",
+      "path": "/content/{aspectId}",
+      "summary": "Describes the documents and directories available within a specific 'aspect' (content group) of the BCLaws library",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_content_aspectId_civixDocumentId",
+      "method": "get",
+      "path": "/content/{aspectId}/{civixDocumentId}",
+      "summary": "Lists the metadata available for the specified index or directory from the BCLaws legislative respository",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "civixDocumentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The document identification code for an index or directory"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_document_id_aspectId_civixIndexId_civixDocumentId",
+      "method": "get",
+      "path": "/document/id/{aspectId}/{civixIndexId}/{civixDocumentId}",
+      "summary": "Retrieves a specific document from the BCLaws legislative repository (HTML format)",
+      "tags": [
+        "document"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "civixIndexId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Index identification code"
+        },
+        {
+          "name": "civixDocumentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The document identification code for an index or directory"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_document_id_aspectId_civixIndexId_civixDocumentId_search_searchString",
+      "method": "get",
+      "path": "/document/id/{aspectId}/{civixIndexId}/{civixDocumentId}/search/{searchString}",
+      "summary": "Retrieves a specific document from the BCLaws legislative repository with search text highlighted (HTML format)",
+      "tags": [
+        "document"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "civixIndexId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Index identification code"
+        },
+        {
+          "name": "civixDocumentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The document identification code for an index or directory"
+        },
+        {
+          "name": "searchString",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The text to search for within the document"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_document_id_aspectId_civixIndexId_civixDocumentId_xml",
+      "method": "get",
+      "path": "/document/id/{aspectId}/{civixIndexId}/{civixDocumentId}/xml",
+      "summary": "Retrieves a specific document from the BCLaws legislative repository (XML format)",
+      "tags": [
+        "document"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "civixIndexId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Index identification code"
+        },
+        {
+          "name": "civixDocumentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The document identification code for an index or directory"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_document_id_aspectId_civixIndexId_civixDocumentId_xml_search_searchString",
+      "method": "get",
+      "path": "/document/id/{aspectId}/{civixIndexId}/{civixDocumentId}/xml/search/{searchString}",
+      "summary": "Retrieves a specific document from the BCLaws legislative repository with search text highlighted (XML format)",
+      "tags": [
+        "document"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "civixIndexId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Index identification code"
+        },
+        {
+          "name": "civixDocumentId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The document identification code for an index or directory"
+        },
+        {
+          "name": "searchString",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The text to search for within the document"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_aspectId_fullsearch",
+      "method": "get",
+      "path": "/search/{aspectId}/fullsearch",
+      "summary": "A listing of metadata available for the specified aspect and search term from the BCLaws legislative repository",
+      "tags": [
+        "search"
+      ],
+      "parameters": [
+        {
+          "name": "aspectId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the 'aspect' (content group) to search"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "query term"
+        },
+        {
+          "name": "s",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "first hit (start index)"
+        },
+        {
+          "name": "e",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "last hit (end index)"
+        },
+        {
+          "name": "nFrag",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "number of fragment snippets to return (< 10)"
+        },
+        {
+          "name": "lFrag",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "length of fragment snippets (< 200)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_content_aspectId": "/** Describes the documents and directories available within a specific 'aspect' (content group) of the BCLaws library */\nfunction get_content_aspectId(params: {\n    aspectId: string; // in path\n  }): Promise<any>;",
+    "get_content_aspectId_civixDocumentId": "/** Lists the metadata available for the specified index or directory from the BCLaws legislative respository */\nfunction get_content_aspectId_civixDocumentId(params: {\n    aspectId: string; // in path\n    civixDocumentId: string; // in path\n  }): Promise<any>;",
+    "get_document_id_aspectId_civixIndexId_civixDocumentId": "/** Retrieves a specific document from the BCLaws legislative repository (HTML format) */\nfunction get_document_id_aspectId_civixIndexId_civixDocumentId(params: {\n    aspectId: string; // in path\n    civixIndexId: string; // in path\n    civixDocumentId: string; // in path\n  }): Promise<any>;",
+    "get_document_id_aspectId_civixIndexId_civixDocumentId_search_searchString": "/** Retrieves a specific document from the BCLaws legislative repository with search text highlighted (HTML format) */\nfunction get_document_id_aspectId_civixIndexId_civixDocumentId_search_searchString(params: {\n    aspectId: string; // in path\n    civixIndexId: string; // in path\n    civixDocumentId: string; // in path\n    searchString: string; // in path\n  }): Promise<any>;",
+    "get_document_id_aspectId_civixIndexId_civixDocumentId_xml": "/** Retrieves a specific document from the BCLaws legislative repository (XML format) */\nfunction get_document_id_aspectId_civixIndexId_civixDocumentId_xml(params: {\n    aspectId: string; // in path\n    civixIndexId: string; // in path\n    civixDocumentId: string; // in path\n  }): Promise<any>;",
+    "get_document_id_aspectId_civixIndexId_civixDocumentId_xml_search_searchString": "/** Retrieves a specific document from the BCLaws legislative repository with search text highlighted (XML format) */\nfunction get_document_id_aspectId_civixIndexId_civixDocumentId_xml_search_searchString(params: {\n    aspectId: string; // in path\n    civixIndexId: string; // in path\n    civixDocumentId: string; // in path\n    searchString: string; // in path\n  }): Promise<any>;",
+    "get_search_aspectId_fullsearch": "/** A listing of metadata available for the specified aspect and search term from the BCLaws legislative repository */\nfunction get_search_aspectId_fullsearch(params: {\n    aspectId: string; // in path\n    q: string; // in query\n    s: string; // in query\n    e: number; // in query\n    nFrag: number; // in query\n    lFrag: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4137,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3757,
+    "reductionPercent": 90.8,
+    "endpointCount": 7
+  },
+  "createdAt": "2026-11-21T18:21:52.035Z"
+}

@@ -1,0 +1,434 @@
+{
+  "name": "bbci-co-uk",
+  "version": "1.0",
+  "title": "BBC iPlayer Business Layer",
+  "description": "The definitive iPlayer API.",
+  "baseUrl": "https://ibl.api.bbci.co.uk/ibl/v1",
+  "endpoints": [
+    {
+      "id": "Get_Programmes AtoZ search_",
+      "method": "get",
+      "path": "/atoz/{letter}/programmes",
+      "summary": "Programmes by initial title character",
+      "tags": [
+        "A to Z"
+      ],
+      "parameters": [
+        {
+          "name": "letter",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Letter to search by, a to z or the string '0-9'"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The sort order of the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Categories_",
+      "method": "get",
+      "path": "/categories",
+      "summary": "Get categories",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Sub-categories_",
+      "method": "get",
+      "path": "/categories/{category}",
+      "summary": "Get sub-categories",
+      "tags": [
+        "Categories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Episodes by category_",
+      "method": "get",
+      "path": "/categories/{category}/episodes",
+      "summary": "List all the episodes for a category.",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The sort order of the results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Highlights by category_",
+      "method": "get",
+      "path": "/categories/{category}/highlights",
+      "summary": "List the highlights for a category.",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programmes by category_",
+      "method": "get",
+      "path": "/categories/{category}/programmes",
+      "summary": "List all the programmes for a category.",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Channels_",
+      "method": "get",
+      "path": "/channels",
+      "summary": "List all the channels.",
+      "tags": [
+        "Channels"
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The region to get the channels for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Broadcasts by channel_",
+      "method": "get",
+      "path": "/channels/{channel}/broadcasts",
+      "summary": "Get broadcasts by channel",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [
+        {
+          "name": "from",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Time to return results from, e.g. -3h"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Highlights by channel_",
+      "method": "get",
+      "path": "/channels/{channel}/highlights",
+      "summary": "List the highlights for a channel.",
+      "tags": [
+        "Channels"
+      ],
+      "parameters": [
+        {
+          "name": "live",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Whether to include live programmes"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programmes by channel_",
+      "method": "get",
+      "path": "/channels/{channel}/programmes",
+      "summary": "Get programmes by channel",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Schedule by channel_",
+      "method": "get",
+      "path": "/channels/{channel}/schedule/{date}",
+      "summary": "Get schedule by channel",
+      "tags": [
+        "Channels"
+      ],
+      "parameters": [
+        {
+          "name": "date",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The date to return the schedule for, yyyy-mm-dd format"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Clips_",
+      "method": "get",
+      "path": "/clips/{pid}",
+      "summary": "Get Clips",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programme by PID_",
+      "method": "get",
+      "path": "/episodes/{pid}",
+      "summary": "Episode for a given pid.",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Onward_Journey",
+      "method": "get",
+      "path": "/episodes/{pid}/next",
+      "summary": "Get Onward Journey",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPostRolls",
+      "method": "get",
+      "path": "/episodes/{pid}/postrolls",
+      "summary": "Get Follow-ups (post-rolls)",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Trailers (pre-rolls)_",
+      "method": "get",
+      "path": "/episodes/{pid}/prerolls",
+      "summary": "Get Trailers (pre-rolls)",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programme recommendations_",
+      "method": "get",
+      "path": "/episodes/{pid}/recommendations",
+      "summary": "Get programme recommendations",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programmes popular_",
+      "method": "get",
+      "path": "/groups/popular/episodes",
+      "summary": "Get programmes popular",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Episodes by group_",
+      "method": "get",
+      "path": "/groups/{pid}/episodes",
+      "summary": "Get episodes by group, brand or series",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programme highlights_",
+      "method": "get",
+      "path": "/home/highlights",
+      "summary": "Get programme highlights",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Programmes by parent PID_",
+      "method": "get",
+      "path": "/programmes/{pid}",
+      "summary": "Programme for a given pid.",
+      "tags": [
+        "Programmes (TLEOs)"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Episodes by parent PID_",
+      "method": "get",
+      "path": "/programmes/{pid}/episodes",
+      "summary": "Child episodes for a given programme pid.",
+      "tags": [
+        "Episodes"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Regions_",
+      "method": "get",
+      "path": "/regions",
+      "summary": "List all regions",
+      "tags": [
+        "Regions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Schema_",
+      "method": "get",
+      "path": "/schema/ibl.json",
+      "summary": "Get schema",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search_",
+      "method": "get",
+      "path": "/search",
+      "summary": "Search",
+      "tags": [
+        "Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Search-suggest_",
+      "method": "get",
+      "path": "/search-suggest",
+      "summary": "Search-suggest",
+      "tags": [
+        "Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_Status_",
+      "method": "get",
+      "path": "/status",
+      "summary": "Get status",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_User store purchases_",
+      "method": "get",
+      "path": "/user/purchases",
+      "summary": "Get user store purchases",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_User store recommendations_",
+      "method": "get",
+      "path": "/user/recommendations",
+      "summary": "Get user store recommendations",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Get_User watching_",
+      "method": "get",
+      "path": "/user/watching",
+      "summary": "Get user watching",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Get_Programmes AtoZ search_": "/** Programmes by initial title character */\nfunction Get_Programmes AtoZ search_(params: {\n    letter: string; // in path\n    sort: string; // in query\n  }): Promise<any>;",
+    "Get_Categories_": "/** Get categories */\nfunction Get_Categories_(params: void): Promise<any>;",
+    "Get_Sub-categories_": "/** Get sub-categories */\nfunction Get_Sub-categories_(params: void): Promise<any>;",
+    "Get_Episodes by category_": "/** List all the episodes for a category. */\nfunction Get_Episodes by category_(params: {\n    sort?: string; // in query\n  }): Promise<any>;",
+    "Get_Highlights by category_": "/** List the highlights for a category. */\nfunction Get_Highlights by category_(params: void): Promise<any>;",
+    "Get_Programmes by category_": "/** List all the programmes for a category. */\nfunction Get_Programmes by category_(params: void): Promise<any>;",
+    "Get_Channels_": "/** List all the channels. */\nfunction Get_Channels_(params: {\n    region?: string; // in query\n  }): Promise<any>;",
+    "Get_Broadcasts by channel_": "/** Get broadcasts by channel */\nfunction Get_Broadcasts by channel_(params: {\n    from?: string; // in query\n  }): Promise<any>;",
+    "Get_Highlights by channel_": "/** List the highlights for a channel. */\nfunction Get_Highlights by channel_(params: {\n    live?: boolean; // in query\n  }): Promise<any>;",
+    "Get_Programmes by channel_": "/** Get programmes by channel */\nfunction Get_Programmes by channel_(params: void): Promise<any>;",
+    "Get_Schedule by channel_": "/** Get schedule by channel */\nfunction Get_Schedule by channel_(params: {\n    date: string; // in path\n  }): Promise<any>;",
+    "Get_Clips_": "/** Get Clips */\nfunction Get_Clips_(params: void): Promise<any>;",
+    "Get_Programme by PID_": "/** Episode for a given pid. */\nfunction Get_Programme by PID_(params: void): Promise<any>;",
+    "Get_Onward_Journey": "/** Get Onward Journey */\nfunction Get_Onward_Journey(params: void): Promise<any>;",
+    "getPostRolls": "/** Get Follow-ups (post-rolls) */\nfunction getPostRolls(params: void): Promise<any>;",
+    "Get_Trailers (pre-rolls)_": "/** Get Trailers (pre-rolls) */\nfunction Get_Trailers (pre-rolls)_(params: void): Promise<any>;",
+    "Get_Programme recommendations_": "/** Get programme recommendations */\nfunction Get_Programme recommendations_(params: void): Promise<any>;",
+    "Get_Programmes popular_": "/** Get programmes popular */\nfunction Get_Programmes popular_(params: void): Promise<any>;",
+    "Get_Episodes by group_": "/** Get episodes by group, brand or series */\nfunction Get_Episodes by group_(params: void): Promise<any>;",
+    "Get_Programme highlights_": "/** Get programme highlights */\nfunction Get_Programme highlights_(params: void): Promise<any>;",
+    "Get_Programmes by parent PID_": "/** Programme for a given pid. */\nfunction Get_Programmes by parent PID_(params: void): Promise<any>;",
+    "Get_Episodes by parent PID_": "/** Child episodes for a given programme pid. */\nfunction Get_Episodes by parent PID_(params: void): Promise<any>;",
+    "Get_Regions_": "/** List all regions */\nfunction Get_Regions_(params: void): Promise<any>;",
+    "Get_Schema_": "/** Get schema */\nfunction Get_Schema_(params: void): Promise<any>;",
+    "Search_": "/** Search */\nfunction Search_(params: void): Promise<any>;",
+    "Search-suggest_": "/** Search-suggest */\nfunction Search-suggest_(params: void): Promise<any>;",
+    "Get_Status_": "/** Get status */\nfunction Get_Status_(params: void): Promise<any>;",
+    "Get_User store purchases_": "/** Get user store purchases */\nfunction Get_User store purchases_(params: void): Promise<any>;",
+    "Get_User store recommendations_": "/** Get user store recommendations */\nfunction Get_User store recommendations_(params: void): Promise<any>;",
+    "Get_User watching_": "/** Get user watching */\nfunction Get_User watching_(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 18000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 17620,
+    "reductionPercent": 97.9,
+    "endpointCount": 30
+  },
+  "createdAt": "2026-11-21T18:21:51.830Z"
+}

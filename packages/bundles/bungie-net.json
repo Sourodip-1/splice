@@ -1,0 +1,3616 @@
+{
+  "name": "bungie-net",
+  "version": "2.18.0",
+  "title": "Bungie.Net API",
+  "description": "These endpoints constitute the functionality exposed by Bungie.net, both for more traditional website functionality and for connectivity to Bungie video games and their related functionality.",
+  "baseUrl": "https://www.bungie.net/Platform",
+  "endpoints": [
+    {
+      "id": "App.GetApplicationApiUsage",
+      "method": "get",
+      "path": "/App/ApiUsage/{applicationId}/",
+      "summary": "Get API usage by application for time frame specified. You can go as far back as 30 days ago, and can ask for up to a 48 hour window of time in a single request. You must be authenticated with at least the ReadUserData permission to access this endpoint.",
+      "tags": [
+        "App"
+      ],
+      "parameters": [
+        {
+          "name": "applicationId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the application to get usage statistics."
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "End time for query. Goes to now if not specified."
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Start time for query. Goes to 24 hours ago if not specified."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "App.GetBungieApplications",
+      "method": "get",
+      "path": "/App/FirstParty/",
+      "summary": "Get list of applications created by Bungie.",
+      "tags": [
+        "App"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CommunityContent.GetCommunityContent",
+      "method": "get",
+      "path": "/CommunityContent/Get/{sort}/{mediaFilter}/{page}/",
+      "summary": "Returns community content.",
+      "tags": [
+        "CommunityContent"
+      ],
+      "parameters": [
+        {
+          "name": "mediaFilter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The type of media to get"
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Zero based page"
+        },
+        {
+          "name": "sort",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The sort mode."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.GetContentById",
+      "method": "get",
+      "path": "/Content/GetContentById/{id}/{locale}/",
+      "summary": "Returns a content item referenced by id",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "head",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "false"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.GetContentByTagAndType",
+      "method": "get",
+      "path": "/Content/GetContentByTagAndType/{tag}/{type}/{locale}/",
+      "summary": "Returns the newest item that matches a given tag and Content Type.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "head",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Not used."
+        },
+        {
+          "name": "locale",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "tag",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.GetContentType",
+      "method": "get",
+      "path": "/Content/GetContentType/{type}/",
+      "summary": "Gets an object describing a particular variant of content.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.RssNewsArticles",
+      "method": "get",
+      "path": "/Content/Rss/NewsArticles/{pageToken}/",
+      "summary": "Returns a JSON string response that is the RSS feed for news articles.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "categoryfilter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Optionally filter response to only include news items in a certain category."
+        },
+        {
+          "name": "includebody",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Optionally include full content body for each news item."
+        },
+        {
+          "name": "pageToken",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Zero-based pagination token for paging through result sets."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.SearchContentWithText",
+      "method": "get",
+      "path": "/Content/Search/{locale}/",
+      "summary": "Gets content based on querystring information passed in. Provides basic search and text search capabilities.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "ctype",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Content type tag: Help, News, etc. Supply multiple ctypes separated by space."
+        },
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number for the search results, starting with page 1."
+        },
+        {
+          "name": "head",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Not used."
+        },
+        {
+          "name": "locale",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "searchtext",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Word or phrase for the search."
+        },
+        {
+          "name": "source",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "For analytics, hint at the part of the app that triggered the search. Optional."
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Tag used on the content to be searched."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.SearchContentByTagAndType",
+      "method": "get",
+      "path": "/Content/SearchContentByTagAndType/{tag}/{type}/{locale}/",
+      "summary": "Searches for Content Items that match the given Tag and Content Type.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number for the search results starting with page 1."
+        },
+        {
+          "name": "head",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Not used."
+        },
+        {
+          "name": "itemsperpage",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Not used."
+        },
+        {
+          "name": "locale",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "tag",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Content.SearchHelpArticles",
+      "method": "get",
+      "path": "/Content/SearchHelpArticles/{searchtext}/{size}/",
+      "summary": "Search for Help Articles.",
+      "tags": [
+        "Content"
+      ],
+      "parameters": [
+        {
+          "name": "searchtext",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.EquipItem",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/EquipItem/",
+      "summary": "Equip an item. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.EquipItems",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/EquipItems/",
+      "summary": "Equip a list of items by itemInstanceIds. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. Any items not found on your character will be ignored.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.InsertSocketPlug",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/InsertSocketPlug/",
+      "summary": "Insert a plug into a socketed item. I know how it sounds, but I assure you it's much more G-rated than you might be guessing. We haven't decided yet whether this will be able to insert plugs that have side effects, but if we do it will require special scope permission for an application attempting to do so. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. Request must include proof of permission for 'InsertPlugs' from the account owner.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.InsertSocketPlugFree",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/InsertSocketPlugFree/",
+      "summary": "Insert a 'free' plug into an item's socket. This does not require 'Advanced Write Action' authorization and is available to 3rd-party apps, but will only work on 'free and reversible' socket actions (Perks, Armor Mods, Shaders, Ornaments, etc.). You must have a valid Destiny Account, and the character must either be in a social space, in orbit, or offline.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.PullFromPostmaster",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/PullFromPostmaster/",
+      "summary": "Extract an item from the Postmaster, with whatever implications that may entail. You must have a valid Destiny account. You must also pass BOTH a reference AND an instance ID if it's an instanced item.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.SetItemLockState",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/SetLockState/",
+      "summary": "Set the Lock State for an instanced item. You must have a valid Destiny Account.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.SetQuestTrackedState",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/SetTrackedState/",
+      "summary": "Set the Tracking State for an instanced item, if that item is a Quest or Bounty. You must have a valid Destiny Account. Yeah, it's an item.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.TransferItem",
+      "method": "post",
+      "path": "/Destiny2/Actions/Items/TransferItem/",
+      "summary": "Transfer an item to/from your vault. You must have a valid Destiny account. You must also pass BOTH a reference AND an instance ID if it's an instanced item. itshappening.gif",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.ClearLoadout",
+      "method": "post",
+      "path": "/Destiny2/Actions/Loadouts/ClearLoadout/",
+      "summary": "Clear the identifiers and items of a loadout.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.EquipLoadout",
+      "method": "post",
+      "path": "/Destiny2/Actions/Loadouts/EquipLoadout/",
+      "summary": "Equip a loadout. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.SnapshotLoadout",
+      "method": "post",
+      "path": "/Destiny2/Actions/Loadouts/SnapshotLoadout/",
+      "summary": "Snapshot a loadout with the currently equipped items.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.UpdateLoadoutIdentifiers",
+      "method": "post",
+      "path": "/Destiny2/Actions/Loadouts/UpdateLoadoutIdentifiers/",
+      "summary": "Update the color, icon, and name of a loadout.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.SearchDestinyEntities",
+      "method": "get",
+      "path": "/Destiny2/Armory/Search/{type}/{searchTerm}/",
+      "summary": "Gets a page list of Destiny items.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number to return, starting with 0."
+        },
+        {
+          "name": "searchTerm",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The string to use when searching for Destiny entities."
+        },
+        {
+          "name": "type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The type of entity for whom you would like results. These correspond to the entity's definition contract name. For instance, if you are looking for items, this property should be 'DestinyInventoryItemDefinition'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.AwaProvideAuthorizationResult",
+      "method": "post",
+      "path": "/Destiny2/Awa/AwaProvideAuthorizationResult/",
+      "summary": "Provide the result of the user interaction. Called by the Bungie Destiny App to approve or reject a request.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.AwaGetActionToken",
+      "method": "get",
+      "path": "/Destiny2/Awa/GetActionToken/{correlationId}/",
+      "summary": "Returns the action token if user approves the request.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "correlationId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier for the advanced write action request."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.AwaInitializeRequest",
+      "method": "post",
+      "path": "/Destiny2/Awa/Initialize/",
+      "summary": "Initialize a request to perform an advanced write action.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetClanBannerSource",
+      "method": "get",
+      "path": "/Destiny2/Clan/ClanBannerDictionary/",
+      "summary": "Returns the dictionary of values for the Clan Banner",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetClanWeeklyRewardState",
+      "method": "get",
+      "path": "/Destiny2/Clan/{groupId}/WeeklyRewardState/",
+      "summary": "Returns information on the weekly clan rewards and if the clan has earned them or not. Note that this will always report rewards as not redeemed.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid group id of clan."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetDestinyManifest",
+      "method": "get",
+      "path": "/Destiny2/Manifest/",
+      "summary": "Returns the current version of the manifest as a json object.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetDestinyEntityDefinition",
+      "method": "get",
+      "path": "/Destiny2/Manifest/{entityType}/{hashIdentifier}/",
+      "summary": "Returns the static definition of an entity of the given Type and hash identifier. Examine the API Documentation for the Type Names of entities that have their own definitions. Note that the return type will always *inherit from* DestinyDefinition, but the specific type returned will be the requested entity type if it can be found. Please don't use this as a chatty alternative to the Manifest database if you require large sets of data, but for simple and one-off accesses this should be handy.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "entityType",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The type of entity for whom you would like results. These correspond to the entity's definition contract name. For instance, if you are looking for items, this property should be 'DestinyInventoryItemDefinition'. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is tentatively in final form, but there may be bugs that prevent desirable operation."
+        },
+        {
+          "name": "hashIdentifier",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The hash identifier for the specific Entity you want returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetPublicMilestones",
+      "method": "get",
+      "path": "/Destiny2/Milestones/",
+      "summary": "Gets public information about currently available Milestones.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetPublicMilestoneContent",
+      "method": "get",
+      "path": "/Destiny2/Milestones/{milestoneHash}/Content/",
+      "summary": "Gets custom localized content for the milestone of the given hash, if it exists.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "milestoneHash",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The identifier for the milestone to be returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.SearchDestinyPlayerByBungieName",
+      "method": "post",
+      "path": "/Destiny2/SearchDestinyPlayerByBungieName/{membershipType}/",
+      "summary": "Returns a list of Destiny memberships given a global Bungie Display Name. This method will hide overridden memberships due to cross save.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type, or All. Indicates which memberships to return. You probably want this set to All."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetClanAggregateStats",
+      "method": "get",
+      "path": "/Destiny2/Stats/AggregateClanStats/{groupId}/",
+      "summary": "Gets aggregated stats for a clan using the same categories as the clan leaderboards. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the clan whose leaderboards you wish to fetch."
+        },
+        {
+          "name": "modes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "List of game modes for which to get leaderboards. See the documentation for DestinyActivityModeType for valid values, and pass in string representation, comma delimited."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetHistoricalStatsDefinition",
+      "method": "get",
+      "path": "/Destiny2/Stats/Definition/",
+      "summary": "Gets historical stats definitions.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetClanLeaderboards",
+      "method": "get",
+      "path": "/Destiny2/Stats/Leaderboards/Clans/{groupId}/",
+      "summary": "Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the clan whose leaderboards you wish to fetch."
+        },
+        {
+          "name": "maxtop",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of top players to return. Use a large number to get entire leaderboard."
+        },
+        {
+          "name": "modes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "List of game modes for which to get leaderboards. See the documentation for DestinyActivityModeType for valid values, and pass in string representation, comma delimited."
+        },
+        {
+          "name": "statid",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ID of stat to return rather than returning all Leaderboard stats."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetLeaderboardsForCharacter",
+      "method": "get",
+      "path": "/Destiny2/Stats/Leaderboards/{membershipType}/{destinyMembershipId}/{characterId}/",
+      "summary": "Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The specific character to build the leaderboard around for the provided Destiny Membership."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "maxtop",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of top players to return. Use a large number to get entire leaderboard."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        },
+        {
+          "name": "modes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "List of game modes for which to get leaderboards. See the documentation for DestinyActivityModeType for valid values, and pass in string representation, comma delimited."
+        },
+        {
+          "name": "statid",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ID of stat to return rather than returning all Leaderboard stats."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetPostGameCarnageReport",
+      "method": "get",
+      "path": "/Destiny2/Stats/PostGameCarnageReport/{activityId}/",
+      "summary": "Gets the available post game carnage report for the activity ID.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "activityId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the activity whose PGCR is requested."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.ReportOffensivePostGameCarnageReportPlayer",
+      "method": "post",
+      "path": "/Destiny2/Stats/PostGameCarnageReport/{activityId}/Report/",
+      "summary": "Report a player that you met in an activity that was engaging in ToS-violating activities. Both you and the offending player must have played in the activityId passed in. Please use this judiciously and only when you have strong suspicions of violation, pretty please.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "activityId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the activity where you ran into the brigand that you're reporting."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetPublicVendors",
+      "method": "get",
+      "path": "/Destiny2/Vendors/",
+      "summary": "Get items available from vendors where the vendors have items for sale that are common for everyone. If any portion of the Vendor's available inventory is character or account specific, we will be unable to return their data from this endpoint due to the way that available inventory is computed. As I am often guilty of saying: 'It's a long story...'",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetHistoricalStats",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Character/{characterId}/Stats/",
+      "summary": "Gets historical stats for indicated character.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the character to retrieve. You can omit this character ID or set it to 0 to get aggregate stats across all characters."
+        },
+        {
+          "name": "dayend",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Last day to return when daily stats are requested. Use the format YYYY-MM-DD. Currently, we cannot allow more than 31 days of daily data to be requested in a single request."
+        },
+        {
+          "name": "daystart",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "First day to return when daily stats are requested. Use the format YYYY-MM-DD. Currently, we cannot allow more than 31 days of daily data to be requested in a single request."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "groups",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Group of stats to include, otherwise only general stats are returned. Comma separated list is allowed. Values: General, Weapons, Medals"
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        },
+        {
+          "name": "modes",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Game modes to return. See the documentation for DestinyActivityModeType for valid values, and pass in string representation, comma delimited."
+        },
+        {
+          "name": "periodType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Indicates a specific period type to return. Optional. May be: Daily, AllTime, or Activity"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetActivityHistory",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Character/{characterId}/Stats/Activities/",
+      "summary": "Gets activity history stats for indicated character.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the character to retrieve."
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of rows to return"
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "A filter for the activity mode to be returned. None returns all activities. See the documentation for DestinyActivityModeType for valid values, and pass in string representation."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number to return, starting with 0."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetDestinyAggregateActivityStats",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Character/{characterId}/Stats/AggregateActivityStats/",
+      "summary": "Gets all activities the character has participated in together with aggregate statistics for those activities.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The specific character whose activities should be returned."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetUniqueWeaponHistory",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Character/{characterId}/Stats/UniqueWeapons/",
+      "summary": "Gets details about unique weapon usage, including all exotic weapons.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The id of the character to retrieve."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetHistoricalStatsForAccount",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Stats/",
+      "summary": "Gets aggregate historical stats organized around each character for a given account.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "groups",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Groups of stats to include, otherwise only general stats are returned. Comma separated list is allowed. Values: General, Weapons, Medals."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetLeaderboards",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Account/{destinyMembershipId}/Stats/Leaderboards/",
+      "summary": "Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint has not yet been implemented. It is being returned for a preview of future functionality, and for public comment/suggestion/preparation.",
+      "tags": [
+        "Destiny2",
+        "Preview"
+      ],
+      "parameters": [
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membershipId of the user to retrieve."
+        },
+        {
+          "name": "maxtop",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Maximum number of top players to return. Use a large number to get entire leaderboard."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        },
+        {
+          "name": "modes",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "List of game modes for which to get leaderboards. See the documentation for DestinyActivityModeType for valid values, and pass in string representation, comma delimited."
+        },
+        {
+          "name": "statid",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ID of stat to return rather than returning all Leaderboard stats."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetProfile",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/",
+      "summary": "Returns Destiny Profile information for the supplied membership.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Destiny membership ID."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetCharacter",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/Character/{characterId}/",
+      "summary": "Returns character information for the supplied character.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the character."
+        },
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Destiny membership ID."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetCollectibleNodeDetails",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/Character/{characterId}/Collectibles/{collectiblePresentationNodeHash}/",
+      "summary": "Given a Presentation Node that has Collectibles as direct descendants, this will return item details about those descendants in the context of the requesting character.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny Character ID of the character for whom we're getting collectible detail info."
+        },
+        {
+          "name": "collectiblePresentationNodeHash",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The hash identifier of the Presentation Node for whom we should return collectible details. Details will only be returned for collectibles that are direct descendants of this node."
+        },
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Destiny membership ID of another user. You may be denied."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetVendors",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/Character/{characterId}/Vendors/",
+      "summary": "Get currently available vendors from the list of vendors that can possibly have rotating inventory. Note that this does not include things like preview vendors and vendors-as-kiosks, neither of whom have rotating/dynamic inventories. Use their definitions as-is for those.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny Character ID of the character for whom we're getting vendor info."
+        },
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Destiny membership ID of another user. You may be denied."
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The filter of what vendors and items to return, if any."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetVendor",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/Character/{characterId}/Vendors/{vendorHash}/",
+      "summary": "Get the details of a specific Vendor.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "characterId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny Character ID of the character for whom we're getting vendor info."
+        },
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Destiny membership ID of another user. You may be denied."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        },
+        {
+          "name": "vendorHash",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Hash identifier of the Vendor to be returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetItem",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{destinyMembershipId}/Item/{itemInstanceId}/",
+      "summary": "Retrieve the details of an instanced Destiny Item. An instanced Destiny item is one with an ItemInstanceId. Non-instanced items, such as materials, have no useful instance-specific details and thus are not queryable here.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "components",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma separated list of components to return (as strings or numeric values). See the DestinyComponentType enum for valid components to request. You must request at least one component to receive results."
+        },
+        {
+          "name": "destinyMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The membership ID of the destiny profile."
+        },
+        {
+          "name": "itemInstanceId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Instance ID of the destiny item."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A valid non-BungieNet membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Destiny2.GetLinkedProfiles",
+      "method": "get",
+      "path": "/Destiny2/{membershipType}/Profile/{membershipId}/LinkedProfiles/",
+      "summary": "Returns a summary information about all profiles linked to the requesting membership type/membership ID that have valid Destiny information. The passed-in Membership Type/Membership ID may be a Bungie.Net membership or a Destiny membership. It only returns the minimal amount of data to begin making more substantive requests, but will hopefully serve as a useful alternative to UserServices for people who just care about Destiny data. Note that it will only return linked accounts whose linkages you are allowed to view.",
+      "tags": [
+        "Destiny2"
+      ],
+      "parameters": [
+        {
+          "name": "getAllMemberships",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "(optional) if set to 'true', all memberships regardless of whether they're obscured by overrides will be returned. Normal privacy restrictions on account linking will still apply no matter what."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the membership whose linked Destiny accounts you want returned. Make sure your membership ID matches its Membership Type: don't pass us a PSN membership ID and the XBox membership type, it's not going to work!"
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The type for the membership whose linked Destiny accounts you want returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Fireteam.GetActivePrivateClanFireteamCount",
+      "method": "get",
+      "path": "/Fireteam/Clan/{groupId}/ActiveCount/",
+      "summary": "Gets a count of all active non-public fireteams for the specified clan. Maximum value returned is 25.",
+      "tags": [
+        "Fireteam"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The group id of the clan."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Fireteam.GetAvailableClanFireteams",
+      "method": "get",
+      "path": "/Fireteam/Clan/{groupId}/Available/{platform}/{activityType}/{dateRange}/{slotFilter}/{publicOnly}/{page}/",
+      "summary": "Gets a listing of all of this clan's fireteams that are have available slots. Caller is not checked for join criteria so caching is maximized.",
+      "tags": [
+        "Fireteam"
+      ],
+      "parameters": [
+        {
+          "name": "activityType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The activity type to filter by."
+        },
+        {
+          "name": "dateRange",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The date range to grab available fireteams."
+        },
+        {
+          "name": "excludeImmediate",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If you wish the result to exclude immediate fireteams, set this to true. Immediate-only can be forced using the dateRange enum."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The group id of the clan."
+        },
+        {
+          "name": "langFilter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An optional language filter."
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Zero based page"
+        },
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The platform filter."
+        },
+        {
+          "name": "publicOnly",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Determines public/private filtering."
+        },
+        {
+          "name": "slotFilter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Filters based on available slots"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Fireteam.GetMyClanFireteams",
+      "method": "get",
+      "path": "/Fireteam/Clan/{groupId}/My/{platform}/{includeClosed}/{page}/",
+      "summary": "Gets a listing of all fireteams that caller is an applicant, a member, or an alternate of.",
+      "tags": [
+        "Fireteam"
+      ],
+      "parameters": [
+        {
+          "name": "groupFilter",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true, filter by clan. Otherwise, ignore the clan and show all of the user's fireteams."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The group id of the clan. (This parameter is ignored unless the optional query parameter groupFilter is true)."
+        },
+        {
+          "name": "includeClosed",
+          "in": "path",
+          "required": true,
+          "type": "boolean",
+          "description": "If true, return fireteams that have been closed."
+        },
+        {
+          "name": "langFilter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An optional language filter."
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Deprecated parameter, ignored."
+        },
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The platform filter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Fireteam.GetClanFireteam",
+      "method": "get",
+      "path": "/Fireteam/Clan/{groupId}/Summary/{fireteamId}/",
+      "summary": "Gets a specific fireteam.",
+      "tags": [
+        "Fireteam"
+      ],
+      "parameters": [
+        {
+          "name": "fireteamId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The unique id of the fireteam."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The group id of the clan."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Fireteam.SearchPublicAvailableClanFireteams",
+      "method": "get",
+      "path": "/Fireteam/Search/Available/{platform}/{activityType}/{dateRange}/{slotFilter}/{page}/",
+      "summary": "Gets a listing of all public fireteams starting now with open slots. Caller is not checked for join criteria so caching is maximized.",
+      "tags": [
+        "Fireteam"
+      ],
+      "parameters": [
+        {
+          "name": "activityType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The activity type to filter by."
+        },
+        {
+          "name": "dateRange",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The date range to grab available fireteams."
+        },
+        {
+          "name": "excludeImmediate",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If you wish the result to exclude immediate fireteams, set this to true. Immediate-only can be forced using the dateRange enum."
+        },
+        {
+          "name": "langFilter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An optional language filter."
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Zero based page"
+        },
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The platform filter."
+        },
+        {
+          "name": "slotFilter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Filters based on available slots"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetCoreTopicsPaged",
+      "method": "get",
+      "path": "/Forum/GetCoreTopicsPaged/{page}/{sort}/{quickDate}/{categoryFilter}/",
+      "summary": "Gets a listing of all topics marked as part of the core group.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "categoryFilter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The category filter."
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma seperated list of locales posts must match to return in the result list. Default 'en'"
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Zero base page"
+        },
+        {
+          "name": "quickDate",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The date filter."
+        },
+        {
+          "name": "sort",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The sort mode."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetForumTagSuggestions",
+      "method": "get",
+      "path": "/Forum/GetForumTagSuggestions/",
+      "summary": "Gets tag suggestions based on partial text entry, matching them with other tags previously used in the forums.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "partialtag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The partial tag input to generate suggestions from."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetPostAndParent",
+      "method": "get",
+      "path": "/Forum/GetPostAndParent/{childPostId}/",
+      "summary": "Returns the post specified and its immediate parent.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "childPostId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "showbanned",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If this value is not null or empty, banned posts are requested to be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetPostAndParentAwaitingApproval",
+      "method": "get",
+      "path": "/Forum/GetPostAndParentAwaitingApproval/{childPostId}/",
+      "summary": "Returns the post specified and its immediate parent of posts that are awaiting approval.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "childPostId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "showbanned",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If this value is not null or empty, banned posts are requested to be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetPostsThreadedPaged",
+      "method": "get",
+      "path": "/Forum/GetPostsThreadedPaged/{parentPostId}/{page}/{pageSize}/{replySize}/{getParentPost}/{rootThreadMode}/{sortMode}/",
+      "summary": "Returns a thread of posts at the given parent, optionally returning replies to those posts as well as the original parent.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "getParentPost",
+          "in": "path",
+          "required": true,
+          "type": "boolean",
+          "description": ""
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "pageSize",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "parentPostId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "replySize",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "rootThreadMode",
+          "in": "path",
+          "required": true,
+          "type": "boolean",
+          "description": ""
+        },
+        {
+          "name": "showbanned",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If this value is not null or empty, banned posts are requested to be returned"
+        },
+        {
+          "name": "sortMode",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetPostsThreadedPagedFromChild",
+      "method": "get",
+      "path": "/Forum/GetPostsThreadedPagedFromChild/{childPostId}/{page}/{pageSize}/{replySize}/{rootThreadMode}/{sortMode}/",
+      "summary": "Returns a thread of posts starting at the topicId of the input childPostId, optionally returning replies to those posts as well as the original parent.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "childPostId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "pageSize",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "replySize",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "rootThreadMode",
+          "in": "path",
+          "required": true,
+          "type": "boolean",
+          "description": ""
+        },
+        {
+          "name": "showbanned",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If this value is not null or empty, banned posts are requested to be returned"
+        },
+        {
+          "name": "sortMode",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetTopicForContent",
+      "method": "get",
+      "path": "/Forum/GetTopicForContent/{contentId}/",
+      "summary": "Gets the post Id for the given content item's comments, if it exists.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetTopicsPaged",
+      "method": "get",
+      "path": "/Forum/GetTopicsPaged/{page}/{pageSize}/{group}/{sort}/{quickDate}/{categoryFilter}/",
+      "summary": "Get topics from any forum.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "categoryFilter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A category filter"
+        },
+        {
+          "name": "group",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The group, if any."
+        },
+        {
+          "name": "locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Comma seperated list of locales posts must match to return in the result list. Default 'en'"
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Zero paged page number"
+        },
+        {
+          "name": "pageSize",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Unused"
+        },
+        {
+          "name": "quickDate",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "A date filter."
+        },
+        {
+          "name": "sort",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The sort mode."
+        },
+        {
+          "name": "tagstring",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The tags to search, if any."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetPoll",
+      "method": "get",
+      "path": "/Forum/Poll/{topicId}/",
+      "summary": "Gets the specified forum poll.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The post id of the topic that has the poll."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Forum.GetRecruitmentThreadSummaries",
+      "method": "post",
+      "path": "/Forum/Recruit/Summaries/",
+      "summary": "Allows the caller to get a list of to 25 recruitment thread summary information objects.",
+      "tags": [
+        "Forum"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": ".GetAvailableLocales",
+      "method": "get",
+      "path": "/GetAvailableLocales/",
+      "summary": "List of available localization cultures",
+      "tags": [
+        ""
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": ".GetGlobalAlerts",
+      "method": "get",
+      "path": "/GlobalAlerts/",
+      "summary": "Gets any active global alert for display in the forum banners, help pages, etc. Usually used for DOC alerts.",
+      "tags": [
+        ""
+      ],
+      "parameters": [
+        {
+          "name": "includestreaming",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Determines whether Streaming Alerts are included in results"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetAvailableAvatars",
+      "method": "get",
+      "path": "/GroupV2/GetAvailableAvatars/",
+      "summary": "Returns a list of all available group avatars for the signed-in user.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetAvailableThemes",
+      "method": "get",
+      "path": "/GroupV2/GetAvailableThemes/",
+      "summary": "Returns a list of all available group themes.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetUserClanInviteSetting",
+      "method": "get",
+      "path": "/GroupV2/GetUserClanInviteSetting/{mType}/",
+      "summary": "Gets the state of the user's clan invite preferences for a particular membership type - true if they wish to be invited to clans, false otherwise.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "mType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The Destiny membership type of the account we wish to access settings."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetGroupByName",
+      "method": "get",
+      "path": "/GroupV2/Name/{groupName}/{groupType}/",
+      "summary": "Get information about a specific group with the given name and type.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Exact name of the group to find."
+        },
+        {
+          "name": "groupType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of group to find."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetGroupByNameV2",
+      "method": "post",
+      "path": "/GroupV2/NameV2/",
+      "summary": "Get information about a specific group with the given name and type. The POST version.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetRecommendedGroups",
+      "method": "post",
+      "path": "/GroupV2/Recommended/{groupType}/{createDateRange}/",
+      "summary": "Gets groups recommended for you based on the groups to whom those you follow belong.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "createDateRange",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Requested range in which to pull recommended groups"
+        },
+        {
+          "name": "groupType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of groups requested"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.RecoverGroupForFounder",
+      "method": "get",
+      "path": "/GroupV2/Recover/{membershipType}/{membershipId}/{groupType}/",
+      "summary": "Allows a founder to manually recover a group they can see in game but not on bungie.net",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of group the supplied member founded."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID to for which to find founded groups."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the supplied membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GroupSearch",
+      "method": "post",
+      "path": "/GroupV2/Search/",
+      "summary": "Search for Groups.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetPotentialGroupsForMember",
+      "method": "get",
+      "path": "/GroupV2/User/Potential/{membershipType}/{membershipId}/{filter}/{groupType}/",
+      "summary": "Get information about the groups that a given member has applied to or been invited to.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "filter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Filter apply to list of potential joined groups."
+        },
+        {
+          "name": "groupType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of group the supplied member applied."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID to for which to find applied groups."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the supplied membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetGroupsForMember",
+      "method": "get",
+      "path": "/GroupV2/User/{membershipType}/{membershipId}/{filter}/{groupType}/",
+      "summary": "Get information about the groups that a given member has joined.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "filter",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Filter apply to list of joined groups."
+        },
+        {
+          "name": "groupType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of group the supplied member founded."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID to for which to find founded groups."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the supplied membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetGroup",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/",
+      "summary": "Get information about a specific group of the given ID.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Requested group's id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.AbdicateFoundership",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Admin/AbdicateFoundership/{membershipType}/{founderIdNew}/",
+      "summary": "An administrative method to allow the founder of a group or clan to give up their position to another admin permanently.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "founderIdNew",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The new founder for this group. Must already be a group admin."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The target group id."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the provided founderIdNew."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetAdminsAndFounderOfGroup",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/AdminsAndFounder/",
+      "summary": "Get the list of members in a given group who are of admin level or higher.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Page number (starting with 1). Each page has a fixed size of 50 items per page."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetBannedMembersOfGroup",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/Banned/",
+      "summary": "Get the list of banned members in a given group. Only accessible to group Admins and above. Not applicable to all groups. Check group features.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Page number (starting with 1). Each page has a fixed size of 50 entries."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID whose banned members you are fetching"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.EditGroup",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Edit/",
+      "summary": "Edit an existing group. You must have suitable permissions in the group to perform this operation. This latest revision will only edit the fields you pass in - pass null for properties you want to leave unaltered.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the group to edit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.EditClanBanner",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/EditClanBanner/",
+      "summary": "Edit an existing group's clan banner. You must have suitable permissions in the group to perform this operation. All fields are required.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the group to edit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.EditFounderOptions",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/EditFounderOptions/",
+      "summary": "Edit group options only available to a founder. You must have suitable permissions in the group to perform this operation.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the group to edit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetMembersOfGroup",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/Members/",
+      "summary": "Get the list of members in a given group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Page number (starting with 1). Each page has a fixed size of 50 items per page."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The ID of the group."
+        },
+        {
+          "name": "memberType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter out other member types. Use None for all members."
+        },
+        {
+          "name": "nameSearch",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The name fragment upon which a search should be executed for members with matching display or unique names."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.ApprovePending",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/Approve/{membershipType}/{membershipId}/",
+      "summary": "Approve the given membershipId to join the group/clan as long as they have applied.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The membership id being approved."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the supplied membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.ApproveAllPending",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/ApproveAll/",
+      "summary": "Approve all of the pending users for the given group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.ApprovePendingForList",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/ApproveList/",
+      "summary": "Approve all of the pending users for the given group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.DenyAllPending",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/DenyAll/",
+      "summary": "Deny all of the pending users for the given group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.DenyPendingForList",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/DenyList/",
+      "summary": "Deny all of the pending users for the given group that match the passed-in .",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.IndividualGroupInvite",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/IndividualInvite/{membershipType}/{membershipId}/",
+      "summary": "Invite a user to join this group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group you would like to join."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership id of the account being invited."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "MembershipType of the account being invited."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.IndividualGroupInviteCancel",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/IndividualInviteCancel/{membershipType}/{membershipId}/",
+      "summary": "Cancels a pending invitation to join a group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group you would like to join."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership id of the account being cancelled."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "MembershipType of the account being cancelled."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetInvitedIndividuals",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/Members/InvitedIndividuals/",
+      "summary": "Get the list of users who have been invited into the group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Page number (starting with 1). Each page has a fixed size of 50 items per page."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetPendingMemberships",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/Members/Pending/",
+      "summary": "Get the list of users who are awaiting a decision on their application to join a given group. Modified to include application info.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "currentpage",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Page number (starting with 1). Each page has a fixed size of 50 items per page."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.BanMember",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/{membershipType}/{membershipId}/Ban/",
+      "summary": "Bans the requested member from the requested group for the specified period of time.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID that has the member to ban."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID of the member to ban from the group."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the provided membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.KickMember",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/{membershipType}/{membershipId}/Kick/",
+      "summary": "Kick a member from the given group, forcing them to reapply if they wish to re-join the group. You must have suitable permissions in the group to perform this operation.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID to kick the user from."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID to kick."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the provided membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.EditGroupMembership",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/{membershipType}/{membershipId}/SetMembershipType/{memberType}/",
+      "summary": "Edit the membership type of a given member. You must have suitable permissions in the group to perform this operation.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "ID of the group to which the member belongs."
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID to modify."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the provide membership ID."
+        },
+        {
+          "name": "memberType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "New membertype for the specified member."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.UnbanMember",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/Members/{membershipType}/{membershipId}/Unban/",
+      "summary": "Unbans the requested member, allowing them to re-apply for membership.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": ""
+        },
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership ID of the member to unban from the group"
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Membership type of the provided membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.GetGroupOptionalConversations",
+      "method": "get",
+      "path": "/GroupV2/{groupId}/OptionalConversations/",
+      "summary": "Gets a list of available optional conversation channels and their settings.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Requested group's id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.AddOptionalConversation",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/OptionalConversations/Add/",
+      "summary": "Add a new optional conversation/chat channel. Requires admin permissions to the group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the group to edit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GroupV2.EditOptionalConversation",
+      "method": "post",
+      "path": "/GroupV2/{groupId}/OptionalConversations/Edit/{conversationId}/",
+      "summary": "Edit the settings of an optional conversation/chat channel. Requires admin permissions to the group.",
+      "tags": [
+        "GroupV2"
+      ],
+      "parameters": [
+        {
+          "name": "conversationId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Conversation Id of the channel being edited."
+        },
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Group ID of the group to edit."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": ".GetCommonSettings",
+      "method": "get",
+      "path": "/Settings/",
+      "summary": "Get the common settings used by the Bungie.Net environment.",
+      "tags": [
+        ""
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.GetFriendList",
+      "method": "get",
+      "path": "/Social/Friends/",
+      "summary": "Returns your Bungie Friend list",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.IssueFriendRequest",
+      "method": "post",
+      "path": "/Social/Friends/Add/{membershipId}/",
+      "summary": "Requests a friend relationship with the target user. Any of the target user's linked membership ids are valid inputs.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The membership id of the user you wish to add."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.RemoveFriend",
+      "method": "post",
+      "path": "/Social/Friends/Remove/{membershipId}/",
+      "summary": "Remove a friend relationship with the target user. The user must be on your friend list, though no error will occur if they are not.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The membership id of the user you wish to remove."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.GetFriendRequestList",
+      "method": "get",
+      "path": "/Social/Friends/Requests/",
+      "summary": "Returns your friend request queue.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.AcceptFriendRequest",
+      "method": "post",
+      "path": "/Social/Friends/Requests/Accept/{membershipId}/",
+      "summary": "Accepts a friend relationship with the target user. The user must be on your incoming friend request list, though no error will occur if they are not.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The membership id of the user you wish to accept."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.DeclineFriendRequest",
+      "method": "post",
+      "path": "/Social/Friends/Requests/Decline/{membershipId}/",
+      "summary": "Declines a friend relationship with the target user. The user must be on your incoming friend request list, though no error will occur if they are not.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The membership id of the user you wish to decline."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.RemoveFriendRequest",
+      "method": "post",
+      "path": "/Social/Friends/Requests/Remove/{membershipId}/",
+      "summary": "Remove a friend relationship with the target user. The user must be on your outgoing request friend list, though no error will occur if they are not.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The membership id of the user you wish to remove."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Social.GetPlatformFriendList",
+      "method": "get",
+      "path": "/Social/PlatformFriends/{friendPlatform}/{page}/",
+      "summary": "Gets the platform friend of the requested type, with additional information if they have Bungie accounts. Must have a recent login session with said platform.",
+      "tags": [
+        "Social"
+      ],
+      "parameters": [
+        {
+          "name": "friendPlatform",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The platform friend type."
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The zero based page to return. Page size is 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.ApplyMissingPartnerOffersWithoutClaim",
+      "method": "post",
+      "path": "/Tokens/Partner/ApplyMissingOffers/{partnerApplicationId}/{targetBnetMembershipId}/",
+      "summary": "Apply a partner offer to the targeted user. This endpoint does not claim a new offer, but any already claimed offers will be applied to the game if not already.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [
+        {
+          "name": "partnerApplicationId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The partner application identifier."
+        },
+        {
+          "name": "targetBnetMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The bungie.net user to apply missing offers to. If not self, elevated permissions are required."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.ClaimPartnerOffer",
+      "method": "post",
+      "path": "/Tokens/Partner/ClaimOffer/",
+      "summary": "Claim a partner offer as the authenticated user.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.ForceDropsRepair",
+      "method": "post",
+      "path": "/Tokens/Partner/ForceDropsRepair/",
+      "summary": "Twitch Drops self-repair function - scans twitch for drops not marked as fulfilled and resyncs them.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.GetPartnerOfferSkuHistory",
+      "method": "get",
+      "path": "/Tokens/Partner/History/{partnerApplicationId}/{targetBnetMembershipId}/",
+      "summary": "Returns the partner sku and offer history of the targeted user. Elevated permissions are required to see users that are not yourself.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [
+        {
+          "name": "partnerApplicationId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The partner application identifier."
+        },
+        {
+          "name": "targetBnetMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The bungie.net user to apply missing offers to. If not self, elevated permissions are required."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.GetPartnerRewardHistory",
+      "method": "get",
+      "path": "/Tokens/Partner/History/{targetBnetMembershipId}/Application/{partnerApplicationId}/",
+      "summary": "Returns the partner rewards history of the targeted user, both partner offers and Twitch drops.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [
+        {
+          "name": "partnerApplicationId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The partner application identifier."
+        },
+        {
+          "name": "targetBnetMembershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The bungie.net user to return reward history for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.GetBungieRewardsList",
+      "method": "get",
+      "path": "/Tokens/Rewards/BungieRewards/",
+      "summary": "Returns a list of the current bungie rewards",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.GetBungieRewardsForPlatformUser",
+      "method": "get",
+      "path": "/Tokens/Rewards/GetRewardsForPlatformUser/{membershipId}/{membershipType}/",
+      "summary": "Returns the bungie rewards for the targeted user when a platform membership Id and Type are used.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "users platform membershipId for requested user rewards. If not self, elevated permissions are required."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The target Destiny 2 membership type."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Tokens.GetBungieRewardsForUser",
+      "method": "get",
+      "path": "/Tokens/Rewards/GetRewardsForUser/{membershipId}/",
+      "summary": "Returns the bungie rewards for the targeted user.",
+      "tags": [
+        "Tokens"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "bungie.net user membershipId for requested user rewards. If not self, elevated permissions are required."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Trending.GetTrendingCategories",
+      "method": "get",
+      "path": "/Trending/Categories/",
+      "summary": "Returns trending items for Bungie.net, collapsed into the first page of items per category. For pagination within a category, call GetTrendingCategory.",
+      "tags": [
+        "Trending"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Trending.GetTrendingCategory",
+      "method": "get",
+      "path": "/Trending/Categories/{categoryId}/{pageNumber}/",
+      "summary": "Returns paginated lists of trending items for a category.",
+      "tags": [
+        "Trending"
+      ],
+      "parameters": [
+        {
+          "name": "categoryId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the category for whom you want additional results."
+        },
+        {
+          "name": "pageNumber",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The page # of results to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Trending.GetTrendingEntryDetail",
+      "method": "get",
+      "path": "/Trending/Details/{trendingEntryType}/{identifier}/",
+      "summary": "Returns the detailed results for a specific trending entry. Note that trending entries are uniquely identified by a combination of *both* the TrendingEntryType *and* the identifier: the identifier alone is not guaranteed to be globally unique.",
+      "tags": [
+        "Trending"
+      ],
+      "parameters": [
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier for the entity to be returned."
+        },
+        {
+          "name": "trendingEntryType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The type of entity to be returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetAvailableThemes",
+      "method": "get",
+      "path": "/User/GetAvailableThemes/",
+      "summary": "Returns a list of all available user themes.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetBungieNetUserById",
+      "method": "get",
+      "path": "/User/GetBungieNetUserById/{id}/",
+      "summary": "Loads a bungienet user by membership id.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The requested Bungie.net membership id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetCredentialTypesForTargetAccount",
+      "method": "get",
+      "path": "/User/GetCredentialTypesForTargetAccount/{membershipId}/",
+      "summary": "Returns a list of credential types attached to the requested account",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The user's membership id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetMembershipFromHardLinkedCredential",
+      "method": "get",
+      "path": "/User/GetMembershipFromHardLinkedCredential/{crType}/{credential}/",
+      "summary": "Gets any hard linked membership given a credential. Only works for credentials that are public (just SteamID64 right now). Cross Save aware.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "credential",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The credential to look up. Must be a valid SteamID64."
+        },
+        {
+          "name": "crType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The credential type. 'SteamId' is the only valid value at present."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetMembershipDataById",
+      "method": "get",
+      "path": "/User/GetMembershipsById/{membershipId}/{membershipType}/",
+      "summary": "Returns a list of accounts associated with the supplied membership ID and membership type. This will include all linked accounts (even when hidden) if supplied credentials permit it.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The membership ID of the target user."
+        },
+        {
+          "name": "membershipType",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Type of the supplied membership ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetMembershipDataForCurrentUser",
+      "method": "get",
+      "path": "/User/GetMembershipsForCurrentUser/",
+      "summary": "Returns a list of accounts associated with signed in user. This is useful for OAuth implementations that do not give you access to the token response.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.GetSanitizedPlatformDisplayNames",
+      "method": "get",
+      "path": "/User/GetSanitizedPlatformDisplayNames/{membershipId}/",
+      "summary": "Gets a list of all display names linked to this membership id but sanitized (profanity filtered). Obeys all visibility rules of calling user and is heavily cached.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "membershipId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The requested membership id to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.SearchByGlobalNamePost",
+      "method": "post",
+      "path": "/User/Search/GlobalName/{page}/",
+      "summary": "Given the prefix of a global display name, returns all users who share that name.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The zero-based page of results you desire."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "User.SearchByGlobalNamePrefix",
+      "method": "get",
+      "path": "/User/Search/Prefix/{displayNamePrefix}/{page}/",
+      "summary": "[OBSOLETE] Do not use this to search users, use SearchByGlobalNamePost instead.",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "displayNamePrefix",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The display name prefix you're looking for."
+        },
+        {
+          "name": "page",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The zero-based page of results you desire."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": ".GetUserSystemOverrides",
+      "method": "get",
+      "path": "/UserSystemOverrides/",
+      "summary": "Get the user-specific system overrides that should be respected alongside common systems.",
+      "tags": [
+        ""
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "App.GetApplicationApiUsage": "/** Get API usage by application for time frame specified. You can go as far back as 30 days ago, and can ask for up to a 48 hour window of time in a single request. You must be authenticated with at least the ReadUserData permission to access this endpoint. */\nfunction App.GetApplicationApiUsage(params: {\n    applicationId: number; // in path\n    end?: string; // in query\n    start?: string; // in query\n  }): Promise<any>;",
+    "App.GetBungieApplications": "/** Get list of applications created by Bungie. */\nfunction App.GetBungieApplications(params: void): Promise<any>;",
+    "CommunityContent.GetCommunityContent": "/** Returns community content. */\nfunction CommunityContent.GetCommunityContent(params: {\n    mediaFilter: number; // in path\n    page: number; // in path\n    sort: number; // in path\n  }): Promise<any>;",
+    "Content.GetContentById": "/** Returns a content item referenced by id */\nfunction Content.GetContentById(params: {\n    head?: boolean; // in query\n    id: number; // in path\n    locale: string; // in path\n  }): Promise<any>;",
+    "Content.GetContentByTagAndType": "/** Returns the newest item that matches a given tag and Content Type. */\nfunction Content.GetContentByTagAndType(params: {\n    head?: boolean; // in query\n    locale: string; // in path\n    tag: string; // in path\n    type: string; // in path\n  }): Promise<any>;",
+    "Content.GetContentType": "/** Gets an object describing a particular variant of content. */\nfunction Content.GetContentType(params: {\n    type: string; // in path\n  }): Promise<any>;",
+    "Content.RssNewsArticles": "/** Returns a JSON string response that is the RSS feed for news articles. */\nfunction Content.RssNewsArticles(params: {\n    categoryfilter?: string; // in query\n    includebody?: boolean; // in query\n    pageToken: string; // in path\n  }): Promise<any>;",
+    "Content.SearchContentWithText": "/** Gets content based on querystring information passed in. Provides basic search and text search capabilities. */\nfunction Content.SearchContentWithText(params: {\n    ctype?: string; // in query\n    currentpage?: number; // in query\n    head?: boolean; // in query\n    locale: string; // in path\n    searchtext?: string; // in query\n    source?: string; // in query\n    tag?: string; // in query\n  }): Promise<any>;",
+    "Content.SearchContentByTagAndType": "/** Searches for Content Items that match the given Tag and Content Type. */\nfunction Content.SearchContentByTagAndType(params: {\n    currentpage?: number; // in query\n    head?: boolean; // in query\n    itemsperpage?: number; // in query\n    locale: string; // in path\n    tag: string; // in path\n    type: string; // in path\n  }): Promise<any>;",
+    "Content.SearchHelpArticles": "/** Search for Help Articles. */\nfunction Content.SearchHelpArticles(params: {\n    searchtext: string; // in path\n    size: string; // in path\n  }): Promise<any>;",
+    "Destiny2.EquipItem": "/** Equip an item. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. */\nfunction Destiny2.EquipItem(params: void): Promise<any>;",
+    "Destiny2.EquipItems": "/** Equip a list of items by itemInstanceIds. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. Any items not found on your character will be ignored. */\nfunction Destiny2.EquipItems(params: void): Promise<any>;",
+    "Destiny2.InsertSocketPlug": "/** Insert a plug into a socketed item. I know how it sounds, but I assure you it's much more G-rated than you might be guessing. We haven't decided yet whether this will be able to insert plugs that have side effects, but if we do it will require special scope permission for an application attempting to do so. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. Request must include proof of permission for 'InsertPlugs' from the account owner. */\nfunction Destiny2.InsertSocketPlug(params: void): Promise<any>;",
+    "Destiny2.InsertSocketPlugFree": "/** Insert a 'free' plug into an item's socket. This does not require 'Advanced Write Action' authorization and is available to 3rd-party apps, but will only work on 'free and reversible' socket actions (Perks, Armor Mods, Shaders, Ornaments, etc.). You must have a valid Destiny Account, and the character must either be in a social space, in orbit, or offline. */\nfunction Destiny2.InsertSocketPlugFree(params: void): Promise<any>;",
+    "Destiny2.PullFromPostmaster": "/** Extract an item from the Postmaster, with whatever implications that may entail. You must have a valid Destiny account. You must also pass BOTH a reference AND an instance ID if it's an instanced item. */\nfunction Destiny2.PullFromPostmaster(params: void): Promise<any>;",
+    "Destiny2.SetItemLockState": "/** Set the Lock State for an instanced item. You must have a valid Destiny Account. */\nfunction Destiny2.SetItemLockState(params: void): Promise<any>;",
+    "Destiny2.SetQuestTrackedState": "/** Set the Tracking State for an instanced item, if that item is a Quest or Bounty. You must have a valid Destiny Account. Yeah, it's an item. */\nfunction Destiny2.SetQuestTrackedState(params: void): Promise<any>;",
+    "Destiny2.TransferItem": "/** Transfer an item to/from your vault. You must have a valid Destiny account. You must also pass BOTH a reference AND an instance ID if it's an instanced item. itshappening.gif */\nfunction Destiny2.TransferItem(params: void): Promise<any>;",
+    "Destiny2.ClearLoadout": "/** Clear the identifiers and items of a loadout. */\nfunction Destiny2.ClearLoadout(params: void): Promise<any>;",
+    "Destiny2.EquipLoadout": "/** Equip a loadout. You must have a valid Destiny Account, and either be in a social space, in orbit, or offline. */\nfunction Destiny2.EquipLoadout(params: void): Promise<any>;",
+    "Destiny2.SnapshotLoadout": "/** Snapshot a loadout with the currently equipped items. */\nfunction Destiny2.SnapshotLoadout(params: void): Promise<any>;",
+    "Destiny2.UpdateLoadoutIdentifiers": "/** Update the color, icon, and name of a loadout. */\nfunction Destiny2.UpdateLoadoutIdentifiers(params: void): Promise<any>;",
+    "Destiny2.SearchDestinyEntities": "/** Gets a page list of Destiny items. */\nfunction Destiny2.SearchDestinyEntities(params: {\n    page?: number; // in query\n    searchTerm: string; // in path\n    type: string; // in path\n  }): Promise<any>;",
+    "Destiny2.AwaProvideAuthorizationResult": "/** Provide the result of the user interaction. Called by the Bungie Destiny App to approve or reject a request. */\nfunction Destiny2.AwaProvideAuthorizationResult(params: void): Promise<any>;",
+    "Destiny2.AwaGetActionToken": "/** Returns the action token if user approves the request. */\nfunction Destiny2.AwaGetActionToken(params: {\n    correlationId: string; // in path\n  }): Promise<any>;",
+    "Destiny2.AwaInitializeRequest": "/** Initialize a request to perform an advanced write action. */\nfunction Destiny2.AwaInitializeRequest(params: void): Promise<any>;",
+    "Destiny2.GetClanBannerSource": "/** Returns the dictionary of values for the Clan Banner */\nfunction Destiny2.GetClanBannerSource(params: void): Promise<any>;",
+    "Destiny2.GetClanWeeklyRewardState": "/** Returns information on the weekly clan rewards and if the clan has earned them or not. Note that this will always report rewards as not redeemed. */\nfunction Destiny2.GetClanWeeklyRewardState(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetDestinyManifest": "/** Returns the current version of the manifest as a json object. */\nfunction Destiny2.GetDestinyManifest(params: void): Promise<any>;",
+    "Destiny2.GetDestinyEntityDefinition": "/** Returns the static definition of an entity of the given Type and hash identifier. Examine the API Documentation for the Type Names of entities that have their own definitions. Note that the return type will always *inherit from* DestinyDefinition, but the specific type returned will be the requested entity type if it can be found. Please don't use this as a chatty alternative to the Manifest database if you require large sets of data, but for simple and one-off accesses this should be handy. */\nfunction Destiny2.GetDestinyEntityDefinition(params: {\n    entityType: string; // in path\n    hashIdentifier: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetPublicMilestones": "/** Gets public information about currently available Milestones. */\nfunction Destiny2.GetPublicMilestones(params: void): Promise<any>;",
+    "Destiny2.GetPublicMilestoneContent": "/** Gets custom localized content for the milestone of the given hash, if it exists. */\nfunction Destiny2.GetPublicMilestoneContent(params: {\n    milestoneHash: number; // in path\n  }): Promise<any>;",
+    "Destiny2.SearchDestinyPlayerByBungieName": "/** Returns a list of Destiny memberships given a global Bungie Display Name. This method will hide overridden memberships due to cross save. */\nfunction Destiny2.SearchDestinyPlayerByBungieName(params: {\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetClanAggregateStats": "/** Gets aggregated stats for a clan using the same categories as the clan leaderboards. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation. */\nfunction Destiny2.GetClanAggregateStats(params: {\n    groupId: number; // in path\n    modes?: string; // in query\n  }): Promise<any>;",
+    "Destiny2.GetHistoricalStatsDefinition": "/** Gets historical stats definitions. */\nfunction Destiny2.GetHistoricalStatsDefinition(params: void): Promise<any>;",
+    "Destiny2.GetClanLeaderboards": "/** Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation. */\nfunction Destiny2.GetClanLeaderboards(params: {\n    groupId: number; // in path\n    maxtop?: number; // in query\n    modes?: string; // in query\n    statid?: string; // in query\n  }): Promise<any>;",
+    "Destiny2.GetLeaderboardsForCharacter": "/** Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint is still in beta, and may experience rough edges. The schema is in final form, but there may be bugs that prevent desirable operation. */\nfunction Destiny2.GetLeaderboardsForCharacter(params: {\n    characterId: number; // in path\n    destinyMembershipId: number; // in path\n    maxtop?: number; // in query\n    membershipType: number; // in path\n    modes?: string; // in query\n    statid?: string; // in query\n  }): Promise<any>;",
+    "Destiny2.GetPostGameCarnageReport": "/** Gets the available post game carnage report for the activity ID. */\nfunction Destiny2.GetPostGameCarnageReport(params: {\n    activityId: number; // in path\n  }): Promise<any>;",
+    "Destiny2.ReportOffensivePostGameCarnageReportPlayer": "/** Report a player that you met in an activity that was engaging in ToS-violating activities. Both you and the offending player must have played in the activityId passed in. Please use this judiciously and only when you have strong suspicions of violation, pretty please. */\nfunction Destiny2.ReportOffensivePostGameCarnageReportPlayer(params: {\n    activityId: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetPublicVendors": "/** Get items available from vendors where the vendors have items for sale that are common for everyone. If any portion of the Vendor's available inventory is character or account specific, we will be unable to return their data from this endpoint due to the way that available inventory is computed. As I am often guilty of saying: 'It's a long story...' */\nfunction Destiny2.GetPublicVendors(params: {\n    components?: any[]; // in query\n  }): Promise<any>;",
+    "Destiny2.GetHistoricalStats": "/** Gets historical stats for indicated character. */\nfunction Destiny2.GetHistoricalStats(params: {\n    characterId: number; // in path\n    dayend?: string; // in query\n    daystart?: string; // in query\n    destinyMembershipId: number; // in path\n    groups?: any[]; // in query\n    membershipType: number; // in path\n    modes?: any[]; // in query\n    periodType?: number; // in query\n  }): Promise<any>;",
+    "Destiny2.GetActivityHistory": "/** Gets activity history stats for indicated character. */\nfunction Destiny2.GetActivityHistory(params: {\n    characterId: number; // in path\n    count?: number; // in query\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n    mode?: number; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "Destiny2.GetDestinyAggregateActivityStats": "/** Gets all activities the character has participated in together with aggregate statistics for those activities. */\nfunction Destiny2.GetDestinyAggregateActivityStats(params: {\n    characterId: number; // in path\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetUniqueWeaponHistory": "/** Gets details about unique weapon usage, including all exotic weapons. */\nfunction Destiny2.GetUniqueWeaponHistory(params: {\n    characterId: number; // in path\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetHistoricalStatsForAccount": "/** Gets aggregate historical stats organized around each character for a given account. */\nfunction Destiny2.GetHistoricalStatsForAccount(params: {\n    destinyMembershipId: number; // in path\n    groups?: any[]; // in query\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetLeaderboards": "/** Gets leaderboards with the signed in user's friends and the supplied destinyMembershipId as the focus. PREVIEW: This endpoint has not yet been implemented. It is being returned for a preview of future functionality, and for public comment/suggestion/preparation. */\nfunction Destiny2.GetLeaderboards(params: {\n    destinyMembershipId: number; // in path\n    maxtop?: number; // in query\n    membershipType: number; // in path\n    modes?: string; // in query\n    statid?: string; // in query\n  }): Promise<any>;",
+    "Destiny2.GetProfile": "/** Returns Destiny Profile information for the supplied membership. */\nfunction Destiny2.GetProfile(params: {\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetCharacter": "/** Returns character information for the supplied character. */\nfunction Destiny2.GetCharacter(params: {\n    characterId: number; // in path\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetCollectibleNodeDetails": "/** Given a Presentation Node that has Collectibles as direct descendants, this will return item details about those descendants in the context of the requesting character. */\nfunction Destiny2.GetCollectibleNodeDetails(params: {\n    characterId: number; // in path\n    collectiblePresentationNodeHash: number; // in path\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetVendors": "/** Get currently available vendors from the list of vendors that can possibly have rotating inventory. Note that this does not include things like preview vendors and vendors-as-kiosks, neither of whom have rotating/dynamic inventories. Use their definitions as-is for those. */\nfunction Destiny2.GetVendors(params: {\n    characterId: number; // in path\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    filter?: number; // in query\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetVendor": "/** Get the details of a specific Vendor. */\nfunction Destiny2.GetVendor(params: {\n    characterId: number; // in path\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    membershipType: number; // in path\n    vendorHash: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetItem": "/** Retrieve the details of an instanced Destiny Item. An instanced Destiny item is one with an ItemInstanceId. Non-instanced items, such as materials, have no useful instance-specific details and thus are not queryable here. */\nfunction Destiny2.GetItem(params: {\n    components?: any[]; // in query\n    destinyMembershipId: number; // in path\n    itemInstanceId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Destiny2.GetLinkedProfiles": "/** Returns a summary information about all profiles linked to the requesting membership type/membership ID that have valid Destiny information. The passed-in Membership Type/Membership ID may be a Bungie.Net membership or a Destiny membership. It only returns the minimal amount of data to begin making more substantive requests, but will hopefully serve as a useful alternative to UserServices for people who just care about Destiny data. Note that it will only return linked accounts whose linkages you are allowed to view. */\nfunction Destiny2.GetLinkedProfiles(params: {\n    getAllMemberships?: boolean; // in query\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Fireteam.GetActivePrivateClanFireteamCount": "/** Gets a count of all active non-public fireteams for the specified clan. Maximum value returned is 25. */\nfunction Fireteam.GetActivePrivateClanFireteamCount(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "Fireteam.GetAvailableClanFireteams": "/** Gets a listing of all of this clan's fireteams that are have available slots. Caller is not checked for join criteria so caching is maximized. */\nfunction Fireteam.GetAvailableClanFireteams(params: {\n    activityType: number; // in path\n    dateRange: number; // in path\n    excludeImmediate?: boolean; // in query\n    groupId: number; // in path\n    langFilter?: string; // in query\n    page: number; // in path\n    platform: number; // in path\n    publicOnly: number; // in path\n    slotFilter: number; // in path\n  }): Promise<any>;",
+    "Fireteam.GetMyClanFireteams": "/** Gets a listing of all fireteams that caller is an applicant, a member, or an alternate of. */\nfunction Fireteam.GetMyClanFireteams(params: {\n    groupFilter?: boolean; // in query\n    groupId: number; // in path\n    includeClosed: boolean; // in path\n    langFilter?: string; // in query\n    page: number; // in path\n    platform: number; // in path\n  }): Promise<any>;",
+    "Fireteam.GetClanFireteam": "/** Gets a specific fireteam. */\nfunction Fireteam.GetClanFireteam(params: {\n    fireteamId: number; // in path\n    groupId: number; // in path\n  }): Promise<any>;",
+    "Fireteam.SearchPublicAvailableClanFireteams": "/** Gets a listing of all public fireteams starting now with open slots. Caller is not checked for join criteria so caching is maximized. */\nfunction Fireteam.SearchPublicAvailableClanFireteams(params: {\n    activityType: number; // in path\n    dateRange: number; // in path\n    excludeImmediate?: boolean; // in query\n    langFilter?: string; // in query\n    page: number; // in path\n    platform: number; // in path\n    slotFilter: number; // in path\n  }): Promise<any>;",
+    "Forum.GetCoreTopicsPaged": "/** Gets a listing of all topics marked as part of the core group. */\nfunction Forum.GetCoreTopicsPaged(params: {\n    categoryFilter: number; // in path\n    locales?: string; // in query\n    page: number; // in path\n    quickDate: number; // in path\n    sort: number; // in path\n  }): Promise<any>;",
+    "Forum.GetForumTagSuggestions": "/** Gets tag suggestions based on partial text entry, matching them with other tags previously used in the forums. */\nfunction Forum.GetForumTagSuggestions(params: {\n    partialtag?: string; // in query\n  }): Promise<any>;",
+    "Forum.GetPostAndParent": "/** Returns the post specified and its immediate parent. */\nfunction Forum.GetPostAndParent(params: {\n    childPostId: number; // in path\n    showbanned?: string; // in query\n  }): Promise<any>;",
+    "Forum.GetPostAndParentAwaitingApproval": "/** Returns the post specified and its immediate parent of posts that are awaiting approval. */\nfunction Forum.GetPostAndParentAwaitingApproval(params: {\n    childPostId: number; // in path\n    showbanned?: string; // in query\n  }): Promise<any>;",
+    "Forum.GetPostsThreadedPaged": "/** Returns a thread of posts at the given parent, optionally returning replies to those posts as well as the original parent. */\nfunction Forum.GetPostsThreadedPaged(params: {\n    getParentPost: boolean; // in path\n    page: number; // in path\n    pageSize: number; // in path\n    parentPostId: number; // in path\n    replySize: number; // in path\n    rootThreadMode: boolean; // in path\n    showbanned?: string; // in query\n    sortMode: number; // in path\n  }): Promise<any>;",
+    "Forum.GetPostsThreadedPagedFromChild": "/** Returns a thread of posts starting at the topicId of the input childPostId, optionally returning replies to those posts as well as the original parent. */\nfunction Forum.GetPostsThreadedPagedFromChild(params: {\n    childPostId: number; // in path\n    page: number; // in path\n    pageSize: number; // in path\n    replySize: number; // in path\n    rootThreadMode: boolean; // in path\n    showbanned?: string; // in query\n    sortMode: number; // in path\n  }): Promise<any>;",
+    "Forum.GetTopicForContent": "/** Gets the post Id for the given content item's comments, if it exists. */\nfunction Forum.GetTopicForContent(params: {\n    contentId: number; // in path\n  }): Promise<any>;",
+    "Forum.GetTopicsPaged": "/** Get topics from any forum. */\nfunction Forum.GetTopicsPaged(params: {\n    categoryFilter: number; // in path\n    group: number; // in path\n    locales?: string; // in query\n    page: number; // in path\n    pageSize: number; // in path\n    quickDate: number; // in path\n    sort: number; // in path\n    tagstring?: string; // in query\n  }): Promise<any>;",
+    "Forum.GetPoll": "/** Gets the specified forum poll. */\nfunction Forum.GetPoll(params: {\n    topicId: number; // in path\n  }): Promise<any>;",
+    "Forum.GetRecruitmentThreadSummaries": "/** Allows the caller to get a list of to 25 recruitment thread summary information objects. */\nfunction Forum.GetRecruitmentThreadSummaries(params: void): Promise<any>;",
+    ".GetAvailableLocales": "/** List of available localization cultures */\nfunction .GetAvailableLocales(params: void): Promise<any>;",
+    ".GetGlobalAlerts": "/** Gets any active global alert for display in the forum banners, help pages, etc. Usually used for DOC alerts. */\nfunction .GetGlobalAlerts(params: {\n    includestreaming?: boolean; // in query\n  }): Promise<any>;",
+    "GroupV2.GetAvailableAvatars": "/** Returns a list of all available group avatars for the signed-in user. */\nfunction GroupV2.GetAvailableAvatars(params: void): Promise<any>;",
+    "GroupV2.GetAvailableThemes": "/** Returns a list of all available group themes. */\nfunction GroupV2.GetAvailableThemes(params: void): Promise<any>;",
+    "GroupV2.GetUserClanInviteSetting": "/** Gets the state of the user's clan invite preferences for a particular membership type - true if they wish to be invited to clans, false otherwise. */\nfunction GroupV2.GetUserClanInviteSetting(params: {\n    mType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetGroupByName": "/** Get information about a specific group with the given name and type. */\nfunction GroupV2.GetGroupByName(params: {\n    groupName: string; // in path\n    groupType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetGroupByNameV2": "/** Get information about a specific group with the given name and type. The POST version. */\nfunction GroupV2.GetGroupByNameV2(params: void): Promise<any>;",
+    "GroupV2.GetRecommendedGroups": "/** Gets groups recommended for you based on the groups to whom those you follow belong. */\nfunction GroupV2.GetRecommendedGroups(params: {\n    createDateRange: number; // in path\n    groupType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.RecoverGroupForFounder": "/** Allows a founder to manually recover a group they can see in game but not on bungie.net */\nfunction GroupV2.RecoverGroupForFounder(params: {\n    groupType: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GroupSearch": "/** Search for Groups. */\nfunction GroupV2.GroupSearch(params: void): Promise<any>;",
+    "GroupV2.GetPotentialGroupsForMember": "/** Get information about the groups that a given member has applied to or been invited to. */\nfunction GroupV2.GetPotentialGroupsForMember(params: {\n    filter: number; // in path\n    groupType: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetGroupsForMember": "/** Get information about the groups that a given member has joined. */\nfunction GroupV2.GetGroupsForMember(params: {\n    filter: number; // in path\n    groupType: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetGroup": "/** Get information about a specific group of the given ID. */\nfunction GroupV2.GetGroup(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.AbdicateFoundership": "/** An administrative method to allow the founder of a group or clan to give up their position to another admin permanently. */\nfunction GroupV2.AbdicateFoundership(params: {\n    founderIdNew: number; // in path\n    groupId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetAdminsAndFounderOfGroup": "/** Get the list of members in a given group who are of admin level or higher. */\nfunction GroupV2.GetAdminsAndFounderOfGroup(params: {\n    currentpage: number; // in query\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetBannedMembersOfGroup": "/** Get the list of banned members in a given group. Only accessible to group Admins and above. Not applicable to all groups. Check group features. */\nfunction GroupV2.GetBannedMembersOfGroup(params: {\n    currentpage: number; // in query\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.EditGroup": "/** Edit an existing group. You must have suitable permissions in the group to perform this operation. This latest revision will only edit the fields you pass in - pass null for properties you want to leave unaltered. */\nfunction GroupV2.EditGroup(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.EditClanBanner": "/** Edit an existing group's clan banner. You must have suitable permissions in the group to perform this operation. All fields are required. */\nfunction GroupV2.EditClanBanner(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.EditFounderOptions": "/** Edit group options only available to a founder. You must have suitable permissions in the group to perform this operation. */\nfunction GroupV2.EditFounderOptions(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetMembersOfGroup": "/** Get the list of members in a given group. */\nfunction GroupV2.GetMembersOfGroup(params: {\n    currentpage: number; // in query\n    groupId: number; // in path\n    memberType?: number; // in query\n    nameSearch?: string; // in query\n  }): Promise<any>;",
+    "GroupV2.ApprovePending": "/** Approve the given membershipId to join the group/clan as long as they have applied. */\nfunction GroupV2.ApprovePending(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.ApproveAllPending": "/** Approve all of the pending users for the given group. */\nfunction GroupV2.ApproveAllPending(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.ApprovePendingForList": "/** Approve all of the pending users for the given group. */\nfunction GroupV2.ApprovePendingForList(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.DenyAllPending": "/** Deny all of the pending users for the given group. */\nfunction GroupV2.DenyAllPending(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.DenyPendingForList": "/** Deny all of the pending users for the given group that match the passed-in . */\nfunction GroupV2.DenyPendingForList(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.IndividualGroupInvite": "/** Invite a user to join this group. */\nfunction GroupV2.IndividualGroupInvite(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.IndividualGroupInviteCancel": "/** Cancels a pending invitation to join a group. */\nfunction GroupV2.IndividualGroupInviteCancel(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetInvitedIndividuals": "/** Get the list of users who have been invited into the group. */\nfunction GroupV2.GetInvitedIndividuals(params: {\n    currentpage: number; // in query\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetPendingMemberships": "/** Get the list of users who are awaiting a decision on their application to join a given group. Modified to include application info. */\nfunction GroupV2.GetPendingMemberships(params: {\n    currentpage: number; // in query\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.BanMember": "/** Bans the requested member from the requested group for the specified period of time. */\nfunction GroupV2.BanMember(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.KickMember": "/** Kick a member from the given group, forcing them to reapply if they wish to re-join the group. You must have suitable permissions in the group to perform this operation. */\nfunction GroupV2.KickMember(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.EditGroupMembership": "/** Edit the membership type of a given member. You must have suitable permissions in the group to perform this operation. */\nfunction GroupV2.EditGroupMembership(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n    memberType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.UnbanMember": "/** Unbans the requested member, allowing them to re-apply for membership. */\nfunction GroupV2.UnbanMember(params: {\n    groupId: number; // in path\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "GroupV2.GetGroupOptionalConversations": "/** Gets a list of available optional conversation channels and their settings. */\nfunction GroupV2.GetGroupOptionalConversations(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.AddOptionalConversation": "/** Add a new optional conversation/chat channel. Requires admin permissions to the group. */\nfunction GroupV2.AddOptionalConversation(params: {\n    groupId: number; // in path\n  }): Promise<any>;",
+    "GroupV2.EditOptionalConversation": "/** Edit the settings of an optional conversation/chat channel. Requires admin permissions to the group. */\nfunction GroupV2.EditOptionalConversation(params: {\n    conversationId: number; // in path\n    groupId: number; // in path\n  }): Promise<any>;",
+    ".GetCommonSettings": "/** Get the common settings used by the Bungie.Net environment. */\nfunction .GetCommonSettings(params: void): Promise<any>;",
+    "Social.GetFriendList": "/** Returns your Bungie Friend list */\nfunction Social.GetFriendList(params: void): Promise<any>;",
+    "Social.IssueFriendRequest": "/** Requests a friend relationship with the target user. Any of the target user's linked membership ids are valid inputs. */\nfunction Social.IssueFriendRequest(params: {\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "Social.RemoveFriend": "/** Remove a friend relationship with the target user. The user must be on your friend list, though no error will occur if they are not. */\nfunction Social.RemoveFriend(params: {\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "Social.GetFriendRequestList": "/** Returns your friend request queue. */\nfunction Social.GetFriendRequestList(params: void): Promise<any>;",
+    "Social.AcceptFriendRequest": "/** Accepts a friend relationship with the target user. The user must be on your incoming friend request list, though no error will occur if they are not. */\nfunction Social.AcceptFriendRequest(params: {\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "Social.DeclineFriendRequest": "/** Declines a friend relationship with the target user. The user must be on your incoming friend request list, though no error will occur if they are not. */\nfunction Social.DeclineFriendRequest(params: {\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "Social.RemoveFriendRequest": "/** Remove a friend relationship with the target user. The user must be on your outgoing request friend list, though no error will occur if they are not. */\nfunction Social.RemoveFriendRequest(params: {\n    membershipId: string; // in path\n  }): Promise<any>;",
+    "Social.GetPlatformFriendList": "/** Gets the platform friend of the requested type, with additional information if they have Bungie accounts. Must have a recent login session with said platform. */\nfunction Social.GetPlatformFriendList(params: {\n    friendPlatform: number; // in path\n    page: string; // in path\n  }): Promise<any>;",
+    "Tokens.ApplyMissingPartnerOffersWithoutClaim": "/** Apply a partner offer to the targeted user. This endpoint does not claim a new offer, but any already claimed offers will be applied to the game if not already. */\nfunction Tokens.ApplyMissingPartnerOffersWithoutClaim(params: {\n    partnerApplicationId: number; // in path\n    targetBnetMembershipId: number; // in path\n  }): Promise<any>;",
+    "Tokens.ClaimPartnerOffer": "/** Claim a partner offer as the authenticated user. */\nfunction Tokens.ClaimPartnerOffer(params: void): Promise<any>;",
+    "Tokens.ForceDropsRepair": "/** Twitch Drops self-repair function - scans twitch for drops not marked as fulfilled and resyncs them. */\nfunction Tokens.ForceDropsRepair(params: void): Promise<any>;",
+    "Tokens.GetPartnerOfferSkuHistory": "/** Returns the partner sku and offer history of the targeted user. Elevated permissions are required to see users that are not yourself. */\nfunction Tokens.GetPartnerOfferSkuHistory(params: {\n    partnerApplicationId: number; // in path\n    targetBnetMembershipId: number; // in path\n  }): Promise<any>;",
+    "Tokens.GetPartnerRewardHistory": "/** Returns the partner rewards history of the targeted user, both partner offers and Twitch drops. */\nfunction Tokens.GetPartnerRewardHistory(params: {\n    partnerApplicationId: number; // in path\n    targetBnetMembershipId: number; // in path\n  }): Promise<any>;",
+    "Tokens.GetBungieRewardsList": "/** Returns a list of the current bungie rewards */\nfunction Tokens.GetBungieRewardsList(params: void): Promise<any>;",
+    "Tokens.GetBungieRewardsForPlatformUser": "/** Returns the bungie rewards for the targeted user when a platform membership Id and Type are used. */\nfunction Tokens.GetBungieRewardsForPlatformUser(params: {\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "Tokens.GetBungieRewardsForUser": "/** Returns the bungie rewards for the targeted user. */\nfunction Tokens.GetBungieRewardsForUser(params: {\n    membershipId: number; // in path\n  }): Promise<any>;",
+    "Trending.GetTrendingCategories": "/** Returns trending items for Bungie.net, collapsed into the first page of items per category. For pagination within a category, call GetTrendingCategory. */\nfunction Trending.GetTrendingCategories(params: void): Promise<any>;",
+    "Trending.GetTrendingCategory": "/** Returns paginated lists of trending items for a category. */\nfunction Trending.GetTrendingCategory(params: {\n    categoryId: string; // in path\n    pageNumber: number; // in path\n  }): Promise<any>;",
+    "Trending.GetTrendingEntryDetail": "/** Returns the detailed results for a specific trending entry. Note that trending entries are uniquely identified by a combination of *both* the TrendingEntryType *and* the identifier: the identifier alone is not guaranteed to be globally unique. */\nfunction Trending.GetTrendingEntryDetail(params: {\n    identifier: string; // in path\n    trendingEntryType: number; // in path\n  }): Promise<any>;",
+    "User.GetAvailableThemes": "/** Returns a list of all available user themes. */\nfunction User.GetAvailableThemes(params: void): Promise<any>;",
+    "User.GetBungieNetUserById": "/** Loads a bungienet user by membership id. */\nfunction User.GetBungieNetUserById(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "User.GetCredentialTypesForTargetAccount": "/** Returns a list of credential types attached to the requested account */\nfunction User.GetCredentialTypesForTargetAccount(params: {\n    membershipId: number; // in path\n  }): Promise<any>;",
+    "User.GetMembershipFromHardLinkedCredential": "/** Gets any hard linked membership given a credential. Only works for credentials that are public (just SteamID64 right now). Cross Save aware. */\nfunction User.GetMembershipFromHardLinkedCredential(params: {\n    credential: string; // in path\n    crType: number; // in path\n  }): Promise<any>;",
+    "User.GetMembershipDataById": "/** Returns a list of accounts associated with the supplied membership ID and membership type. This will include all linked accounts (even when hidden) if supplied credentials permit it. */\nfunction User.GetMembershipDataById(params: {\n    membershipId: number; // in path\n    membershipType: number; // in path\n  }): Promise<any>;",
+    "User.GetMembershipDataForCurrentUser": "/** Returns a list of accounts associated with signed in user. This is useful for OAuth implementations that do not give you access to the token response. */\nfunction User.GetMembershipDataForCurrentUser(params: void): Promise<any>;",
+    "User.GetSanitizedPlatformDisplayNames": "/** Gets a list of all display names linked to this membership id but sanitized (profanity filtered). Obeys all visibility rules of calling user and is heavily cached. */\nfunction User.GetSanitizedPlatformDisplayNames(params: {\n    membershipId: number; // in path\n  }): Promise<any>;",
+    "User.SearchByGlobalNamePost": "/** Given the prefix of a global display name, returns all users who share that name. */\nfunction User.SearchByGlobalNamePost(params: {\n    page: number; // in path\n  }): Promise<any>;",
+    "User.SearchByGlobalNamePrefix": "/** [OBSOLETE] Do not use this to search users, use SearchByGlobalNamePost instead. */\nfunction User.SearchByGlobalNamePrefix(params: {\n    displayNamePrefix: string; // in path\n    page: number; // in path\n  }): Promise<any>;",
+    ".GetUserSystemOverrides": "/** Get the user-specific system overrides that should be respected alongside common systems. */\nfunction .GetUserSystemOverrides(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 80400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 80020,
+    "reductionPercent": 99.5,
+    "endpointCount": 134
+  },
+  "createdAt": "2026-11-21T18:22:11.147Z"
+}

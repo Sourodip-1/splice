@@ -1,0 +1,213 @@
+{
+  "name": "authentiq-io",
+  "version": "1.0",
+  "title": "Authentiq Connect API",
+  "description": "Authentiq Connect OAuth 2.0 and OpenID Connect API reference.\nLearn about [Authentiq ID](https://www.authentiq.com/) or check out the [Authentiq Connect](https://developers.authentiq.com) developer documentation.\n",
+  "baseUrl": "https://connect.authentiq.io",
+  "endpoints": [
+    {
+      "id": "authorize",
+      "method": "get",
+      "path": "/authorize",
+      "summary": "Authenticate a user",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "client_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "A client ID obtained from the [Dashboard](https://dashboard.authentiq.com/)."
+        },
+        {
+          "name": "response_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The OIDC response type to use for this authentication flow. Valid choices are `code`, `id_token`, `token`, `token id_token`, `code id_token` `code token` and `code token id_token`, but a client can be configured with a more restricted set."
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The space-separated identity claims to request from the end-user. Always include `openid` as a scope for compatibility with OIDC."
+        },
+        {
+          "name": "redirect_uri",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The location to redirect to after (un)successful authentication. See OIDC for the parameters passed in the query string (`response_mode=query`) or as fragments (`response_mode=fragment`). Unless the client is in test-mode this must be one of the registered redirect URLs."
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "An opaque string that will be passed back to the redirect URL and therefore can be used to communicate client side state and prevent CSRF attacks."
+        },
+        {
+          "name": "response_mode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Whether to append parameters to the redirect URL in the query string (`query`) or as fragments (`fragment`). This option usually has a sensible default for each of the response types."
+        },
+        {
+          "name": "nonce",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "An nonce provided by the client (and opaque to Authentiq Connect) that will be included in any ID Token generated for this session. Clients should use the nonce to mitigate replay attacks."
+        },
+        {
+          "name": "display",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The authentication display mode, which can be one of `page`, `popup` or `modal`. Defaults to `page`."
+        },
+        {
+          "name": "prompt",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Space-delimited, case sensitive list of ASCII string values that specifies whether the Authorization Server prompts the End-User for reauthentication and consent. The supported values are: `none`, `login`, `consent`. If `consent` the end-user is asked to (re)confirm what claims they share. Use `none` to check for an active session."
+        },
+        {
+          "name": "max_age",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Specifies the allowable elapsed time in seconds since the last time the end-user was actively authenticated."
+        },
+        {
+          "name": "ui_locales",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the preferred language to use on the authorization page, as a space-separated list of BCP47 language tags. Ignored at the moment."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "client",
+      "method": "get",
+      "path": "/client",
+      "summary": "List clients",
+      "tags": [
+        "Client Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createClient",
+      "method": "post",
+      "path": "/client",
+      "summary": "Register a client",
+      "tags": [
+        "Client Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getClient",
+      "method": "get",
+      "path": "/client/{client_id}",
+      "summary": "View a client",
+      "tags": [
+        "Client Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateClient",
+      "method": "put",
+      "path": "/client/{client_id}",
+      "summary": "Update a client",
+      "tags": [
+        "Client Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "clientClient_id",
+      "method": "delete",
+      "path": "/client/{client_id}",
+      "summary": "Delete a client",
+      "tags": [
+        "Client Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "token",
+      "method": "post",
+      "path": "/token",
+      "summary": "Obtain an ID Token",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "Authorization",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "HTTP Basic authorization header."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "userInfo",
+      "method": "get",
+      "path": "/userinfo",
+      "summary": "Retrieve a user profile",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "authorizeIframe",
+      "method": "get",
+      "path": "/{client_id}/iframe",
+      "summary": "Include a session iframe",
+      "tags": [
+        "Session Management"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "authorize": "/** Authenticate a user */\nfunction authorize(params: {\n    client_id: string; // in query\n    response_type: string; // in query\n    scope: string; // in query\n    redirect_uri: string; // in query\n    state: string; // in query\n    response_mode?: string; // in query\n    nonce?: string; // in query\n    display?: string; // in query\n    prompt?: string; // in query\n    max_age?: number; // in query\n    ui_locales?: string; // in query\n  }): Promise<any>;",
+    "client": "/** List clients */\nfunction client(params: void): Promise<any>;",
+    "createClient": "/** Register a client */\nfunction createClient(params: void): Promise<any>;",
+    "getClient": "/** View a client */\nfunction getClient(params: void): Promise<any>;",
+    "updateClient": "/** Update a client */\nfunction updateClient(params: void): Promise<any>;",
+    "clientClient_id": "/** Delete a client */\nfunction clientClient_id(params: void): Promise<any>;",
+    "token": "/** Obtain an ID Token */\nfunction token(params: {\n    Authorization?: string; // in header\n  }): Promise<any>;",
+    "userInfo": "/** Retrieve a user profile */\nfunction userInfo(params: void): Promise<any>;",
+    "authorizeIframe": "/** Include a session iframe */\nfunction authorizeIframe(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 5400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 5020,
+    "reductionPercent": 93,
+    "endpointCount": 9
+  },
+  "createdAt": "2026-11-21T18:21:39.171Z"
+}

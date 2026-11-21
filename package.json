@@ -1,6 +1,7 @@
 {
   "name": "splice-monorepo",
   "version": "0.1.0",
+  "type": "module",
   "private": true,
   "description": "Splice by Postpipe - The Registry & Engine for Thin Code Mode MCP Servers",
   "workspaces": [

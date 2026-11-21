@@ -1,0 +1,49 @@
+{
+  "name": "archive-org",
+  "version": "1.0.0",
+  "title": "Search Services",
+  "description": "API for Internet Archive's Search-related services\n",
+  "baseUrl": "https://api.archive.org",
+  "endpoints": [
+    {
+      "id": "get_search_v1_fields",
+      "method": "get",
+      "path": "/search/v1/fields",
+      "summary": "Fields that can be requested",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_v1_organic",
+      "method": "get",
+      "path": "/search/v1/organic",
+      "summary": "Return relevance-based results from search queries",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_v1_scrape",
+      "method": "get",
+      "path": "/search/v1/scrape",
+      "summary": "Scrape search results from Internet Archive, allowing a scrolling cursor",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_search_v1_fields": "/** Fields that can be requested */\nfunction get_search_v1_fields(params: void): Promise<any>;",
+    "get_search_v1_organic": "/** Return relevance-based results from search queries */\nfunction get_search_v1_organic(params: void): Promise<any>;",
+    "get_search_v1_scrape": "/** Scrape search results from Internet Archive, allowing a scrolling cursor */\nfunction get_search_v1_scrape(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1420,
+    "reductionPercent": 78.9,
+    "endpointCount": 3
+  },
+  "createdAt": "2026-11-21T18:21:32.502Z"
+}

@@ -1,0 +1,293 @@
+{
+  "name": "botschaft-local",
+  "version": "0.1.0",
+  "title": "FastAPI",
+  "description": "Splice Code Mode MCP server for FastAPI",
+  "baseUrl": "http://botschaft.local",
+  "endpoints": [
+    {
+      "id": "config_config_get",
+      "method": "get",
+      "path": "/config",
+      "summary": "Config",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "discord_get_discord_get",
+      "method": "get",
+      "path": "/discord",
+      "summary": "Discord Get",
+      "tags": [
+        "discord"
+      ],
+      "parameters": [
+        {
+          "name": "channel",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "base64_message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "discord_post_discord_post",
+      "method": "post",
+      "path": "/discord",
+      "summary": "Discord Post",
+      "tags": [
+        "discord"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "DiscordMessageRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "slack_get_slack_get",
+      "method": "get",
+      "path": "/slack",
+      "summary": "Slack Get",
+      "tags": [
+        "slack"
+      ],
+      "parameters": [
+        {
+          "name": "channel",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "base64_message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "slack_post_slack_post",
+      "method": "post",
+      "path": "/slack",
+      "summary": "Slack Post",
+      "tags": [
+        "slack"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "SlackMessageRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sns_get_sns_get",
+      "method": "get",
+      "path": "/sns",
+      "summary": "Sns Get",
+      "tags": [
+        "sns"
+      ],
+      "parameters": [
+        {
+          "name": "message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "base64_message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sns_post_sns_post",
+      "method": "post",
+      "path": "/sns",
+      "summary": "Sns Post",
+      "tags": [
+        "sns"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "SnsMessageRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "topic_topic__topic_name__get",
+      "method": "get",
+      "path": "/topic/{topic_name}",
+      "summary": "Topic",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "topic_name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "base64_message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "twilio_message_get_twilio_get",
+      "method": "get",
+      "path": "/twilio",
+      "summary": "Twilio Message Get",
+      "tags": [
+        "twilio"
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "base64_message",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "twilio_message_post_twilio_post",
+      "method": "post",
+      "path": "/twilio",
+      "summary": "Twilio Message Post",
+      "tags": [
+        "twilio"
+      ],
+      "parameters": [
+        {
+          "name": "authorization",
+          "in": "header",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "TwilioMessageRequest",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "config_config_get": "/** Config */\nfunction config_config_get(params: {\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "discord_get_discord_get": "/** Discord Get */\nfunction discord_get_discord_get(params: {\n    channel: string; // in query\n    message?: string; // in query\n    base64_message?: string; // in query\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "discord_post_discord_post": "/** Discord Post */\nfunction discord_post_discord_post(params: {\n    authorization?: string; // in header\n  }, body: DiscordMessageRequest): Promise<any>;",
+    "slack_get_slack_get": "/** Slack Get */\nfunction slack_get_slack_get(params: {\n    channel: string; // in query\n    message?: string; // in query\n    base64_message?: string; // in query\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "slack_post_slack_post": "/** Slack Post */\nfunction slack_post_slack_post(params: {\n    authorization?: string; // in header\n  }, body: SlackMessageRequest): Promise<any>;",
+    "sns_get_sns_get": "/** Sns Get */\nfunction sns_get_sns_get(params: {\n    message?: string; // in query\n    base64_message?: string; // in query\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "sns_post_sns_post": "/** Sns Post */\nfunction sns_post_sns_post(params: {\n    authorization?: string; // in header\n  }, body: SnsMessageRequest): Promise<any>;",
+    "topic_topic__topic_name__get": "/** Topic */\nfunction topic_topic__topic_name__get(params: {\n    topic_name: string; // in path\n    message?: string; // in query\n    base64_message?: string; // in query\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "twilio_message_get_twilio_get": "/** Twilio Message Get */\nfunction twilio_message_get_twilio_get(params: {\n    to: string; // in query\n    message?: string; // in query\n    base64_message?: string; // in query\n    authorization?: string; // in header\n  }): Promise<any>;",
+    "twilio_message_post_twilio_post": "/** Twilio Message Post */\nfunction twilio_message_post_twilio_post(params: {\n    authorization?: string; // in header\n  }, body: TwilioMessageRequest): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4570,
+    "spliceMcpTokens": 380,
+    "savedTokens": 4190,
+    "reductionPercent": 91.7,
+    "endpointCount": 10
+  },
+  "createdAt": "2026-11-21T18:22:03.536Z"
+}

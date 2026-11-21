@@ -1,0 +1,1144 @@
+{
+  "name": "braze-com",
+  "version": "1.0.0",
+  "title": "Braze Endpoints",
+  "description": "# Braze API Overview\n\nBraze provides a high performance REST API to allow you to track users, send messages, export data, and more.\n\nA REST API is a way to programmatically transfer information over the web using a predefined schema. Braze has created many different endpoints with specific requirements that will perform various actions and/or return various data. API access is done using HTTPS web requests to your company's REST API endpoint (this will correspond to your Dashboard URL as shown in the table below).\n\nCustomers using Braze's EU database should use `https://rest.fra-01.braze.eu/`. For more information on REST API endpoints for customers using Braze's EU database see our [EU/US Implementation Differences documentation](https://www.braze.com/docs/developer_guide/eu01_us3_sdk_implementation_differences/overview/).\n\n## Braze Instances\n\nInstance    | Dashboard URL   | REST Endpoint\n----------- |---------------- | --------------------\nUS-01 | `https://dashboard.braze.com` or<br> `https://dashboard-01.braze.com` | `https://rest.iad-01.braze.com`\nUS-02 | `https://dashboard-02.braze.com` | `https://rest.iad-02.braze.com`\nUS-03 | `https://dashboard-03.braze.com` | `https://rest.iad-03.braze.com`\nUS-04 | `https://dashboard-04.braze.com` | `https://rest.iad-04.braze.com`\nUS-06 | `https://dashboard-06.braze.com` | `https://rest.iad-06.braze.com`\nEU-01 | `https://dashboard.braze.eu` or<br> `https://dashboard-01.braze.eu` | `https://rest.fra-01.braze.eu`\n\n\n# Using Braze's Postman Collection \n\nIf you have a Postman account (MacOS, Windows, and Linux versions can be downloaded from their website located [here](https://www.getpostman.com)), you can go to our Postman documentation and click the orange `Run in Postman` button in the top, right corner. This will allow you to [create an environment](#setting-up-your-postman-environment), as well as edit the available `POST` and `GET` requests to suit your own needs.\n\n## Setting Up Your Postman Environment\n\nThe Braze Postman Collection uses a templating variable, `{{instance_url}}`, to substitute the REST API URL of your Braze instance into the pre-built requests. Rather than having to manually edit all requests in the Collection, you can set up this variable in your Postman environment. To do so, please follow the steps below:\n\n1. Click on the gear icon in the top right corner of the Postman app. \n2. Select \"Manage Environments\" to open a modal window which displays your active environments.\n3. In the bottom right corner of the modal window, click \"Add\" to create a new environment.\n4. Give this environment a name (e.g. \"Braze API Requests\") and add keys for `instance_url` and `api_key` with values corresponding to [your Braze instance](https://www.braze.com/docs/api/basics/#endpoints) and [Braze REST API Key](https://www.braze.com/docs/api/basics/#app-group-rest-api-keys), as pictured below. \n\nAs of April, 2020 Braze has changed how we read App Group API keys. Instead of passing them in the request body or through url parameters, we now read the App Group Rest`api_key` through the HTTP Authorization header. API keys not passed through the HTTP Authorization Header will coninue to work until they have been sunset. \n\n## Using the Pre-Built Requests from the Collection\n\nOnce you have configured your environment. You can use any of the pre-built requests in the collection as a template for building new API requests. To start using one of the pre-built requests, simply click on it within the 'Collections' menu on the left side of Postman. This will open the request as a new tab in the main window of the Postman app.\n\nIn general, there are two types of requests that Braze's API endpoints accept - `GET` and `POST`. Depending on which `HTTP` method the endpoint uses, you'll need to edit the pre-built request differently.\n\n### Edit a POST Request\n\nWhen editing a `POST` request, you'll need to open the request and navigate to the `Body` section in the request editor. For readability, select the `raw` radio button to format the `JSON` request body.\n\n### Edit a GET Request\n\nWhen editing a `GET` request, you will need to edit the parameters passed in the request URL. To edit these easily, select the `Params` button next to the URL bar and edit the key-value pairs in the fields that will appear below the URL bar.\n\n## Send Your Request\n\nOnce your API request is ready to send, click on the 'Send' button next to the URL bar. The request will be sent and the response data will be populated in a section underneath the request editor. From here, you can view the raw data returned from Braze's API, see the HTTP response code, see how long the request took to process, and view header information.",
+  "baseUrl": "https://rest.iad-01.braze.com",
+  "endpoints": [
+    {
+      "id": "campaignAnalytics",
+      "method": "get",
+      "path": "/campaigns/data_series",
+      "summary": "Campaign Analytics",
+      "tags": [
+        "Export",
+        "Campaign"
+      ],
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "campaignDetails",
+      "method": "get",
+      "path": "/campaigns/details",
+      "summary": "Campaign Details",
+      "tags": [
+        "Export",
+        "Campaign"
+      ],
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "campaignList",
+      "method": "get",
+      "path": "/campaigns/list",
+      "summary": "Campaign List",
+      "tags": [
+        "Export",
+        "Campaign"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "include_archived",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "last_edit.time[gt]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "canvasDataSeriesAnalytics",
+      "method": "get",
+      "path": "/canvas/data_series",
+      "summary": "Canvas Data Series Analytics",
+      "tags": [
+        "Export",
+        "Canvas"
+      ],
+      "parameters": [
+        {
+          "name": "canvas_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "starting_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string) "
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "include_variant_breakdown",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "include_step_breakdown",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "include_deleted_step_data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "canvasDataAnalyticsSummary",
+      "method": "get",
+      "path": "/canvas/data_summary",
+      "summary": "Canvas Data Analytics Summary",
+      "tags": [
+        "Export",
+        "Canvas"
+      ],
+      "parameters": [
+        {
+          "name": "canvas_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String "
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "starting_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "include_variant_breakdown",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "include_step_breakdown",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "include_deleted_step_data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "canvasDetails",
+      "method": "get",
+      "path": "/canvas/details",
+      "summary": "Canvas Details",
+      "tags": [
+        "Export",
+        "Canvas"
+      ],
+      "parameters": [
+        {
+          "name": "canvas_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "canvasList",
+      "method": "get",
+      "path": "/canvas/list",
+      "summary": "Canvas List",
+      "tags": [
+        "Export",
+        "Canvas"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "include_archived",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "last_edit.time[gt]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "scheduleApiTriggeredCanvases",
+      "method": "post",
+      "path": "/canvas/trigger/schedule/create",
+      "summary": "Schedule API Triggered Canvases",
+      "tags": [
+        "Messaging",
+        "Schedule Mesages"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    audience?: {\n    AND?: Record<string, any>[];\n  };\n    broadcast?: boolean;\n    canvas_entry_properties?: {\n\n  };\n    canvas_id?: string;\n    recipients?: {\n    canvas_entry_properties?: Record<string, any>;\n    external_user_id?: Record<string, any>;\n    trigger_properties?: Record<string, any>;\n    user_alias?: Record<string, any>;\n  }[];\n    schedule?: {\n    at_optimal_time?: boolean;\n    in_local_time?: boolean;\n    time?: string;\n  };\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "seeContentBlockInformation",
+      "method": "get",
+      "path": "/content_blocks/info",
+      "summary": "See Content Block Information",
+      "tags": [
+        "Templates",
+        "Content Blocks"
+      ],
+      "parameters": [
+        {
+          "name": "content_block_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "include_inclusion_data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listAvailableContentBlocks",
+      "method": "get",
+      "path": "/content_blocks/list",
+      "summary": "List Available Content Blocks",
+      "tags": [
+        "Templates",
+        "Content Blocks"
+      ],
+      "parameters": [
+        {
+          "name": "modified_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String in ISO 8601"
+        },
+        {
+          "name": "modified_before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String in ISO 8601"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Positive Number"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Positive Number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "queryHardBouncedEmails",
+      "method": "get",
+      "path": "/email/hard_bounces",
+      "summary": "Query Hard Bounced Emails",
+      "tags": [
+        "Email Lists & Addresses"
+      ],
+      "parameters": [
+        {
+          "name": "start_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*) String in YYYY-MM-DD format "
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*) String in YYYY-MM-DD format"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "queryListOfUnsubscribedEmailAddresses",
+      "method": "get",
+      "path": "/email/unsubscribes",
+      "summary": "Query List of Unsubscribed Email Addresses",
+      "tags": [
+        "Email Lists & Addresses"
+      ],
+      "parameters": [
+        {
+          "name": "start_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*) String in YYYY-MM-DD format"
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*)  String in YYYY-MM-DD format"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer "
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional*) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "customEventsAnalytics",
+      "method": "get",
+      "path": "/events/data_series",
+      "summary": "Custom Events Analytics",
+      "tags": [
+        "Export",
+        "Custom Events"
+      ],
+      "parameters": [
+        {
+          "name": "event",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "unit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "segment_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "customEventsList",
+      "method": "get",
+      "path": "/events/list",
+      "summary": "Custom Events List",
+      "tags": [
+        "Export",
+        "Custom Events"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "newsFeedCardAnalytics",
+      "method": "get",
+      "path": "/feed/data_series",
+      "summary": "News Feed Card Analytics",
+      "tags": [
+        "Export",
+        "News Feed"
+      ],
+      "parameters": [
+        {
+          "name": "card_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "unit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "newsFeedCardsDetails",
+      "method": "get",
+      "path": "/feed/details",
+      "summary": "News Feed Cards Details",
+      "tags": [
+        "Export",
+        "News Feed"
+      ],
+      "parameters": [
+        {
+          "name": "card_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "newsFeedCardsList",
+      "method": "get",
+      "path": "/feed/list",
+      "summary": "News Feed Cards List",
+      "tags": [
+        "Export",
+        "News Feed"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "include_archived",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Boolean"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dailyActiveUsersByDate",
+      "method": "get",
+      "path": "/kpi/dau/data_series",
+      "summary": "Daily Active Users by Date",
+      "tags": [
+        "Export",
+        "KPI"
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "monthlyActiveUsersForLast30Days",
+      "method": "get",
+      "path": "/kpi/mau/data_series",
+      "summary": "Monthly Active Users for Last 30 Days",
+      "tags": [
+        "Export",
+        "KPI"
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dailyNewUsersByDate",
+      "method": "get",
+      "path": "/kpi/new_users/data_series",
+      "summary": "Daily New Users by Date",
+      "tags": [
+        "Export",
+        "KPI"
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "kpIsForDailyAppUninstallsByDate",
+      "method": "get",
+      "path": "/kpi/uninstalls/data_series",
+      "summary": "KPIs for Daily App Uninstalls by Date",
+      "tags": [
+        "Export",
+        "KPI"
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUpcomingScheduledCampaignsAndCanvases",
+      "method": "get",
+      "path": "/messages/scheduled_broadcasts",
+      "summary": "Get Upcoming Scheduled Campaigns and Canvases",
+      "tags": [
+        "Messaging",
+        "Schedule Mesages"
+      ],
+      "parameters": [
+        {
+          "name": "end_time",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String in ISO 8601 format"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "segmentAnalytics",
+      "method": "get",
+      "path": "/segments/data_series",
+      "summary": "Segment Analytics",
+      "tags": [
+        "Export",
+        "Segment"
+      ],
+      "parameters": [
+        {
+          "name": "segment_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "segmentDetails",
+      "method": "get",
+      "path": "/segments/details",
+      "summary": "Segment Details",
+      "tags": [
+        "Export",
+        "Segment"
+      ],
+      "parameters": [
+        {
+          "name": "segment_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "segmentList",
+      "method": "get",
+      "path": "/segments/list",
+      "summary": "Segment List",
+      "tags": [
+        "Export",
+        "Segment"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sendAnalytics",
+      "method": "get",
+      "path": "/sends/data_series",
+      "summary": "Send Analytics",
+      "tags": [
+        "Export",
+        "Campaign"
+      ],
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "send_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Datetime ISO 8601 string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "appSessionsByTime",
+      "method": "get",
+      "path": "/sessions/data_series",
+      "summary": "App Sessions by Time",
+      "tags": [
+        "Export",
+        "Session Analytics"
+      ],
+      "parameters": [
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) Integer"
+        },
+        {
+          "name": "unit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "ending_at",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) DateTime (ISO 8601 string)"
+        },
+        {
+          "name": "app_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        },
+        {
+          "name": "segment_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listUser'sSubscriptionGroupStatusSms",
+      "method": "get",
+      "path": "/subscription/status/get",
+      "summary": "List User's  Subscription Group Status - SMS",
+      "tags": [
+        "Subscription Groups",
+        "SMS"
+      ],
+      "parameters": [
+        {
+          "name": "subscription_group_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        },
+        {
+          "name": "external_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required*) String"
+        },
+        {
+          "name": "phone",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required*) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listUser'sSubscriptionGroupSms",
+      "method": "get",
+      "path": "/subscription/user/status",
+      "summary": "List User's Subscription Group - SMS",
+      "tags": [
+        "Subscription Groups",
+        "SMS"
+      ],
+      "parameters": [
+        {
+          "name": "external_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required*) String"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Integer"
+        },
+        {
+          "name": "phone",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required*) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "seeEmailTemplateInformation",
+      "method": "get",
+      "path": "/templates/email/info",
+      "summary": "See Email Template Information",
+      "tags": [
+        "Templates",
+        "Email Templates"
+      ],
+      "parameters": [
+        {
+          "name": "email_template_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Required) String"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listAvailableEmailTemplates",
+      "method": "get",
+      "path": "/templates/email/list",
+      "summary": "List Available Email Templates",
+      "tags": [
+        "Templates",
+        "Email Templates"
+      ],
+      "parameters": [
+        {
+          "name": "modified_after",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String in ISO 8601"
+        },
+        {
+          "name": "modified_before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) String in ISO 8601"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Positive Number"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "(Optional) Positive Number"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "campaignAnalytics": "/** Campaign Analytics */\nfunction campaignAnalytics(params: {\n    campaign_id?: string; // in query\n    length?: string; // in query\n    ending_at?: string; // in query\n  }): Promise<any>;",
+    "campaignDetails": "/** Campaign Details */\nfunction campaignDetails(params: {\n    campaign_id?: string; // in query\n  }): Promise<any>;",
+    "campaignList": "/** Campaign List */\nfunction campaignList(params: {\n    page?: string; // in query\n    include_archived?: string; // in query\n    sort_direction?: string; // in query\n    last_edit.time[gt]?: string; // in query\n  }): Promise<any>;",
+    "canvasDataSeriesAnalytics": "/** Canvas Data Series Analytics */\nfunction canvasDataSeriesAnalytics(params: {\n    canvas_id?: string; // in query\n    ending_at?: string; // in query\n    starting_at?: string; // in query\n    length?: string; // in query\n    include_variant_breakdown?: string; // in query\n    include_step_breakdown?: string; // in query\n    include_deleted_step_data?: string; // in query\n  }): Promise<any>;",
+    "canvasDataAnalyticsSummary": "/** Canvas Data Analytics Summary */\nfunction canvasDataAnalyticsSummary(params: {\n    canvas_id?: string; // in query\n    ending_at?: string; // in query\n    starting_at?: string; // in query\n    length?: string; // in query\n    include_variant_breakdown?: string; // in query\n    include_step_breakdown?: string; // in query\n    include_deleted_step_data?: string; // in query\n  }): Promise<any>;",
+    "canvasDetails": "/** Canvas Details */\nfunction canvasDetails(params: {\n    canvas_id?: string; // in query\n  }): Promise<any>;",
+    "canvasList": "/** Canvas List */\nfunction canvasList(params: {\n    page?: string; // in query\n    include_archived?: string; // in query\n    sort_direction?: string; // in query\n    last_edit.time[gt]?: string; // in query\n  }): Promise<any>;",
+    "scheduleApiTriggeredCanvases": "/** Schedule API Triggered Canvases */\nfunction scheduleApiTriggeredCanvases(params: void, body: {\n    audience?: {\n    AND?: Record<string, any>[];\n  };\n    broadcast?: boolean;\n    canvas_entry_properties?: {\n\n  };\n    canvas_id?: string;\n    recipients?: {\n    canvas_entry_properties?: Record<string, any>;\n    external_user_id?: Record<string, any>;\n    trigger_properties?: Record<string, any>;\n    user_alias?: Record<string, any>;\n  }[];\n    schedule?: {\n    at_optimal_time?: boolean;\n    in_local_time?: boolean;\n    time?: string;\n  };\n  }): Promise<any>;",
+    "seeContentBlockInformation": "/** See Content Block Information */\nfunction seeContentBlockInformation(params: {\n    content_block_id?: string; // in query\n    include_inclusion_data?: string; // in query\n  }): Promise<any>;",
+    "listAvailableContentBlocks": "/** List Available Content Blocks */\nfunction listAvailableContentBlocks(params: {\n    modified_after?: string; // in query\n    modified_before?: string; // in query\n    limit?: string; // in query\n    offset?: string; // in query\n  }): Promise<any>;",
+    "queryHardBouncedEmails": "/** Query Hard Bounced Emails */\nfunction queryHardBouncedEmails(params: {\n    start_date?: string; // in query\n    end_date?: string; // in query\n    limit?: string; // in query\n    offset?: string; // in query\n    email?: string; // in query\n  }): Promise<any>;",
+    "queryListOfUnsubscribedEmailAddresses": "/** Query List of Unsubscribed Email Addresses */\nfunction queryListOfUnsubscribedEmailAddresses(params: {\n    start_date?: string; // in query\n    end_date?: string; // in query\n    limit?: string; // in query\n    offset?: string; // in query\n    sort_direction?: string; // in query\n    email?: string; // in query\n  }): Promise<any>;",
+    "customEventsAnalytics": "/** Custom Events Analytics */\nfunction customEventsAnalytics(params: {\n    event?: string; // in query\n    length?: string; // in query\n    unit?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n    segment_id?: string; // in query\n  }): Promise<any>;",
+    "customEventsList": "/** Custom Events List */\nfunction customEventsList(params: {\n    page?: string; // in query\n  }): Promise<any>;",
+    "newsFeedCardAnalytics": "/** News Feed Card Analytics */\nfunction newsFeedCardAnalytics(params: {\n    card_id?: string; // in query\n    length?: string; // in query\n    unit?: string; // in query\n    ending_at?: string; // in query\n  }): Promise<any>;",
+    "newsFeedCardsDetails": "/** News Feed Cards Details */\nfunction newsFeedCardsDetails(params: {\n    card_id?: string; // in query\n  }): Promise<any>;",
+    "newsFeedCardsList": "/** News Feed Cards List */\nfunction newsFeedCardsList(params: {\n    page?: string; // in query\n    include_archived?: string; // in query\n    sort_direction?: string; // in query\n  }): Promise<any>;",
+    "dailyActiveUsersByDate": "/** Daily Active Users by Date */\nfunction dailyActiveUsersByDate(params: {\n    length?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n  }): Promise<any>;",
+    "monthlyActiveUsersForLast30Days": "/** Monthly Active Users for Last 30 Days */\nfunction monthlyActiveUsersForLast30Days(params: {\n    length?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n  }): Promise<any>;",
+    "dailyNewUsersByDate": "/** Daily New Users by Date */\nfunction dailyNewUsersByDate(params: {\n    length?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n  }): Promise<any>;",
+    "kpIsForDailyAppUninstallsByDate": "/** KPIs for Daily App Uninstalls by Date */\nfunction kpIsForDailyAppUninstallsByDate(params: {\n    length?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n  }): Promise<any>;",
+    "getUpcomingScheduledCampaignsAndCanvases": "/** Get Upcoming Scheduled Campaigns and Canvases */\nfunction getUpcomingScheduledCampaignsAndCanvases(params: {\n    end_time?: string; // in query\n  }): Promise<any>;",
+    "segmentAnalytics": "/** Segment Analytics */\nfunction segmentAnalytics(params: {\n    segment_id?: string; // in query\n    length?: string; // in query\n    ending_at?: string; // in query\n  }): Promise<any>;",
+    "segmentDetails": "/** Segment Details */\nfunction segmentDetails(params: {\n    segment_id?: string; // in query\n  }): Promise<any>;",
+    "segmentList": "/** Segment List */\nfunction segmentList(params: {\n    page?: string; // in query\n    sort_direction?: string; // in query\n  }): Promise<any>;",
+    "sendAnalytics": "/** Send Analytics */\nfunction sendAnalytics(params: {\n    campaign_id?: string; // in query\n    send_id?: string; // in query\n    length?: string; // in query\n    ending_at?: string; // in query\n  }): Promise<any>;",
+    "appSessionsByTime": "/** App Sessions by Time */\nfunction appSessionsByTime(params: {\n    length?: string; // in query\n    unit?: string; // in query\n    ending_at?: string; // in query\n    app_id?: string; // in query\n    segment_id?: string; // in query\n  }): Promise<any>;",
+    "listUser'sSubscriptionGroupStatusSms": "/** List User's  Subscription Group Status - SMS */\nfunction listUser'sSubscriptionGroupStatusSms(params: {\n    subscription_group_id?: string; // in query\n    external_id?: string; // in query\n    phone?: string; // in query\n  }): Promise<any>;",
+    "listUser'sSubscriptionGroupSms": "/** List User's Subscription Group - SMS */\nfunction listUser'sSubscriptionGroupSms(params: {\n    external_id?: string; // in query\n    limit?: string; // in query\n    offset?: string; // in query\n    phone?: string; // in query\n  }): Promise<any>;",
+    "seeEmailTemplateInformation": "/** See Email Template Information */\nfunction seeEmailTemplateInformation(params: {\n    email_template_id?: string; // in query\n  }): Promise<any>;",
+    "listAvailableEmailTemplates": "/** List Available Email Templates */\nfunction listAvailableEmailTemplates(params: {\n    modified_after?: string; // in query\n    modified_before?: string; // in query\n    limit?: string; // in query\n    offset?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 18600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 18220,
+    "reductionPercent": 98,
+    "endpointCount": 31
+  },
+  "createdAt": "2026-11-21T18:22:06.960Z"
+}

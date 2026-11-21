@@ -1,0 +1,2438 @@
+{
+  "name": "britbox-co-uk",
+  "version": "3.730.300-ref-1-39-0",
+  "title": "Rocket Services",
+  "description": "An Orchestration Layer that takes ISL services and packages them in a more targeted way for front-end applications.\nThis in turn makes client integration easier and reduces the complexity and size of front-end applications.\n\nRocket is also customisable - allowing UI engineers to ‘remix’ the existing back-end services into something that\nbest suits the application they are developing.\n",
+  "baseUrl": "/api",
+  "endpoints": [
+    {
+      "id": "getAccount",
+      "method": "get",
+      "path": "/account",
+      "summary": "Get the details of an account along with the profiles and entitlements under it.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateAccount",
+      "method": "patch",
+      "path": "/account",
+      "summary": "Update the details of an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "AccountUpdateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPaymentMethods",
+      "method": "get",
+      "path": "/account/billing/methods",
+      "summary": "Get the available payment methods under an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addPaymentMethod",
+      "method": "post",
+      "path": "/account/billing/methods",
+      "summary": "Add a new payment method to an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "AddPaymentMethodRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPaymentMethod",
+      "method": "get",
+      "path": "/account/billing/methods/{id}",
+      "summary": "Get a payment method under an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the payment method to get."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removePaymentMethod",
+      "method": "delete",
+      "path": "/account/billing/methods/{id}",
+      "summary": "Remove a payment method from an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the payment method to remove."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPurchases",
+      "method": "get",
+      "path": "/account/billing/purchases",
+      "summary": "Get a list of all purchases made under an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "makePurchase",
+      "method": "post",
+      "path": "/account/billing/purchases",
+      "summary": "Purchase a plan or item offer.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "PurchaseRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSubscription",
+      "method": "put",
+      "path": "/account/billing/subscriptions/{id}",
+      "summary": "Renew a cancelled subscription or switch subscription to a different plan.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the current subscription membership"
+        },
+        {
+          "name": "planId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The id of the plan to switch to if switching plans."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelSubscription",
+      "method": "delete",
+      "path": "/account/billing/subscriptions/{id}",
+      "summary": "Cancel a plan subscription.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the current active subscription membership of the account."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDevices",
+      "method": "get",
+      "path": "/account/devices",
+      "summary": "Get all devices registered under this account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registerDevice",
+      "method": "post",
+      "path": "/account/devices",
+      "summary": "Register a playback device under an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeviceRegistrationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "authorizeDevice",
+      "method": "post",
+      "path": "/account/devices/authorization",
+      "summary": "Authorize a device from a generated device authorization code.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeviceAuthorizationCode",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDevice",
+      "method": "get",
+      "path": "/account/devices/{id}",
+      "summary": "Get a registered device.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the registered device e.g. serial number."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deregisterDevice",
+      "method": "delete",
+      "path": "/account/devices/{id}",
+      "summary": "Deregister a playback device from an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for the registered device e.g. serial number."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "renameDevice",
+      "method": "put",
+      "path": "/account/devices/{id}/name",
+      "summary": "Rename a device",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier for this registered device e.g. serial number."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The new name for the device."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEntitlements",
+      "method": "get",
+      "path": "/account/entitlements",
+      "summary": "Get all entitlements under the account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemMediaFiles",
+      "method": "get",
+      "path": "/account/items/{id}/videos",
+      "summary": "Get the video files associated with an item given maximum resolution, device type",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item whose video files to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemMediaFilesGuarded",
+      "method": "get",
+      "path": "/account/items/{id}/videos-guarded",
+      "summary": "Get the video files associated with an item given maximum resolution, device type",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item whose video files to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "generateNonce",
+      "method": "get",
+      "path": "/account/nonce",
+      "summary": "Generate a new account nonce.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "changePassword",
+      "method": "put",
+      "path": "/account/password",
+      "summary": "Change the password of an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "ChangePasswordRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "changePin",
+      "method": "put",
+      "path": "/account/pin",
+      "summary": "Change the pin of an account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "ChangePinRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProfile",
+      "method": "get",
+      "path": "/account/profile",
+      "summary": "Get the details of the active profile, including watched, bookmarked and rated items.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBookmarks",
+      "method": "get",
+      "path": "/account/profile/bookmarks",
+      "summary": "Get the map of bookmarked item ids (itemId => creationDate) under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBookmarkList",
+      "method": "get",
+      "path": "/account/profile/bookmarks/list",
+      "summary": "Returns the list of bookmarked items under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemBookmark",
+      "method": "get",
+      "path": "/account/profile/bookmarks/{itemId}",
+      "summary": "Get the bookmark for an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to get the bookmark for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "bookmarkItem",
+      "method": "put",
+      "path": "/account/profile/bookmarks/{itemId}",
+      "summary": "Bookmark an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to bookmark."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteItemBookmark",
+      "method": "delete",
+      "path": "/account/profile/bookmarks/{itemId}",
+      "summary": "Unbookmark an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the bookmark to delete."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContinueWatchingList",
+      "method": "get",
+      "path": "/account/profile/continue-watching/list",
+      "summary": "Returns a list of items which have been watched but not completed under the active",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "show_item_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The item type to be returned for continue watching items belonging to a show."
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Include one opr more ancestor/children for items belonging to a show. Extra items"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of an item returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getNextPlaybackItem",
+      "method": "get",
+      "path": "/account/profile/items/{itemId}/next",
+      "summary": "Returns the next item to play given a source item id.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the source item to base the next to watch item off."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of an item returned, e.g. 'auoflc-pg'."
+        },
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If no value is specified no dependencies are expanded."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRatings",
+      "method": "get",
+      "path": "/account/profile/ratings",
+      "summary": "Get the map of rated item ids (itemId => rating out of 10) under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRatingsList",
+      "method": "get",
+      "path": "/account/profile/ratings/list",
+      "summary": "Returns the list of rated items under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "What to order by."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemRating",
+      "method": "get",
+      "path": "/account/profile/ratings/{itemId}",
+      "summary": "Get the rating info for an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to get the rating info for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "rateItem",
+      "method": "put",
+      "path": "/account/profile/ratings/{itemId}",
+      "summary": "Rate an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to rate."
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The item rating between 1 and 10 inclusive."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWatched",
+      "method": "get",
+      "path": "/account/profile/watched",
+      "summary": "Get the map of watched item ids (itemId => last playhead position) under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteWatched",
+      "method": "delete",
+      "path": "/account/profile/watched",
+      "summary": "Remove the watched status of items under the active profile. Passing in",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "item_ids",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "List of `itemId`s to delete. Omit this parameter to delete all items"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWatchedList",
+      "method": "get",
+      "path": "/account/profile/watched/list",
+      "summary": "Returns the list of watched items under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "completed",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter by whether an item has been fully watched (completed) or not."
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "What to order by."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemWatchedStatus",
+      "method": "get",
+      "path": "/account/profile/watched/{itemId}",
+      "summary": "Get the watched status info for an item under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to get the watched status for."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "setItemWatchedStatus",
+      "method": "put",
+      "path": "/account/profile/watched/{itemId}",
+      "summary": "Record the watched playhead position of a video under the active profile.",
+      "tags": [
+        "profile"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item being watched."
+        },
+        {
+          "name": "position",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The playhead position to record."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createProfile",
+      "method": "post",
+      "path": "/account/profiles",
+      "summary": "Create a new profile under the active account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "requestBodyType": "ProfileCreationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProfileWithId",
+      "method": "get",
+      "path": "/account/profiles/{id}",
+      "summary": "Get the summary of a profile with a specific id under the active account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the profile to return."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProfileWithId",
+      "method": "delete",
+      "path": "/account/profiles/{id}",
+      "summary": "Delete a profile with a specific id under the active account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the profile to delete."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProfileWithId",
+      "method": "patch",
+      "path": "/account/profiles/{id}",
+      "summary": "Update the summary of a profile with a specific id under the active account.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the profile to update."
+        }
+      ],
+      "requestBodyType": "ProfileUpdateRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "requestEmailVerification",
+      "method": "post",
+      "path": "/account/request-email-verification",
+      "summary": "Request that the email address tied to an account be verified.",
+      "tags": [
+        "account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccountToken",
+      "method": "post",
+      "path": "/authorization",
+      "summary": "Request one or more `Account` level authorization tokens each with a chosen scope.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "AccountTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "signOut",
+      "method": "delete",
+      "path": "/authorization",
+      "summary": "When a user signs out of an application we need to clear some",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccountTokenByCode",
+      "method": "post",
+      "path": "/authorization/device",
+      "summary": "Get Catalog tokens for an account using a device authorization code.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "AccountTokenByCodeRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "generateDeviceAuthorizationCode",
+      "method": "post",
+      "path": "/authorization/device/code",
+      "summary": "Get a generated device authorization code.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "DeviceRegistrationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProfileToken",
+      "method": "post",
+      "path": "/authorization/profile",
+      "summary": "Request one or more `Profile` level authorization tokens each with a chosen scope.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "ProfileTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "refreshToken",
+      "method": "post",
+      "path": "/authorization/refresh",
+      "summary": "Refresh an account or profile level authorization token which is marked as refreshable.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "TokenRefreshRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "singleSignOn",
+      "method": "post",
+      "path": "/authorization/sso",
+      "summary": "Exchange a third party single-sign-on token for our own authorization tokens.",
+      "tags": [
+        "authorization"
+      ],
+      "parameters": [],
+      "requestBodyType": "SingleSignOnRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPlanByToken",
+      "method": "get",
+      "path": "/bt/plan/{token}",
+      "summary": "Returns all the plans available for BT flow including additional description data.",
+      "tags": [
+        "bt"
+      ],
+      "parameters": [
+        {
+          "name": "token",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the user provided by BT in an initial URL."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPlans",
+      "method": "get",
+      "path": "/bt/plans",
+      "summary": "Returns all the plans available for BT flow including additional description data.",
+      "tags": [
+        "bt"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "assignToken",
+      "method": "post",
+      "path": "/bt/token/assign",
+      "summary": "Assigns an UserToken to a profile on the ITV side. Currently throws an exception.",
+      "tags": [
+        "bt"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvAssignBtTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "checkUserToken",
+      "method": "get",
+      "path": "/bt/token/validate",
+      "summary": "Checks a provided token for BT eligible user.",
+      "tags": [
+        "bt"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "User token provided by BT."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSubscriptionData",
+      "method": "get",
+      "path": "/check-subscription/{id}",
+      "summary": "Returns the details of subscription data for a user with specified id.",
+      "tags": [
+        "support"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the user to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAppConfig",
+      "method": "get",
+      "path": "/config",
+      "summary": "Get the global configuration for an application. Should be called during app statup.",
+      "tags": [
+        "app"
+      ],
+      "parameters": [
+        {
+          "name": "include",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "A comma delimited list of config objects to return."
+        },
+        {
+          "name": "system",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Classification system to load in case include = classification."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "checkEeBtEligibility",
+      "method": "get",
+      "path": "/ee-bt/eligibility",
+      "summary": "Check whether or not a user is eligible for switching to Bt or EE offers.",
+      "tags": [
+        "ee",
+        "bt"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "assignMsisdn",
+      "method": "post",
+      "path": "/ee/msisdn",
+      "summary": "Assigns a msisdn to a profile on ITV side.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvAssignMsisdnRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEligibleOffers",
+      "method": "post",
+      "path": "/ee/offers",
+      "summary": "Returns eligible partner specific offers for the querying partner for an EE MSISDN.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "requestBodyType": "EeOffersRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "validatePinRequest",
+      "method": "post",
+      "path": "/ee/pin",
+      "summary": "Validate PIN request created by calling POST /ee/pin This call is to validate MSISDN entered by a user not comming through EE network. This call should be called after PUT /ee/pin. This call should be followed by POST /ee/offers.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "requestBodyType": "EeValidatePinRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createPinRequest",
+      "method": "put",
+      "path": "/ee/pin",
+      "summary": "Creates a PIN request that will send an SMS to the given msisdn.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "requestBodyType": "EeCreatePinRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_ee_plans",
+      "method": "get",
+      "path": "/ee/plans",
+      "summary": "Returns all the plans available for EE flow including additional description data.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPlan",
+      "method": "get",
+      "path": "/ee/plans/{id}",
+      "summary": "Returns the plan description for EE flow including additional description data.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the plan received from ee/offers."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createToken",
+      "method": "get",
+      "path": "/ee/token/create",
+      "summary": "Returns a token for later calls to EE API. TTL is one hour. Recommended is FE refreshes this token before each call.",
+      "tags": [
+        "ee"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItem",
+      "method": "get",
+      "path": "/items/{id}",
+      "summary": "Returns the details of an item with the specified id.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item to load."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        },
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If no value is specified no dependencies are expanded."
+        },
+        {
+          "name": "select_season",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Given a provided show id, it can be useful to get the details of a child season. This option"
+        },
+        {
+          "name": "use_custom_id",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Set to true when passing a custom Id as the `id` path parameter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemChildrenList",
+      "method": "get",
+      "path": "/items/{id}/children",
+      "summary": "Returns the List of child summary items under an item.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item whose children to load."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemRelatedList",
+      "method": "get",
+      "path": "/items/{id}/related",
+      "summary": "Returns the list of items related to the parent item.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item to based related items off."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPublicItemMediaFiles",
+      "method": "get",
+      "path": "/items/{id}/videos",
+      "summary": "Get the free / public video files associated with an item given maximum resolution,",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the item whose video files to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAnonNextPlaybackItem",
+      "method": "get",
+      "path": "/items/{itemId}/next",
+      "summary": "Identical to GET /account/profile/items/{itemId}/next route but for users",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the source item to base the next to watch item off."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of an item returned, e.g. 'auoflc-pg'."
+        },
+        {
+          "name": "expand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If no value is specified no dependencies are expanded."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBillingHistory",
+      "method": "post",
+      "path": "/itv/billinghistory/{platform}",
+      "summary": "Returns the list of billing records for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvBillingHistoryRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCardDetails",
+      "method": "post",
+      "path": "/itv/cards/{platform}",
+      "summary": "Get payment card details.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvGetCardDetailsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "changeCardDetails",
+      "method": "put",
+      "path": "/itv/cards/{platform}",
+      "summary": "Change payment card details.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvChangeCardDetailsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "changeEmail",
+      "method": "post",
+      "path": "/itv/changeemail",
+      "summary": "Change email address related to account/profile.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvChangeEmailRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "changeMarketing",
+      "method": "post",
+      "path": "/itv/changemarketing",
+      "summary": "Change marketing preferences related to account/profile.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvChangeMarketingRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteAccount",
+      "method": "post",
+      "path": "/itv/deleteaccount",
+      "summary": "Delete account in compliance with GDPR.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvDeleteAccountRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCurrentEntitlement",
+      "method": "get",
+      "path": "/itv/entitlements/current",
+      "summary": "Returns current entitlement.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEntitlementsHistory",
+      "method": "get",
+      "path": "/itv/entitlements/history",
+      "summary": "Returns the state of subscription for any payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFeatureFlag",
+      "method": "get",
+      "path": "/itv/featureFlag/{feature}",
+      "summary": "Gets info whether or not a feature is enabled or disabled using a feature flag. Feature flags are set as a custom field within PM. It also supports custom feature flag data if needed. Such data can be return as well.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "feature",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the feature to check for feature flag."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "googlePaySubscription",
+      "method": "post",
+      "path": "/itv/googlepay/subscription",
+      "summary": "Get the list of recommended items under the active profile.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvGooglePaySubscriptionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "checkPreviousEntitlements",
+      "method": "get",
+      "path": "/itv/had/entitlements",
+      "summary": "Check whether the user has been previously entitled.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemsMediaClipFiles",
+      "method": "post",
+      "path": "/itv/items/clips",
+      "summary": "Get the media clip files associated with items.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItemDownloadables",
+      "method": "post",
+      "path": "/itv/items/downloadable",
+      "summary": "Returns the details of an item with the specified id.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_itv_itemsummary_externalId",
+      "method": "get",
+      "path": "/itv/itemsummary/{externalId}",
+      "summary": "Redirects to corresponding Axis Item details page.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "externalId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The external identifier of the item."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItvPage",
+      "method": "get",
+      "path": "/itv/page",
+      "summary": "Returns a page with the specified id.",
+      "tags": [
+        "app"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The path of the page to load, e.g. '/movies'."
+        },
+        {
+          "name": "list_page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to load when prefetching and paging each list in the page row."
+        },
+        {
+          "name": "list_page_size_large",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to load when prefetching a continuous scroll list entry in a page."
+        },
+        {
+          "name": "max_list_prefetch",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of lists to prefetch in the page."
+        },
+        {
+          "name": "item_detail_expand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant when loading item detail pages as these embed a detailed item in the main page entry."
+        },
+        {
+          "name": "item_detail_select_season",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant when loading show detail pages as these embed a detailed item in the main page entry."
+        },
+        {
+          "name": "text_entry_format",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant to page entries of type `TextEntry`."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAccountTokenWithPin",
+      "method": "post",
+      "path": "/itv/pinauthorization",
+      "summary": "Provides authorization with parental control pin.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvPinAuthRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "upgradePlan",
+      "method": "post",
+      "path": "/itv/plan/{platform}",
+      "summary": "Upgrades the plan for the current user.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes). Only Stripe is supported"
+        }
+      ],
+      "requestBodyType": "ItvUpgradePlanRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_itv_plans_platform",
+      "method": "get",
+      "path": "/itv/plans/{platform}",
+      "summary": "Returns the plans available for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_itv_profile",
+      "method": "get",
+      "path": "/itv/profile",
+      "summary": "Returns the ITV profile object.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProfile",
+      "method": "put",
+      "path": "/itv/profile",
+      "summary": "Update ITV profile.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvUpdateProfileRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRecommendedList",
+      "method": "get",
+      "path": "/itv/profile/recommendation/list",
+      "summary": "Get the list of recommended items under the active profile.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "item_types",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "List of item types to filter the recommendation list"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getItvProfileToken",
+      "method": "post",
+      "path": "/itv/profiletoken",
+      "summary": "Returns the ITV profile token.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "ItvProfileTokenRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCurrentSubscription",
+      "method": "get",
+      "path": "/itv/purchase/{platform}",
+      "summary": "Returns the details of current subscription for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "confirmPurchase",
+      "method": "post",
+      "path": "/itv/purchase/{platform}",
+      "summary": "Confirms purchase and returns the details of purchased subscription for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvPurchaseRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_itv_purchase_platform",
+      "method": "delete",
+      "path": "/itv/purchase/{platform}",
+      "summary": "Cancel a plan subscription.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvCancelSubscriptionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "confirmPurchaseStrong",
+      "method": "post",
+      "path": "/itv/purchase/{platform}/strong",
+      "summary": "Confirms purchase and returns the details of purchased subscription for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvPurchaseStrongRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "confirmPurchaseWithOffer",
+      "method": "post",
+      "path": "/itv/purchase/{platform}/withoffer",
+      "summary": "Confirms purchase and returns the details of purchased subscription for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvPurchaseWithOfferRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "resubscribe",
+      "method": "post",
+      "path": "/itv/resubscribe/{platform}",
+      "summary": "Resubscription for a user.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "planId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The id of the plan to renew."
+        },
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes). Only stripe is currently supported."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_itv_roku_plans",
+      "method": "get",
+      "path": "/itv/roku/plans",
+      "summary": "Gets available Roku plans.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "executeTransaction",
+      "method": "post",
+      "path": "/itv/roku/transaction/{transactionid}",
+      "summary": "Sends request to execute specified transaction.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "transactionid",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the Roku transaction (subscribe/upgrade/downgrade/cancellation)."
+        }
+      ],
+      "requestBodyType": "ItvRokuTransactionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSaveOffer",
+      "method": "get",
+      "path": "/itv/save-offer",
+      "summary": "Checks the provided coupon id for a user. Only Stripe platform is currently supported.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "activateSaveOffer",
+      "method": "post",
+      "path": "/itv/save-offer",
+      "summary": "Activates the discount for a user. Only Stripe platform is currently supported.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFullPriceRenewal",
+      "method": "get",
+      "path": "/itv/subscription/fullpricerenewal",
+      "summary": "Returns full price renewal state and reason for specific user.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSubscriptionStatus",
+      "method": "get",
+      "path": "/itv/subscription/status/{platform}",
+      "summary": "Returns status of latest payment intent.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSubscriptionState",
+      "method": "get",
+      "path": "/itv/subscriptionstate",
+      "summary": "Returns the state of subscription for any payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUpcomingInvoice",
+      "method": "get",
+      "path": "/itv/upcominginvoice",
+      "summary": "Returns an upcoming invoice",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePaymentIntentStrong",
+      "method": "put",
+      "path": "/itv/updateIntent/strong/{platform}",
+      "summary": "Change payment method details.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe only is currently supported)."
+        }
+      ],
+      "requestBodyType": "ItvUpdateIntentStrongRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePaymentMethodStrong",
+      "method": "put",
+      "path": "/itv/updatePayment/strong/{platform}",
+      "summary": "Change payment method details.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe only is currently supported)."
+        }
+      ],
+      "requestBodyType": "ItvUpdatePaymentStrongRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getVoucherById",
+      "method": "get",
+      "path": "/itv/voucher/{planId}/{voucherId}",
+      "summary": "Checks the provided coupon id for a user. Only Stripe platform is currently supported.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "voucherId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the voucher."
+        },
+        {
+          "name": "planId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the plan."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "checkVoucher",
+      "method": "post",
+      "path": "/itv/voucher/{platform}",
+      "summary": "Validates the coupon/voucher for specified payment platform.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the payment platform (stripe/itunes)."
+        }
+      ],
+      "requestBodyType": "ItvVoucherRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLists",
+      "method": "get",
+      "path": "/lists",
+      "summary": "Returns an array of item lists with their first page of content resolved.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "A comma delimited list of item list identifiers."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getList",
+      "method": "get",
+      "path": "/lists/{id}",
+      "summary": "Returns a list of items under the specified item list",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the list to load."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of items to load. Starts from page 1."
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to return in a page."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        },
+        {
+          "name": "param",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The list parameter in format 'key:value', e.g. 'genre:action'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPage",
+      "method": "get",
+      "path": "/page",
+      "summary": "Returns a page with the specified id.",
+      "tags": [
+        "app"
+      ],
+      "parameters": [
+        {
+          "name": "path",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The path of the page to load, e.g. '/movies'."
+        },
+        {
+          "name": "list_page_size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to load when prefetching and paging each list in the page row."
+        },
+        {
+          "name": "list_page_size_large",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of items to load when prefetching a continuous scroll list entry in a page."
+        },
+        {
+          "name": "max_list_prefetch",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of lists to prefetch in the page."
+        },
+        {
+          "name": "item_detail_expand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant when loading item detail pages as these embed a detailed item in the main page entry."
+        },
+        {
+          "name": "item_detail_select_season",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant when loading show detail pages as these embed a detailed item in the main page entry."
+        },
+        {
+          "name": "text_entry_format",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Only relevant to page entries of type `TextEntry`."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_plans_id",
+      "method": "get",
+      "path": "/plans/{id}",
+      "summary": "Returns the details of a Plan with the specified id.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The identifier of the Plan to load."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "register",
+      "method": "post",
+      "path": "/register",
+      "summary": "Register a new user, creating them an account.",
+      "tags": [
+        "registration"
+      ],
+      "parameters": [],
+      "requestBodyType": "RegistrationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "forgotPassword",
+      "method": "post",
+      "path": "/request-password-reset",
+      "summary": "Request the password of an account's primary profile be reset.",
+      "tags": [
+        "support"
+      ],
+      "parameters": [],
+      "requestBodyType": "PasswordResetEmailRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "resetPassword",
+      "method": "post",
+      "path": "/reset-password",
+      "summary": "When a user requests to reset their password via the /request-password-reset endpoint, an",
+      "tags": [
+        "support"
+      ],
+      "parameters": [],
+      "requestBodyType": "PasswordResetRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPublicPreview",
+      "method": "get",
+      "path": "/samsung-preview",
+      "summary": "Returns public preview for Samsung based on the page '/samsung-preview' configured in PresentationManager.",
+      "tags": [
+        "itv"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSchedules",
+      "method": "get",
+      "path": "/schedules",
+      "summary": "Returns schedules for a defined set of channels over a requested period.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "channels",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The list of channel ids to get schedules for."
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The date to target in ISO format, e.g. `2017-05-23` (converted to UTC - see main description)."
+        },
+        {
+          "name": "hour",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The base hour in the day, defined by the `date` parameter, you wish to load schedules for "
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The number of hours of schedules to load from the base `hour` parameter."
+        },
+        {
+          "name": "intersect",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Flag indicating whether schedules should intersect or be contained in the"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "search",
+      "method": "get",
+      "path": "/search",
+      "summary": "Search the catalog of items and people.",
+      "tags": [
+        "content"
+      ],
+      "parameters": [
+        {
+          "name": "term",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The search term to query."
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "By default people, movies and tv (shows + programs) will be included"
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "When this option is set, instead of all search result items being returned"
+        },
+        {
+          "name": "max_results",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The maximum number of results to return."
+        },
+        {
+          "name": "max_rating",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The maximum rating (inclusive) of items returned, e.g. 'auoflc-pg'."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "verifyEmail",
+      "method": "post",
+      "path": "/verify-email",
+      "summary": "When an account is created an email is sent to the email address of the new account.",
+      "tags": [
+        "support"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getAccount": "/** Get the details of an account along with the profiles and entitlements under it. */\nfunction getAccount(params: void): Promise<any>;",
+    "updateAccount": "/** Update the details of an account. */\nfunction updateAccount(params: void, body: AccountUpdateRequest): Promise<any>;",
+    "getPaymentMethods": "/** Get the available payment methods under an account. */\nfunction getPaymentMethods(params: void): Promise<any>;",
+    "addPaymentMethod": "/** Add a new payment method to an account. */\nfunction addPaymentMethod(params: void, body: AddPaymentMethodRequest): Promise<any>;",
+    "getPaymentMethod": "/** Get a payment method under an account. */\nfunction getPaymentMethod(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "removePaymentMethod": "/** Remove a payment method from an account. */\nfunction removePaymentMethod(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getPurchases": "/** Get a list of all purchases made under an account. */\nfunction getPurchases(params: void): Promise<any>;",
+    "makePurchase": "/** Purchase a plan or item offer. */\nfunction makePurchase(params: void, body: PurchaseRequest): Promise<any>;",
+    "updateSubscription": "/** Renew a cancelled subscription or switch subscription to a different plan. */\nfunction updateSubscription(params: {\n    id: string; // in path\n    planId?: string; // in query\n  }): Promise<any>;",
+    "cancelSubscription": "/** Cancel a plan subscription. */\nfunction cancelSubscription(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getDevices": "/** Get all devices registered under this account. */\nfunction getDevices(params: void): Promise<any>;",
+    "registerDevice": "/** Register a playback device under an account. */\nfunction registerDevice(params: void, body: DeviceRegistrationRequest): Promise<any>;",
+    "authorizeDevice": "/** Authorize a device from a generated device authorization code. */\nfunction authorizeDevice(params: void, body: DeviceAuthorizationCode): Promise<any>;",
+    "getDevice": "/** Get a registered device. */\nfunction getDevice(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "deregisterDevice": "/** Deregister a playback device from an account. */\nfunction deregisterDevice(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "renameDevice": "/** Rename a device */\nfunction renameDevice(params: {\n    id: string; // in path\n    name: string; // in query\n  }): Promise<any>;",
+    "getEntitlements": "/** Get all entitlements under the account. */\nfunction getEntitlements(params: void): Promise<any>;",
+    "getItemMediaFiles": "/** Get the video files associated with an item given maximum resolution, device type */\nfunction getItemMediaFiles(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getItemMediaFilesGuarded": "/** Get the video files associated with an item given maximum resolution, device type */\nfunction getItemMediaFilesGuarded(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "generateNonce": "/** Generate a new account nonce. */\nfunction generateNonce(params: void): Promise<any>;",
+    "changePassword": "/** Change the password of an account. */\nfunction changePassword(params: void, body: ChangePasswordRequest): Promise<any>;",
+    "changePin": "/** Change the pin of an account. */\nfunction changePin(params: void, body: ChangePinRequest): Promise<any>;",
+    "getProfile": "/** Get the details of the active profile, including watched, bookmarked and rated items. */\nfunction getProfile(params: void): Promise<any>;",
+    "getBookmarks": "/** Get the map of bookmarked item ids (itemId => creationDate) under the active profile. */\nfunction getBookmarks(params: void): Promise<any>;",
+    "getBookmarkList": "/** Returns the list of bookmarked items under the active profile. */\nfunction getBookmarkList(params: {\n    page?: number; // in query\n    page_size?: number; // in query\n  }): Promise<any>;",
+    "getItemBookmark": "/** Get the bookmark for an item under the active profile. */\nfunction getItemBookmark(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "bookmarkItem": "/** Bookmark an item under the active profile. */\nfunction bookmarkItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "deleteItemBookmark": "/** Unbookmark an item under the active profile. */\nfunction deleteItemBookmark(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "getContinueWatchingList": "/** Returns a list of items which have been watched but not completed under the active */\nfunction getContinueWatchingList(params: {\n    show_item_type?: string; // in query\n    include?: any[]; // in query\n    page?: number; // in query\n    page_size?: number; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "getNextPlaybackItem": "/** Returns the next item to play given a source item id. */\nfunction getNextPlaybackItem(params: {\n    itemId: string; // in path\n    max_rating?: string; // in query\n    expand?: string; // in query\n  }): Promise<any>;",
+    "getRatings": "/** Get the map of rated item ids (itemId => rating out of 10) under the active profile. */\nfunction getRatings(params: void): Promise<any>;",
+    "getRatingsList": "/** Returns the list of rated items under the active profile. */\nfunction getRatingsList(params: {\n    page?: number; // in query\n    page_size?: number; // in query\n    order_by?: string; // in query\n  }): Promise<any>;",
+    "getItemRating": "/** Get the rating info for an item under the active profile. */\nfunction getItemRating(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "rateItem": "/** Rate an item under the active profile. */\nfunction rateItem(params: {\n    itemId: string; // in path\n    rating: number; // in query\n  }): Promise<any>;",
+    "getWatched": "/** Get the map of watched item ids (itemId => last playhead position) under the active profile. */\nfunction getWatched(params: void): Promise<any>;",
+    "deleteWatched": "/** Remove the watched status of items under the active profile. Passing in */\nfunction deleteWatched(params: {\n    item_ids?: any[]; // in query\n  }): Promise<any>;",
+    "getWatchedList": "/** Returns the list of watched items under the active profile. */\nfunction getWatchedList(params: {\n    page?: number; // in query\n    page_size?: number; // in query\n    completed?: boolean; // in query\n    order_by?: string; // in query\n  }): Promise<any>;",
+    "getItemWatchedStatus": "/** Get the watched status info for an item under the active profile. */\nfunction getItemWatchedStatus(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "setItemWatchedStatus": "/** Record the watched playhead position of a video under the active profile. */\nfunction setItemWatchedStatus(params: {\n    itemId: string; // in path\n    position: number; // in query\n  }): Promise<any>;",
+    "createProfile": "/** Create a new profile under the active account. */\nfunction createProfile(params: void, body: ProfileCreationRequest): Promise<any>;",
+    "getProfileWithId": "/** Get the summary of a profile with a specific id under the active account. */\nfunction getProfileWithId(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "deleteProfileWithId": "/** Delete a profile with a specific id under the active account. */\nfunction deleteProfileWithId(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "updateProfileWithId": "/** Update the summary of a profile with a specific id under the active account. */\nfunction updateProfileWithId(params: {\n    id: string; // in path\n  }, body: ProfileUpdateRequest): Promise<any>;",
+    "requestEmailVerification": "/** Request that the email address tied to an account be verified. */\nfunction requestEmailVerification(params: void): Promise<any>;",
+    "getAccountToken": "/** Request one or more `Account` level authorization tokens each with a chosen scope. */\nfunction getAccountToken(params: void, body: AccountTokenRequest): Promise<any>;",
+    "signOut": "/** When a user signs out of an application we need to clear some */\nfunction signOut(params: void): Promise<any>;",
+    "getAccountTokenByCode": "/** Get Catalog tokens for an account using a device authorization code. */\nfunction getAccountTokenByCode(params: void, body: AccountTokenByCodeRequest): Promise<any>;",
+    "generateDeviceAuthorizationCode": "/** Get a generated device authorization code. */\nfunction generateDeviceAuthorizationCode(params: void, body: DeviceRegistrationRequest): Promise<any>;",
+    "getProfileToken": "/** Request one or more `Profile` level authorization tokens each with a chosen scope. */\nfunction getProfileToken(params: void, body: ProfileTokenRequest): Promise<any>;",
+    "refreshToken": "/** Refresh an account or profile level authorization token which is marked as refreshable. */\nfunction refreshToken(params: void, body: TokenRefreshRequest): Promise<any>;",
+    "singleSignOn": "/** Exchange a third party single-sign-on token for our own authorization tokens. */\nfunction singleSignOn(params: void, body: SingleSignOnRequest): Promise<any>;",
+    "getPlanByToken": "/** Returns all the plans available for BT flow including additional description data. */\nfunction getPlanByToken(params: {\n    token: string; // in path\n  }): Promise<any>;",
+    "getPlans": "/** Returns all the plans available for BT flow including additional description data. */\nfunction getPlans(params: void): Promise<any>;",
+    "assignToken": "/** Assigns an UserToken to a profile on the ITV side. Currently throws an exception. */\nfunction assignToken(params: void, body: ItvAssignBtTokenRequest): Promise<any>;",
+    "checkUserToken": "/** Checks a provided token for BT eligible user. */\nfunction checkUserToken(params: {\n    id: string; // in query\n  }): Promise<any>;",
+    "getSubscriptionData": "/** Returns the details of subscription data for a user with specified id. */\nfunction getSubscriptionData(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getAppConfig": "/** Get the global configuration for an application. Should be called during app statup. */\nfunction getAppConfig(params: {\n    include?: any[]; // in query\n    system?: string; // in query\n  }): Promise<any>;",
+    "checkEeBtEligibility": "/** Check whether or not a user is eligible for switching to Bt or EE offers. */\nfunction checkEeBtEligibility(params: void): Promise<any>;",
+    "assignMsisdn": "/** Assigns a msisdn to a profile on ITV side. */\nfunction assignMsisdn(params: void, body: ItvAssignMsisdnRequest): Promise<any>;",
+    "getEligibleOffers": "/** Returns eligible partner specific offers for the querying partner for an EE MSISDN. */\nfunction getEligibleOffers(params: void, body: EeOffersRequest): Promise<any>;",
+    "validatePinRequest": "/** Validate PIN request created by calling POST /ee/pin This call is to validate MSISDN entered by a user not comming through EE network. This call should be called after PUT /ee/pin. This call should be followed by POST /ee/offers. */\nfunction validatePinRequest(params: void, body: EeValidatePinRequest): Promise<any>;",
+    "createPinRequest": "/** Creates a PIN request that will send an SMS to the given msisdn. */\nfunction createPinRequest(params: void, body: EeCreatePinRequest): Promise<any>;",
+    "get_ee_plans": "/** Returns all the plans available for EE flow including additional description data. */\nfunction get_ee_plans(params: void): Promise<any>;",
+    "getPlan": "/** Returns the plan description for EE flow including additional description data. */\nfunction getPlan(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "createToken": "/** Returns a token for later calls to EE API. TTL is one hour. Recommended is FE refreshes this token before each call. */\nfunction createToken(params: void): Promise<any>;",
+    "getItem": "/** Returns the details of an item with the specified id. */\nfunction getItem(params: {\n    id: string; // in path\n    max_rating?: string; // in query\n    expand?: string; // in query\n    select_season?: string; // in query\n    use_custom_id?: boolean; // in query\n  }): Promise<any>;",
+    "getItemChildrenList": "/** Returns the List of child summary items under an item. */\nfunction getItemChildrenList(params: {\n    id: string; // in path\n    page?: number; // in query\n    page_size?: number; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "getItemRelatedList": "/** Returns the list of items related to the parent item. */\nfunction getItemRelatedList(params: {\n    id: string; // in path\n    page?: number; // in query\n    page_size?: number; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "getPublicItemMediaFiles": "/** Get the free / public video files associated with an item given maximum resolution, */\nfunction getPublicItemMediaFiles(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getAnonNextPlaybackItem": "/** Identical to GET /account/profile/items/{itemId}/next route but for users */\nfunction getAnonNextPlaybackItem(params: {\n    itemId: string; // in path\n    max_rating?: string; // in query\n    expand?: string; // in query\n  }): Promise<any>;",
+    "getBillingHistory": "/** Returns the list of billing records for specified payment platform. */\nfunction getBillingHistory(params: {\n    platform: string; // in path\n  }, body: ItvBillingHistoryRequest): Promise<any>;",
+    "getCardDetails": "/** Get payment card details. */\nfunction getCardDetails(params: {\n    platform: string; // in path\n  }, body: ItvGetCardDetailsRequest): Promise<any>;",
+    "changeCardDetails": "/** Change payment card details. */\nfunction changeCardDetails(params: {\n    platform: string; // in path\n  }, body: ItvChangeCardDetailsRequest): Promise<any>;",
+    "changeEmail": "/** Change email address related to account/profile. */\nfunction changeEmail(params: void, body: ItvChangeEmailRequest): Promise<any>;",
+    "changeMarketing": "/** Change marketing preferences related to account/profile. */\nfunction changeMarketing(params: void, body: ItvChangeMarketingRequest): Promise<any>;",
+    "deleteAccount": "/** Delete account in compliance with GDPR. */\nfunction deleteAccount(params: void, body: ItvDeleteAccountRequest): Promise<any>;",
+    "getCurrentEntitlement": "/** Returns current entitlement. */\nfunction getCurrentEntitlement(params: void): Promise<any>;",
+    "getEntitlementsHistory": "/** Returns the state of subscription for any payment platform. */\nfunction getEntitlementsHistory(params: void): Promise<any>;",
+    "getFeatureFlag": "/** Gets info whether or not a feature is enabled or disabled using a feature flag. Feature flags are set as a custom field within PM. It also supports custom feature flag data if needed. Such data can be return as well. */\nfunction getFeatureFlag(params: {\n    feature: string; // in path\n  }): Promise<any>;",
+    "googlePaySubscription": "/** Get the list of recommended items under the active profile. */\nfunction googlePaySubscription(params: void, body: ItvGooglePaySubscriptionRequest): Promise<any>;",
+    "checkPreviousEntitlements": "/** Check whether the user has been previously entitled. */\nfunction checkPreviousEntitlements(params: void): Promise<any>;",
+    "getItemsMediaClipFiles": "/** Get the media clip files associated with items. */\nfunction getItemsMediaClipFiles(params: void): Promise<any>;",
+    "getItemDownloadables": "/** Returns the details of an item with the specified id. */\nfunction getItemDownloadables(params: void): Promise<any>;",
+    "get_itv_itemsummary_externalId": "/** Redirects to corresponding Axis Item details page. */\nfunction get_itv_itemsummary_externalId(params: {\n    externalId: string; // in path\n  }): Promise<any>;",
+    "getItvPage": "/** Returns a page with the specified id. */\nfunction getItvPage(params: {\n    path: string; // in query\n    list_page_size?: number; // in query\n    list_page_size_large?: number; // in query\n    max_list_prefetch?: number; // in query\n    item_detail_expand?: string; // in query\n    item_detail_select_season?: string; // in query\n    text_entry_format?: string; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "getAccountTokenWithPin": "/** Provides authorization with parental control pin. */\nfunction getAccountTokenWithPin(params: void, body: ItvPinAuthRequest): Promise<any>;",
+    "upgradePlan": "/** Upgrades the plan for the current user. */\nfunction upgradePlan(params: {\n    platform: string; // in path\n  }, body: ItvUpgradePlanRequest): Promise<any>;",
+    "get_itv_plans_platform": "/** Returns the plans available for specified payment platform. */\nfunction get_itv_plans_platform(params: {\n    platform: string; // in path\n  }): Promise<any>;",
+    "get_itv_profile": "/** Returns the ITV profile object. */\nfunction get_itv_profile(params: void): Promise<any>;",
+    "updateProfile": "/** Update ITV profile. */\nfunction updateProfile(params: void, body: ItvUpdateProfileRequest): Promise<any>;",
+    "getRecommendedList": "/** Get the list of recommended items under the active profile. */\nfunction getRecommendedList(params: {\n    item_types?: any[]; // in query\n    page?: number; // in query\n    page_size?: number; // in query\n  }): Promise<any>;",
+    "getItvProfileToken": "/** Returns the ITV profile token. */\nfunction getItvProfileToken(params: void, body: ItvProfileTokenRequest): Promise<any>;",
+    "getCurrentSubscription": "/** Returns the details of current subscription for specified payment platform. */\nfunction getCurrentSubscription(params: {\n    platform: string; // in path\n  }): Promise<any>;",
+    "confirmPurchase": "/** Confirms purchase and returns the details of purchased subscription for specified payment platform. */\nfunction confirmPurchase(params: {\n    platform: string; // in path\n  }, body: ItvPurchaseRequest): Promise<any>;",
+    "delete_itv_purchase_platform": "/** Cancel a plan subscription. */\nfunction delete_itv_purchase_platform(params: {\n    platform: string; // in path\n  }, body: ItvCancelSubscriptionRequest): Promise<any>;",
+    "confirmPurchaseStrong": "/** Confirms purchase and returns the details of purchased subscription for specified payment platform. */\nfunction confirmPurchaseStrong(params: {\n    platform: string; // in path\n  }, body: ItvPurchaseStrongRequest): Promise<any>;",
+    "confirmPurchaseWithOffer": "/** Confirms purchase and returns the details of purchased subscription for specified payment platform. */\nfunction confirmPurchaseWithOffer(params: {\n    platform: string; // in path\n  }, body: ItvPurchaseWithOfferRequest): Promise<any>;",
+    "resubscribe": "/** Resubscription for a user. */\nfunction resubscribe(params: {\n    planId: string; // in query\n    platform: string; // in path\n  }): Promise<any>;",
+    "get_itv_roku_plans": "/** Gets available Roku plans. */\nfunction get_itv_roku_plans(params: void): Promise<any>;",
+    "executeTransaction": "/** Sends request to execute specified transaction. */\nfunction executeTransaction(params: {\n    transactionid: string; // in path\n  }, body: ItvRokuTransactionRequest): Promise<any>;",
+    "getSaveOffer": "/** Checks the provided coupon id for a user. Only Stripe platform is currently supported. */\nfunction getSaveOffer(params: void): Promise<any>;",
+    "activateSaveOffer": "/** Activates the discount for a user. Only Stripe platform is currently supported. */\nfunction activateSaveOffer(params: void, body: string): Promise<any>;",
+    "getFullPriceRenewal": "/** Returns full price renewal state and reason for specific user. */\nfunction getFullPriceRenewal(params: void): Promise<any>;",
+    "getSubscriptionStatus": "/** Returns status of latest payment intent. */\nfunction getSubscriptionStatus(params: {\n    platform: string; // in path\n  }): Promise<any>;",
+    "getSubscriptionState": "/** Returns the state of subscription for any payment platform. */\nfunction getSubscriptionState(params: void): Promise<any>;",
+    "getUpcomingInvoice": "/** Returns an upcoming invoice */\nfunction getUpcomingInvoice(params: void): Promise<any>;",
+    "updatePaymentIntentStrong": "/** Change payment method details. */\nfunction updatePaymentIntentStrong(params: {\n    platform: string; // in path\n  }, body: ItvUpdateIntentStrongRequest): Promise<any>;",
+    "updatePaymentMethodStrong": "/** Change payment method details. */\nfunction updatePaymentMethodStrong(params: {\n    platform: string; // in path\n  }, body: ItvUpdatePaymentStrongRequest): Promise<any>;",
+    "getVoucherById": "/** Checks the provided coupon id for a user. Only Stripe platform is currently supported. */\nfunction getVoucherById(params: {\n    voucherId: string; // in path\n    planId: string; // in path\n  }): Promise<any>;",
+    "checkVoucher": "/** Validates the coupon/voucher for specified payment platform. */\nfunction checkVoucher(params: {\n    platform: string; // in path\n  }, body: ItvVoucherRequest): Promise<any>;",
+    "getLists": "/** Returns an array of item lists with their first page of content resolved. */\nfunction getLists(params: {\n    ids: any[]; // in query\n    page_size?: number; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "getList": "/** Returns a list of items under the specified item list */\nfunction getList(params: {\n    id: string; // in path\n    page?: number; // in query\n    page_size?: number; // in query\n    max_rating?: string; // in query\n    param?: string; // in query\n  }): Promise<any>;",
+    "getPage": "/** Returns a page with the specified id. */\nfunction getPage(params: {\n    path: string; // in query\n    list_page_size?: number; // in query\n    list_page_size_large?: number; // in query\n    max_list_prefetch?: number; // in query\n    item_detail_expand?: string; // in query\n    item_detail_select_season?: string; // in query\n    text_entry_format?: string; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "get_plans_id": "/** Returns the details of a Plan with the specified id. */\nfunction get_plans_id(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "register": "/** Register a new user, creating them an account. */\nfunction register(params: void, body: RegistrationRequest): Promise<any>;",
+    "forgotPassword": "/** Request the password of an account's primary profile be reset. */\nfunction forgotPassword(params: void, body: PasswordResetEmailRequest): Promise<any>;",
+    "resetPassword": "/** When a user requests to reset their password via the /request-password-reset endpoint, an */\nfunction resetPassword(params: void, body: PasswordResetRequest): Promise<any>;",
+    "getPublicPreview": "/** Returns public preview for Samsung based on the page '/samsung-preview' configured in PresentationManager. */\nfunction getPublicPreview(params: void): Promise<any>;",
+    "getSchedules": "/** Returns schedules for a defined set of channels over a requested period. */\nfunction getSchedules(params: {\n    channels: any[]; // in query\n    date: string; // in query\n    hour: number; // in query\n    duration: number; // in query\n    intersect?: boolean; // in query\n  }): Promise<any>;",
+    "search": "/** Search the catalog of items and people. */\nfunction search(params: {\n    term: string; // in query\n    include?: any[]; // in query\n    group?: boolean; // in query\n    max_results?: number; // in query\n    max_rating?: string; // in query\n  }): Promise<any>;",
+    "verifyEmail": "/** When an account is created an email is sent to the email address of the new account. */\nfunction verifyEmail(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 72600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 72220,
+    "reductionPercent": 99.5,
+    "endpointCount": 121
+  },
+  "createdAt": "2026-11-21T18:22:09.779Z"
+}

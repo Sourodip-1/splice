@@ -1,0 +1,358 @@
+{
+  "name": "brainbi-net",
+  "version": "1.0.0",
+  "title": "brainbi",
+  "description": "Welcome to the official API of the brainbi platform. Using this API you can freely integrate our analytics platform with any other solution. \nPlease refer to the following documentation and in case of any issues, please contact us at service@brainbi.net.\n\nPlease note: for this API you will use your email and password from the brainbi.net platform to gather a Bearer Token for any API calls (use Login and get token). Once you are finished with your calls, please do a logout to remove your token and keep your account safe (use logout).",
+  "baseUrl": ",",
+  "endpoints": [
+    {
+      "id": "[beta]ScrapeProductCopy",
+      "method": "get",
+      "path": "/api/analyze/pricing",
+      "summary": "[BETA] Scrape Product Copy",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "customers",
+      "method": "get",
+      "path": "/api/customers",
+      "summary": "Customers",
+      "tags": [
+        "Customers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "loginAndGetBearerToken",
+      "method": "post",
+      "path": "/api/login",
+      "summary": "Login and get bearer token",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The same email you use for our platform."
+        },
+        {
+          "name": "password",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The password email you use for our platform."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "logout",
+      "method": "post",
+      "path": "/api/logout",
+      "summary": "Logout",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The same email you use for our platform."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "orders",
+      "method": "get",
+      "path": "/api/orders",
+      "summary": "Orders",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "orders1",
+      "method": "delete",
+      "path": "/api/orders/1137",
+      "summary": "Orders",
+      "tags": [
+        "Orders"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "products",
+      "method": "get",
+      "path": "/api/products",
+      "summary": "Products",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "products1",
+      "method": "delete",
+      "path": "/api/products/1137",
+      "summary": "Products",
+      "tags": [
+        "Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "register",
+      "method": "post",
+      "path": "/api/register",
+      "summary": "Register",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "first_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "last_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "company_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "shop_url",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "store_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "store_url",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "password",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "fromuser",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required (always 1)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "registerAndCreateStoreConnectionForWooCommerce",
+      "method": "post",
+      "path": "/api/register_woocommerce",
+      "summary": "Register and Create Store Connection for WooCommerce",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "first_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "last_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "company_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "shop_url",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "store_name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "store_url",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "password",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "fromuser",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required (always 1)"
+        },
+        {
+          "name": "api_url",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "consumer_key",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        },
+        {
+          "name": "consumer_secret",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "required"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "rules",
+      "method": "get",
+      "path": "/api/rule",
+      "summary": "Rules",
+      "tags": [
+        "Pricing Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ruleData",
+      "method": "get",
+      "path": "/api/rule/ruleData/1",
+      "summary": "Rule Data",
+      "tags": [
+        "Pricing Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ruleDataLatest",
+      "method": "get",
+      "path": "/api/rule/ruleData/1/latest",
+      "summary": "Rule Data Latest",
+      "tags": [
+        "Pricing Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "seoLatestRankings",
+      "method": "get",
+      "path": "/api/seo/ranking/latest",
+      "summary": "SEO Latest Rankings",
+      "tags": [
+        "SEO"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "[beta]ScrapeProductCopy": "/** [BETA] Scrape Product Copy */\nfunction [beta]ScrapeProductCopy(params: {\n    url?: string; // in query\n  }): Promise<any>;",
+    "customers": "/** Customers */\nfunction customers(params: void): Promise<any>;",
+    "loginAndGetBearerToken": "/** Login and get bearer token */\nfunction loginAndGetBearerToken(params: {\n    email?: string; // in query\n    password?: string; // in query\n  }): Promise<any>;",
+    "logout": "/** Logout */\nfunction logout(params: {\n    email?: string; // in query\n  }): Promise<any>;",
+    "orders": "/** Orders */\nfunction orders(params: void): Promise<any>;",
+    "orders1": "/** Orders */\nfunction orders1(params: void): Promise<any>;",
+    "products": "/** Products */\nfunction products(params: void): Promise<any>;",
+    "products1": "/** Products */\nfunction products1(params: void): Promise<any>;",
+    "register": "/** Register */\nfunction register(params: {\n    first_name?: string; // in query\n    last_name?: string; // in query\n    company_name?: string; // in query\n    shop_url?: string; // in query\n    email?: string; // in query\n    store_name?: string; // in query\n    store_url?: string; // in query\n    password?: string; // in query\n    fromuser?: string; // in query\n  }): Promise<any>;",
+    "registerAndCreateStoreConnectionForWooCommerce": "/** Register and Create Store Connection for WooCommerce */\nfunction registerAndCreateStoreConnectionForWooCommerce(params: {\n    first_name?: string; // in query\n    last_name?: string; // in query\n    company_name?: string; // in query\n    shop_url?: string; // in query\n    email?: string; // in query\n    store_name?: string; // in query\n    store_url?: string; // in query\n    password?: string; // in query\n    fromuser?: string; // in query\n    api_url?: string; // in query\n    consumer_key?: string; // in query\n    consumer_secret?: string; // in query\n  }): Promise<any>;",
+    "rules": "/** Rules */\nfunction rules(params: void): Promise<any>;",
+    "ruleData": "/** Rule Data */\nfunction ruleData(params: void): Promise<any>;",
+    "ruleDataLatest": "/** Rule Data Latest */\nfunction ruleDataLatest(params: void): Promise<any>;",
+    "seoLatestRankings": "/** SEO Latest Rankings */\nfunction seoLatestRankings(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 3934,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3554,
+    "reductionPercent": 90.3,
+    "endpointCount": 14
+  },
+  "createdAt": "2026-11-21T18:22:06.713Z"
+}

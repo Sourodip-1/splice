@@ -1,0 +1,1036 @@
+{
+  "name": "browshot-com",
+  "version": "1.17.0",
+  "title": "Browshot API",
+  "description": "Take screenshots of any website in real time",
+  "baseUrl": "https://api.browshot.com/api/v1",
+  "endpoints": [
+    {
+      "id": "GetAccountInfo",
+      "method": "get",
+      "path": "/account/info",
+      "summary": "Get information about your account",
+      "tags": [
+        "Account"
+      ],
+      "parameters": [
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "level of information returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateBatch",
+      "method": "post",
+      "path": "/batch/ceate",
+      "summary": "Requests thousands of screenshtos at once",
+      "tags": [
+        "Batch"
+      ],
+      "parameters": [
+        {
+          "name": "instance_id",
+          "in": "formData",
+          "required": true,
+          "type": "integer",
+          "description": "instance ID to use"
+        },
+        {
+          "name": "file",
+          "in": "formData",
+          "required": false,
+          "type": "file",
+          "description": "text file to use"
+        },
+        {
+          "name": "size",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "screenshots size - \"screen\" (default) or \"page\""
+        },
+        {
+          "name": "name",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "name of the batch"
+        },
+        {
+          "name": "width",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "thumbnail width."
+        },
+        {
+          "name": "height",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "thumbnail height"
+        },
+        {
+          "name": "delay",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded. This is used to let JavaScript run longer before taking the screenshot. Use delay=0 to take screenshots faster."
+        },
+        {
+          "name": "flash_delay",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded if Flash elements are present. Use flash_delay=0 to take screenshots faster."
+        },
+        {
+          "name": "screen_width",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "width of the browser window. For desktop browsers only."
+        },
+        {
+          "name": "screen_height",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "height of the browser window. For desktop browsers only. (Note: full-page screenshots can have a height of up to 15,000px)"
+        },
+        {
+          "name": "priority",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "assign priority to the screenshot (for private instances only)"
+        },
+        {
+          "name": "referer",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "use a custom referrer header - paid screenshots only"
+        },
+        {
+          "name": "post_data",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "send a POST requests with post_data, useful for filling out forms - paid screenshots only"
+        },
+        {
+          "name": "cookie",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "set a cookie for the URL requested (see Custom POST Data, Referer and Cookie) Cookies should be separated by a ; - paid screenshots only"
+        },
+        {
+          "name": "script",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "URL of javascript file to execute after the page load event"
+        },
+        {
+          "name": "details",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "level of information available with screenshot/info"
+        },
+        {
+          "name": "html",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "saves the HTML of the rendered page which can be retrieved by the API call screenshot/html. This feature costs *1 credit* per screenshot."
+        },
+        {
+          "name": "max_wait",
+          "in": "formData",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of seconds to wait before triggering the PageLoad event. Note that delay will still be used. (default: 0 = disabled)"
+        },
+        {
+          "name": "headers",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "any custom HTTP headers. (Not supported with Internet Explorer)"
+        },
+        {
+          "name": "format",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "image as PNG or JPEG"
+        },
+        {
+          "name": "hosting",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "hosting option - s3 or browshot"
+        },
+        {
+          "name": "hosting_height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_scale",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "scale of the thumbnail to host"
+        },
+        {
+          "name": "hosting_bucket",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "S3 bucket to upload the screenshot or thumbnail (required for S3)"
+        },
+        {
+          "name": "hosting_file",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "file name to use (for S3 only)"
+        },
+        {
+          "name": "hosting_headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "list of headers to add to the S3 object (for S3 only)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetBatchInfo",
+      "method": "get",
+      "path": "/batch/info",
+      "summary": "Get the batch status",
+      "tags": [
+        "Batch"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "batch ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetBrowserInfo",
+      "method": "get",
+      "path": "/browser/info",
+      "summary": "Get information about a browser",
+      "tags": [
+        "Browser"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "browser ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetBrowsersInfo",
+      "method": "get",
+      "path": "/browser/list",
+      "summary": "Get all browsers",
+      "tags": [
+        "Browser"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetInstanceInfo",
+      "method": "get",
+      "path": "/instance/info",
+      "summary": "Get information about an instance",
+      "tags": [
+        "Instance"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "instance ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetInstancesInfo",
+      "method": "get",
+      "path": "/instance/list",
+      "summary": "Get all instances",
+      "tags": [
+        "Instance"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateScreenshot",
+      "method": "get",
+      "path": "/screenshot/create",
+      "summary": "Request a screenshot",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "URL of the page to get a screenshot for"
+        },
+        {
+          "name": "instance_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "instance ID to use"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "screenshot size - \"screen\" (default) or \"page\""
+        },
+        {
+          "name": "cache",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "use a previous screenshot (same URL, same instance) if it was done within <cache_value> seconds. The default value is 24hours. Specify cache=0 if you want a new screenshot."
+        },
+        {
+          "name": "delay",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded. This is used to let JavaScript run longer before taking the screenshot. Use delay=0 to take screenshots faster."
+        },
+        {
+          "name": "flash_delay",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded if Flash elements are present. Use flash_delay=0 to take screenshots faster."
+        },
+        {
+          "name": "screen_width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "width of the browser window. For desktop browsers only."
+        },
+        {
+          "name": "screen_height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "height of the browser window. For desktop browsers only. (Note: full-page screenshots can have a height of up to 15,000px)"
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "assign priority to the screenshot (for private instances only)"
+        },
+        {
+          "name": "referer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "use a custom referrer header - paid screenshots only"
+        },
+        {
+          "name": "post_data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "send a POST requests with post_data, useful for filling out forms - paid screenshots only"
+        },
+        {
+          "name": "cookie",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "set a cookie for the URL requested (see Custom POST Data, Referer and Cookie) Cookies should be separated by a ; - paid screenshots only"
+        },
+        {
+          "name": "script",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "URL of javascript file to execute after the page load event"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "level of information available with screenshot/info"
+        },
+        {
+          "name": "html",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "saves the HTML of the rendered page which can be retrieved by the API call screenshot/html. This feature costs *1 credit* per screenshot."
+        },
+        {
+          "name": "max_wait",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of seconds to wait before triggering the PageLoad event. Note that delay will still be used. (default: 0 = disabled)"
+        },
+        {
+          "name": "headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "any custom HTTP headers. (Not supported with Internet Explorer)"
+        },
+        {
+          "name": "shots",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "take multiple screenshots of the same page. This costs 1 additional credit for every 2 additional screenshots."
+        },
+        {
+          "name": "shot_interval",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds between 2 screenshots"
+        },
+        {
+          "name": "hosting",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "hosting option - s3 or browshot"
+        },
+        {
+          "name": "hosting_height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_scale",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "scale of the thumbnail to host"
+        },
+        {
+          "name": "hosting_bucket",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "S3 bucket to upload the screenshot or thumbnail (required for S3)"
+        },
+        {
+          "name": "hosting_file",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "file name to use (for S3 only)"
+        },
+        {
+          "name": "hosting_headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "list of headers to add to the S3 object (for S3 only)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteScreenshot",
+      "method": "get",
+      "path": "/screenshot/delete",
+      "summary": "Delete screenshot data",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID"
+        },
+        {
+          "name": "data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "data to remove. You can specify multiple of them (separated by a ,): *image* (image files), *url* (url requested), *metadata* (time added, time finished, post data, cookie and referer used for the screenshot), *all* (all data and files)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HostScreenshot",
+      "method": "get",
+      "path": "/screenshot/host",
+      "summary": "Host thumbnails on your own S3 account or on Browshot.",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID"
+        },
+        {
+          "name": "hosting",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "hosting option: s3 or browshot"
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "width of the thumbnail"
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "height of the thumbnail"
+        },
+        {
+          "name": "scale",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "scale of the thumbnail"
+        },
+        {
+          "name": "bucket",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "S3 bucket to upload the screenshot or thumbnail - required with hosting=s3"
+        },
+        {
+          "name": "file",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "file name to use - optional, used with hosting=s3"
+        },
+        {
+          "name": "headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "HTTP headers to add to your S3 object - optional, used with hosting=s3"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetHTML",
+      "method": "get",
+      "path": "/screenshot/html",
+      "summary": "Get the HTML code",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetScreenshotInfo",
+      "method": "get",
+      "path": "/screenshot/info",
+      "summary": "Query screenshot status",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID received from /api/v1/screenshot/create"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "level of details about the screenshot and the page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetMultipleScreenshotsInfo",
+      "method": "get",
+      "path": "/screenshot/list",
+      "summary": "Get information about screenshots",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of screenshots' information to return"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "get list of screenshot in a given status (error, finished, in_process)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateMultipleScreenshots",
+      "method": "get",
+      "path": "/screenshot/multiple",
+      "summary": "Request multiple screenshots",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "URL of the page to get a screenshot for. You can specify multiple url parameters (up to 10)."
+        },
+        {
+          "name": "instance_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "instance ID to use. You can specify multiple instance_id parameters (up to 10)."
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "screenshot size - \"screen\" (default) or \"page\""
+        },
+        {
+          "name": "cache",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "use a previous screenshot (same URL, same instance) if it was done within <cache_value> seconds. The default value is 24hours. Specify cache=0 if you want a new screenshot."
+        },
+        {
+          "name": "delay",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded. This is used to let JavaScript run longer before taking the screenshot. Use delay=0 to take screenshots faster."
+        },
+        {
+          "name": "flash_delay",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of seconds to wait after the page has loaded if Flash elements are present. Use flash_delay=0 to take screenshots faster."
+        },
+        {
+          "name": "screen_width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "width of the browser window. For desktop browsers only."
+        },
+        {
+          "name": "screen_height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "height of the browser window. For desktop browsers only. (Note: full-page screenshots can have a height of up to 15,000px)"
+        },
+        {
+          "name": "priority",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "assign priority to the screenshot (for private instances only)"
+        },
+        {
+          "name": "referer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "use a custom referrer header - paid screenshots only"
+        },
+        {
+          "name": "post_data",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "send a POST requests with post_data, useful for filling out forms - paid screenshots only"
+        },
+        {
+          "name": "cookie",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "set a cookie for the URL requested (see Custom POST Data, Referer and Cookie) Cookies should be separated by a ; - paid screenshots only"
+        },
+        {
+          "name": "script",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "URL of javascript file to execute after the page load event"
+        },
+        {
+          "name": "details",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "level of information available with screenshot/info"
+        },
+        {
+          "name": "html",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "saves the HTML of the rendered page which can be retrieved by the API call screenshot/html. This feature costs *1 credit* per screenshot."
+        },
+        {
+          "name": "max_wait",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of seconds to wait before triggering the PageLoad event. Note that delay will still be used. (default: 0 = disabled)"
+        },
+        {
+          "name": "headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "any custom HTTP headers. (Not supported with Internet Explorer)"
+        },
+        {
+          "name": "hosting",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "hosting option - s3 or browshot"
+        },
+        {
+          "name": "hosting_height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum height of the thumbnail to host"
+        },
+        {
+          "name": "hosting_scale",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "scale of the thumbnail to host"
+        },
+        {
+          "name": "hosting_bucket",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "S3 bucket to upload the screenshot or thumbnail (required for S3)"
+        },
+        {
+          "name": "hosting_file",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "file name to use (for S3 only)"
+        },
+        {
+          "name": "hosting_headers",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "list of headers to add to the S3 object (for S3 only)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SearchScreenshot",
+      "method": "get",
+      "path": "/screenshot/search",
+      "summary": "Search for screenshots",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "look for a string matching the URL requested"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "maximum number of screenshots' information to return"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "get list of screenshot in a given status (error, finished, in_process)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ShareScreenshot",
+      "method": "get",
+      "path": "/screenshot/share",
+      "summary": "Share a screenshot",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID"
+        },
+        {
+          "name": "note",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "note to add on the sharing page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetThumbnail",
+      "method": "get",
+      "path": "/screenshot/thumbnail",
+      "summary": "Retrieve a thumbnail image",
+      "tags": [
+        "Screenshot"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "screenshot ID"
+        },
+        {
+          "name": "width",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "width of the thumbnail"
+        },
+        {
+          "name": "height",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "height of the thumbnail"
+        },
+        {
+          "name": "scale",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "scale of the thumbnail"
+        },
+        {
+          "name": "zoom",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "zoom 1 to 100 percent"
+        },
+        {
+          "name": "ratio",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Use fit to keep the original page ration, and fill to get a thumbnail for the exact width and height.  specified. If you provide both width and height, you need to specify the ratio: fit to keep the original width/height ratio (the thumbnail might be smaller than the specified width and height), or fill to crop the image if necessary."
+        },
+        {
+          "name": "left",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "left edge of the area to be cropped"
+        },
+        {
+          "name": "right",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "right edge of the area to be cropped"
+        },
+        {
+          "name": "top",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "top edge of the area to be cropped"
+        },
+        {
+          "name": "bottom",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "bottom edge of the area to be cropped"
+        },
+        {
+          "name": "format",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "image as PNG or JPEG"
+        },
+        {
+          "name": "shot",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "get the second or third screenshot if multiple screenshots were requested"
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "JPEG quality factor (for JPEG thumbnails only)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "GetAccountInfo": "/** Get information about your account */\nfunction GetAccountInfo(params: {\n    details?: number; // in query\n  }): Promise<any>;",
+    "CreateBatch": "/** Requests thousands of screenshtos at once */\nfunction CreateBatch(params: {\n    instance_id: number; // in formData\n    file?: string; // in formData\n    size?: string; // in formData\n    name?: string; // in formData\n    width?: number; // in formData\n    height?: number; // in formData\n    delay?: number; // in formData\n    flash_delay?: number; // in formData\n    screen_width?: number; // in formData\n    screen_height?: number; // in formData\n    priority?: number; // in formData\n    referer?: string; // in formData\n    post_data?: string; // in formData\n    cookie?: string; // in formData\n    script?: string; // in formData\n    details?: number; // in formData\n    html?: number; // in formData\n    max_wait?: number; // in formData\n    headers?: string; // in formData\n    format?: string; // in formData\n    hosting?: string; // in query\n    hosting_height?: number; // in query\n    hosting_width?: number; // in query\n    hosting_scale?: number; // in query\n    hosting_bucket?: string; // in query\n    hosting_file?: string; // in query\n    hosting_headers?: string; // in query\n  }): Promise<any>;",
+    "GetBatchInfo": "/** Get the batch status */\nfunction GetBatchInfo(params: {\n    id: number; // in query\n  }): Promise<any>;",
+    "GetBrowserInfo": "/** Get information about a browser */\nfunction GetBrowserInfo(params: {\n    id: number; // in query\n  }): Promise<any>;",
+    "GetBrowsersInfo": "/** Get all browsers */\nfunction GetBrowsersInfo(params: void): Promise<any>;",
+    "GetInstanceInfo": "/** Get information about an instance */\nfunction GetInstanceInfo(params: {\n    id: number; // in query\n  }): Promise<any>;",
+    "GetInstancesInfo": "/** Get all instances */\nfunction GetInstancesInfo(params: void): Promise<any>;",
+    "CreateScreenshot": "/** Request a screenshot */\nfunction CreateScreenshot(params: {\n    url: string; // in query\n    instance_id: number; // in query\n    size?: string; // in query\n    cache?: number; // in query\n    delay?: number; // in query\n    flash_delay?: number; // in query\n    screen_width?: number; // in query\n    screen_height?: number; // in query\n    priority?: number; // in query\n    referer?: string; // in query\n    post_data?: string; // in query\n    cookie?: string; // in query\n    script?: string; // in query\n    details?: number; // in query\n    html?: number; // in query\n    max_wait?: number; // in query\n    headers?: string; // in query\n    shots?: number; // in query\n    shot_interval?: number; // in query\n    hosting?: string; // in query\n    hosting_height?: number; // in query\n    hosting_width?: number; // in query\n    hosting_scale?: number; // in query\n    hosting_bucket?: string; // in query\n    hosting_file?: string; // in query\n    hosting_headers?: string; // in query\n  }): Promise<any>;",
+    "DeleteScreenshot": "/** Delete screenshot data */\nfunction DeleteScreenshot(params: {\n    id: number; // in query\n    data?: string; // in query\n  }): Promise<any>;",
+    "HostScreenshot": "/** Host thumbnails on your own S3 account or on Browshot. */\nfunction HostScreenshot(params: {\n    id: number; // in query\n    hosting: string; // in query\n    width?: number; // in query\n    height?: number; // in query\n    scale?: number; // in query\n    bucket?: string; // in query\n    file?: string; // in query\n    headers?: string; // in query\n  }): Promise<any>;",
+    "GetHTML": "/** Get the HTML code */\nfunction GetHTML(params: {\n    id: number; // in query\n  }): Promise<any>;",
+    "GetScreenshotInfo": "/** Query screenshot status */\nfunction GetScreenshotInfo(params: {\n    id: number; // in query\n    details?: number; // in query\n  }): Promise<any>;",
+    "GetMultipleScreenshotsInfo": "/** Get information about screenshots */\nfunction GetMultipleScreenshotsInfo(params: {\n    limit?: number; // in query\n    status?: string; // in query\n  }): Promise<any>;",
+    "CreateMultipleScreenshots": "/** Request multiple screenshots */\nfunction CreateMultipleScreenshots(params: {\n    url: string; // in query\n    instance_id: number; // in query\n    size?: string; // in query\n    cache?: number; // in query\n    delay?: number; // in query\n    flash_delay?: number; // in query\n    screen_width?: number; // in query\n    screen_height?: number; // in query\n    priority?: number; // in query\n    referer?: string; // in query\n    post_data?: string; // in query\n    cookie?: string; // in query\n    script?: string; // in query\n    details?: number; // in query\n    html?: number; // in query\n    max_wait?: number; // in query\n    headers?: string; // in query\n    hosting?: string; // in query\n    hosting_height?: number; // in query\n    hosting_width?: number; // in query\n    hosting_scale?: number; // in query\n    hosting_bucket?: string; // in query\n    hosting_file?: string; // in query\n    hosting_headers?: string; // in query\n  }): Promise<any>;",
+    "SearchScreenshot": "/** Search for screenshots */\nfunction SearchScreenshot(params: {\n    url: string; // in query\n    limit?: number; // in query\n    status?: string; // in query\n  }): Promise<any>;",
+    "ShareScreenshot": "/** Share a screenshot */\nfunction ShareScreenshot(params: {\n    id: number; // in query\n    note?: string; // in query\n  }): Promise<any>;",
+    "GetThumbnail": "/** Retrieve a thumbnail image */\nfunction GetThumbnail(params: {\n    id: number; // in query\n    width?: number; // in query\n    height?: number; // in query\n    scale?: number; // in query\n    zoom?: number; // in query\n    ratio?: string; // in query\n    left?: number; // in query\n    right?: number; // in query\n    top?: number; // in query\n    bottom?: number; // in query\n    format?: string; // in query\n    shot?: number; // in query\n    quality?: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 9820,
+    "reductionPercent": 96.3,
+    "endpointCount": 17
+  },
+  "createdAt": "2026-11-21T18:22:10.085Z"
+}

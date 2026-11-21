@@ -1,0 +1,295 @@
+{
+  "name": "blazemeter-com",
+  "version": "4",
+  "title": "Blazemeter API Explorer",
+  "description": "Live API Documentation",
+  "baseUrl": "https://a.blazemeter.com/api/v4",
+  "endpoints": [
+    {
+      "id": "active_sessions",
+      "method": "get",
+      "path": "/user/active/sessions",
+      "summary": "&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "panic_terminate",
+      "method": "post",
+      "path": "/user/active/terminate",
+      "summary": "&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "blazemeter\\Routing\\v4\\UserModel5",
+          "in": "body",
+          "required": false,
+          "type": "string",
+          "description": "<section class=\"body-param\"><strong>session_ids</strong> (required)<br/></section>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveCollections",
+      "method": "get",
+      "path": "/user/collections",
+      "summary": "List organization multi-tests&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "skip",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveInvites",
+      "method": "get",
+      "path": "/user/invites",
+      "summary": "&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveLocations",
+      "method": "get",
+      "path": "/user/locations",
+      "summary": "Get user available locations&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveMasters",
+      "method": "get",
+      "path": "/user/masters",
+      "summary": "List user private masters&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "skip",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_user_password",
+      "method": "post",
+      "path": "/user/password",
+      "summary": "Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "blazemeter\\Routing\\v4\\UserModel3",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "<section class=\"body-param\"><strong>currentPassword</strong> (required)<br/><strong>newPassword</strong> (required)<br/></section>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_user_password",
+      "method": "put",
+      "path": "/user/password",
+      "summary": "Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "blazemeter\\Routing\\v4\\UserModel2",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "<section class=\"body-param\"><strong>currentPassword</strong> (required)<br/><strong>newPassword</strong> (required)<br/></section>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_user_password",
+      "method": "patch",
+      "path": "/user/password",
+      "summary": "Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "blazemeter\\Routing\\v4\\UserModel1",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "<section class=\"body-param\"><strong>currentPassword</strong> (required)<br/><strong>newPassword</strong> (required)<br/></section>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveProjects",
+      "method": "get",
+      "path": "/user/projects",
+      "summary": "Get user projects&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "register_retrieve",
+      "method": "get",
+      "path": "/user/register",
+      "summary": "Registration&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Email address"
+        },
+        {
+          "name": "password",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Password"
+        },
+        {
+          "name": "firstName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "First name"
+        },
+        {
+          "name": "lastName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Last name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "register",
+      "method": "post",
+      "path": "/user/register",
+      "summary": "Registration&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "blazemeter\\Routing\\v4\\UserModel4",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "<section class=\"body-param\"><strong>firstName</strong> (required)<br/><strong>lastName</strong> (required)<br/><strong>email</strong> (required)<br/><strong>password</strong> (required)<br/></section>"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "retrieveTests",
+      "method": "get",
+      "path": "/user/tests",
+      "summary": "List user private tests&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [
+        {
+          "name": "skip",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "top",
+      "method": "get",
+      "path": "/user/top",
+      "summary": "&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i>",
+      "tags": [
+        "user"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "active_sessions": "/** &nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction active_sessions(params: void): Promise<any>;",
+    "panic_terminate": "/** &nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction panic_terminate(params: {\n    blazemeter\\Routing\\v4\\UserModel5?: string; // in body\n  }): Promise<any>;",
+    "retrieveCollections": "/** List organization multi-tests&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveCollections(params: {\n    skip?: string; // in query\n    limit?: string; // in query\n  }): Promise<any>;",
+    "retrieveInvites": "/** &nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveInvites(params: void): Promise<any>;",
+    "retrieveLocations": "/** Get user available locations&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveLocations(params: void): Promise<any>;",
+    "retrieveMasters": "/** List user private masters&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveMasters(params: {\n    skip?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "post_user_password": "/** Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction post_user_password(params: {\n    blazemeter\\Routing\\v4\\UserModel3: string; // in body\n  }): Promise<any>;",
+    "put_user_password": "/** Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction put_user_password(params: {\n    blazemeter\\Routing\\v4\\UserModel2: string; // in body\n  }): Promise<any>;",
+    "patch_user_password": "/** Update user name&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction patch_user_password(params: {\n    blazemeter\\Routing\\v4\\UserModel1: string; // in body\n  }): Promise<any>;",
+    "retrieveProjects": "/** Get user projects&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveProjects(params: void): Promise<any>;",
+    "register_retrieve": "/** Registration&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction register_retrieve(params: {\n    email: string; // in query\n    password: string; // in query\n    firstName?: string; // in query\n    lastName?: string; // in query\n  }): Promise<any>;",
+    "register": "/** Registration&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction register(params: {\n    blazemeter\\Routing\\v4\\UserModel4: string; // in body\n  }): Promise<any>;",
+    "retrieveTests": "/** List user private tests&nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction retrieveTests(params: {\n    skip?: string; // in query\n    limit?: string; // in query\n  }): Promise<any>;",
+    "top": "/** &nbsp; <i class=\"fa fa-lg fa-unlock-alt\"></i> */\nfunction top(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4158,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3778,
+    "reductionPercent": 90.9,
+    "endpointCount": 14
+  },
+  "createdAt": "2026-11-21T18:22:01.461Z"
+}

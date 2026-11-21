@@ -1,0 +1,782 @@
+{
+  "name": "appveyor-com",
+  "version": "1.0.0",
+  "title": "AppVeyor REST API",
+  "description": "AppVeyor is a hosted continuous integration service which runs on Microsoft\nWindows.  The AppVeyor REST API provides a RESTful way to interact with the\nAppVeyor service.  This includes managing projects, builds, deployments,\nand the teams that build them.\n\nAdditional help and discussion of the AppVeyor REST API is available at\nhttp://help.appveyor.com/discussions\n\nThis Swagger definition is an **unofficial** description of the AppVeyor\nREST API maintained at https://github.com/kevinoid/appveyor-swagger\nPlease report any issues or suggestions for this Swagger definition at\nhttps://github.com/kevinoid/appveyor-swagger/issues/new\n\n#### API Conventions\n\nFields which are missing from update operations (`PUT` requests) are\ntypically reset to their default values.  So although most fields are not\ntechnically required, they should usually be specified in practice.\n",
+  "baseUrl": "https://ci.appveyor.com/api",
+  "endpoints": [
+    {
+      "id": "encryptValue",
+      "method": "post",
+      "path": "/account/encrypt",
+      "summary": "Encrypt a value for use in StoredValue.",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBuildArtifacts",
+      "method": "get",
+      "path": "/buildjobs/{jobId}/artifacts",
+      "summary": "Get build artifacts",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBuildArtifact",
+      "method": "get",
+      "path": "/buildjobs/{jobId}/artifacts/{artifactFileName}",
+      "summary": "Download build artifact",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getBuildLog",
+      "method": "get",
+      "path": "/buildjobs/{jobId}/log",
+      "summary": "Download build log",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startBuild",
+      "method": "post",
+      "path": "/builds",
+      "summary": "Start build of branch most recent commit",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "reRunBuild",
+      "method": "put",
+      "path": "/builds",
+      "summary": "Re-run build",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelBuild",
+      "method": "delete",
+      "path": "/builds/{accountName}/{projectSlug}/{buildVersion}",
+      "summary": "Cancel build",
+      "tags": [
+        "Build"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCollaborators",
+      "method": "get",
+      "path": "/collaborators",
+      "summary": "Get collaborators",
+      "tags": [
+        "Collaborator"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateCollaborator",
+      "method": "put",
+      "path": "/collaborators",
+      "summary": "Update collaborator",
+      "tags": [
+        "Collaborator"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCollaborator",
+      "method": "get",
+      "path": "/collaborators/{userId}",
+      "summary": "Get collaborator",
+      "tags": [
+        "Collaborator"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteCollaborator",
+      "method": "delete",
+      "path": "/collaborators/{userId}",
+      "summary": "Delete collaborator",
+      "tags": [
+        "Collaborator"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startDeployment",
+      "method": "post",
+      "path": "/deployments",
+      "summary": "Start deployment",
+      "tags": [
+        "Deployment"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelDeployment",
+      "method": "put",
+      "path": "/deployments/stop",
+      "summary": "Cancel deployment",
+      "tags": [
+        "Deployment"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDeployment",
+      "method": "get",
+      "path": "/deployments/{deploymentId}",
+      "summary": "Get deployment",
+      "tags": [
+        "Deployment"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEnvironments",
+      "method": "get",
+      "path": "/environments",
+      "summary": "Get environments",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addEnvironment",
+      "method": "post",
+      "path": "/environments",
+      "summary": "Add environment",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateEnvironment",
+      "method": "put",
+      "path": "/environments",
+      "summary": "Update environment",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteEnvironment",
+      "method": "delete",
+      "path": "/environments/{deploymentEnvironmentId}",
+      "summary": "Delete environment",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEnvironmentDeployments",
+      "method": "get",
+      "path": "/environments/{deploymentEnvironmentId}/deployments",
+      "summary": "Get environment deployments",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getEnvironmentSettings",
+      "method": "get",
+      "path": "/environments/{deploymentEnvironmentId}/settings",
+      "summary": "Get environment settings",
+      "tags": [
+        "Environment"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjects",
+      "method": "get",
+      "path": "/projects",
+      "summary": "Get projects",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addProject",
+      "method": "post",
+      "path": "/projects",
+      "summary": "Add project",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProject",
+      "method": "put",
+      "path": "/projects",
+      "summary": "Update project",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPublicProjectStatusBadge",
+      "method": "get",
+      "path": "/projects/status/{badgeRepoProvider}/{repoAccountName}/{repoSlug}",
+      "summary": "Get status badge image for a project with a public repository",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectStatusBadge",
+      "method": "get",
+      "path": "/projects/status/{statusBadgeId}",
+      "summary": "Get project status badge image",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectBranchStatusBadge",
+      "method": "get",
+      "path": "/projects/status/{statusBadgeId}/branch/{buildBranch}",
+      "summary": "Get project branch status badge image",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectLastBuild",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}",
+      "summary": "Get project last build",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProject",
+      "method": "delete",
+      "path": "/projects/{accountName}/{projectSlug}",
+      "summary": "Delete project",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectArtifact",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/artifacts/{artifactFileName}",
+      "summary": "Get last successful build artifact",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectLastBuildBranch",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/branch/{buildBranch}",
+      "summary": "Get project last branch build",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectBuildByVersion",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/build/{buildVersion}",
+      "summary": "Get project build by version",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteProjectBuildCache",
+      "method": "delete",
+      "path": "/projects/{accountName}/{projectSlug}/buildcache",
+      "summary": "Delete project build cache",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectDeployments",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/deployments",
+      "summary": "Get project deployments",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectHistory",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/history",
+      "summary": "Get project history",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectSettings",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/settings",
+      "summary": "Get project settings",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProjectBuildNumber",
+      "method": "put",
+      "path": "/projects/{accountName}/{projectSlug}/settings/build-number",
+      "summary": "Update project build number",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectEnvironmentVariables",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/settings/environment-variables",
+      "summary": "Get project environment variables",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProjectEnvironmentVariables",
+      "method": "put",
+      "path": "/projects/{accountName}/{projectSlug}/settings/environment-variables",
+      "summary": "Update project environment variables",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectSettingsYaml",
+      "method": "get",
+      "path": "/projects/{accountName}/{projectSlug}/settings/yaml",
+      "summary": "Get project settings in YAML",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProjectSettingsYaml",
+      "method": "put",
+      "path": "/projects/{accountName}/{projectSlug}/settings/yaml",
+      "summary": "Update project settings in YAML",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The body of requests should contain YAML data.  It is unclear how"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRoles",
+      "method": "get",
+      "path": "/roles",
+      "summary": "Get roles",
+      "tags": [
+        "Role"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addRole",
+      "method": "post",
+      "path": "/roles",
+      "summary": "Add role",
+      "tags": [
+        "Role"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateRole",
+      "method": "put",
+      "path": "/roles",
+      "summary": "Update role",
+      "tags": [
+        "Role"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRole",
+      "method": "get",
+      "path": "/roles/{roleId}",
+      "summary": "Get role",
+      "tags": [
+        "Role"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteRole",
+      "method": "delete",
+      "path": "/roles/{roleId}",
+      "summary": "Delete role",
+      "tags": [
+        "Role"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "joinAccount",
+      "method": "put",
+      "path": "/user/join-account",
+      "summary": "Join Account",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUsers",
+      "method": "get",
+      "path": "/users",
+      "summary": "Get users",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateUser",
+      "method": "put",
+      "path": "/users",
+      "summary": "Update user",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserInvitations",
+      "method": "get",
+      "path": "/users/invitations",
+      "summary": "Get user invitations",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "inviteUser",
+      "method": "post",
+      "path": "/users/invitations",
+      "summary": "Invite user",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelUserInvitation",
+      "method": "delete",
+      "path": "/users/invitations/{userInvitationId}",
+      "summary": "Cancel user invitation",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUser",
+      "method": "get",
+      "path": "/users/{userId}",
+      "summary": "Get user",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteUser",
+      "method": "delete",
+      "path": "/users/{userId}",
+      "summary": "Delete user",
+      "tags": [
+        "User"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "encryptValue": "/** Encrypt a value for use in StoredValue. */\nfunction encryptValue(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getBuildArtifacts": "/** Get build artifacts */\nfunction getBuildArtifacts(params: void): Promise<any>;",
+    "getBuildArtifact": "/** Download build artifact */\nfunction getBuildArtifact(params: void): Promise<any>;",
+    "getBuildLog": "/** Download build log */\nfunction getBuildLog(params: void): Promise<any>;",
+    "startBuild": "/** Start build of branch most recent commit */\nfunction startBuild(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "reRunBuild": "/** Re-run build */\nfunction reRunBuild(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "cancelBuild": "/** Cancel build */\nfunction cancelBuild(params: void): Promise<any>;",
+    "getCollaborators": "/** Get collaborators */\nfunction getCollaborators(params: void): Promise<any>;",
+    "updateCollaborator": "/** Update collaborator */\nfunction updateCollaborator(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getCollaborator": "/** Get collaborator */\nfunction getCollaborator(params: void): Promise<any>;",
+    "deleteCollaborator": "/** Delete collaborator */\nfunction deleteCollaborator(params: void): Promise<any>;",
+    "startDeployment": "/** Start deployment */\nfunction startDeployment(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "cancelDeployment": "/** Cancel deployment */\nfunction cancelDeployment(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getDeployment": "/** Get deployment */\nfunction getDeployment(params: void): Promise<any>;",
+    "getEnvironments": "/** Get environments */\nfunction getEnvironments(params: void): Promise<any>;",
+    "addEnvironment": "/** Add environment */\nfunction addEnvironment(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "updateEnvironment": "/** Update environment */\nfunction updateEnvironment(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "deleteEnvironment": "/** Delete environment */\nfunction deleteEnvironment(params: void): Promise<any>;",
+    "getEnvironmentDeployments": "/** Get environment deployments */\nfunction getEnvironmentDeployments(params: void): Promise<any>;",
+    "getEnvironmentSettings": "/** Get environment settings */\nfunction getEnvironmentSettings(params: void): Promise<any>;",
+    "getProjects": "/** Get projects */\nfunction getProjects(params: void): Promise<any>;",
+    "addProject": "/** Add project */\nfunction addProject(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "updateProject": "/** Update project */\nfunction updateProject(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getPublicProjectStatusBadge": "/** Get status badge image for a project with a public repository */\nfunction getPublicProjectStatusBadge(params: void): Promise<any>;",
+    "getProjectStatusBadge": "/** Get project status badge image */\nfunction getProjectStatusBadge(params: void): Promise<any>;",
+    "getProjectBranchStatusBadge": "/** Get project branch status badge image */\nfunction getProjectBranchStatusBadge(params: void): Promise<any>;",
+    "getProjectLastBuild": "/** Get project last build */\nfunction getProjectLastBuild(params: void): Promise<any>;",
+    "deleteProject": "/** Delete project */\nfunction deleteProject(params: void): Promise<any>;",
+    "getProjectArtifact": "/** Get last successful build artifact */\nfunction getProjectArtifact(params: void): Promise<any>;",
+    "getProjectLastBuildBranch": "/** Get project last branch build */\nfunction getProjectLastBuildBranch(params: void): Promise<any>;",
+    "getProjectBuildByVersion": "/** Get project build by version */\nfunction getProjectBuildByVersion(params: void): Promise<any>;",
+    "deleteProjectBuildCache": "/** Delete project build cache */\nfunction deleteProjectBuildCache(params: void): Promise<any>;",
+    "getProjectDeployments": "/** Get project deployments */\nfunction getProjectDeployments(params: void): Promise<any>;",
+    "getProjectHistory": "/** Get project history */\nfunction getProjectHistory(params: void): Promise<any>;",
+    "getProjectSettings": "/** Get project settings */\nfunction getProjectSettings(params: void): Promise<any>;",
+    "updateProjectBuildNumber": "/** Update project build number */\nfunction updateProjectBuildNumber(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getProjectEnvironmentVariables": "/** Get project environment variables */\nfunction getProjectEnvironmentVariables(params: void): Promise<any>;",
+    "updateProjectEnvironmentVariables": "/** Update project environment variables */\nfunction updateProjectEnvironmentVariables(params: {\n    body: any[]; // in body\n  }): Promise<any>;",
+    "getProjectSettingsYaml": "/** Get project settings in YAML */\nfunction getProjectSettingsYaml(params: void): Promise<any>;",
+    "updateProjectSettingsYaml": "/** Update project settings in YAML */\nfunction updateProjectSettingsYaml(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getRoles": "/** Get roles */\nfunction getRoles(params: void): Promise<any>;",
+    "addRole": "/** Add role */\nfunction addRole(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "updateRole": "/** Update role */\nfunction updateRole(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getRole": "/** Get role */\nfunction getRole(params: void): Promise<any>;",
+    "deleteRole": "/** Delete role */\nfunction deleteRole(params: void): Promise<any>;",
+    "joinAccount": "/** Join Account */\nfunction joinAccount(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getUsers": "/** Get users */\nfunction getUsers(params: void): Promise<any>;",
+    "updateUser": "/** Update user */\nfunction updateUser(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "getUserInvitations": "/** Get user invitations */\nfunction getUserInvitations(params: void): Promise<any>;",
+    "inviteUser": "/** Invite user */\nfunction inviteUser(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "cancelUserInvitation": "/** Cancel user invitation */\nfunction cancelUserInvitation(params: void): Promise<any>;",
+    "getUser": "/** Get user */\nfunction getUser(params: void): Promise<any>;",
+    "deleteUser": "/** Delete user */\nfunction deleteUser(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 31800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 31420,
+    "reductionPercent": 98.8,
+    "endpointCount": 53
+  },
+  "createdAt": "2026-11-21T18:21:32.849Z"
+}

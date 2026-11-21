@@ -1,0 +1,1114 @@
+{
+  "name": "botify-com",
+  "version": "1.0.0",
+  "title": "Botify API",
+  "description": "Botify Saas API",
+  "baseUrl": "https://api.botify.com/v1",
+  "endpoints": [
+    {
+      "id": "getProjectAnalyses",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}",
+      "summary": "List all analyses for a project",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getAnalysisSummary",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}",
+      "summary": "Get an Analysis detail",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCrawlStatistics",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/crawl_statistics",
+      "summary": "Return global statistics for an analysis",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCrawlStatisticsByFrequency",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/crawl_statistics/time",
+      "summary": "Return crawl statistics grouped by time frequency (1 min, 5 mins or 60 min)",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "max number of elements to retrieve"
+        },
+        {
+          "name": "frequency",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Aggregation frequency"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCrawlStatisticsUrls",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/crawl_statistics/urls/{list_type}",
+      "summary": "Return a list of 1000 latest URLs crawled (all crawled URLs or only URLS with HTTP errors)",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "list_type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "URLs list type (crawled URLs or error URLs)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGanalyticsOrphanURLs",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/ganalytics/orphan_urls/{medium}/{source}",
+      "summary": "List of Orphan URLs",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "medium",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Type of traffic, value: 'organic' (from search engine)or 'social' (from a social network)"
+        },
+        {
+          "name": "source",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Traffic source, value: name of the search engine or social network"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLinksPercentiles",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/links/percentiles",
+      "summary": "Get inlinks percentiles",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPageRankLost",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/pagerank/lost",
+      "summary": "Lost pagerank",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSitemapsReport",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/sitemaps/report",
+      "summary": "Get global information of the sitemaps found (sitemaps indexes, invalid sitemaps urls, etc",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSitemapsSamplesOutOfConfig",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/sitemaps/samples/out_of_config",
+      "summary": "Sample list of URLs which were found in your sitemaps but outside of the",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSitemapsSamplesSitemapsOnly",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/sitemaps/samples/sitemap_only",
+      "summary": "Sample list of URLs which were found in your sitemaps, within the project",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLinksTopDomains",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/top_domains/domains",
+      "summary": "Top domains",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLinksTopSubdomains",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/features/top_domains/subdomains",
+      "summary": "Top subddomains",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrls",
+      "method": "post",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls",
+      "summary": "Executes a query and returns a paginated response",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Analysis context to execute the query"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlsAggs",
+      "method": "post",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/aggs",
+      "summary": "Query aggregator",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlsDatamodel",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/datamodel",
+      "summary": "Gets an Analysis datamodel",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlsExports",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/export",
+      "summary": "A list of the CSV Exports requests and their current status",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createUrlsExport",
+      "method": "post",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/export",
+      "summary": "Creates a new UrlExport object and starts a task that will export the results into a csv",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlsExportStatus",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/export/{url_export_id}",
+      "summary": "Checks the status of an CSVUrlExportJob object",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "url_export_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Url Export ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlsSuggestedFilters",
+      "method": "post",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/suggested_filters",
+      "summary": "Return most frequent segments (= suggested patterns in the previous version)",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": ""
+        }
+      ],
+      "requestBodyType": "UrlsAggsQuery",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUrlDetail",
+      "method": "get",
+      "path": "/analyses/{username}/{project_slug}/{analysis_slug}/urls/{url}",
+      "summary": "Gets the detail of an URL for an analysis",
+      "tags": [
+        "Analysis"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "analysis_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Analysis' identifier"
+        },
+        {
+          "name": "url",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "(Urlencoded) Searched URL"
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "comma separated list of fields to return (c.f. URLs Datamodel)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserProjects",
+      "method": "get",
+      "path": "/projects/{username}",
+      "summary": "List all active projects for the user",
+      "tags": [
+        "User"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "testUrlRewritingRules",
+      "method": "post",
+      "path": "/projects/{username}/{project_slug}/features/url_rewriting/rules_validator",
+      "summary": "Match and replace parts of a URL based on rules passed in POST data",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSavedFilters",
+      "method": "get",
+      "path": "/projects/{username}/{project_slug}/filters",
+      "summary": "List all the project's saved filters (each filter's name, ID and filter value)",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Number"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page Size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSavedFilter",
+      "method": "get",
+      "path": "/projects/{username}/{project_slug}/filters/{identifier}",
+      "summary": "Retrieves a specific saved filter's name, ID and filter value",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "identifier",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Saved Filter's identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProjectUrlsAggs",
+      "method": "post",
+      "path": "/projects/{username}/{project_slug}/urls/aggs",
+      "summary": "Project Query aggregator",
+      "tags": [
+        "Project"
+      ],
+      "parameters": [
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "User's identifier"
+        },
+        {
+          "name": "project_slug",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Project's identifier"
+        },
+        {
+          "name": "area",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Analysis context to execute the queries"
+        },
+        {
+          "name": "last_analysis_slug",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Last analysis on the trend"
+        },
+        {
+          "name": "nb_analyses",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Max number of analysis to return"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getProjectAnalyses": "/** List all analyses for a project */\nfunction getProjectAnalyses(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getAnalysisSummary": "/** Get an Analysis detail */\nfunction getAnalysisSummary(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n  }): Promise<any>;",
+    "getCrawlStatistics": "/** Return global statistics for an analysis */\nfunction getCrawlStatistics(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n  }): Promise<any>;",
+    "getCrawlStatisticsByFrequency": "/** Return crawl statistics grouped by time frequency (1 min, 5 mins or 60 min) */\nfunction getCrawlStatisticsByFrequency(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    limit?: number; // in query\n    frequency: string; // in query\n  }): Promise<any>;",
+    "getCrawlStatisticsUrls": "/** Return a list of 1000 latest URLs crawled (all crawled URLs or only URLS with HTTP errors) */\nfunction getCrawlStatisticsUrls(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    list_type: string; // in path\n  }): Promise<any>;",
+    "getGanalyticsOrphanURLs": "/** List of Orphan URLs */\nfunction getGanalyticsOrphanURLs(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    medium: string; // in path\n    source: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getLinksPercentiles": "/** Get inlinks percentiles */\nfunction getLinksPercentiles(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n  }): Promise<any>;",
+    "getPageRankLost": "/** Lost pagerank */\nfunction getPageRankLost(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n  }): Promise<any>;",
+    "getSitemapsReport": "/** Get global information of the sitemaps found (sitemaps indexes, invalid sitemaps urls, etc */\nfunction getSitemapsReport(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n  }): Promise<any>;",
+    "getSitemapsSamplesOutOfConfig": "/** Sample list of URLs which were found in your sitemaps but outside of the */\nfunction getSitemapsSamplesOutOfConfig(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getSitemapsSamplesSitemapsOnly": "/** Sample list of URLs which were found in your sitemaps, within the project */\nfunction getSitemapsSamplesSitemapsOnly(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getLinksTopDomains": "/** Top domains */\nfunction getLinksTopDomains(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getLinksTopSubdomains": "/** Top subddomains */\nfunction getLinksTopSubdomains(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getUrls": "/** Executes a query and returns a paginated response */\nfunction getUrls(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    area?: string; // in query\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getUrlsAggs": "/** Query aggregator */\nfunction getUrlsAggs(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    area?: string; // in query\n  }): Promise<any>;",
+    "getUrlsDatamodel": "/** Gets an Analysis datamodel */\nfunction getUrlsDatamodel(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    area?: string; // in query\n  }): Promise<any>;",
+    "getUrlsExports": "/** A list of the CSV Exports requests and their current status */\nfunction getUrlsExports(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "createUrlsExport": "/** Creates a new UrlExport object and starts a task that will export the results into a csv */\nfunction createUrlsExport(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    area?: string; // in query\n  }): Promise<any>;",
+    "getUrlsExportStatus": "/** Checks the status of an CSVUrlExportJob object */\nfunction getUrlsExportStatus(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    url_export_id: string; // in path\n  }): Promise<any>;",
+    "getUrlsSuggestedFilters": "/** Return most frequent segments (= suggested patterns in the previous version) */\nfunction getUrlsSuggestedFilters(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    area?: string; // in query\n  }, body: UrlsAggsQuery): Promise<any>;",
+    "getUrlDetail": "/** Gets the detail of an URL for an analysis */\nfunction getUrlDetail(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    analysis_slug: string; // in path\n    url: string; // in path\n    fields?: any[]; // in query\n  }): Promise<any>;",
+    "getUserProjects": "/** List all active projects for the user */\nfunction getUserProjects(params: {\n    username: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "testUrlRewritingRules": "/** Match and replace parts of a URL based on rules passed in POST data */\nfunction testUrlRewritingRules(params: {\n    username: string; // in path\n    project_slug: string; // in path\n  }): Promise<any>;",
+    "getSavedFilters": "/** List all the project's saved filters (each filter's name, ID and filter value) */\nfunction getSavedFilters(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    page?: number; // in query\n    size?: number; // in query\n  }): Promise<any>;",
+    "getSavedFilter": "/** Retrieves a specific saved filter's name, ID and filter value */\nfunction getSavedFilter(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    identifier: string; // in path\n  }): Promise<any>;",
+    "getProjectUrlsAggs": "/** Project Query aggregator */\nfunction getProjectUrlsAggs(params: {\n    username: string; // in path\n    project_slug: string; // in path\n    area?: string; // in query\n    last_analysis_slug?: string; // in query\n    nb_analyses?: number; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 15600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 15220,
+    "reductionPercent": 97.6,
+    "endpointCount": 26
+  },
+  "createdAt": "2026-11-21T18:22:03.532Z"
+}

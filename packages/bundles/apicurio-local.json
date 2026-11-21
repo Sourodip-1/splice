@@ -1,0 +1,1807 @@
+{
+  "name": "apicurio-local",
+  "version": "2.4.x",
+  "title": "Apicurio Registry API [v2]",
+  "description": "Apicurio Registry is a datastore for standard event schemas and API designs. Apicurio Registry enables developers to manage and share the structure of their data using a REST interface. For example, client applications can dynamically push or pull the latest updates to or from the registry without needing to redeploy. Apicurio Registry also enables developers to create rules that govern how registry content can evolve over time. For example, this includes rules for content validation and version compatibility.\n\nThe Apicurio Registry REST API enables client applications to manage the artifacts in the registry. This API provides create, read, update, and delete operations for schema and API artifacts, rules, versions, and metadata. \n\nThe supported artifact types include:\n- Apache Avro schema\n- AsyncAPI specification\n- Google protocol buffers\n- GraphQL schema\n- JSON Schema\n- Kafka Connect schema\n- OpenAPI specification\n- Web Services Description Language\n- XML Schema Definition\n\n\n**Important**: The Apicurio Registry REST API is available from `https://MY-REGISTRY-URL/apis/registry/v2` by default. Therefore you must prefix all API operation paths with `../apis/registry/v2` in this case. For example: `../apis/registry/v2/ids/globalIds/{globalId}`.\n",
+  "baseUrl": "http://apicurio.local",
+  "endpoints": [
+    {
+      "id": "listArtifactTypes",
+      "method": "get",
+      "path": "/admin/artifactTypes",
+      "summary": "List artifact types",
+      "tags": [
+        "Artifact Type",
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listConfigProperties",
+      "method": "get",
+      "path": "/admin/config/properties",
+      "summary": "List all configuration properties",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConfigProperty",
+      "method": "get",
+      "path": "/admin/config/properties/{propertyName}",
+      "summary": "Get configuration property value",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "propertyName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a configuration property."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateConfigProperty",
+      "method": "put",
+      "path": "/admin/config/properties/{propertyName}",
+      "summary": "Update a configuration property",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "propertyName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a configuration property."
+        }
+      ],
+      "requestBodyType": "UpdateConfigurationProperty",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "resetConfigProperty",
+      "method": "delete",
+      "path": "/admin/config/properties/{propertyName}",
+      "summary": "Reset a configuration property",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "propertyName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a configuration property."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "exportData",
+      "method": "get",
+      "path": "/admin/export",
+      "summary": "Export registry data",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "forBrowser",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Indicates if the operation is done for a browser.  If true, the response will be a JSON payload with a property called `href`.  This `href` will be a single-use, naked download link suitable for use by a web browser to download the content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "importData",
+      "method": "post",
+      "path": "/admin/import",
+      "summary": "Import registry data",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "X-Registry-Preserve-GlobalId",
+          "in": "header",
+          "required": false,
+          "type": "boolean",
+          "description": "If this header is set to false, global ids of imported data will be ignored and replaced by next id in global id sequence. This allows to import any data even thought the global ids would cause a conflict."
+        },
+        {
+          "name": "X-Registry-Preserve-ContentId",
+          "in": "header",
+          "required": false,
+          "type": "boolean",
+          "description": "If this header is set to false, content ids of imported data will be ignored and replaced by next id in content id sequence. The mapping between content and artifacts will be preserved. This allows to import any data even thought the content ids would cause a conflict."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listLogConfigurations",
+      "method": "get",
+      "path": "/admin/loggers",
+      "summary": "List logging configurations",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLogConfiguration",
+      "method": "get",
+      "path": "/admin/loggers/{logger}",
+      "summary": "Get a single logger configuration",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "logger",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a single logger."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "setLogConfiguration",
+      "method": "put",
+      "path": "/admin/loggers/{logger}",
+      "summary": "Set a logger's configuration",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "logger",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a single logger."
+        }
+      ],
+      "requestBodyType": "LogConfiguration",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeLogConfiguration",
+      "method": "delete",
+      "path": "/admin/loggers/{logger}",
+      "summary": "Removes logger configuration",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "logger",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of a single logger."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listRoleMappings",
+      "method": "get",
+      "path": "/admin/roleMappings",
+      "summary": "List all role mappings",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createRoleMapping",
+      "method": "post",
+      "path": "/admin/roleMappings",
+      "summary": "Create a new role mapping",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [],
+      "requestBodyType": "RoleMapping",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRoleMapping",
+      "method": "get",
+      "path": "/admin/roleMappings/{principalId}",
+      "summary": "Return a single role mapping",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "principalId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique id of a principal (typically either a user or service account)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateRoleMapping",
+      "method": "put",
+      "path": "/admin/roleMappings/{principalId}",
+      "summary": "Update a role mapping",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "principalId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique id of a principal (typically either a user or service account)."
+        }
+      ],
+      "requestBodyType": "UpdateRole",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteRoleMapping",
+      "method": "delete",
+      "path": "/admin/roleMappings/{principalId}",
+      "summary": "Delete a role mapping",
+      "tags": [
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "principalId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Unique id of a principal (typically either a user or service account)."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listGlobalRules",
+      "method": "get",
+      "path": "/admin/rules",
+      "summary": "List global rules",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGlobalRule",
+      "method": "post",
+      "path": "/admin/rules",
+      "summary": "Create global rule",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [],
+      "requestBodyType": "Rule",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteAllGlobalRules",
+      "method": "delete",
+      "path": "/admin/rules",
+      "summary": "Delete all global rules",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGlobalRuleConfig",
+      "method": "get",
+      "path": "/admin/rules/{rule}",
+      "summary": "Get global rule configuration",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateGlobalRuleConfig",
+      "method": "put",
+      "path": "/admin/rules/{rule}",
+      "summary": "Update global rule configuration",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "requestBodyType": "Rule",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteGlobalRule",
+      "method": "delete",
+      "path": "/admin/rules/{rule}",
+      "summary": "Delete global rule",
+      "tags": [
+        "Global rules",
+        "Admin"
+      ],
+      "parameters": [
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listGroups",
+      "method": "get",
+      "path": "/groups",
+      "summary": "List groups",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of groups to return.  Defaults to 20."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of groups to skip before starting the result set.  Defaults to 0."
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order, ascending (`asc`) or descending (`desc`)."
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The field to sort by.  Can be one of:"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroup",
+      "method": "post",
+      "path": "/groups",
+      "summary": "Create a new group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "requestBodyType": "CreateGroupMetaData",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getGroupById",
+      "method": "get",
+      "path": "/groups/{groupId}",
+      "summary": "Get a group by the specified ID.",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteGroupById",
+      "method": "delete",
+      "path": "/groups/{groupId}",
+      "summary": "Delete a group by the specified ID.",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listArtifactsInGroup",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts",
+      "summary": "List artifacts in group",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to return.  Defaults to 20."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to skip before starting the result set.  Defaults to 0."
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order, ascending (`asc`) or descending (`desc`)."
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The field to sort by.  Can be one of:"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createArtifact",
+      "method": "post",
+      "path": "/groups/{groupId}/artifacts",
+      "summary": "Create artifact",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "X-Registry-ArtifactType",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the type of the artifact being added. Possible values include:"
+        },
+        {
+          "name": "X-Registry-ArtifactId",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "A client-provided, globally unique identifier for the new artifact."
+        },
+        {
+          "name": "X-Registry-Version",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the version number of this initial version of the artifact content.  This would typically"
+        },
+        {
+          "name": "ifExists",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Set this option to instruct the server on what to do if the artifact already exists."
+        },
+        {
+          "name": "canonical",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Used only when the `ifExists` query parameter is set to `RETURN_OR_UPDATE`, this parameter can be set to `true` to indicate that the server should \"canonicalize\" the content when searching for a matching version.  The canonicalization algorithm is unique to each artifact type, but typically involves removing extra whitespace and formatting the content in a consistent manner."
+        },
+        {
+          "name": "X-Registry-Description",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the description of artifact being added. Description must be ASCII-only string. If this is not provided, the server will extract the description from the artifact content."
+        },
+        {
+          "name": "X-Registry-Description-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the description of artifact being added. Value of this must be Base64 encoded string. If this is not provided, the server will extract the description from the artifact content."
+        },
+        {
+          "name": "X-Registry-Name",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the name of artifact being added. Name must be ASCII-only string. If this is not provided, the server will extract the name from the artifact content."
+        },
+        {
+          "name": "X-Registry-Name-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the name of artifact being added. Value of this must be Base64 encoded string. If this is not provided, the server will extract the name from the artifact content."
+        },
+        {
+          "name": "X-Registry-Content-Hash",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the (optional) hash of the artifact to be verified."
+        },
+        {
+          "name": "X-Registry-Hash-Algorithm",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "The algorithm to use when checking the content validity. (available: SHA256, MD5; default: SHA256)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteArtifactsInGroup",
+      "method": "delete",
+      "path": "/groups/{groupId}/artifacts",
+      "summary": "Delete artifacts in group",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLatestArtifact",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}",
+      "summary": "Get latest artifact",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "dereference",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Allows the user to specify if the content should be dereferenced when being returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifact",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}",
+      "summary": "Update artifact",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "X-Registry-Version",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the version number of this new version of the artifact content.  This would typically"
+        },
+        {
+          "name": "X-Registry-Name",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact name of this new version of the artifact content. Name must be ASCII-only string. If this is not"
+        },
+        {
+          "name": "X-Registry-Name-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact name of this new version of the artifact content. Value of this must be Base64 encoded string. If this is not provided, the server will extract the name from the artifact content."
+        },
+        {
+          "name": "X-Registry-Description",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact description of this new version of the artifact content. Description must be ASCII-only string. If this is not provided, the server will extract the description from the artifact content."
+        },
+        {
+          "name": "X-Registry-Description-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact description of this new version of the artifact content. Value of this must be Base64 encoded string. If this is not provided, the server will extract the description from the artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteArtifact",
+      "method": "delete",
+      "path": "/groups/{groupId}/artifacts/{artifactId}",
+      "summary": "Delete artifact",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactMetaData",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/meta",
+      "summary": "Get artifact metadata",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactVersionMetaDataByContent",
+      "method": "post",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/meta",
+      "summary": "Get artifact version metadata by content",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "canonical",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Parameter that can be set to `true` to indicate that the server should \"canonicalize\" the content when searching for a matching version.  Canonicalization is unique to each artifact type, but typically involves removing any extra whitespace and formatting the content in a consistent manner."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactMetaData",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/meta",
+      "summary": "Update artifact metadata",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "requestBodyType": "EditableMetaData",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactOwner",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/owner",
+      "summary": "Get artifact owner",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactOwner",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/owner",
+      "summary": "Update artifact owner",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "requestBodyType": "ArtifactOwner",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listArtifactRules",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules",
+      "summary": "List artifact rules",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createArtifactRule",
+      "method": "post",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules",
+      "summary": "Create artifact rule",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "requestBodyType": "Rule",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteArtifactRules",
+      "method": "delete",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules",
+      "summary": "Delete artifact rules",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactRuleConfig",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules/{rule}",
+      "summary": "Get artifact rule configuration",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactRuleConfig",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules/{rule}",
+      "summary": "Update artifact rule configuration",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "requestBodyType": "Rule",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteArtifactRule",
+      "method": "delete",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/rules/{rule}",
+      "summary": "Delete artifact rule",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "rule",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique name/type of a rule."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactState",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/state",
+      "summary": "Update artifact state",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "requestBodyType": "UpdateState",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "testUpdateArtifact",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/test",
+      "summary": "Test update artifact",
+      "tags": [
+        "Artifact rules"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "listArtifactVersions",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions",
+      "summary": "List artifact versions",
+      "tags": [
+        "Versions"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of versions to skip before starting to collect the result set.  Defaults to 0."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of versions to return.  Defaults to 20."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createArtifactVersion",
+      "method": "post",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions",
+      "summary": "Create artifact version",
+      "tags": [
+        "Versions"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "X-Registry-Version",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the version number of this new version of the artifact content.  This would typically"
+        },
+        {
+          "name": "X-Registry-Name",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact name of this new version of the artifact content. Name must be ASCII-only string. If this is not"
+        },
+        {
+          "name": "X-Registry-Description",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact description of this new version of the artifact content. Description must be ASCII-only string. If this is not provided, the server will extract the description from the artifact content."
+        },
+        {
+          "name": "X-Registry-Description-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact description of this new version of the artifact content. Value of this must be Base64 encoded string. If this is not provided, the server will extract the description from the artifact content."
+        },
+        {
+          "name": "X-Registry-Name-Encoded",
+          "in": "header",
+          "required": false,
+          "type": "string",
+          "description": "Specifies the artifact name of this new version of the artifact content. Value of this must be Base64 encoded string. If this is not provided, the server will extract the name from the artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactVersion",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}",
+      "summary": "Get artifact version",
+      "tags": [
+        "Versions"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        },
+        {
+          "name": "dereference",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Allows the user to specify if the content should be dereferenced when being returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactVersionMetaData",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}/meta",
+      "summary": "Get artifact version metadata",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactVersionMetaData",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}/meta",
+      "summary": "Update artifact version metadata",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        }
+      ],
+      "requestBodyType": "EditableMetaData",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteArtifactVersionMetaData",
+      "method": "delete",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}/meta",
+      "summary": "Delete artifact version metadata",
+      "tags": [
+        "Metadata"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getArtifactVersionReferences",
+      "method": "get",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}/references",
+      "summary": "Get artifact version",
+      "tags": [
+        "Versions"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateArtifactVersionState",
+      "method": "put",
+      "path": "/groups/{groupId}/artifacts/{artifactId}/versions/{version}/state",
+      "summary": "Update artifact version state",
+      "tags": [
+        "Versions"
+      ],
+      "parameters": [
+        {
+          "name": "groupId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact group ID.  Must be a string provided by the client, representing the name of the grouping of artifacts."
+        },
+        {
+          "name": "artifactId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The artifact ID.  Can be a string (client-provided) or UUID (server-generated), representing the unique artifact identifier."
+        },
+        {
+          "name": "version",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier of a specific version of the artifact content."
+        }
+      ],
+      "requestBodyType": "UpdateState",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContentByHash",
+      "method": "get",
+      "path": "/ids/contentHashes/{contentHash}/",
+      "summary": "Get artifact content by SHA-256 hash",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "contentHash",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SHA-256 content hash for a single artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "referencesByContentHash",
+      "method": "get",
+      "path": "/ids/contentHashes/{contentHash}/references",
+      "summary": "List artifact references by hash",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "contentHash",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "SHA-256 content hash for a single artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContentById",
+      "method": "get",
+      "path": "/ids/contentIds/{contentId}/",
+      "summary": "Get artifact content by ID",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Global identifier for a single artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "referencesByContentId",
+      "method": "get",
+      "path": "/ids/contentIds/{contentId}/references",
+      "summary": "List artifact references by content ID",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "contentId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Global identifier for a single artifact content."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getContentByGlobalId",
+      "method": "get",
+      "path": "/ids/globalIds/{globalId}",
+      "summary": "Get artifact by global ID",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "globalId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Global identifier for an artifact version."
+        },
+        {
+          "name": "dereference",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Allows the user to specify if the content should be dereferenced when being returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "referencesByGlobalId",
+      "method": "get",
+      "path": "/ids/globalIds/{globalId}/references",
+      "summary": "List artifact references by global ID",
+      "tags": [
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "globalId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Global identifier for an artifact version."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchArtifacts",
+      "method": "get",
+      "path": "/search/artifacts",
+      "summary": "Search for artifacts",
+      "tags": [
+        "Search",
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by artifact name."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to skip before starting to collect the result set.  Defaults to 0."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to return.  Defaults to 20."
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order, ascending (`asc`) or descending (`desc`)."
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The field to sort by.  Can be one of:"
+        },
+        {
+          "name": "labels",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter by label.  Include one or more label to only return artifacts containing all of the"
+        },
+        {
+          "name": "properties",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter by one or more name/value property.  Separate each name/value pair using a colon.  For"
+        },
+        {
+          "name": "description",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by description."
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by artifact group."
+        },
+        {
+          "name": "globalId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter by globalId."
+        },
+        {
+          "name": "contentId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Filter by contentId."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchArtifactsByContent",
+      "method": "post",
+      "path": "/search/artifacts",
+      "summary": "Search for artifacts by content",
+      "tags": [
+        "Search",
+        "Artifacts"
+      ],
+      "parameters": [
+        {
+          "name": "canonical",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Parameter that can be set to `true` to indicate that the server should \"canonicalize\" the content when searching for matching artifacts.  Canonicalization is unique to each artifact type, but typically involves removing any extra whitespace and formatting the content in a consistent manner.  Must be used along with the `artifactType` query parameter."
+        },
+        {
+          "name": "artifactType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Indicates the type of artifact represented by the content being used for the search.  This is only needed when using the `canonical` query parameter, so that the server knows how to canonicalize the content prior to searching for matching artifacts."
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to skip before starting to collect the result set.  Defaults to 0."
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of artifacts to return.  Defaults to 20."
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order, ascending (`asc`) or descending (`desc`)."
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The field to sort by.  Can be one of:"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSystemInfo",
+      "method": "get",
+      "path": "/system/info",
+      "summary": "Get system information",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getResourceLimits",
+      "method": "get",
+      "path": "/system/limits",
+      "summary": "Get resource limits information",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCurrentUserInfo",
+      "method": "get",
+      "path": "/users/me",
+      "summary": "Get current user",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "listArtifactTypes": "/** List artifact types */\nfunction listArtifactTypes(params: void): Promise<any>;",
+    "listConfigProperties": "/** List all configuration properties */\nfunction listConfigProperties(params: void): Promise<any>;",
+    "getConfigProperty": "/** Get configuration property value */\nfunction getConfigProperty(params: {\n    propertyName: string; // in path\n  }): Promise<any>;",
+    "updateConfigProperty": "/** Update a configuration property */\nfunction updateConfigProperty(params: {\n    propertyName: string; // in path\n  }, body: UpdateConfigurationProperty): Promise<any>;",
+    "resetConfigProperty": "/** Reset a configuration property */\nfunction resetConfigProperty(params: {\n    propertyName: string; // in path\n  }): Promise<any>;",
+    "exportData": "/** Export registry data */\nfunction exportData(params: {\n    forBrowser?: boolean; // in query\n  }): Promise<any>;",
+    "importData": "/** Import registry data */\nfunction importData(params: {\n    X-Registry-Preserve-GlobalId?: boolean; // in header\n    X-Registry-Preserve-ContentId?: boolean; // in header\n  }): Promise<any>;",
+    "listLogConfigurations": "/** List logging configurations */\nfunction listLogConfigurations(params: void): Promise<any>;",
+    "getLogConfiguration": "/** Get a single logger configuration */\nfunction getLogConfiguration(params: {\n    logger: string; // in path\n  }): Promise<any>;",
+    "setLogConfiguration": "/** Set a logger's configuration */\nfunction setLogConfiguration(params: {\n    logger: string; // in path\n  }, body: LogConfiguration): Promise<any>;",
+    "removeLogConfiguration": "/** Removes logger configuration */\nfunction removeLogConfiguration(params: {\n    logger: string; // in path\n  }): Promise<any>;",
+    "listRoleMappings": "/** List all role mappings */\nfunction listRoleMappings(params: void): Promise<any>;",
+    "createRoleMapping": "/** Create a new role mapping */\nfunction createRoleMapping(params: void, body: RoleMapping): Promise<any>;",
+    "getRoleMapping": "/** Return a single role mapping */\nfunction getRoleMapping(params: {\n    principalId: string; // in path\n  }): Promise<any>;",
+    "updateRoleMapping": "/** Update a role mapping */\nfunction updateRoleMapping(params: {\n    principalId: string; // in path\n  }, body: UpdateRole): Promise<any>;",
+    "deleteRoleMapping": "/** Delete a role mapping */\nfunction deleteRoleMapping(params: {\n    principalId: string; // in path\n  }): Promise<any>;",
+    "listGlobalRules": "/** List global rules */\nfunction listGlobalRules(params: void): Promise<any>;",
+    "createGlobalRule": "/** Create global rule */\nfunction createGlobalRule(params: void, body: Rule): Promise<any>;",
+    "deleteAllGlobalRules": "/** Delete all global rules */\nfunction deleteAllGlobalRules(params: void): Promise<any>;",
+    "getGlobalRuleConfig": "/** Get global rule configuration */\nfunction getGlobalRuleConfig(params: {\n    rule: string; // in path\n  }): Promise<any>;",
+    "updateGlobalRuleConfig": "/** Update global rule configuration */\nfunction updateGlobalRuleConfig(params: {\n    rule: string; // in path\n  }, body: Rule): Promise<any>;",
+    "deleteGlobalRule": "/** Delete global rule */\nfunction deleteGlobalRule(params: {\n    rule: string; // in path\n  }): Promise<any>;",
+    "listGroups": "/** List groups */\nfunction listGroups(params: {\n    limit?: number; // in query\n    offset?: number; // in query\n    order?: string; // in query\n    orderby?: string; // in query\n  }): Promise<any>;",
+    "createGroup": "/** Create a new group */\nfunction createGroup(params: void, body: CreateGroupMetaData): Promise<any>;",
+    "getGroupById": "/** Get a group by the specified ID. */\nfunction getGroupById(params: {\n    groupId: string; // in path\n  }): Promise<any>;",
+    "deleteGroupById": "/** Delete a group by the specified ID. */\nfunction deleteGroupById(params: {\n    groupId: string; // in path\n  }): Promise<any>;",
+    "listArtifactsInGroup": "/** List artifacts in group */\nfunction listArtifactsInGroup(params: {\n    groupId: string; // in path\n    limit?: number; // in query\n    offset?: number; // in query\n    order?: string; // in query\n    orderby?: string; // in query\n  }): Promise<any>;",
+    "createArtifact": "/** Create artifact */\nfunction createArtifact(params: {\n    groupId: string; // in path\n    X-Registry-ArtifactType?: string; // in header\n    X-Registry-ArtifactId?: string; // in header\n    X-Registry-Version?: string; // in header\n    ifExists?: string; // in query\n    canonical?: boolean; // in query\n    X-Registry-Description?: string; // in header\n    X-Registry-Description-Encoded?: string; // in header\n    X-Registry-Name?: string; // in header\n    X-Registry-Name-Encoded?: string; // in header\n    X-Registry-Content-Hash?: string; // in header\n    X-Registry-Hash-Algorithm?: string; // in header\n  }): Promise<any>;",
+    "deleteArtifactsInGroup": "/** Delete artifacts in group */\nfunction deleteArtifactsInGroup(params: {\n    groupId: string; // in path\n  }): Promise<any>;",
+    "getLatestArtifact": "/** Get latest artifact */\nfunction getLatestArtifact(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    dereference?: boolean; // in query\n  }): Promise<any>;",
+    "updateArtifact": "/** Update artifact */\nfunction updateArtifact(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    X-Registry-Version?: string; // in header\n    X-Registry-Name?: string; // in header\n    X-Registry-Name-Encoded?: string; // in header\n    X-Registry-Description?: string; // in header\n    X-Registry-Description-Encoded?: string; // in header\n  }): Promise<any>;",
+    "deleteArtifact": "/** Delete artifact */\nfunction deleteArtifact(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "getArtifactMetaData": "/** Get artifact metadata */\nfunction getArtifactMetaData(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "getArtifactVersionMetaDataByContent": "/** Get artifact version metadata by content */\nfunction getArtifactVersionMetaDataByContent(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    canonical?: boolean; // in query\n  }): Promise<any>;",
+    "updateArtifactMetaData": "/** Update artifact metadata */\nfunction updateArtifactMetaData(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }, body: EditableMetaData): Promise<any>;",
+    "getArtifactOwner": "/** Get artifact owner */\nfunction getArtifactOwner(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "updateArtifactOwner": "/** Update artifact owner */\nfunction updateArtifactOwner(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }, body: ArtifactOwner): Promise<any>;",
+    "listArtifactRules": "/** List artifact rules */\nfunction listArtifactRules(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "createArtifactRule": "/** Create artifact rule */\nfunction createArtifactRule(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }, body: Rule): Promise<any>;",
+    "deleteArtifactRules": "/** Delete artifact rules */\nfunction deleteArtifactRules(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "getArtifactRuleConfig": "/** Get artifact rule configuration */\nfunction getArtifactRuleConfig(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    rule: string; // in path\n  }): Promise<any>;",
+    "updateArtifactRuleConfig": "/** Update artifact rule configuration */\nfunction updateArtifactRuleConfig(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    rule: string; // in path\n  }, body: Rule): Promise<any>;",
+    "deleteArtifactRule": "/** Delete artifact rule */\nfunction deleteArtifactRule(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    rule: string; // in path\n  }): Promise<any>;",
+    "updateArtifactState": "/** Update artifact state */\nfunction updateArtifactState(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }, body: UpdateState): Promise<any>;",
+    "testUpdateArtifact": "/** Test update artifact */\nfunction testUpdateArtifact(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n  }): Promise<any>;",
+    "listArtifactVersions": "/** List artifact versions */\nfunction listArtifactVersions(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    offset?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "createArtifactVersion": "/** Create artifact version */\nfunction createArtifactVersion(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    X-Registry-Version?: string; // in header\n    X-Registry-Name?: string; // in header\n    X-Registry-Description?: string; // in header\n    X-Registry-Description-Encoded?: string; // in header\n    X-Registry-Name-Encoded?: string; // in header\n  }): Promise<any>;",
+    "getArtifactVersion": "/** Get artifact version */\nfunction getArtifactVersion(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n    dereference?: boolean; // in query\n  }): Promise<any>;",
+    "getArtifactVersionMetaData": "/** Get artifact version metadata */\nfunction getArtifactVersionMetaData(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "updateArtifactVersionMetaData": "/** Update artifact version metadata */\nfunction updateArtifactVersionMetaData(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n  }, body: EditableMetaData): Promise<any>;",
+    "deleteArtifactVersionMetaData": "/** Delete artifact version metadata */\nfunction deleteArtifactVersionMetaData(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "getArtifactVersionReferences": "/** Get artifact version */\nfunction getArtifactVersionReferences(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n  }): Promise<any>;",
+    "updateArtifactVersionState": "/** Update artifact version state */\nfunction updateArtifactVersionState(params: {\n    groupId: string; // in path\n    artifactId: string; // in path\n    version: string; // in path\n  }, body: UpdateState): Promise<any>;",
+    "getContentByHash": "/** Get artifact content by SHA-256 hash */\nfunction getContentByHash(params: {\n    contentHash: string; // in path\n  }): Promise<any>;",
+    "referencesByContentHash": "/** List artifact references by hash */\nfunction referencesByContentHash(params: {\n    contentHash: string; // in path\n  }): Promise<any>;",
+    "getContentById": "/** Get artifact content by ID */\nfunction getContentById(params: {\n    contentId: number; // in path\n  }): Promise<any>;",
+    "referencesByContentId": "/** List artifact references by content ID */\nfunction referencesByContentId(params: {\n    contentId: number; // in path\n  }): Promise<any>;",
+    "getContentByGlobalId": "/** Get artifact by global ID */\nfunction getContentByGlobalId(params: {\n    globalId: number; // in path\n    dereference?: boolean; // in query\n  }): Promise<any>;",
+    "referencesByGlobalId": "/** List artifact references by global ID */\nfunction referencesByGlobalId(params: {\n    globalId: number; // in path\n  }): Promise<any>;",
+    "searchArtifacts": "/** Search for artifacts */\nfunction searchArtifacts(params: {\n    name?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n    order?: string; // in query\n    orderby?: string; // in query\n    labels?: any[]; // in query\n    properties?: any[]; // in query\n    description?: string; // in query\n    group?: string; // in query\n    globalId?: number; // in query\n    contentId?: number; // in query\n  }): Promise<any>;",
+    "searchArtifactsByContent": "/** Search for artifacts by content */\nfunction searchArtifactsByContent(params: {\n    canonical?: boolean; // in query\n    artifactType?: string; // in query\n    offset?: number; // in query\n    limit?: number; // in query\n    order?: string; // in query\n    orderby?: string; // in query\n  }): Promise<any>;",
+    "getSystemInfo": "/** Get system information */\nfunction getSystemInfo(params: void): Promise<any>;",
+    "getResourceLimits": "/** Get resource limits information */\nfunction getResourceLimits(params: void): Promise<any>;",
+    "getCurrentUserInfo": "/** Get current user */\nfunction getCurrentUserInfo(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 38400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 38020,
+    "reductionPercent": 99,
+    "endpointCount": 64
+  },
+  "createdAt": "2026-11-21T18:21:23.261Z"
+}

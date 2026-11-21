@@ -1,0 +1,2222 @@
+{
+  "name": "apigee-net",
+  "version": "2.01",
+  "title": "Marketcheck APIs",
+  "description": "One API serving data spanned across multiple verticals",
+  "baseUrl": "https://marketcheck-prod.apigee.net/v2",
+  "endpoints": [
+    {
+      "id": "get_car_dealer_inventory_active",
+      "method": "get",
+      "path": "/car/dealer/inventory/active",
+      "summary": "Get dealers active inventory",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRecallHistory",
+      "method": "get",
+      "path": "/car/recall/{vin}",
+      "summary": "Recall info by vin",
+      "tags": [
+        "Recall Search"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Page number to fetch the results for the given criteria. Default is 1."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get",
+      "method": "get",
+      "path": "/client/configure/get",
+      "summary": "get client filters",
+      "tags": [
+        "client filters"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "To filter listing on Country in which they are listed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "set",
+      "method": "post",
+      "path": "/client/configure/set",
+      "summary": "set client filters",
+      "tags": [
+        "client filters"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "To filter listing on Country in which they are listed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "crmCheck",
+      "method": "get",
+      "path": "/crm_check/car/{vin}",
+      "summary": "CRM check of a particular vin",
+      "tags": [
+        "CRM Cleanse API"
+      ],
+      "parameters": [
+        {
+          "name": "sale_date",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "sale date to check whether after this listing has appeared or not. Must be 8 character long, with YYYYMMDD format"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealer_car_uk_id",
+      "method": "get",
+      "path": "/dealer/car/uk/{id}",
+      "summary": "Dealer by id",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dealer id to get all the dealer info attributes"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDealer",
+      "method": "get",
+      "path": "/dealer/car/{id}",
+      "summary": "Dealer by id",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dealer id to get all the dealer info attributes"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealer_heavy_equipment_id",
+      "method": "get",
+      "path": "/dealer/heavy-equipment/{id}",
+      "summary": "Dealer by id",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dealer id to get all the dealer info attributes"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealer_motorcycle_id",
+      "method": "get",
+      "path": "/dealer/motorcycle/{id}",
+      "summary": "Dealer by id",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dealer id to get all the dealer info attributes"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealer_rv_id",
+      "method": "get",
+      "path": "/dealer/rv/{id}",
+      "summary": "Dealer by id",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Dealer id to get all the dealer info attributes"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "dealerSearch",
+      "method": "get",
+      "path": "/dealers/car",
+      "summary": "Find car dealers around",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealers_car_uk",
+      "method": "get",
+      "path": "/dealers/car/uk",
+      "summary": "Find car dealers around",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "county",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on county in which they are listed"
+        },
+        {
+          "name": "postal_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on postal code around which they are listed"
+        },
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealers_heavy_equipment",
+      "method": "get",
+      "path": "/dealers/heavy-equipment",
+      "summary": "Find car dealers around",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealers_motorcycle",
+      "method": "get",
+      "path": "/dealers/motorcycle",
+      "summary": "Find car dealers around",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_dealers_rv",
+      "method": "get",
+      "path": "/dealers/rv",
+      "summary": "Find car dealers around",
+      "tags": [
+        "Dealer API"
+      ],
+      "parameters": [
+        {
+          "name": "provider",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "boolean param to include site providers name in response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "decodeViaEPI",
+      "method": "get",
+      "path": "/decode/car/epi/{vin}/specs",
+      "summary": "EPI VIN Decoder",
+      "tags": [
+        "VIN Decoder API"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "decodeViaNeoVIN",
+      "method": "get",
+      "path": "/decode/car/neovin/{vin}/specs",
+      "summary": "NeoVIN Decoder",
+      "tags": [
+        "VIN Decoder API"
+      ],
+      "parameters": [
+        {
+          "name": "include_generic",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate wheather to include generic data as well in response"
+        },
+        {
+          "name": "force_decode",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Decode VIN on the fly instead of cached response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "decode",
+      "method": "get",
+      "path": "/decode/car/{vin}/specs",
+      "summary": "VIN Decoder",
+      "tags": [
+        "VIN Decoder API"
+      ],
+      "parameters": [
+        {
+          "name": "vin",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The VIN to identify the car. Must be a valid 17 char VIN"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_history_car_uk_vrm",
+      "method": "get",
+      "path": "/history/car/uk/{vrm}",
+      "summary": "Get a cars online listing history",
+      "tags": [
+        "Cars History API"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Page number to fetch the results for the given criteria. Default is 1."
+        },
+        {
+          "name": "include_duplicates",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Flag to indicate whether to include duplicate historical records as well in the response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCarHistory",
+      "method": "get",
+      "path": "/history/car/{vin}",
+      "summary": "Get a cars online listing history",
+      "tags": [
+        "Cars History API"
+      ],
+      "parameters": [
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "List of fields to fetch, in case the default fields list in the response is to be trimmed down"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Page number to fetch the results for the given criteria. Default is 1."
+        },
+        {
+          "name": "include_duplicates",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Flag to indicate whether to include duplicate historical records as well in the response"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCachedImage",
+      "method": "get",
+      "path": "/image/cache/car/{listingID}/{imageID}",
+      "summary": "Fetch cached image",
+      "tags": [
+        "Car Cached Image"
+      ],
+      "parameters": [
+        {
+          "name": "listingID",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the listing to fetch cached images for"
+        },
+        {
+          "name": "imageID",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the image to fetch"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_auction_id",
+      "method": "get",
+      "path": "/listing/car/auction/{id}",
+      "summary": "Listing by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_auction_id_extra",
+      "method": "get",
+      "path": "/listing/car/auction/{id}/extra",
+      "summary": "Long text Listings attributes for Listing with the given id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_auction_id_media",
+      "method": "get",
+      "path": "/listing/car/auction/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_fsbo_id",
+      "method": "get",
+      "path": "/listing/car/fsbo/{id}",
+      "summary": "Listing by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_fsbo_id_extra",
+      "method": "get",
+      "path": "/listing/car/fsbo/{id}/extra",
+      "summary": "Long text Listings attributes for Listing with the given id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_fsbo_id_media",
+      "method": "get",
+      "path": "/listing/car/fsbo/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_uk_id",
+      "method": "get",
+      "path": "/listing/car/uk/{id}",
+      "summary": "Listing by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_uk_id_extra",
+      "method": "get",
+      "path": "/listing/car/uk/{id}/extra",
+      "summary": "Long text Listings attributes for Listing with the given id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_uk_id_media",
+      "method": "get",
+      "path": "/listing/car/uk/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getListing",
+      "method": "get",
+      "path": "/listing/car/{id}",
+      "summary": "Listing by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_id_extra",
+      "method": "get",
+      "path": "/listing/car/{id}/extra",
+      "summary": "Long text Listings attributes for Listing with the given id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_car_id_media",
+      "method": "get",
+      "path": "/listing/car/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_heavy_equipment_id",
+      "method": "get",
+      "path": "/listing/heavy-equipment/{id}",
+      "summary": "Heavy equipment listing by id",
+      "tags": [
+        "Heavy Equipment Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_heavy_equipment_id_extra",
+      "method": "get",
+      "path": "/listing/heavy-equipment/{id}/extra",
+      "summary": "Long text Heavy equipment Listings attributes for Listing with the given id",
+      "tags": [
+        "Heavy Equipment Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_heavy_equipment_id_media",
+      "method": "get",
+      "path": "/listing/heavy-equipment/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "Heavy Equipment Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_motorcycle_id",
+      "method": "get",
+      "path": "/listing/motorcycle/{id}",
+      "summary": "Motorcycle listing by id",
+      "tags": [
+        "Motorcycle Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_motorcycle_id_extra",
+      "method": "get",
+      "path": "/listing/motorcycle/{id}/extra",
+      "summary": "Long text Motorcycle Listings attributes for Listing with the given id",
+      "tags": [
+        "Motorcycle Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_motorcycle_id_media",
+      "method": "get",
+      "path": "/listing/motorcycle/{id}/media",
+      "summary": "Motorcycle listing media by id",
+      "tags": [
+        "Motorcycle Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_uk_id",
+      "method": "get",
+      "path": "/listing/rv/uk/{id}",
+      "summary": "RV listing by id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_uk_id_extra",
+      "method": "get",
+      "path": "/listing/rv/uk/{id}/extra",
+      "summary": "Long text RV Listings attributes for Listing with the given id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_uk_id_media",
+      "method": "get",
+      "path": "/listing/rv/uk/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_id",
+      "method": "get",
+      "path": "/listing/rv/{id}",
+      "summary": "RV listing by id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_id_extra",
+      "method": "get",
+      "path": "/listing/rv/{id}/extra",
+      "summary": "Long text RV Listings attributes for Listing with the given id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_listing_rv_id_media",
+      "method": "get",
+      "path": "/listing/rv/{id}/media",
+      "summary": "Listing media by id",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getMDS",
+      "method": "get",
+      "path": "/mds/car",
+      "summary": "Market Days Supply",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "VIN to decode"
+        },
+        {
+          "name": "exact",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Exact parameter"
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Radius around the search location (Unit - Miles)"
+        },
+        {
+          "name": "debug",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Debug parameter"
+        },
+        {
+          "name": "include_sold",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "To fetch sold vins"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPopularCars",
+      "method": "get",
+      "path": "/popular/cars",
+      "summary": "Get make model wise top 50 popular cars on national, state, city level",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "State level sales count"
+        },
+        {
+          "name": "city_state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "City level sales count, pipe seperated like city_state=jacksonville|FL"
+        },
+        {
+          "name": "car_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Inventory type for which popular count is to be searched"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country for which the popular cars are to be searched"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "predictCarPrice",
+      "method": "get",
+      "path": "/predict/car/price",
+      "summary": "Predict car price based on it's specifications",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Predict price for a VIN"
+        },
+        {
+          "name": "car_type",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Car condition"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Car manufacturing year"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's make"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's model"
+        },
+        {
+          "name": "trim",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's trim"
+        },
+        {
+          "name": "is_certified",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean to indicate car is certified or not"
+        },
+        {
+          "name": "carfax_1_owner",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean to indicate car is carfax one owner or not"
+        },
+        {
+          "name": "carfax_clean_title",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean to indicate car has clean title or not"
+        },
+        {
+          "name": "base_exterior_color",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Base exterior color of the car"
+        },
+        {
+          "name": "base_interior_color",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Base interior color of the car"
+        },
+        {
+          "name": "transmission",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Transmission on the car"
+        },
+        {
+          "name": "drivetrain",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Drivetrain on the car"
+        },
+        {
+          "name": "engine_size",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Engine Size of the car"
+        },
+        {
+          "name": "engine_block",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Engine Block of the car"
+        },
+        {
+          "name": "cylinders",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of cylinders in the vehicle"
+        },
+        {
+          "name": "doors",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of doors in the vehicle"
+        },
+        {
+          "name": "highway_mpg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Highway mileage"
+        },
+        {
+          "name": "city_mpg",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "City mileage of the car"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Latitude component of the location"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Longitude component of the location"
+        },
+        {
+          "name": "miles",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "miles vehicle has driven in total"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Location zip"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country for which car price will be predicted"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "fareValue",
+      "method": "get",
+      "path": "/predict/car/uk/fmv",
+      "summary": "Predict fare value of car for UK based on YMMT & miles",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "vrm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Predict price for a VRM"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Car manufacturing year"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's make"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's model"
+        },
+        {
+          "name": "variant",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's variant"
+        },
+        {
+          "name": "miles",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "miles vehicle has driven in total"
+        },
+        {
+          "name": "postal_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Postal code of the car"
+        },
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Radius around postal code"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "predictUkCarPrice",
+      "method": "get",
+      "path": "/predict/car/uk/price",
+      "summary": "Predict car price for UK based on it's specifications",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "vrm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Predict price for a VRM"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Car manufacturing year"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's make"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's model"
+        },
+        {
+          "name": "trim",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Car's trim"
+        },
+        {
+          "name": "base_exterior_color",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Base exterior color of the car"
+        },
+        {
+          "name": "transmission",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Transmission on the car"
+        },
+        {
+          "name": "drivetrain",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Drivetrain on the car"
+        },
+        {
+          "name": "engine_size",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Engine Size of the car"
+        },
+        {
+          "name": "cylinders",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of cylinders in the vehicle"
+        },
+        {
+          "name": "doors",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of doors in the vehicle"
+        },
+        {
+          "name": "fuel_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Fuel type of the car"
+        },
+        {
+          "name": "highway_mpg",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Highway mileage"
+        },
+        {
+          "name": "city_mpg",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "City mileage of the car"
+        },
+        {
+          "name": "combined_mpg",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Combiined mileage of the car"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Latitude component of the location"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Longitude component of the location"
+        },
+        {
+          "name": "miles",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "miles vehicle has driven in total"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Location zip"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSalesCount",
+      "method": "get",
+      "path": "/sales/car",
+      "summary": "Get sales count by make, model, year, trim or taxonomy vin",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "car_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Inventory type for which sales count is to be searched, default is used"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Make for which sales count is to be searched"
+        },
+        {
+          "name": "mm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Make-Model for which sales count is to be searched, pipe seperated like mm=ford|f-150"
+        },
+        {
+          "name": "ymm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Year-Make-Model for which sales count is to be searched, pipe seperated like ymm=2015|ford|f-150"
+        },
+        {
+          "name": "ymmt",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Year-Make-Model-Trim for which sales count is to be searched, pipe seperated like ymmt=2015|ford|f-150|platinum"
+        },
+        {
+          "name": "taxonomy_vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "taxonomy_vin for which sales count is to be searched"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "State level sales count"
+        },
+        {
+          "name": "city_state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "City level sales count, pipe seperated like city_state=jacksonville|FL"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "VIN that will be transformed to taxonomy_vin"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country for which the sales records are to be searched"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_car_active",
+      "method": "get",
+      "path": "/search/car/active",
+      "summary": "Gets active car listings for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchAndRankCar",
+      "method": "post",
+      "path": "/search/car/active/rank",
+      "summary": "Compute relative rank for car listings.",
+      "tags": [
+        "Rank Car Listings"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Page number to fetch the results for the given criteria. Default is 1."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "rankCar",
+      "method": "post",
+      "path": "/search/car/active/rank/listings",
+      "summary": "Compute relative rank for car listings.",
+      "tags": [
+        "Rank Car Listings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_car_auction_active",
+      "method": "get",
+      "path": "/search/car/auction/active",
+      "summary": "Gets active auction car listings for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [
+        {
+          "name": "title_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter on title type"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "autoComplete",
+      "method": "get",
+      "path": "/search/car/auto-complete",
+      "summary": "API for auto-completion of inputs",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field name for which you want auto-completion"
+        },
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input entered so far"
+        },
+        {
+          "name": "include_non_vin_listings",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Flag to indicate whether to include non vin listing terms in results or not. Default is false to avoid un-normalised terms from non vin listings out of results"
+        },
+        {
+          "name": "ignore_case",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate ignore case of current input"
+        },
+        {
+          "name": "term_counts",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate wheather to include term counts as well in response"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort the response, either by index or count(default)"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "seller type for autocomplete"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_car_fsbo_active",
+      "method": "get",
+      "path": "/search/car/fsbo/active",
+      "summary": "Gets active private party car listings for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "oemSearch",
+      "method": "get",
+      "path": "/search/car/incentive/oem",
+      "summary": "Gets oem incentive listings for the given search criteria",
+      "tags": [
+        "OEM Incentive Search"
+      ],
+      "parameters": [
+        {
+          "name": "offer_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The type of the incentive"
+        },
+        {
+          "name": "msrp",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "MSRP range to filter listings with the msrp in the range given. Range to be given in the format - min-max e.g. 1000-5000"
+        },
+        {
+          "name": "apr",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "APR range to filter listings with the msrp in the range given. Range to be given in the format - min-max e.g. 1000-5000"
+        },
+        {
+          "name": "monthly",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on Monthly payment amount, usually populated in Lease offers"
+        },
+        {
+          "name": "monthly_per_thousand",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on monthly amount to be paid by customer for every $1000 financed at the advertised APR rate"
+        },
+        {
+          "name": "down_payment",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on down payment offer on car"
+        },
+        {
+          "name": "due_at_signing",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on total amount due at signing, that usually includes first month payment, down payment, acquisition fee etc"
+        },
+        {
+          "name": "security_deposit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on security deposit required for the offer"
+        },
+        {
+          "name": "disposition_fee",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on disposition fee of the car"
+        },
+        {
+          "name": "acquisition_fee",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on acquisition fee of the car"
+        },
+        {
+          "name": "duration",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on offer duration in months"
+        },
+        {
+          "name": "dealer_contribution",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on any contribution from dealer's side"
+        },
+        {
+          "name": "mileage_charge",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Mileage Charge Range range to filter listings with the msrp in the range given. Range to be given in the format - min-max e.g. 100-1000"
+        },
+        {
+          "name": "mileage_charge_limit",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on mileage charge limit the offer is valid up to under the default clauses"
+        },
+        {
+          "name": "cashback_amount",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on cashback amounts listed in offer"
+        },
+        {
+          "name": "cashback_target_group",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on the demographic or any other entity for whom this cashback offer is for. Not all target groups are identified but the most common ones are tagged like Military, Grad students Current owners etc"
+        },
+        {
+          "name": "lease_end_purchase_option",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on amount at the lease end to pay for buying the car"
+        },
+        {
+          "name": "net_capitalised_cost",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on net capitalised cost of the car"
+        },
+        {
+          "name": "gross_capitalised_cost",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on gross capitalised cost of the car"
+        },
+        {
+          "name": "total_monthly_payment",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on gross capitalised cost of the car"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_car_recents",
+      "method": "get",
+      "path": "/search/car/recents",
+      "summary": "Gets Recent car listings for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Radius around the search location (Unit - Miles)"
+        },
+        {
+          "name": "sold",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "sold parameter to fetch only sold listings"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "search",
+      "method": "get",
+      "path": "/search/car/uk/active",
+      "summary": "Gets active car listings in UK for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [
+        {
+          "name": "co2_emissions",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "CO2 emissions"
+        },
+        {
+          "name": "vehicle_registration_mark",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Vehicle Registration Mark"
+        },
+        {
+          "name": "vehicle_registration_date_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Vehicle registration date range to be given in the format [YYYYMMDD] - min-max e.g. 20190523-20190623"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_car_uk_recents",
+      "method": "get",
+      "path": "/search/car/uk/recents",
+      "summary": "Gets Recent UK car listings for the given search criteria",
+      "tags": [
+        "Car Search"
+      ],
+      "parameters": [
+        {
+          "name": "radius",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Radius around the search location (Unit - Miles)"
+        },
+        {
+          "name": "sold",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "sold parameter to fetch only sold listings"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_heavy_equipment_active",
+      "method": "get",
+      "path": "/search/heavy-equipment/active",
+      "summary": "Gets active heavy equipment listings for the given search criteria",
+      "tags": [
+        "Heavy Equipment Search"
+      ],
+      "parameters": [
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter heavy equipments on their category"
+        },
+        {
+          "name": "sub_category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter heavy equipments on their sub-category"
+        },
+        {
+          "name": "hours_used_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Hours used range to filter heavy equipments with the their usage in the range given. Range to be given in the format - min-max e.g. 1000-5000"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_heavy_equipment_auto_complete",
+      "method": "get",
+      "path": "/search/heavy-equipment/auto-complete",
+      "summary": "API for auto-completion of inputs",
+      "tags": [
+        "Heavy Equipment Search"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field name for which you want auto-completion"
+        },
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input entered so far"
+        },
+        {
+          "name": "ignore_case",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate ignore case of current input"
+        },
+        {
+          "name": "term_counts",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate wheather to include term counts as well in response"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort the response, either by index or count(default)"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "seller type for autocomplete"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_motorcycle_active",
+      "method": "get",
+      "path": "/search/motorcycle/active",
+      "summary": "Gets active motorcycle listings for the given search criteria",
+      "tags": [
+        "Motorcycle Search"
+      ],
+      "parameters": [
+        {
+          "name": "taxonomy_vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Taxonomy VIN of the motorcycle"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_motorcycle_auto_complete",
+      "method": "get",
+      "path": "/search/motorcycle/auto-complete",
+      "summary": "API for auto-completion of inputs",
+      "tags": [
+        "Motorcycle Search"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field name for which you want auto-completion"
+        },
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input entered so far"
+        },
+        {
+          "name": "ignore_case",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate ignore case of current input"
+        },
+        {
+          "name": "term_counts",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate wheather to include term counts as well in response"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort the response, either by index or count(default)"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "seller type for autocomplete"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_rv_active",
+      "method": "get",
+      "path": "/search/rv/active",
+      "summary": "Gets active RV listings for the given search criteria",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [
+        {
+          "name": "class",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter RV listings on class"
+        },
+        {
+          "name": "slideouts",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter RV listings on slideouts"
+        },
+        {
+          "name": "length_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "length range to filter listings with the length in the range given. Range to be given in the format - min-max e.g. 50-200"
+        },
+        {
+          "name": "length",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter RV listings on length"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_rv_auto_complete",
+      "method": "get",
+      "path": "/search/rv/auto-complete",
+      "summary": "API for auto-completion of inputs",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field name for which you want auto-completion"
+        },
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input entered so far"
+        },
+        {
+          "name": "ignore_case",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate ignore case of current input"
+        },
+        {
+          "name": "term_counts",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate wheather to include term counts as well in response"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort the response, either by index or count(default)"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "seller type for autocomplete"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search_rv_uk_active",
+      "method": "get",
+      "path": "/search/rv/uk/active",
+      "summary": "Gets active RV listings for the given search criteria",
+      "tags": [
+        "RV Search"
+      ],
+      "parameters": [
+        {
+          "name": "category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter RV listings on category"
+        },
+        {
+          "name": "postal_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter listing on postal code around which they are listed"
+        },
+        {
+          "name": "mtplm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on mtplm"
+        },
+        {
+          "name": "sub_category",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their sub-category"
+        },
+        {
+          "name": "availability_status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their availability_status"
+        },
+        {
+          "name": "berths",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their berths"
+        },
+        {
+          "name": "width_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "width range to filter listings on width in the range given. Range to be given in the format - min-max e.g. 4-8"
+        },
+        {
+          "name": "exterior_length_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "width range to filter listings on exterior_length in the range given. Range to be given in the format - min-max e.g. 4-8"
+        },
+        {
+          "name": "interior_length_range",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "width range to filter listings on interior_length in the range given. Range to be given in the format - min-max e.g. 4-8"
+        },
+        {
+          "name": "drive_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their drive_type"
+        },
+        {
+          "name": "steering",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their steering"
+        },
+        {
+          "name": "chassis",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "To filter rv on their chassis"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_specs_car_auto_complete",
+      "method": "get",
+      "path": "/specs/car/auto-complete",
+      "summary": "API for auto-completion of inputs based on taxonomy",
+      "tags": [
+        "VIN Decoder API"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Field name for which you want auto-completion"
+        },
+        {
+          "name": "input",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Input entered so far"
+        },
+        {
+          "name": "ignore_case",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean variable to indicate ignore case of current input"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getTaxonomyTerms",
+      "method": "get",
+      "path": "/specs/car/terms",
+      "summary": "API for getting terms from taxonomy",
+      "tags": [
+        "VIN Decoder API"
+      ],
+      "parameters": [
+        {
+          "name": "field",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Comma separated list of fields to get terms for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDailyStats",
+      "method": "get",
+      "path": "/stats/car",
+      "summary": "Price, Miles and Days on Market stats",
+      "tags": [
+        "Cars Market API"
+      ],
+      "parameters": [
+        {
+          "name": "country",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Country for which the stats are to be searched"
+        },
+        {
+          "name": "car_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Inventory type for which stats are to be searched, default is used"
+        },
+        {
+          "name": "ymm",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Year, Make, Model of the car, Separated by pipe e.g. ymm=2015|ford|f-150"
+        },
+        {
+          "name": "ymmt",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Year, Make, Model, Trim of the car, Separated by pipe e.g. ymmt=2015|ford|f-150|platinum"
+        },
+        {
+          "name": "taxonomy_vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Taxonomy vin for referance to find stats of similar cars"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "VIN that will be transformed to taxonomy_vin"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "State level stats"
+        },
+        {
+          "name": "city_state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "City level stats, pipe seperated like city_state=jacksonville|FL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_car_dealer_inventory_active": "/** Get dealers active inventory */\nfunction get_car_dealer_inventory_active(params: void): Promise<any>;",
+    "getRecallHistory": "/** Recall info by vin */\nfunction getRecallHistory(params: {\n    page?: number; // in query\n  }): Promise<any>;",
+    "get": "/** get client filters */\nfunction get(params: {\n    country: string; // in query\n  }): Promise<any>;",
+    "set": "/** set client filters */\nfunction set(params: {\n    country: string; // in query\n  }): Promise<any>;",
+    "crmCheck": "/** CRM check of a particular vin */\nfunction crmCheck(params: {\n    sale_date: string; // in query\n  }): Promise<any>;",
+    "get_dealer_car_uk_id": "/** Dealer by id */\nfunction get_dealer_car_uk_id(params: {\n    id: string; // in path\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "getDealer": "/** Dealer by id */\nfunction getDealer(params: {\n    id: string; // in path\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealer_heavy_equipment_id": "/** Dealer by id */\nfunction get_dealer_heavy_equipment_id(params: {\n    id: string; // in path\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealer_motorcycle_id": "/** Dealer by id */\nfunction get_dealer_motorcycle_id(params: {\n    id: string; // in path\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealer_rv_id": "/** Dealer by id */\nfunction get_dealer_rv_id(params: {\n    id: string; // in path\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "dealerSearch": "/** Find car dealers around */\nfunction dealerSearch(params: {\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealers_car_uk": "/** Find car dealers around */\nfunction get_dealers_car_uk(params: {\n    county?: string; // in query\n    postal_code?: string; // in query\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealers_heavy_equipment": "/** Find car dealers around */\nfunction get_dealers_heavy_equipment(params: {\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealers_motorcycle": "/** Find car dealers around */\nfunction get_dealers_motorcycle(params: {\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "get_dealers_rv": "/** Find car dealers around */\nfunction get_dealers_rv(params: {\n    provider?: boolean; // in query\n  }): Promise<any>;",
+    "decodeViaEPI": "/** EPI VIN Decoder */\nfunction decodeViaEPI(params: void): Promise<any>;",
+    "decodeViaNeoVIN": "/** NeoVIN Decoder */\nfunction decodeViaNeoVIN(params: {\n    include_generic?: boolean; // in query\n    force_decode?: boolean; // in query\n  }): Promise<any>;",
+    "decode": "/** VIN Decoder */\nfunction decode(params: {\n    vin: string; // in path\n  }): Promise<any>;",
+    "get_history_car_uk_vrm": "/** Get a cars online listing history */\nfunction get_history_car_uk_vrm(params: {\n    page?: number; // in query\n    include_duplicates?: boolean; // in query\n  }): Promise<any>;",
+    "getCarHistory": "/** Get a cars online listing history */\nfunction getCarHistory(params: {\n    fields?: string; // in query\n    page?: number; // in query\n    include_duplicates?: boolean; // in query\n  }): Promise<any>;",
+    "getCachedImage": "/** Fetch cached image */\nfunction getCachedImage(params: {\n    listingID: string; // in path\n    imageID: string; // in path\n  }): Promise<any>;",
+    "get_listing_car_auction_id": "/** Listing by id */\nfunction get_listing_car_auction_id(params: void): Promise<any>;",
+    "get_listing_car_auction_id_extra": "/** Long text Listings attributes for Listing with the given id */\nfunction get_listing_car_auction_id_extra(params: void): Promise<any>;",
+    "get_listing_car_auction_id_media": "/** Listing media by id */\nfunction get_listing_car_auction_id_media(params: void): Promise<any>;",
+    "get_listing_car_fsbo_id": "/** Listing by id */\nfunction get_listing_car_fsbo_id(params: void): Promise<any>;",
+    "get_listing_car_fsbo_id_extra": "/** Long text Listings attributes for Listing with the given id */\nfunction get_listing_car_fsbo_id_extra(params: void): Promise<any>;",
+    "get_listing_car_fsbo_id_media": "/** Listing media by id */\nfunction get_listing_car_fsbo_id_media(params: void): Promise<any>;",
+    "get_listing_car_uk_id": "/** Listing by id */\nfunction get_listing_car_uk_id(params: void): Promise<any>;",
+    "get_listing_car_uk_id_extra": "/** Long text Listings attributes for Listing with the given id */\nfunction get_listing_car_uk_id_extra(params: void): Promise<any>;",
+    "get_listing_car_uk_id_media": "/** Listing media by id */\nfunction get_listing_car_uk_id_media(params: void): Promise<any>;",
+    "getListing": "/** Listing by id */\nfunction getListing(params: void): Promise<any>;",
+    "get_listing_car_id_extra": "/** Long text Listings attributes for Listing with the given id */\nfunction get_listing_car_id_extra(params: void): Promise<any>;",
+    "get_listing_car_id_media": "/** Listing media by id */\nfunction get_listing_car_id_media(params: void): Promise<any>;",
+    "get_listing_heavy_equipment_id": "/** Heavy equipment listing by id */\nfunction get_listing_heavy_equipment_id(params: void): Promise<any>;",
+    "get_listing_heavy_equipment_id_extra": "/** Long text Heavy equipment Listings attributes for Listing with the given id */\nfunction get_listing_heavy_equipment_id_extra(params: void): Promise<any>;",
+    "get_listing_heavy_equipment_id_media": "/** Listing media by id */\nfunction get_listing_heavy_equipment_id_media(params: void): Promise<any>;",
+    "get_listing_motorcycle_id": "/** Motorcycle listing by id */\nfunction get_listing_motorcycle_id(params: void): Promise<any>;",
+    "get_listing_motorcycle_id_extra": "/** Long text Motorcycle Listings attributes for Listing with the given id */\nfunction get_listing_motorcycle_id_extra(params: void): Promise<any>;",
+    "get_listing_motorcycle_id_media": "/** Motorcycle listing media by id */\nfunction get_listing_motorcycle_id_media(params: void): Promise<any>;",
+    "get_listing_rv_uk_id": "/** RV listing by id */\nfunction get_listing_rv_uk_id(params: void): Promise<any>;",
+    "get_listing_rv_uk_id_extra": "/** Long text RV Listings attributes for Listing with the given id */\nfunction get_listing_rv_uk_id_extra(params: void): Promise<any>;",
+    "get_listing_rv_uk_id_media": "/** Listing media by id */\nfunction get_listing_rv_uk_id_media(params: void): Promise<any>;",
+    "get_listing_rv_id": "/** RV listing by id */\nfunction get_listing_rv_id(params: void): Promise<any>;",
+    "get_listing_rv_id_extra": "/** Long text RV Listings attributes for Listing with the given id */\nfunction get_listing_rv_id_extra(params: void): Promise<any>;",
+    "get_listing_rv_id_media": "/** Listing media by id */\nfunction get_listing_rv_id_media(params: void): Promise<any>;",
+    "getMDS": "/** Market Days Supply */\nfunction getMDS(params: {\n    vin?: string; // in query\n    exact?: boolean; // in query\n    radius?: number; // in query\n    debug?: boolean; // in query\n    include_sold?: boolean; // in query\n  }): Promise<any>;",
+    "getPopularCars": "/** Get make model wise top 50 popular cars on national, state, city level */\nfunction getPopularCars(params: {\n    state?: string; // in query\n    city_state?: string; // in query\n    car_type: string; // in query\n    country?: string; // in query\n  }): Promise<any>;",
+    "predictCarPrice": "/** Predict car price based on it's specifications */\nfunction predictCarPrice(params: {\n    vin?: string; // in query\n    car_type: string; // in query\n    year?: number; // in query\n    make?: string; // in query\n    model?: string; // in query\n    trim?: string; // in query\n    is_certified?: boolean; // in query\n    carfax_1_owner?: boolean; // in query\n    carfax_clean_title?: boolean; // in query\n    base_exterior_color?: string; // in query\n    base_interior_color?: string; // in query\n    transmission?: string; // in query\n    drivetrain?: string; // in query\n    engine_size?: number; // in query\n    engine_block?: string; // in query\n    cylinders?: number; // in query\n    doors?: number; // in query\n    highway_mpg?: number; // in query\n    city_mpg?: number; // in query\n    latitude?: number; // in query\n    longitude?: number; // in query\n    miles?: number; // in query\n    zip?: string; // in query\n    country?: string; // in query\n  }): Promise<any>;",
+    "fareValue": "/** Predict fare value of car for UK based on YMMT & miles */\nfunction fareValue(params: {\n    vrm?: string; // in query\n    year?: number; // in query\n    make?: string; // in query\n    model?: string; // in query\n    variant?: string; // in query\n    miles?: number; // in query\n    postal_code?: string; // in query\n    radius?: number; // in query\n  }): Promise<any>;",
+    "predictUkCarPrice": "/** Predict car price for UK based on it's specifications */\nfunction predictUkCarPrice(params: {\n    vrm?: string; // in query\n    year?: number; // in query\n    make?: string; // in query\n    model?: string; // in query\n    trim?: string; // in query\n    base_exterior_color?: string; // in query\n    transmission?: string; // in query\n    drivetrain?: string; // in query\n    engine_size?: number; // in query\n    cylinders?: number; // in query\n    doors?: number; // in query\n    fuel_type?: string; // in query\n    highway_mpg?: number; // in query\n    city_mpg?: number; // in query\n    combined_mpg?: number; // in query\n    latitude?: number; // in query\n    longitude?: number; // in query\n    miles?: number; // in query\n    zip?: string; // in query\n  }): Promise<any>;",
+    "getSalesCount": "/** Get sales count by make, model, year, trim or taxonomy vin */\nfunction getSalesCount(params: {\n    car_type?: string; // in query\n    make?: string; // in query\n    mm?: string; // in query\n    ymm?: string; // in query\n    ymmt?: string; // in query\n    taxonomy_vin?: string; // in query\n    state?: string; // in query\n    city_state?: string; // in query\n    vin?: string; // in query\n    country?: string; // in query\n  }): Promise<any>;",
+    "get_search_car_active": "/** Gets active car listings for the given search criteria */\nfunction get_search_car_active(params: void): Promise<any>;",
+    "searchAndRankCar": "/** Compute relative rank for car listings. */\nfunction searchAndRankCar(params: {\n    page?: number; // in query\n  }): Promise<any>;",
+    "rankCar": "/** Compute relative rank for car listings. */\nfunction rankCar(params: void): Promise<any>;",
+    "get_search_car_auction_active": "/** Gets active auction car listings for the given search criteria */\nfunction get_search_car_auction_active(params: {\n    title_type?: string; // in query\n  }): Promise<any>;",
+    "autoComplete": "/** API for auto-completion of inputs */\nfunction autoComplete(params: {\n    field: string; // in query\n    input: string; // in query\n    include_non_vin_listings?: string; // in query\n    ignore_case?: boolean; // in query\n    term_counts?: boolean; // in query\n    sort_by?: string; // in query\n    seller_type?: string; // in query\n  }): Promise<any>;",
+    "get_search_car_fsbo_active": "/** Gets active private party car listings for the given search criteria */\nfunction get_search_car_fsbo_active(params: void): Promise<any>;",
+    "oemSearch": "/** Gets oem incentive listings for the given search criteria */\nfunction oemSearch(params: {\n    offer_type?: string; // in query\n    msrp?: string; // in query\n    apr?: string; // in query\n    monthly?: string; // in query\n    monthly_per_thousand?: string; // in query\n    down_payment?: string; // in query\n    due_at_signing?: string; // in query\n    security_deposit?: string; // in query\n    disposition_fee?: string; // in query\n    acquisition_fee?: string; // in query\n    duration?: string; // in query\n    dealer_contribution?: string; // in query\n    mileage_charge?: string; // in query\n    mileage_charge_limit?: string; // in query\n    cashback_amount?: string; // in query\n    cashback_target_group?: string; // in query\n    lease_end_purchase_option?: string; // in query\n    net_capitalised_cost?: string; // in query\n    gross_capitalised_cost?: string; // in query\n    total_monthly_payment?: string; // in query\n  }): Promise<any>;",
+    "get_search_car_recents": "/** Gets Recent car listings for the given search criteria */\nfunction get_search_car_recents(params: {\n    radius?: number; // in query\n    sold?: boolean; // in query\n  }): Promise<any>;",
+    "search": "/** Gets active car listings in UK for the given search criteria */\nfunction search(params: {\n    co2_emissions?: string; // in query\n    vehicle_registration_mark?: string; // in query\n    vehicle_registration_date_range?: string; // in query\n  }): Promise<any>;",
+    "get_search_car_uk_recents": "/** Gets Recent UK car listings for the given search criteria */\nfunction get_search_car_uk_recents(params: {\n    radius?: number; // in query\n    sold?: boolean; // in query\n  }): Promise<any>;",
+    "get_search_heavy_equipment_active": "/** Gets active heavy equipment listings for the given search criteria */\nfunction get_search_heavy_equipment_active(params: {\n    category?: string; // in query\n    sub_category?: string; // in query\n    hours_used_range?: string; // in query\n  }): Promise<any>;",
+    "get_search_heavy_equipment_auto_complete": "/** API for auto-completion of inputs */\nfunction get_search_heavy_equipment_auto_complete(params: {\n    field: string; // in query\n    input: string; // in query\n    ignore_case?: boolean; // in query\n    term_counts?: boolean; // in query\n    sort_by?: string; // in query\n    seller_type?: string; // in query\n  }): Promise<any>;",
+    "get_search_motorcycle_active": "/** Gets active motorcycle listings for the given search criteria */\nfunction get_search_motorcycle_active(params: {\n    taxonomy_vin?: string; // in query\n  }): Promise<any>;",
+    "get_search_motorcycle_auto_complete": "/** API for auto-completion of inputs */\nfunction get_search_motorcycle_auto_complete(params: {\n    field: string; // in query\n    input: string; // in query\n    ignore_case?: boolean; // in query\n    term_counts?: boolean; // in query\n    sort_by?: string; // in query\n    seller_type?: string; // in query\n  }): Promise<any>;",
+    "get_search_rv_active": "/** Gets active RV listings for the given search criteria */\nfunction get_search_rv_active(params: {\n    class?: string; // in query\n    slideouts?: string; // in query\n    length_range?: string; // in query\n    length?: string; // in query\n  }): Promise<any>;",
+    "get_search_rv_auto_complete": "/** API for auto-completion of inputs */\nfunction get_search_rv_auto_complete(params: {\n    field: string; // in query\n    input: string; // in query\n    ignore_case?: boolean; // in query\n    term_counts?: boolean; // in query\n    sort_by?: string; // in query\n    seller_type?: string; // in query\n  }): Promise<any>;",
+    "get_search_rv_uk_active": "/** Gets active RV listings for the given search criteria */\nfunction get_search_rv_uk_active(params: {\n    category?: string; // in query\n    postal_code?: string; // in query\n    mtplm?: string; // in query\n    sub_category?: string; // in query\n    availability_status?: string; // in query\n    berths?: string; // in query\n    width_range?: string; // in query\n    exterior_length_range?: string; // in query\n    interior_length_range?: string; // in query\n    drive_type?: string; // in query\n    steering?: string; // in query\n    chassis?: string; // in query\n  }): Promise<any>;",
+    "get_specs_car_auto_complete": "/** API for auto-completion of inputs based on taxonomy */\nfunction get_specs_car_auto_complete(params: {\n    field: string; // in query\n    input: string; // in query\n    ignore_case?: boolean; // in query\n  }): Promise<any>;",
+    "getTaxonomyTerms": "/** API for getting terms from taxonomy */\nfunction getTaxonomyTerms(params: {\n    field: string; // in query\n  }): Promise<any>;",
+    "getDailyStats": "/** Price, Miles and Days on Market stats */\nfunction getDailyStats(params: {\n    country?: string; // in query\n    car_type?: string; // in query\n    ymm?: string; // in query\n    ymmt?: string; // in query\n    taxonomy_vin?: string; // in query\n    vin?: string; // in query\n    state?: string; // in query\n    city_state?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 42600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 42220,
+    "reductionPercent": 99.1,
+    "endpointCount": 71
+  },
+  "createdAt": "2026-11-21T18:21:25.086Z"
+}

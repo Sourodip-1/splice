@@ -1,0 +1,30 @@
+{
+  "name": "betfair-com",
+  "version": "1.0.1423",
+  "title": "Betfair: Exchange Streaming API",
+  "description": "API to receive streamed updates. This is an ssl socket connection of CRLF delimited json messages (see RequestMessage & ResponseMessage)",
+  "baseUrl": "http://stream-api.betfair.com:443/api",
+  "endpoints": [
+    {
+      "id": "post_request",
+      "method": "post",
+      "path": "/request",
+      "summary": "This is a socket protocol delimited by CRLF (not http)",
+      "tags": [],
+      "parameters": [],
+      "requestBodyType": "AllRequestTypesExample",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_request": "/** This is a socket protocol delimited by CRLF (not http) */\nfunction post_request(params: void, body: AllRequestTypesExample): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 220,
+    "reductionPercent": 36.7,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T18:21:55.135Z"
+}

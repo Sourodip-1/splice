@@ -1,0 +1,106 @@
+{
+  "name": "byautomata-io",
+  "version": "1.0.1",
+  "title": "Automata Market Intelligence API",
+  "description": "This document provides the documentation for the Market Intelligence API by Automata. Get your API Key at https://apis.byautomata.io and check out our <a href='https://www.getpostman.com/collections/d182a1c78d4491d55e19'>Postman Collection</a>.<br><br>The root API endpoint is https://api.byautomata.io. Please refer to the code samples for examples of how to call the Market Intelligence API. The ContentPro endpoints (/contentpro-search and /contentpro-similar-text) are not included in the standard Market Intelligence API plans. Please contact support@byautomata.io for access.",
+  "baseUrl": "https://api.byautomata.io",
+  "endpoints": [
+    {
+      "id": "get_contentpro_search",
+      "method": "get",
+      "path": "/contentpro-search",
+      "summary": "Send search terms to receive the most relevant articles and companies.",
+      "tags": [
+        "contentpro-search"
+      ],
+      "parameters": [
+        {
+          "name": "terms",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "We provide information about related companies and articles based on the search terms you provide. Separate search terms with commas. Ex. https://api.byautomata.io/contentpro-search?terms=cloud+computing,enterprise,security"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_contentpro_similar_text",
+      "method": "post",
+      "path": "/contentpro-similar-text",
+      "summary": "The /contentpro-similar-text endpoint accepts and arbitrary piece of text and returns similar articles and blogs written by companies.",
+      "tags": [
+        "contentpro-similar-text"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    text: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_search",
+      "method": "get",
+      "path": "/search",
+      "summary": "Send search terms to receive the most relevant companies along with text snippets.",
+      "tags": [
+        "search"
+      ],
+      "parameters": [
+        {
+          "name": "terms",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "We provide information about related companies based on the search terms you provide. Separate search terms with commas. Ex. https://api.byautomata.io/search?link=cloud+computing,enterprise,security"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Page number of search results. Ex. https://api.byautomata.io/search?page=0&link=cloud+computing,enterprise,security"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_similar",
+      "method": "get",
+      "path": "/similar",
+      "summary": "Send a company website to receive a list of companies related to them.",
+      "tags": [
+        "similar"
+      ],
+      "parameters": [
+        {
+          "name": "link",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "We'll provide information about related companies based on the site you provide. If a LinkedIn page is sent, we will try to identify the company related to the page. Ex. https://api.byautomata.io/similar?link=ibm.com"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Page number of search results. Ex. https://api.byautomata.io/similar?link=ibm.com&page=1"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_contentpro_search": "/** Send search terms to receive the most relevant articles and companies. */\nfunction get_contentpro_search(params: {\n    terms: string; // in query\n  }): Promise<any>;",
+    "post_contentpro_similar_text": "/** The /contentpro-similar-text endpoint accepts and arbitrary piece of text and returns similar articles and blogs written by companies. */\nfunction post_contentpro_similar_text(params: void, body: {\n    text: string;\n  }): Promise<any>;",
+    "get_search": "/** Send search terms to receive the most relevant companies along with text snippets. */\nfunction get_search(params: {\n    terms: string; // in query\n    page?: string; // in query\n  }): Promise<any>;",
+    "get_similar": "/** Send a company website to receive a list of companies related to them. */\nfunction get_similar(params: {\n    link: string; // in query\n    page?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2020,
+    "reductionPercent": 84.2,
+    "endpointCount": 4
+  },
+  "createdAt": "2026-11-21T18:22:11.162Z"
+}

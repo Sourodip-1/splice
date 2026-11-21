@@ -1,0 +1,2927 @@
+{
+  "name": "circuitsandbox-net",
+  "version": "2.9.235",
+  "title": "REST API Version 2",
+  "description": "Circuit REST API to interact with the Circuit system.\n\n[Learn more about the Circuit Development Community](https://www.circuit.com/web/developers/home)",
+  "baseUrl": "https://circuitsandbox.net/rest/v2",
+  "endpoints": [
+    {
+      "id": "getConversations",
+      "method": "get",
+      "path": "/conversations",
+      "summary": "Gets a list of conversations",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "modTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The modification time of the conversation in UTC format. During the query the conversations before (<i>default</i>) or after this timestamp are returned. In case no timestamp is specified the current server time in UTC is used, i.e. the last 25 modified conversations are returned"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The direction of the search based on the modification time. Valid values are either BEFORE (default) or AFTER"
+        },
+        {
+          "name": "results",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The maximum number of returned results (default 25). The maximum allowed value is 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConversationsById",
+      "method": "get",
+      "path": "/conversations/byIds",
+      "summary": "Gets conversations",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convIds",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The array of IDs of the conversations which should be retrieved"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getCommunityConversations",
+      "method": "get",
+      "path": "/conversations/community",
+      "summary": "Gets a list of communities",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Defines the type of sorting for the community conversations (default is alphabetical)"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Defines the ordering of the conversations (default is ascending)"
+        },
+        {
+          "name": "includeOwn",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to false only conversations are returned where the user is no member of, otherwise all community conversations are returned"
+        },
+        {
+          "name": "startIndex",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The index of the conversation that is the first one that has to be returned. E.g. if a request starts with startIndex 40 and results 20 the conversations 40 to 60 are returned"
+        },
+        {
+          "name": "results",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The maximum number of returned results (default 25). The maximum allowed value is 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createCommunityConversation",
+      "method": "post",
+      "path": "/conversations/community",
+      "summary": "Creates a community conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateConversationCommunity",
+      "method": "put",
+      "path": "/conversations/community/{convId}",
+      "summary": "Updates the information of a community",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which should be updated"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "joinCommunityConversation",
+      "method": "post",
+      "path": "/conversations/community/{convId}/join",
+      "summary": "Adds the authenticated user to a community",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which the user will join"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addParticipantCommunity",
+      "method": "post",
+      "path": "/conversations/community/{convId}/participants",
+      "summary": "Adds participants to a community",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the participant has to be added."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeParticipantCommunity",
+      "method": "delete",
+      "path": "/conversations/community/{convId}/participants",
+      "summary": "Removes participants from a community",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation from which the participant have to be removed"
+        },
+        {
+          "name": "participants",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The IDs or the unique email addresses of the Circuit users that have to be removed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getJoinDetailsMultiple",
+      "method": "get",
+      "path": "/conversations/conversationdetails",
+      "summary": "Gets the conference details for multiple conversations",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convIds",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "An array of IDs of the conversations for which the join details should be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDirectConversation",
+      "method": "get",
+      "path": "/conversations/direct",
+      "summary": "Checks for a 1-to-1 conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "participant",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The participant that will be part of this conversation together with the creator, specified by the Circuit user ID or the unique email address"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createDirectConversation",
+      "method": "post",
+      "path": "/conversations/direct",
+      "summary": "Creates a 1-to-1 conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFavoriteConversations",
+      "method": "get",
+      "path": "/conversations/favorite",
+      "summary": "Gets favorite conversations",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createGroupConversation",
+      "method": "post",
+      "path": "/conversations/group",
+      "summary": "Creates a group conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateConversationGroup",
+      "method": "put",
+      "path": "/conversations/group/{convId}",
+      "summary": "Updates the information of a group conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which should be updated"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addParticipantGroup",
+      "method": "post",
+      "path": "/conversations/group/{convId}/participants",
+      "summary": "Adds participants to a group conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the participant has to be added."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeParticipantGroup",
+      "method": "delete",
+      "path": "/conversations/group/{convId}/participants",
+      "summary": "Removes participants from a group conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation from which the participant have to be removed"
+        },
+        {
+          "name": "participants",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The IDs or the unique email addresses of the Circuit users that have to be removed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConversationsByLabel",
+      "method": "get",
+      "path": "/conversations/label/{labelId}",
+      "summary": "Returns conversations with a certain label",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "labelId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the label to look for"
+        },
+        {
+          "name": "nextPagePointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pointer to the next page of conversations if there are any"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Numbers of max conversations per page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFlagItemConv",
+      "method": "get",
+      "path": "/conversations/messages/flag",
+      "summary": "Gets a list of the flagged messages",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSingleConversationtem",
+      "method": "get",
+      "path": "/conversations/messages/{itemId}",
+      "summary": "Returns a text item",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "moderateConversation",
+      "method": "post",
+      "path": "/conversations/moderate/{convId}",
+      "summary": "Set conversation moderated",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be set to moderated state"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "resolveInvitationToken",
+      "method": "get",
+      "path": "/conversations/resolveinvitetoken",
+      "summary": "Resolves an invite token to a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The invite token to resolve"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchConversations",
+      "method": "get",
+      "path": "/conversations/search",
+      "summary": "Performs a conversation search",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "term",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The search term"
+        },
+        {
+          "name": "includeItemIds",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Optional parameter to specify if a deep or normal search is executed. In a deep search all matching item IDs inside every conversation are returned (up to a maximum of 100). For a normal search only the conversation IDs are returned. Default is a normal search (without item IDs)."
+        },
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The search scope, FILES||PEOPLE||MEMBERS||MESSAGES||SENTBY||ALL||CONVERSATIONS||LABEL||FILTER"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unmoderateConversation",
+      "method": "post",
+      "path": "/conversations/unmoderate/{convId}",
+      "summary": "Set conversation unmoderated",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be set to unmoderated state"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConversationbyId",
+      "method": "get",
+      "path": "/conversations/{convId}",
+      "summary": "Gets a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which should be updated"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "archiveConversation",
+      "method": "post",
+      "path": "/conversations/{convId}/archive",
+      "summary": "Archives conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be archived"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "undoArchiveConversation",
+      "method": "delete",
+      "path": "/conversations/{convId}/archive",
+      "summary": "Unmute conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be unmarked as muted"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getJoinDetails",
+      "method": "get",
+      "path": "/conversations/{convId}/conversationdetails",
+      "summary": "Gets the conference details of a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation for which the join details should be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addFavorite",
+      "method": "post",
+      "path": "/conversations/{convId}/favorite",
+      "summary": "Adds a conversation to the favorites",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be marked as favorite"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteFavorite",
+      "method": "delete",
+      "path": "/conversations/{convId}/favorite",
+      "summary": "Removes a conversation from favorites",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation which will be unmarked as favorite"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getConversationItems",
+      "method": "get",
+      "path": "/conversations/{convId}/items",
+      "summary": "Gets a list of conversation items",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the items belong"
+        },
+        {
+          "name": "modTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The modification time of the item in UTC format. During the query the items before (default) or after this timestamps are returned. In case no timestamp is specified the current server time in UTC is used, i.e. the last 25 modified items are returned"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The direction of the search based on the modification time. Valid values are either BEFORE (default) or AFTER"
+        },
+        {
+          "name": "results",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The maximum number of returned results (default 25). The maximum allowed value is 100."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "assignLabel",
+      "method": "post",
+      "path": "/conversations/{convId}/label",
+      "summary": "Adds a label to a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the label is added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unassignLabel",
+      "method": "delete",
+      "path": "/conversations/{convId}/label/{labelId}",
+      "summary": "Removes a label from a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation from which the label is removed"
+        },
+        {
+          "name": "labelId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The actual label "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTextItem",
+      "method": "post",
+      "path": "/conversations/{convId}/messages",
+      "summary": "Adds a message to a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the new item has to be added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFlagItem",
+      "method": "get",
+      "path": "/conversations/{convId}/messages/flag",
+      "summary": "Gets a list of the flagged messages of a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addTextItemWithParent",
+      "method": "post",
+      "path": "/conversations/{convId}/messages/{itemId}",
+      "summary": "Adds a message to an item",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the new item has to be added"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item to which the new one has to be added as child"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTextItem",
+      "method": "put",
+      "path": "/conversations/{convId}/messages/{itemId}",
+      "summary": "Updates a message",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item to update"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteTextItem",
+      "method": "delete",
+      "path": "/conversations/{convId}/messages/{itemId}",
+      "summary": "Deletes a message from a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be deleted"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "flagItem",
+      "method": "post",
+      "path": "/conversations/{convId}/messages/{itemId}/flag",
+      "summary": "Adds a flag to a message in a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be flagged"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unFlagItem",
+      "method": "delete",
+      "path": "/conversations/{convId}/messages/{itemId}/flag",
+      "summary": "Removes the flag from a message",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be flagged"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "likeItem",
+      "method": "post",
+      "path": "/conversations/{convId}/messages/{itemId}/like",
+      "summary": "Adds a \"like\" to a message",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be liked"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unlikeItem",
+      "method": "delete",
+      "path": "/conversations/{convId}/messages/{itemId}/like",
+      "summary": "Removes a \"like\" from a message",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the item belongs"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the item that will be unliked"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addModerators",
+      "method": "post",
+      "path": "/conversations/{convId}/moderators",
+      "summary": "Add moderators",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation to which the moderators are added"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeModerators",
+      "method": "delete",
+      "path": "/conversations/{convId}/moderators",
+      "summary": "Remove moderators",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation where the moderators are removed"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getParticipantsByConvId",
+      "method": "get",
+      "path": "/conversations/{convId}/participants",
+      "summary": "Performs a list of participants",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the conversation the participants are searched for."
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "description": "The page size of the hit list"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Part of name to filter the results"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Type of participant to filter the results"
+        },
+        {
+          "name": "searchPointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Pointer for paged output. Add to consecutive request to get next page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPinnedConversations",
+      "method": "get",
+      "path": "/conversations/{convId}/pins",
+      "summary": "Returns pinned topics of a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the conversation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "pinAConversation",
+      "method": "post",
+      "path": "/conversations/{convId}/pins/{itemId}",
+      "summary": "Pins a topic of a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the topic"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unPinAConversation",
+      "method": "delete",
+      "path": "/conversations/{convId}/pins/{itemId}",
+      "summary": "Unpins a topic of a conversation",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "convId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the conversation"
+        },
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the topic"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getActiveSessions",
+      "method": "get",
+      "path": "/rtc/sessions",
+      "summary": "Gets a list of active sessions",
+      "tags": [
+        "RTC"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSpaces",
+      "method": "get",
+      "path": "/spaces",
+      "summary": "Get the spaces",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "a beautiful timestamp"
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "the number of results you want"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSpace",
+      "method": "post",
+      "path": "/spaces/create",
+      "summary": "Create a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getDirectory",
+      "method": "get",
+      "path": "/spaces/directory",
+      "summary": "Get the directory",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "sort the spaces by LAST_CONTENT, NAME, NUMBER_OF_USERS or CREATION_DATE"
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "ascending or descending"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "filter for spaces (JOINED, REQUESTED, OPEN, CLOSED or NOT_JOINED_REQUESTED)"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "some sort of query"
+        },
+        {
+          "name": "pagePointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "page pointer, start with nothing and for next query use returned pointer"
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "number of results to return, 25 by default."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "existsSpaceName",
+      "method": "get",
+      "path": "/spaces/exists/{name}",
+      "summary": "Space name exists",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name to check for existence."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "flagSpaceItem",
+      "method": "put",
+      "path": "/spaces/flag/{itemId}",
+      "summary": "flag a space item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "the id of the item you want to flag"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getFlaggedItems",
+      "method": "get",
+      "path": "/spaces/flagged",
+      "summary": "Get flagged items",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "searchDirection",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "before or after the time stamp"
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The timestamp according to which you want to retrieve the flagged items"
+        },
+        {
+          "name": "searchPointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The searchpointer for the search (initially not set)."
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of results you want to retrieve."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSpacesByIds",
+      "method": "get",
+      "path": "/spaces/ids",
+      "summary": "Get the spaces by their ids",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "ids",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "an array of ids"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSpaceItem",
+      "method": "delete",
+      "path": "/spaces/item/{itemId}",
+      "summary": "deletes a space item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "the id of the spaceItem"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "likeSpaceItem",
+      "method": "put",
+      "path": "/spaces/like/{itemId}",
+      "summary": "Like a space item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item you want to like"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLikes",
+      "method": "get",
+      "path": "/spaces/likes/{itemId}",
+      "summary": "Get the likes of an item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item to retrieve the likes from"
+        },
+        {
+          "name": "searchPointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The searchpointer for the search (initially not set)."
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of results you want to retrieve."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addRecentSpaceSearch",
+      "method": "put",
+      "path": "/spaces/search/add/recent",
+      "summary": "Add recent search ",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "cancelSpaceSearch",
+      "method": "put",
+      "path": "/spaces/search/cancel/{searchId}",
+      "summary": "Cancels a space search of a client.",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "searchId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the search to cancel"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getRecentSearches",
+      "method": "get",
+      "path": "/spaces/search/recent",
+      "summary": "Retrieve recent space searches",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startBasicSpacesSearch",
+      "method": "get",
+      "path": "/spaces/search/startBasic",
+      "summary": "starts a basic search in spaces",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the scope of the search"
+        },
+        {
+          "name": "searchTerm",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the term to search for"
+        },
+        {
+          "name": "startTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the starttime"
+        },
+        {
+          "name": "endTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the end time"
+        },
+        {
+          "name": "prioritySpaces",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "list of prioritized spaces"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "startDetailedSpaceSearch",
+      "method": "get",
+      "path": "/spaces/search/startDetailed",
+      "summary": "starts a detailed search in a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the scope of the search"
+        },
+        {
+          "name": "searchTerm",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "the term to search for"
+        },
+        {
+          "name": "startTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the starttime"
+        },
+        {
+          "name": "endTime",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "the end time"
+        },
+        {
+          "name": "spaceId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "missing documentation"
+        },
+        {
+          "name": "searchId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "missing documentation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateTopicTags",
+      "method": "put",
+      "path": "/spaces/topic/{topicId}/updateTags",
+      "summary": "Update tags",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the topic"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unflagSpaceItem",
+      "method": "put",
+      "path": "/spaces/unflag/{itemId}",
+      "summary": "Unflag a space item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "the id of the item you want to unflag"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unlikeSpaceItem",
+      "method": "put",
+      "path": "/spaces/unlike/{itemId}",
+      "summary": "Unlike a space item",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "itemId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the item you want to unlike"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSpace",
+      "method": "put",
+      "path": "/spaces/{id}",
+      "summary": "Update a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteSpace",
+      "method": "delete",
+      "path": "/spaces/{id}",
+      "summary": "Delete a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "joinSpace",
+      "method": "post",
+      "path": "/spaces/{id}/join",
+      "summary": "Join a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "assignLabels",
+      "method": "post",
+      "path": "/spaces/{id}/labels/assign",
+      "summary": "Assign labels",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unassignLabels",
+      "method": "delete",
+      "path": "/spaces/{id}/labels/unassign",
+      "summary": "Unassign labels",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "leaveSpace",
+      "method": "post",
+      "path": "/spaces/{id}/leave",
+      "summary": "Leave a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addParticipantsToSpace",
+      "method": "post",
+      "path": "/spaces/{id}/participant",
+      "summary": "Add Participant to Space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "v2RemoveParticipantsFromSpace",
+      "method": "post",
+      "path": "/spaces/{id}/participant/remove",
+      "summary": "Removes participants from a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSpaceParticipants",
+      "method": "get",
+      "path": "/spaces/{id}/participants",
+      "summary": "Get the participants of a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "sort the spaces by LAST_CONTENT, NAME, NUMBER_OF_USERS or CREATION_DATE"
+        },
+        {
+          "name": "sortOrder",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "ascending or descending"
+        },
+        {
+          "name": "filterType",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "filtertype for participants (ACCESS_TYPE, ROLE or STATE)"
+        },
+        {
+          "name": "filterValue",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "value for the filter"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "some sort of query"
+        },
+        {
+          "name": "searchPointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The search pointer (leave empty initially)."
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "number of results to return, 25 by default."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPendingParticipants",
+      "method": "get",
+      "path": "/spaces/{id}/participants/pending",
+      "summary": "Get the pending participants of a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        },
+        {
+          "name": "searchPointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The search pointer (leave empty initially)."
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "number of results to return, 25 by default."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPinnedTopics",
+      "method": "get",
+      "path": "/spaces/{id}/pinnedTopics",
+      "summary": "Retrieve pinned topics",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchParticipantsToAdd",
+      "method": "get",
+      "path": "/spaces/{id}/searchParticipantsToAdd",
+      "summary": "Finds participants to add to add to a space ",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The query "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchSpaceParticipants",
+      "method": "get",
+      "path": "/spaces/{id}/searchSpaceParticipants",
+      "summary": "Get the participants of a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the space."
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The query to search with. If searchpointer/hasMotre is returned, refine query."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateReadTimestamp",
+      "method": "put",
+      "path": "/spaces/{id}/updateTimestamp",
+      "summary": "Update read timestamp",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of a space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateParticipantInSpace",
+      "method": "put",
+      "path": "/spaces/{spaceId}/participant",
+      "summary": "Update participant",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getParticipantsImportData",
+      "method": "get",
+      "path": "/spaces/{spaceId}/participant/import/",
+      "summary": "missing documentation",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "missing documentation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "requestSpaceAcces",
+      "method": "post",
+      "path": "/spaces/{spaceId}/participant/request",
+      "summary": "request access for a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "denySpaceAcces",
+      "method": "post",
+      "path": "/spaces/{spaceId}/participant/{participantId}/deny",
+      "summary": "Deny access for a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        },
+        {
+          "name": "participantId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the participant"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "grantSpaceAcces",
+      "method": "post",
+      "path": "/spaces/{spaceId}/participant/{participantId}/grant",
+      "summary": "grant access for a space",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        },
+        {
+          "name": "participantId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the participant"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createSpaceTopic",
+      "method": "post",
+      "path": "/spaces/{spaceId}/topic",
+      "summary": "creates a new space topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the space"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "v2GetTopicWithReplies",
+      "method": "get",
+      "path": "/spaces/{spaceId}/topic/{topicId}",
+      "summary": "Gets space replies and a topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the topic"
+        },
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the topic"
+        },
+        {
+          "name": "numberOfReplies",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of replies"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSpaceTopic",
+      "method": "put",
+      "path": "/spaces/{spaceId}/topic/{topicId}",
+      "summary": "Updates a topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the space"
+        },
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the topic to update"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSpaceReplies",
+      "method": "get",
+      "path": "/spaces/{spaceId}/topic/{topicId}/reply",
+      "summary": "Gets space replies",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the containing space"
+        },
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the topic"
+        },
+        {
+          "name": "searchDirection",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Search before or after a certain timestamp"
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Timestamp to start the search from"
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of results that should be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createReply",
+      "method": "post",
+      "path": "/spaces/{spaceId}/topic/{topicId}/reply",
+      "summary": "creates a reply to a topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the space"
+        },
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the topic"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateSpaceReply",
+      "method": "put",
+      "path": "/spaces/{spaceId}/topic/{topicId}/reply/{replyId}",
+      "summary": "Updates a space reply",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the space"
+        },
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "ID of the topic"
+        },
+        {
+          "name": "replyId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "id of the reply"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSpaceTopics",
+      "method": "get",
+      "path": "/spaces/{spaceId}/topics",
+      "summary": "Gets space topics",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        },
+        {
+          "name": "searchDirection",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Search before or after a certain timestamp"
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Timestamp to start the search from"
+        },
+        {
+          "name": "numberOfResults",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of results that should be returned"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "v2UpdateWelcomeBoxContent",
+      "method": "put",
+      "path": "/spaces/{spaceId}/welcomebox/{content}",
+      "summary": "Update content of welcome box",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "spaceId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Id of the space"
+        },
+        {
+          "name": "content",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The new content"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "pinTopic",
+      "method": "put",
+      "path": "/spaces/{topicId}/pin",
+      "summary": "Pin a topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the topic"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "unpinTopic",
+      "method": "put",
+      "path": "/spaces/{topicId}/unpin",
+      "summary": "Unpin a topic",
+      "tags": [
+        "Spaces"
+      ],
+      "parameters": [
+        {
+          "name": "topicId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the topic to unpin"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "v2GetDeviceInfos",
+      "method": "get",
+      "path": "/telephony/deviceInfos",
+      "summary": "Get devices infos",
+      "tags": [
+        "Telephony"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "v2GetTelephonyConversationId",
+      "method": "get",
+      "path": "/telephony/telephonyConversationId",
+      "summary": "Get telephony conversation id",
+      "tags": [
+        "Telephony"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getJournalEntries",
+      "method": "get",
+      "path": "/telephony/{telephonyConversationId}/journal",
+      "summary": "Get journal",
+      "tags": [
+        "Telephony"
+      ],
+      "parameters": [
+        {
+          "name": "telephonyConversationId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the telephony conversation"
+        },
+        {
+          "name": "timestamp",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "A timestamp, default = 0"
+        },
+        {
+          "name": "numberOfEntries",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of entries, between 1 and 100, default = 25"
+        },
+        {
+          "name": "direction",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The direction (BEFORE||AFTER||BOTH), default = AFTER"
+        },
+        {
+          "name": "journalFilter",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The filter, ALL||MISSED||DIALED||RECEIVED||DIVERTED||VOICEMAILS||UNHERAD_VOICEMAILS. default = ALL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchUser",
+      "method": "get",
+      "path": "/users",
+      "summary": "Search for users",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Search for a user by name"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getLabel",
+      "method": "get",
+      "path": "/users/labels",
+      "summary": "Returns all user labels",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addLabel",
+      "method": "post",
+      "path": "/users/labels",
+      "summary": "Add a user label",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeLabel",
+      "method": "delete",
+      "path": "/users/labels/{labelId}",
+      "summary": "Remove a user label",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [
+        {
+          "name": "labelId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The label value to remove, either the unique ID or the label value"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "searchUsersList",
+      "method": "get",
+      "path": "/users/list",
+      "summary": "Search multiple users.",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "Multiple email addresses or UUIDs."
+        },
+        {
+          "name": "returnFullUserInfo",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean, return full user info?"
+        },
+        {
+          "name": "secondaryLookup",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Boolean, lookup secondary email?"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getPresence",
+      "method": "get",
+      "path": "/users/presence",
+      "summary": "Gets the presence status",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "userIds",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "A list of unique user IDs or email addresses of the users you want to query the presence state for"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "setUserPresence",
+      "method": "put",
+      "path": "/users/presence",
+      "summary": "Updates the presence status",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getProfile",
+      "method": "get",
+      "path": "/users/profile",
+      "summary": "Gets the authenticated user's profile information",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateProfile",
+      "method": "put",
+      "path": "/users/profile",
+      "summary": "Updates the user profile",
+      "tags": [
+        "Conversations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getSupportInfo",
+      "method": "get",
+      "path": "/users/supportinfo",
+      "summary": "Gets the support information",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserByEmailAddress",
+      "method": "get",
+      "path": "/users/{emailAddress}/getUserByEmail",
+      "summary": "Get user by email",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "emailAddress",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The main or secondary email address of a user."
+        },
+        {
+          "name": "secondaryLookup",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "secondaryLookup enabled (default = false)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserById",
+      "method": "get",
+      "path": "/users/{id}",
+      "summary": "Gets the user's profile information",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID or the email address of the user to fetch"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getUserPresence",
+      "method": "get",
+      "path": "/users/{id}/presence",
+      "summary": "Gets the presence status",
+      "tags": [
+        "Users"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID or the email address of the user to fetch."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebHook",
+      "method": "get",
+      "path": "/webhooks",
+      "summary": "Gets a list of webHooks",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addWebHook",
+      "method": "post",
+      "path": "/webhooks",
+      "summary": "Registers a WebHook",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeWebHooks",
+      "method": "delete",
+      "path": "/webhooks",
+      "summary": "Removes all webHooks",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "createIncomingWebhook",
+      "method": "post",
+      "path": "/webhooks/incoming/create/{conversationId}",
+      "summary": "Create a new webhook for existing conversation.",
+      "tags": [
+        "Incoming Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "conversationId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the conversation."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The name of the webhook"
+        },
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The id of the user of the webhook"
+        },
+        {
+          "name": "description",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A short description of the webhook"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getIncomingWebhookByUser",
+      "method": "get",
+      "path": "/webhooks/incoming/user/{userId}",
+      "summary": "Get all webhooks of a special user.",
+      "tags": [
+        "Incoming Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the user."
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Max number of hooks per request. Default is 25"
+        },
+        {
+          "name": "searchpointer",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Start of search if consequtive call."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "postWebhookAsSlackMessage",
+      "method": "post",
+      "path": "/webhooks/incoming/{webhookId}",
+      "summary": "Post text item for conversation via webhook.",
+      "tags": [
+        "Incoming Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "webhookId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the webhook."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "deleteIncomingWebhook",
+      "method": "delete",
+      "path": "/webhooks/incoming/{webhookId}",
+      "summary": "Delete an existing webhook",
+      "tags": [
+        "Incoming Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "webhookId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The id of the webhook"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "addPresenceWebHook",
+      "method": "post",
+      "path": "/webhooks/presence",
+      "summary": "Registers Presence WebHook registration",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updatePresenceWebHook",
+      "method": "put",
+      "path": "/webhooks/presence/{id}",
+      "summary": "Updates a Presence WebHook registration",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the webHook to update"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "getWebHookById",
+      "method": "get",
+      "path": "/webhooks/{id}",
+      "summary": "Gets a webHook",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the webHook to fetch"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "updateWebHook",
+      "method": "put",
+      "path": "/webhooks/{id}",
+      "summary": "Updates a WebHook registration",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the webHook to update"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "removeWebHook",
+      "method": "delete",
+      "path": "/webhooks/{id}",
+      "summary": "Removes a registered webHook",
+      "tags": [
+        "Outgoing Webhooks"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of the webHook to remove"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "getConversations": "/** Gets a list of conversations */\nfunction getConversations(params: {\n    modTime?: string; // in query\n    direction?: string; // in query\n    results?: number; // in query\n  }): Promise<any>;",
+    "getConversationsById": "/** Gets conversations */\nfunction getConversationsById(params: {\n    convIds: any[]; // in query\n  }): Promise<any>;",
+    "getCommunityConversations": "/** Gets a list of communities */\nfunction getCommunityConversations(params: {\n    sort?: string; // in query\n    order?: string; // in query\n    includeOwn?: boolean; // in query\n    startIndex?: number; // in query\n    results?: number; // in query\n  }): Promise<any>;",
+    "createCommunityConversation": "/** Creates a community conversation */\nfunction createCommunityConversation(params: void): Promise<any>;",
+    "updateConversationCommunity": "/** Updates the information of a community */\nfunction updateConversationCommunity(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "joinCommunityConversation": "/** Adds the authenticated user to a community */\nfunction joinCommunityConversation(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "addParticipantCommunity": "/** Adds participants to a community */\nfunction addParticipantCommunity(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "removeParticipantCommunity": "/** Removes participants from a community */\nfunction removeParticipantCommunity(params: {\n    convId: string; // in path\n    participants: any[]; // in query\n  }): Promise<any>;",
+    "getJoinDetailsMultiple": "/** Gets the conference details for multiple conversations */\nfunction getJoinDetailsMultiple(params: {\n    convIds: any[]; // in query\n  }): Promise<any>;",
+    "getDirectConversation": "/** Checks for a 1-to-1 conversation */\nfunction getDirectConversation(params: {\n    participant: string; // in query\n  }): Promise<any>;",
+    "createDirectConversation": "/** Creates a 1-to-1 conversation */\nfunction createDirectConversation(params: void): Promise<any>;",
+    "getFavoriteConversations": "/** Gets favorite conversations */\nfunction getFavoriteConversations(params: void): Promise<any>;",
+    "createGroupConversation": "/** Creates a group conversation */\nfunction createGroupConversation(params: void): Promise<any>;",
+    "updateConversationGroup": "/** Updates the information of a group conversation */\nfunction updateConversationGroup(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "addParticipantGroup": "/** Adds participants to a group conversation */\nfunction addParticipantGroup(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "removeParticipantGroup": "/** Removes participants from a group conversation */\nfunction removeParticipantGroup(params: {\n    convId: string; // in path\n    participants: any[]; // in query\n  }): Promise<any>;",
+    "getConversationsByLabel": "/** Returns conversations with a certain label */\nfunction getConversationsByLabel(params: {\n    labelId: string; // in path\n    nextPagePointer?: string; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "getFlagItemConv": "/** Gets a list of the flagged messages */\nfunction getFlagItemConv(params: void): Promise<any>;",
+    "getSingleConversationtem": "/** Returns a text item */\nfunction getSingleConversationtem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "moderateConversation": "/** Set conversation moderated */\nfunction moderateConversation(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "resolveInvitationToken": "/** Resolves an invite token to a conversation */\nfunction resolveInvitationToken(params: {\n    token: string; // in query\n  }): Promise<any>;",
+    "searchConversations": "/** Performs a conversation search */\nfunction searchConversations(params: {\n    term: string; // in query\n    includeItemIds?: boolean; // in query\n    scope?: string; // in query\n  }): Promise<any>;",
+    "unmoderateConversation": "/** Set conversation unmoderated */\nfunction unmoderateConversation(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "getConversationbyId": "/** Gets a conversation */\nfunction getConversationbyId(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "archiveConversation": "/** Archives conversation */\nfunction archiveConversation(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "undoArchiveConversation": "/** Unmute conversation */\nfunction undoArchiveConversation(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "getJoinDetails": "/** Gets the conference details of a conversation */\nfunction getJoinDetails(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "addFavorite": "/** Adds a conversation to the favorites */\nfunction addFavorite(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "deleteFavorite": "/** Removes a conversation from favorites */\nfunction deleteFavorite(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "getConversationItems": "/** Gets a list of conversation items */\nfunction getConversationItems(params: {\n    convId: string; // in path\n    modTime?: string; // in query\n    direction?: string; // in query\n    results?: number; // in query\n  }): Promise<any>;",
+    "assignLabel": "/** Adds a label to a conversation */\nfunction assignLabel(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "unassignLabel": "/** Removes a label from a conversation */\nfunction unassignLabel(params: {\n    convId: string; // in path\n    labelId: string; // in path\n  }): Promise<any>;",
+    "addTextItem": "/** Adds a message to a conversation */\nfunction addTextItem(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "getFlagItem": "/** Gets a list of the flagged messages of a conversation */\nfunction getFlagItem(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "addTextItemWithParent": "/** Adds a message to an item */\nfunction addTextItemWithParent(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "updateTextItem": "/** Updates a message */\nfunction updateTextItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "deleteTextItem": "/** Deletes a message from a conversation */\nfunction deleteTextItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "flagItem": "/** Adds a flag to a message in a conversation */\nfunction flagItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "unFlagItem": "/** Removes the flag from a message */\nfunction unFlagItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "likeItem": "/** Adds a \"like\" to a message */\nfunction likeItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "unlikeItem": "/** Removes a \"like\" from a message */\nfunction unlikeItem(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "addModerators": "/** Add moderators */\nfunction addModerators(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "removeModerators": "/** Remove moderators */\nfunction removeModerators(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "getParticipantsByConvId": "/** Performs a list of participants */\nfunction getParticipantsByConvId(params: {\n    convId: string; // in path\n    pageSize: number; // in query\n    name?: string; // in query\n    type?: string; // in query\n    searchPointer?: string; // in query\n  }): Promise<any>;",
+    "getPinnedConversations": "/** Returns pinned topics of a conversation */\nfunction getPinnedConversations(params: {\n    convId: string; // in path\n  }): Promise<any>;",
+    "pinAConversation": "/** Pins a topic of a conversation */\nfunction pinAConversation(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "unPinAConversation": "/** Unpins a topic of a conversation */\nfunction unPinAConversation(params: {\n    convId: string; // in path\n    itemId: string; // in path\n  }): Promise<any>;",
+    "getActiveSessions": "/** Gets a list of active sessions */\nfunction getActiveSessions(params: void): Promise<any>;",
+    "getSpaces": "/** Get the spaces */\nfunction getSpaces(params: {\n    timestamp?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "createSpace": "/** Create a space */\nfunction createSpace(params: void): Promise<any>;",
+    "getDirectory": "/** Get the directory */\nfunction getDirectory(params: {\n    sortBy: string; // in query\n    sortOrder: string; // in query\n    filter: string; // in query\n    query?: string; // in query\n    pagePointer?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "existsSpaceName": "/** Space name exists */\nfunction existsSpaceName(params: {\n    name: string; // in path\n  }): Promise<any>;",
+    "flagSpaceItem": "/** flag a space item */\nfunction flagSpaceItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "getFlaggedItems": "/** Get flagged items */\nfunction getFlaggedItems(params: {\n    searchDirection: string; // in query\n    timestamp: string; // in query\n    searchPointer?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "getSpacesByIds": "/** Get the spaces by their ids */\nfunction getSpacesByIds(params: {\n    ids: any[]; // in query\n  }): Promise<any>;",
+    "deleteSpaceItem": "/** deletes a space item */\nfunction deleteSpaceItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "likeSpaceItem": "/** Like a space item */\nfunction likeSpaceItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "getLikes": "/** Get the likes of an item */\nfunction getLikes(params: {\n    itemId: string; // in path\n    searchPointer?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "addRecentSpaceSearch": "/** Add recent search  */\nfunction addRecentSpaceSearch(params: void): Promise<any>;",
+    "cancelSpaceSearch": "/** Cancels a space search of a client. */\nfunction cancelSpaceSearch(params: {\n    searchId: string; // in path\n  }): Promise<any>;",
+    "getRecentSearches": "/** Retrieve recent space searches */\nfunction getRecentSearches(params: void): Promise<any>;",
+    "startBasicSpacesSearch": "/** starts a basic search in spaces */\nfunction startBasicSpacesSearch(params: {\n    scope: string; // in query\n    searchTerm: string; // in query\n    startTime?: string; // in query\n    endTime?: string; // in query\n    prioritySpaces?: any[]; // in query\n  }): Promise<any>;",
+    "startDetailedSpaceSearch": "/** starts a detailed search in a space */\nfunction startDetailedSpaceSearch(params: {\n    scope: string; // in query\n    searchTerm: string; // in query\n    startTime?: string; // in query\n    endTime?: string; // in query\n    spaceId: string; // in query\n    searchId?: string; // in query\n  }): Promise<any>;",
+    "updateTopicTags": "/** Update tags */\nfunction updateTopicTags(params: {\n    topicId: string; // in path\n  }): Promise<any>;",
+    "unflagSpaceItem": "/** Unflag a space item */\nfunction unflagSpaceItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "unlikeSpaceItem": "/** Unlike a space item */\nfunction unlikeSpaceItem(params: {\n    itemId: string; // in path\n  }): Promise<any>;",
+    "updateSpace": "/** Update a space */\nfunction updateSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "deleteSpace": "/** Delete a space */\nfunction deleteSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "joinSpace": "/** Join a space */\nfunction joinSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "assignLabels": "/** Assign labels */\nfunction assignLabels(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "unassignLabels": "/** Unassign labels */\nfunction unassignLabels(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "leaveSpace": "/** Leave a space */\nfunction leaveSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "addParticipantsToSpace": "/** Add Participant to Space */\nfunction addParticipantsToSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "v2RemoveParticipantsFromSpace": "/** Removes participants from a space */\nfunction v2RemoveParticipantsFromSpace(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getSpaceParticipants": "/** Get the participants of a space */\nfunction getSpaceParticipants(params: {\n    id: string; // in path\n    sortBy: string; // in query\n    sortOrder: string; // in query\n    filterType: string; // in query\n    filterValue?: string; // in query\n    query?: string; // in query\n    searchPointer?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "getPendingParticipants": "/** Get the pending participants of a space */\nfunction getPendingParticipants(params: {\n    id: string; // in path\n    searchPointer?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "getPinnedTopics": "/** Retrieve pinned topics */\nfunction getPinnedTopics(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "searchParticipantsToAdd": "/** Finds participants to add to add to a space  */\nfunction searchParticipantsToAdd(params: {\n    id: string; // in path\n    query: string; // in query\n  }): Promise<any>;",
+    "searchSpaceParticipants": "/** Get the participants of a space */\nfunction searchSpaceParticipants(params: {\n    id: string; // in path\n    query: string; // in query\n  }): Promise<any>;",
+    "updateReadTimestamp": "/** Update read timestamp */\nfunction updateReadTimestamp(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "updateParticipantInSpace": "/** Update participant */\nfunction updateParticipantInSpace(params: {\n    spaceId: string; // in path\n  }): Promise<any>;",
+    "getParticipantsImportData": "/** missing documentation */\nfunction getParticipantsImportData(params: {\n    spaceId: string; // in path\n  }): Promise<any>;",
+    "requestSpaceAcces": "/** request access for a space */\nfunction requestSpaceAcces(params: {\n    spaceId: string; // in path\n  }): Promise<any>;",
+    "denySpaceAcces": "/** Deny access for a space */\nfunction denySpaceAcces(params: {\n    spaceId: string; // in path\n    participantId: string; // in path\n  }): Promise<any>;",
+    "grantSpaceAcces": "/** grant access for a space */\nfunction grantSpaceAcces(params: {\n    spaceId: string; // in path\n    participantId: string; // in path\n  }): Promise<any>;",
+    "createSpaceTopic": "/** creates a new space topic */\nfunction createSpaceTopic(params: {\n    spaceId: string; // in path\n  }): Promise<any>;",
+    "v2GetTopicWithReplies": "/** Gets space replies and a topic */\nfunction v2GetTopicWithReplies(params: {\n    spaceId: string; // in path\n    topicId: string; // in path\n    numberOfReplies?: number; // in query\n  }): Promise<any>;",
+    "updateSpaceTopic": "/** Updates a topic */\nfunction updateSpaceTopic(params: {\n    spaceId: string; // in path\n    topicId: string; // in path\n  }): Promise<any>;",
+    "getSpaceReplies": "/** Gets space replies */\nfunction getSpaceReplies(params: {\n    spaceId: string; // in path\n    topicId: string; // in path\n    searchDirection: string; // in query\n    timestamp?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "createReply": "/** creates a reply to a topic */\nfunction createReply(params: {\n    spaceId: string; // in path\n    topicId: string; // in path\n  }): Promise<any>;",
+    "updateSpaceReply": "/** Updates a space reply */\nfunction updateSpaceReply(params: {\n    spaceId: string; // in path\n    topicId: string; // in path\n    replyId: string; // in path\n  }): Promise<any>;",
+    "getSpaceTopics": "/** Gets space topics */\nfunction getSpaceTopics(params: {\n    spaceId: string; // in path\n    searchDirection: string; // in query\n    timestamp?: string; // in query\n    numberOfResults?: number; // in query\n  }): Promise<any>;",
+    "v2UpdateWelcomeBoxContent": "/** Update content of welcome box */\nfunction v2UpdateWelcomeBoxContent(params: {\n    spaceId: string; // in path\n    content: string; // in path\n  }): Promise<any>;",
+    "pinTopic": "/** Pin a topic */\nfunction pinTopic(params: {\n    topicId: string; // in path\n  }): Promise<any>;",
+    "unpinTopic": "/** Unpin a topic */\nfunction unpinTopic(params: {\n    topicId: string; // in path\n  }): Promise<any>;",
+    "v2GetDeviceInfos": "/** Get devices infos */\nfunction v2GetDeviceInfos(params: void): Promise<any>;",
+    "v2GetTelephonyConversationId": "/** Get telephony conversation id */\nfunction v2GetTelephonyConversationId(params: void): Promise<any>;",
+    "getJournalEntries": "/** Get journal */\nfunction getJournalEntries(params: {\n    telephonyConversationId: string; // in path\n    timestamp?: number; // in query\n    numberOfEntries?: number; // in query\n    direction?: string; // in query\n    journalFilter?: string; // in query\n  }): Promise<any>;",
+    "searchUser": "/** Search for users */\nfunction searchUser(params: {\n    name: string; // in query\n  }): Promise<any>;",
+    "getLabel": "/** Returns all user labels */\nfunction getLabel(params: void): Promise<any>;",
+    "addLabel": "/** Add a user label */\nfunction addLabel(params: void): Promise<any>;",
+    "removeLabel": "/** Remove a user label */\nfunction removeLabel(params: {\n    labelId: string; // in path\n  }): Promise<any>;",
+    "searchUsersList": "/** Search multiple users. */\nfunction searchUsersList(params: {\n    name: any[]; // in query\n    returnFullUserInfo?: boolean; // in query\n    secondaryLookup?: boolean; // in query\n  }): Promise<any>;",
+    "getPresence": "/** Gets the presence status */\nfunction getPresence(params: {\n    userIds: any[]; // in query\n  }): Promise<any>;",
+    "setUserPresence": "/** Updates the presence status */\nfunction setUserPresence(params: void): Promise<any>;",
+    "getProfile": "/** Gets the authenticated user's profile information */\nfunction getProfile(params: void): Promise<any>;",
+    "updateProfile": "/** Updates the user profile */\nfunction updateProfile(params: void): Promise<any>;",
+    "getSupportInfo": "/** Gets the support information */\nfunction getSupportInfo(params: void): Promise<any>;",
+    "getUserByEmailAddress": "/** Get user by email */\nfunction getUserByEmailAddress(params: {\n    emailAddress: string; // in path\n    secondaryLookup?: boolean; // in query\n  }): Promise<any>;",
+    "getUserById": "/** Gets the user's profile information */\nfunction getUserById(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getUserPresence": "/** Gets the presence status */\nfunction getUserPresence(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getWebHook": "/** Gets a list of webHooks */\nfunction getWebHook(params: void): Promise<any>;",
+    "addWebHook": "/** Registers a WebHook */\nfunction addWebHook(params: void): Promise<any>;",
+    "removeWebHooks": "/** Removes all webHooks */\nfunction removeWebHooks(params: void): Promise<any>;",
+    "createIncomingWebhook": "/** Create a new webhook for existing conversation. */\nfunction createIncomingWebhook(params: {\n    conversationId: string; // in path\n    name?: string; // in query\n    userId?: string; // in query\n    description?: string; // in query\n  }): Promise<any>;",
+    "getIncomingWebhookByUser": "/** Get all webhooks of a special user. */\nfunction getIncomingWebhookByUser(params: {\n    userId: string; // in path\n    pagesize?: number; // in query\n    searchpointer?: string; // in query\n  }): Promise<any>;",
+    "postWebhookAsSlackMessage": "/** Post text item for conversation via webhook. */\nfunction postWebhookAsSlackMessage(params: {\n    webhookId: string; // in path\n  }): Promise<any>;",
+    "deleteIncomingWebhook": "/** Delete an existing webhook */\nfunction deleteIncomingWebhook(params: {\n    webhookId: string; // in path\n  }): Promise<any>;",
+    "addPresenceWebHook": "/** Registers Presence WebHook registration */\nfunction addPresenceWebHook(params: void): Promise<any>;",
+    "updatePresenceWebHook": "/** Updates a Presence WebHook registration */\nfunction updatePresenceWebHook(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "getWebHookById": "/** Gets a webHook */\nfunction getWebHookById(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "updateWebHook": "/** Updates a WebHook registration */\nfunction updateWebHook(params: {\n    id: string; // in path\n  }): Promise<any>;",
+    "removeWebHook": "/** Removes a registered webHook */\nfunction removeWebHook(params: {\n    id: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 73800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 73420,
+    "reductionPercent": 99.5,
+    "endpointCount": 123
+  },
+  "createdAt": "2026-11-21T18:22:22.383Z"
+}

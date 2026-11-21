@@ -1,0 +1,76 @@
+{
+  "name": "arespass-net",
+  "version": "1.0",
+  "title": "Arespass",
+  "description": "Analyzes a password and calculates its entropy.",
+  "baseUrl": "http://arespass.net/v1.0",
+  "endpoints": [
+    {
+      "id": "get_about",
+      "method": "get",
+      "path": "/about",
+      "summary": "Metadata about this API&#58; version number, release date and available languages.\n\nMetadata requests are NOT billed.\n",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "outputFormat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "**The format of the returned metadata.**"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_ec",
+      "method": "get",
+      "path": "/ec",
+      "summary": "The entropy calculator - alias ec -, analyzes a password and calculates its entropy.\n\nEntropy calculator requests are billed.\n",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "password",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "**The password to be analyzed.**"
+        },
+        {
+          "name": "outputFormat",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "**The format of the returned analysis.**"
+        },
+        {
+          "name": "penalty",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "**The penalty applied to each character that is part of a word, number sequence, alphabet sequence, etc.**"
+        },
+        {
+          "name": "reqId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "**An identifier for this request.**"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_about": "/** Metadata about this API&#58; version number, release date and available languages.\n\nMetadata requests are NOT billed.\n */\nfunction get_about(params: {\n    outputFormat?: string; // in query\n  }): Promise<any>;",
+    "get_ec": "/** The entropy calculator - alias ec -, analyzes a password and calculates its entropy.\n\nEntropy calculator requests are billed.\n */\nfunction get_ec(params: {\n    password: string; // in query\n    outputFormat?: string; // in query\n    penalty?: number; // in query\n    reqId?: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 820,
+    "reductionPercent": 68.3,
+    "endpointCount": 2
+  },
+  "createdAt": "2026-11-21T18:21:35.969Z"
+}

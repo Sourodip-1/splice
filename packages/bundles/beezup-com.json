@@ -1,0 +1,3157 @@
+{
+  "name": "beezup-com",
+  "version": "2.0",
+  "title": "BeezUP Merchant API ",
+  "description": "# The REST API of BeezUP system\n## Overview\nThe REST APIs provide programmatic access to read and write BeezUP data. \nBasically, with this API you will be able to do everything like you were with your browser on https://go.beezup.com !\n\nThe main features are:\n- Register and manage your account\n- Create and manage and share your stores with your friends/co-workers.\n- Import your product catalog and schedule the auto importation\n- Search the channels your want to use\n- Configure your channels for your catalogs to export your product information:\n    - cost and general settings\n    - category and columns mappings\n    - your will be able to create and manage your custom column\n    - put in place exlusion filters based on simple conditions on your product data\n    - override product values\n    - get product vision for a channel catalog scope\n- Analyze and optimize your performance of your catalogs on all yours channels with different type of reportings by day, channel, category and by product.\n- Automatize your optimisation by using rules!\n- And of course... Manage your orders harvested from all your marketplaces:\n    - Synchronize your orders in an uniformized way\n    - Get the available actions and update the order status\n- ...and more!\n\n## Authentication credentials\nThe public API with the base path **/v2/public** have been put in place to give you an entry point to our system for the user registration, login and lost password. The public API does not require any credentials.\nWe give you the some public list of values and public channels for our public commercial web site [www.beezup.com](http://www.beezup.com).\n\nThe user API with the base path **/v2/user** requires a token which is available on this page:\nhttps://go.beezup.com/Account/MyAccount\n\n## Things to keep in mind\n### API Rate Limits\n- The BeezUP REST API is limited to 100 calls/minute.\n\n### Media type\nThe default media type for requests and responses is application/json. Where noted, some operations support other content types. If no additional content type is mentioned for a specific operation, then the media type is application/json.\n\n### Required content type\nThe required and default encoding for the request and responses is UTF8.\n\n### Required date time format\nAll our date time are formatted in ISO 8601 format: 2014-06-24T16:25:00Z.\n\n### Base URL\nThe Base URL of the BeezUP API Order Management REST API conforms to the following template.\n\nhttps://api.beezup.com\n\nAll URLs returned by the BeezUP API are relative to this base URL, and all requests to the REST API must use this base URL template.\n\nYou can test our API on https://api-docs.beezup.com/swagger-ui\\\\\nYou can contact us on [gitter, #BeezUP/API](https://gitter.im/BeezUP/API)",
+  "baseUrl": "https://api.beezup.com",
+  "endpoints": [
+    {
+      "id": "ChangeOrderListV3",
+      "method": "post",
+      "path": "/orders/v3/batches/changeOrders",
+      "summary": "Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders V3 - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangeOrderListV2",
+      "method": "post",
+      "path": "/orders/v3/batches/changeOrders/{changeOrderType}",
+      "summary": "Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders V3 - Batches"
+      ],
+      "parameters": [],
+      "requestBodyType": "changeOrderListRequestV2",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ClearMerchantOrderInfoListV3",
+      "method": "post",
+      "path": "/orders/v3/batches/clearMerchantOrderInfos",
+      "summary": "Send a batch of operations to clear an Order's merchant information (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders V3 - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SetMerchantOrderInfoListV3",
+      "method": "post",
+      "path": "/orders/v3/batches/setMerchantOrderInfos",
+      "summary": "Send a batch of operations to set an Order's merchant information  (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders V3 - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HarvestAllV3",
+      "method": "post",
+      "path": "/orders/v3/harvest",
+      "summary": "Send harvest request to all your marketplaces",
+      "tags": [
+        "Marketplaces - Orders V3 - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The StoreId to filter by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderListFullV3",
+      "method": "post",
+      "path": "/orders/v3/list/full",
+      "summary": "Get a paginated list of all Orders with all Order and Order Item(s) properties",
+      "tags": [
+        "Marketplaces - Orders V3 - List"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Allows the client to indicate wether it accepts a compressed encoding to reduce traffic size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderListLightV3",
+      "method": "post",
+      "path": "/orders/v3/list/light",
+      "summary": "Get a paginated list of all Orders without details",
+      "tags": [
+        "Marketplaces - Orders V3 - List"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderManagementReadyMarketplaceBusinessCode",
+      "method": "get",
+      "path": "/orders/v3/lov/orderManagementReadyMarketplaceBusinessCode",
+      "summary": "Get the list of MarketplaceBusinessCode ready for Order Management",
+      "tags": [
+        "Marketplaces - Orders V3 - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetMarketplaceAccountsSynchronizationV3",
+      "method": "get",
+      "path": "/orders/v3/status",
+      "summary": "Get current synchronization status between your marketplaces and BeezUP accounts",
+      "tags": [
+        "Marketplaces - Orders V3 - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HarvestAccount",
+      "method": "post",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/harvest",
+      "summary": "Send harvest request for an Account",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [
+        {
+          "name": "marketplaceOrderId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "beezUPOrderId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderV3",
+      "method": "get",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}",
+      "summary": "Get full Order and Order Item(s) properties",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HeadOrderV3",
+      "method": "head",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}",
+      "summary": "Get the meta information about the order (ETag, Last-Modified)",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ClearMerchantOrderInfoV3",
+      "method": "post",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/clearMerchantOrderInfo",
+      "summary": "Clear an Order's merchant information",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HarvestOrderV3",
+      "method": "post",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/harvest",
+      "summary": "Send harvest request for a single Order",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderHistoryV3",
+      "method": "get",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/history",
+      "summary": "Get an Order's harvest and change history",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderChangeReportingV3",
+      "method": "get",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/history/{orderChangeExecutionUUID}",
+      "summary": "Get the order change reporting",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [
+        {
+          "name": "orderChangeExecutionUUID",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The order change execution id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SetMerchantOrderInfoV3",
+      "method": "post",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/setMerchantOrderInfo",
+      "summary": "Set an Order's merchant information",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangeOrderV3",
+      "method": "post",
+      "path": "/orders/v3/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/{changeOrderType}",
+      "summary": "Change your marketplace Order Information (accept, ship, etc.)",
+      "tags": [
+        "Marketplaces - Orders V3 - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelsIndex",
+      "method": "get",
+      "path": "/v2/public/channels/",
+      "summary": "Get public channel index",
+      "tags": [
+        "Public - Channels - Public Channels"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannels",
+      "method": "get",
+      "path": "/v2/public/channels/{countryIsoCode}",
+      "summary": "The channel list for one country",
+      "tags": [
+        "Public - Channels - Public Channels"
+      ],
+      "parameters": [
+        {
+          "name": "countryIsoCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The country iso code alpha 3 based on this: https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3#Decoding_table \\"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPublicLovIndex",
+      "method": "get",
+      "path": "/v2/public/lov/",
+      "summary": "Get all list names",
+      "tags": [
+        "Public - List of Values - LOV"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPublicListOfValues",
+      "method": "get",
+      "path": "/v2/public/lov/{listName}",
+      "summary": "Get the list of values related to this list name",
+      "tags": [
+        "Public - List of Values - LOV"
+      ],
+      "parameters": [
+        {
+          "name": "listName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The list of value name your want to get"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Login",
+      "method": "post",
+      "path": "/v2/public/security/login",
+      "summary": "Login",
+      "tags": [
+        "Public - Security - Security"
+      ],
+      "parameters": [],
+      "requestBodyType": "loginRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "LostPassword",
+      "method": "post",
+      "path": "/v2/public/security/lostpassword",
+      "summary": "Lost password",
+      "tags": [
+        "Public - Security - Security"
+      ],
+      "parameters": [],
+      "requestBodyType": "BeezUP.Common.Email",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Register",
+      "method": "post",
+      "path": "/v2/public/security/register",
+      "summary": "User Registration",
+      "tags": [
+        "Public - Security - Security"
+      ],
+      "parameters": [],
+      "requestBodyType": "registerRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AnalyticsIndex",
+      "method": "get",
+      "path": "/v2/user/analytics/",
+      "summary": "Get the Analytics API operation index",
+      "tags": [
+        "Analytics - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreReportByDayPerStore",
+      "method": "post",
+      "path": "/v2/user/analytics/reports/byday",
+      "summary": "Get the report by day for a StoreId",
+      "tags": [
+        "Analytics - Statistics"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetTrackingStatus",
+      "method": "get",
+      "path": "/v2/user/analytics/tracking/status",
+      "summary": "Get the global synchronization status of clicks and orders",
+      "tags": [
+        "Analytics - Tracking"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AnalyticsStoreIndex",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}",
+      "summary": "Get the Analytics API operation index for one store",
+      "tags": [
+        "Analytics - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OptimiseAll",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/all/{actionName}",
+      "summary": "Optimise all products",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [],
+      "requestBodyType": "optimiseAllRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OptimiseByCategory",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/bycategory/{catalogCategoryId}/{actionName}",
+      "summary": "Optimise products by category",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [
+        {
+          "name": "catalogCategoryId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The category identifier concerned by this optimisation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OptimiseByChannel",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/bychannel/{channelId}/{actionName}",
+      "summary": "Optimise products by channel",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [
+        {
+          "name": "channelId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The channel identifier concerned by this optimisation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OptimiseByProduct",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/byproduct/{productId}/{actionName}",
+      "summary": "Optimise product",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The product identifier concerned by this optimisation"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CopyOptimisation",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/copy",
+      "summary": "Copy product optimisations between 2 channels",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [],
+      "requestBodyType": "copyOptimisationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Optimise",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/optimisations/{actionName}",
+      "summary": "Optimise products by page",
+      "tags": [
+        "Analytics - Optimisations"
+      ],
+      "parameters": [],
+      "requestBodyType": "optimiseRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreReportByCategory",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/reports/bycategory",
+      "summary": "Get the report by category",
+      "tags": [
+        "Analytics - Statistics"
+      ],
+      "parameters": [],
+      "requestBodyType": "reportByCategoryRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreReportByChannel",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/reports/bychannel",
+      "summary": "Get the report by channel",
+      "tags": [
+        "Analytics - Statistics"
+      ],
+      "parameters": [],
+      "requestBodyType": "reportByChannelRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreReportByDay",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/reports/byday",
+      "summary": "Get the report by day for a StoreId",
+      "tags": [
+        "Analytics - Statistics"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreReportByProduct",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/reports/byproduct",
+      "summary": "Get the report by product",
+      "tags": [
+        "Analytics - Statistics"
+      ],
+      "parameters": [],
+      "requestBodyType": "reportByProductRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetReportFilters",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/reports/filters",
+      "summary": "Get report filter list for the given store",
+      "tags": [
+        "Analytics - Reports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetReportFilter",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/reports/filters/{reportFilterId}",
+      "summary": "Get the report filter description",
+      "tags": [
+        "Analytics - Reports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveReportFilter",
+      "method": "put",
+      "path": "/v2/user/analytics/{storeId}/reports/filters/{reportFilterId}",
+      "summary": "Save the report filter",
+      "tags": [
+        "Analytics - Reports"
+      ],
+      "parameters": [],
+      "requestBodyType": "saveReportFilterRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteReportFilter",
+      "method": "delete",
+      "path": "/v2/user/analytics/{storeId}/reports/filters/{reportFilterId}",
+      "summary": "Delete the report filter",
+      "tags": [
+        "Analytics - Reports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetRules",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/rules",
+      "summary": "Gets the list of rules for a given store",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules",
+      "summary": "Rule creation",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "requestBodyType": "createRuleRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetRulesExecutions",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/rules/executions",
+      "summary": "Get the rules execution history",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [
+        {
+          "name": "pageNumber",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The page to retrieve"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "The count of rule history to retrieve"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RunRules",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/run",
+      "summary": "Run all rules for this store",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetRule",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}",
+      "summary": "Gets the rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteRule",
+      "method": "delete",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}",
+      "summary": "Delete Rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdateRule",
+      "method": "patch",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}",
+      "summary": "Update Rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "requestBodyType": "updateRuleRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisableRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}/disable",
+      "summary": "Disable rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnableRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}/enable",
+      "summary": "Enable rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "MoveDownRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}/movedown",
+      "summary": "Move the rule down",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "MoveUpRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}/moveup",
+      "summary": "Move the rule up",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RunRule",
+      "method": "post",
+      "path": "/v2/user/analytics/{storeId}/rules/{ruleId}/run",
+      "summary": "Run rule",
+      "tags": [
+        "Analytics - Rules"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreTrackedClicks",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/tracking/clicks",
+      "summary": "Get the latest tracked clicks",
+      "tags": [
+        "Analytics - Tracking"
+      ],
+      "parameters": [
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The amount of clicks to retrieve"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreTrackedExternalOrders",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/tracking/externalorders",
+      "summary": "Get the latest tracked external orders",
+      "tags": [
+        "Analytics - Tracking"
+      ],
+      "parameters": [
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The amount of external orders to retrieve"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreTrackedOrders",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/tracking/orders",
+      "summary": "Get the latest tracked orders",
+      "tags": [
+        "Analytics - Tracking"
+      ],
+      "parameters": [
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The amount of orders to retrieve"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreTrackingStatus",
+      "method": "get",
+      "path": "/v2/user/analytics/{storeId}/tracking/status",
+      "summary": "Get the synchronization status of clicks and orders of a store",
+      "tags": [
+        "Analytics - Tracking"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CatalogIndex",
+      "method": "get",
+      "path": "/v2/user/catalogs/",
+      "summary": "Get the index of the catalog API",
+      "tags": [
+        "Catalogs - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetBeezUPColumns",
+      "method": "get",
+      "path": "/v2/user/catalogs/beezupColumns",
+      "summary": "Get the BeezUP columns",
+      "tags": [
+        "Catalogs - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetReportingsAllStores",
+      "method": "get",
+      "path": "/v2/user/catalogs/importations",
+      "summary": "Get the latest catalog importation reporting for all your stores",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CatalogStoreIndex",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}",
+      "summary": "Get the index of the catalog API for this store",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_GetAutoImportConfiguration",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/autoImport",
+      "summary": "Get the auto import configuration",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_DeleteAutoImport",
+      "method": "delete",
+      "path": "/v2/user/catalogs/{storeId}/autoImport",
+      "summary": "Delete Auto Import",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_ActivateAutoImport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/activate",
+      "summary": "Activate the auto importation of the last successful manual catalog importation.",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_PauseAutoImport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/pause",
+      "summary": "Pause Auto Import",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_ResumeAutoImport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/resume",
+      "summary": "Resume Auto Import",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_ConfigureAutoImportInterval",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/scheduling/interval",
+      "summary": "Configure Auto Import Interval",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "requestBodyType": "configureAutoImportIntervalRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_ScheduleAutoImport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/scheduling/schedules",
+      "summary": "Configure Auto Import Schedules",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "requestBodyType": "scheduleAutoImportRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Auto_StartAutoImport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/autoImport/start",
+      "summary": "Start Auto Import Manually",
+      "tags": [
+        "Catalogs - Auto"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetCatalogColumns",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/catalogColumns",
+      "summary": "Get catalog column list",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_ChangeCatalogColumnUserName",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/catalogColumns/{columnId}/rename",
+      "summary": "Change Catalog Column User Name",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetCategories",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/categories",
+      "summary": "Get category list",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "array",
+          "description": "Indicates that the client accepts that the response will be compressed to reduce traffic size."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetCustomColumns",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/customColumns",
+      "summary": "Get custom column list",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_ComputeExpression",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/computeExpression",
+      "summary": "Compute the expression for this catalog.",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "requestBodyType": "computeExpressionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_SaveCustomColumn",
+      "method": "put",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/{columnId}",
+      "summary": "Create or replace a custom column",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "requestBodyType": "createCustomColumnRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_DeleteCustomColumn",
+      "method": "delete",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/{columnId}",
+      "summary": "Delete custom column",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetCustomColumnExpression",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/{columnId}/expression",
+      "summary": "Get the encrypted custom column expression",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_ChangeCustomColumnExpression",
+      "method": "put",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/{columnId}/expression",
+      "summary": "Change custom column expression",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "requestBodyType": "changeCustomColumnExpressionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_ChangeCustomColumnUserName",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/customColumns/{columnId}/rename",
+      "summary": "Change Custom Column User Name",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetReportings",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations",
+      "summary": "Get the latest catalog importation reporting",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_StartManualUpdate",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/start",
+      "summary": "Start Manual Import",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "requestBodyType": "startManualImportRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetImportationMonitoring",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}",
+      "summary": "Get the importation status",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_Cancel",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/cancel",
+      "summary": "Cancel importation",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetDetectedCatalogColumns",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns",
+      "summary": "Get detected catalog columns during this importation.",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_ConfigureCatalogColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns/{columnId}",
+      "summary": "Configure catalog column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "requestBodyType": "configureCatalogColumnCatalogRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_IgnoreColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns/{columnId}/ignore",
+      "summary": "Ignore Column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_MapCatalogColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns/{columnId}/map",
+      "summary": "Map catalog column to a BeezUP column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_ReattendColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns/{columnId}/reattend",
+      "summary": "Reattend Column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_UnmapCatalogColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/catalogColumns/{columnId}/unmap",
+      "summary": "Unmap catalog column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_Commit",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/commit",
+      "summary": "Commit Importation",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_CommitColumns",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/commitColumns",
+      "summary": "Commit columns",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_ConfigureRemainingCatalogColumns",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/configureRemainingCatalogColumns",
+      "summary": "Configure remaining catalog columns",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetCustomColumns",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns",
+      "summary": "Get custom columns currently place in this importation",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_SaveCustomColumn",
+      "method": "put",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns/{columnId}",
+      "summary": "Create or replace a custom column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "requestBodyType": "changeCustomColumnRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_DeleteCustomColumn",
+      "method": "delete",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns/{columnId}",
+      "summary": "Delete Custom Column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetCustomColumnExpression",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns/{columnId}/expression",
+      "summary": "Get the encrypted custom column expression in this importation",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_MapCustomColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns/{columnId}/map",
+      "summary": "Map custom column to a BeezUP column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_UnmapCustomColumn",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/customColumns/{columnId}/unmap",
+      "summary": "Unmap custom column",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetProductSample",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/productSamples/{productSampleIndex}",
+      "summary": "Get the product sample related to this importation with all columns (catalog and custom)",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetProductSampleCustomColumnValue",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/productSamples/{productSampleIndex}/customColumns/{columnId}",
+      "summary": "Get product sample custom column value related to this importation.",
+      "tags": [
+        "Catalogs - Importation Catalog Info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetProductsReport",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/products/list",
+      "summary": "Importation Get Products Report",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "requestBodyType": "getImportationProductsReportRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetReport",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/report",
+      "summary": "Importation Get Report",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_TechnicalProgression",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/importations/{executionId}/technicalProgression",
+      "summary": "Get technical progression",
+      "tags": [
+        "Catalogs - Importation Process"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Importation_GetManualUpdateLastInputConfig",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/inputConfiguration",
+      "summary": "Get the last input configuration",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetProductBySku",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/products",
+      "summary": "Get product by Sku",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [
+        {
+          "name": "sku",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The product sku you want to get"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetProducts",
+      "method": "post",
+      "path": "/v2/user/catalogs/{storeId}/products/list",
+      "summary": "Get product list",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "requestBodyType": "getProductsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetRandomProducts",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/products/random",
+      "summary": "Get random product list",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Catalog_GetProductByProductId",
+      "method": "get",
+      "path": "/v2/user/catalogs/{storeId}/products/{productId}",
+      "summary": "Get product by ProductId",
+      "tags": [
+        "Catalogs - Catalog"
+      ],
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The product identifier you want to get"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogs",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/",
+      "summary": "List all your current channel catalogs",
+      "tags": [
+        "Channel Catalogs - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The store identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "AddChannelCatalog",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/",
+      "summary": "Add a new channel catalog",
+      "tags": [
+        "Channel Catalogs - Global"
+      ],
+      "parameters": [],
+      "requestBodyType": "addChannelCatalogRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogFilterOperators",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/filterOperators",
+      "summary": "Get channel catalog filter operators",
+      "tags": [
+        "Channel Catalogs - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogProductByChannelCatalog",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/products",
+      "summary": "Get channel catalog products related to these channel catalogs",
+      "tags": [
+        "Channel Catalogs - Products"
+      ],
+      "parameters": [],
+      "requestBodyType": "channelCatalogProductByChannelCatalogRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalog",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}",
+      "summary": "Get the channel catalog information",
+      "tags": [
+        "Channel Catalogs - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteChannelCatalog",
+      "method": "delete",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}",
+      "summary": "Delete the channel catalog",
+      "tags": [
+        "Channel Catalogs - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogCategories",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/categories",
+      "summary": "Get channel catalog categories",
+      "tags": [
+        "Channel Catalogs - Categories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogCategory",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/categories/configure",
+      "summary": "Configure channel catalog category",
+      "tags": [
+        "Channel Catalogs - Categories"
+      ],
+      "parameters": [],
+      "requestBodyType": "configureCategoryRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisableChannelCatalogCategoryMapping",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/categories/disableMapping",
+      "summary": "Disable a channel catalog category mapping",
+      "tags": [
+        "Channel Catalogs - Categories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ReenableChannelCatalogCategoryMapping",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/categories/reenableMapping",
+      "summary": "Reenable a channel catalog category mapping",
+      "tags": [
+        "Channel Catalogs - Categories"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogColumnMappings",
+      "method": "put",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/columnMappings",
+      "summary": "Configure channel catalog column mappings",
+      "tags": [
+        "Channel Catalogs - Column Mappings"
+      ],
+      "parameters": [],
+      "requestBodyType": "channelCatalogColumnMappingList",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisableChannelCatalog",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/disable",
+      "summary": "Disable a channel catalog",
+      "tags": [
+        "Channel Catalogs - Settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnableChannelCatalog",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/enable",
+      "summary": "Enable a channel catalog",
+      "tags": [
+        "Channel Catalogs - Settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogExclusionFilters",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/exclusionFilters",
+      "summary": "Get channel catalog exclusion filters",
+      "tags": [
+        "Channel Catalogs - Exclusion Filters"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogExclusionFilters",
+      "method": "put",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/exclusionFilters",
+      "summary": "Configure channel catalog exclusion filters",
+      "tags": [
+        "Channel Catalogs - Exclusion Filters"
+      ],
+      "parameters": [],
+      "requestBodyType": "exclusionFilters",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogExportationCacheInfo",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/exportations/cache",
+      "summary": "Get the exportation cache information",
+      "tags": [
+        "Channel Catalogs - Exportations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ClearChannelCatalogExportationCache",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/exportations/cache/clear",
+      "summary": "Clear the exportation cache",
+      "tags": [
+        "Channel Catalogs - Exportations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogExportationHistory",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/exportations/history",
+      "summary": "Get the exportation history",
+      "tags": [
+        "Channel Catalogs - Exportations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogProductInfoList",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products",
+      "summary": "Get channel catalog product information list",
+      "tags": [
+        "Channel Catalogs - Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogProductsCounters",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/counters",
+      "summary": "Get channel catalog products' counters",
+      "tags": [
+        "Channel Catalogs - Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ExportChannelCatalogProductInfoList",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/export",
+      "summary": "Export channel catalog product information list",
+      "tags": [
+        "Channel Catalogs - Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogProductInfo",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}",
+      "summary": "Get channel catalog product information",
+      "tags": [
+        "Channel Catalogs - Products"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DisableChannelCatalogProduct",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/disable",
+      "summary": "Disable channel catalog product",
+      "tags": [
+        "Channel Catalogs - Products Optimisation"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "OverrideChannelCatalogProductValues",
+      "method": "put",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/overrides",
+      "summary": "Override channel catalog product values",
+      "tags": [
+        "Channel Catalogs - Products Overrides"
+      ],
+      "parameters": [],
+      "requestBodyType": "productOverrides",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogProductValueOverrideCopy",
+      "method": "get",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/overrides/copy",
+      "summary": "Get channel catalog product value override compatibilities status",
+      "tags": [
+        "Channel Catalogs - Products Overrides"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogProductValueOverrideCopy",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/overrides/copy",
+      "summary": "Copy channel catalog product value override",
+      "tags": [
+        "Channel Catalogs - Products Overrides"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteChannelCatalogProductValueOverride",
+      "method": "delete",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/overrides/{channelColumnId}",
+      "summary": "Delete a specific channel catalog product value override",
+      "tags": [
+        "Channel Catalogs - Products Overrides"
+      ],
+      "parameters": [
+        {
+          "name": "channelColumnId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The channel column identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ReenableChannelCatalogProduct",
+      "method": "post",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/products/{productId}/reenable",
+      "summary": "Reenable channel catalog product",
+      "tags": [
+        "Channel Catalogs - Products Optimisation"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogCostSettings",
+      "method": "put",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/settings/cost",
+      "summary": "Configure channel catalog cost settings",
+      "tags": [
+        "Channel Catalogs - Settings"
+      ],
+      "parameters": [],
+      "requestBodyType": "costSettings",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureChannelCatalogGeneralSettings",
+      "method": "put",
+      "path": "/v2/user/channelCatalogs/{channelCatalogId}/settings/general",
+      "summary": "Configure channel catalog general settings",
+      "tags": [
+        "Channel Catalogs - Settings"
+      ],
+      "parameters": [],
+      "requestBodyType": "generalSettings",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetAvailableChannels",
+      "method": "get",
+      "path": "/v2/user/channels/",
+      "summary": "List all available channel for this store",
+      "tags": [
+        "Channels - Channels Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The store identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelInfo",
+      "method": "get",
+      "path": "/v2/user/channels/{channelId}",
+      "summary": "Get channel information",
+      "tags": [
+        "Channels - Channels Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCategories",
+      "method": "get",
+      "path": "/v2/user/channels/{channelId}/categories",
+      "summary": "Get channel categories",
+      "tags": [
+        "Channels - Channels Global"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "array",
+          "description": "Indicates that the client accepts that the response will be compressed to reduce traffic size."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelColumns",
+      "method": "post",
+      "path": "/v2/user/channels/{channelId}/columns",
+      "summary": "Get channel columns",
+      "tags": [
+        "Channels - Channels Global"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "array",
+          "description": "Indicates that the client accepts that the response will be compressed to reduce traffic size."
+        }
+      ],
+      "requestBodyType": "BeezUP.Common.ChannelColumnId[]",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetCustomerIndex",
+      "method": "get",
+      "path": "/v2/user/customer/",
+      "summary": "The index of all operations and LOV",
+      "tags": [
+        "Customer - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetUserAccountInfo",
+      "method": "get",
+      "path": "/v2/user/customer/account",
+      "summary": "Get user account information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ActivateUserAccount",
+      "method": "post",
+      "path": "/v2/user/customer/account/activate",
+      "summary": "Activate the user account",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "string",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangeEmail",
+      "method": "post",
+      "path": "/v2/user/customer/account/changeEmail",
+      "summary": "Change user email",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "changeEmailRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangePassword",
+      "method": "post",
+      "path": "/v2/user/customer/account/changePassword",
+      "summary": "Change user password",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "changePasswordRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveCompanyInfo",
+      "method": "put",
+      "path": "/v2/user/customer/account/companyInfo",
+      "summary": "Change company information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "companyInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetCreditCardInfo",
+      "method": "get",
+      "path": "/v2/user/customer/account/creditCardInfo",
+      "summary": "Get credit card information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveCreditCardInfo",
+      "method": "put",
+      "path": "/v2/user/customer/account/creditCardInfo",
+      "summary": "Save user credit card info",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "creditCardInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SavePersonalInfo",
+      "method": "put",
+      "path": "/v2/user/customer/account/personalInfo",
+      "summary": "Save user personal information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "personalInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetProfilePictureInfo",
+      "method": "get",
+      "path": "/v2/user/customer/account/profilePictureInfo",
+      "summary": "Get profile picture information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveProfilePictureInfo",
+      "method": "put",
+      "path": "/v2/user/customer/account/profilePictureInfo",
+      "summary": "Change user picture information",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "requestBodyType": "profilePictureInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ResendEmailActivation",
+      "method": "post",
+      "path": "/v2/user/customer/account/resendEmailActivation",
+      "summary": "Resend email activation",
+      "tags": [
+        "Customer - Account"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetBillingPeriods",
+      "method": "get",
+      "path": "/v2/user/customer/billingPeriods",
+      "summary": "Get billing periods conditions",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetContracts",
+      "method": "get",
+      "path": "/v2/user/customer/contracts",
+      "summary": "Get contract list",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateContract",
+      "method": "post",
+      "path": "/v2/user/customer/contracts",
+      "summary": "Create a new contract",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "requestBodyType": "createContract",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "TerminateCurrentContract",
+      "method": "post",
+      "path": "/v2/user/customer/contracts/current/disableAutoRenewal",
+      "summary": "Schedule termination of your current contract at the end of the commitment.",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "requestBodyType": "terminateContract",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ReactivateCurrentContract",
+      "method": "post",
+      "path": "/v2/user/customer/contracts/current/reenableAutoRenewal",
+      "summary": "Reactivate your terminated contract.",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteNextContract",
+      "method": "delete",
+      "path": "/v2/user/customer/contracts/next",
+      "summary": "Delete your next contract",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetFriendInfo",
+      "method": "get",
+      "path": "/v2/user/customer/friends/{userId}",
+      "summary": "Get friend information",
+      "tags": [
+        "Customer - Friends"
+      ],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Your friend user id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetInvoices",
+      "method": "get",
+      "path": "/v2/user/customer/invoices",
+      "summary": "Get all your invoices",
+      "tags": [
+        "Customer - Invoices"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStandardOffers",
+      "method": "get",
+      "path": "/v2/user/customer/offers",
+      "summary": "Get all standard offers",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOffer",
+      "method": "post",
+      "path": "/v2/user/customer/offers",
+      "summary": "Get offer pricing",
+      "tags": [
+        "Customer - Contracts"
+      ],
+      "parameters": [],
+      "requestBodyType": "offerRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Logout",
+      "method": "post",
+      "path": "/v2/user/customer/security/logout",
+      "summary": "Log out the current user from go2",
+      "tags": [
+        "Customer - Security"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStores",
+      "method": "get",
+      "path": "/v2/user/customer/stores",
+      "summary": "Get store list",
+      "tags": [
+        "Customer - Stores"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateStore",
+      "method": "post",
+      "path": "/v2/user/customer/stores",
+      "summary": "Create a new store",
+      "tags": [
+        "Customer - Stores"
+      ],
+      "parameters": [],
+      "requestBodyType": "createStoreRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStore",
+      "method": "get",
+      "path": "/v2/user/customer/stores/{storeId}",
+      "summary": "Get store's information",
+      "tags": [
+        "Customer - Stores"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteStore",
+      "method": "delete",
+      "path": "/v2/user/customer/stores/{storeId}",
+      "summary": "Delete a store",
+      "tags": [
+        "Customer - Stores"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "UpdateStore",
+      "method": "patch",
+      "path": "/v2/user/customer/stores/{storeId}",
+      "summary": "Update some store's information.",
+      "tags": [
+        "Customer - Stores"
+      ],
+      "parameters": [],
+      "requestBodyType": "updateStoreRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreAlerts",
+      "method": "get",
+      "path": "/v2/user/customer/stores/{storeId}/alerts",
+      "summary": "Get store's alerts",
+      "tags": [
+        "Customer - Alerts"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveStoreAlerts",
+      "method": "post",
+      "path": "/v2/user/customer/stores/{storeId}/alerts",
+      "summary": "Save store alerts",
+      "tags": [
+        "Customer - Alerts"
+      ],
+      "parameters": [],
+      "requestBodyType": "saveStoreAlertsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetRights",
+      "method": "get",
+      "path": "/v2/user/customer/stores/{storeId}/rights",
+      "summary": "Get store's rights",
+      "tags": [
+        "Customer - Rights"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetStoreShares",
+      "method": "get",
+      "path": "/v2/user/customer/stores/{storeId}/shares",
+      "summary": "Get shares related to this store",
+      "tags": [
+        "Customer - Shares"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ShareStore",
+      "method": "post",
+      "path": "/v2/user/customer/stores/{storeId}/shares",
+      "summary": "Share a store to another user",
+      "tags": [
+        "Customer - Shares"
+      ],
+      "parameters": [],
+      "requestBodyType": "friendEmail",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteStoreShare",
+      "method": "delete",
+      "path": "/v2/user/customer/stores/{storeId}/shares/{userId}",
+      "summary": "Delete a share of a store to another user",
+      "tags": [
+        "Customer - Shares"
+      ],
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The friend user id"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ZendeskToken",
+      "method": "get",
+      "path": "/v2/user/customer/zendeskToken",
+      "summary": "Zendesk token",
+      "tags": [
+        "Customer - Security"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetLegacyTrackingChannelCatalogs",
+      "method": "get",
+      "path": "/v2/user/legacyTracking/channelCatalogs/",
+      "summary": "List all your current channel catalogs configured to use legacy tracking format",
+      "tags": [
+        "Channel Catalogs - Legacy Tracking - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The store identifier"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetLegacyTrackingChannelCatalog",
+      "method": "get",
+      "path": "/v2/user/legacyTracking/channelCatalogs/{channelCatalogId}",
+      "summary": "Get the channel catalog configured to use legacy tracking format information",
+      "tags": [
+        "Channel Catalogs - Legacy Tracking - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "MigrateLegacyTrackingChannelCatalog",
+      "method": "post",
+      "path": "/v2/user/legacyTracking/channelCatalogs/{channelCatalogId}/migrate",
+      "summary": "Migrate a channel catalog to current tracking format",
+      "tags": [
+        "Channel Catalogs - Legacy Tracking - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetUserLovIndex",
+      "method": "get",
+      "path": "/v2/user/lov/",
+      "summary": "Get all list names",
+      "tags": [
+        "User - List of Values - LOV"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetUserListOfValues",
+      "method": "get",
+      "path": "/v2/user/lov/{listName}",
+      "summary": "Get the list of values related to this list name",
+      "tags": [
+        "User - List of Values - LOV"
+      ],
+      "parameters": [
+        {
+          "name": "listName",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The list of value name your want to get"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetMarketplaceChannelCatalogs",
+      "method": "get",
+      "path": "/v2/user/marketplaces/channelcatalogs/",
+      "summary": "Get your marketplace channel catalog list",
+      "tags": [
+        "Marketplaces - Channel catalogs - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The StoreId to filter by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetPublications",
+      "method": "get",
+      "path": "/v2/user/marketplaces/channelcatalogs/publications/{marketplaceTechnicalCode}/{accountId}/history",
+      "summary": "Fetch the publication history for an account, sorted by descending start date",
+      "tags": [
+        "Marketplaces - Channel catalogs - Publications"
+      ],
+      "parameters": [
+        {
+          "name": "marketplaceTechnicalCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Marketplace Technical Code to query (required)"
+        },
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Account Id to query (required)"
+        },
+        {
+          "name": "channelCatalogId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Channel Catalog Id by which to filter (optional)"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Amount of entries to fetch (optional, default set to 10)"
+        },
+        {
+          "name": "publicationTypes",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "Publication types by which to filter (optional)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "PublishCatalogToMarketplace",
+      "method": "post",
+      "path": "/v2/user/marketplaces/channelcatalogs/publications/{marketplaceTechnicalCode}/{accountId}/publish",
+      "summary": "[PREVIEW] Launch a publication of the catalog to the marketplace",
+      "tags": [
+        "Marketplaces - Channel catalogs - Publications"
+      ],
+      "parameters": [
+        {
+          "name": "marketplaceTechnicalCode",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Marketplace Technical Code to query (required)"
+        },
+        {
+          "name": "accountId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Account Id to query (required)"
+        }
+      ],
+      "requestBodyType": "publishCatalogToMarketplaceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogMarketplaceProperties",
+      "method": "get",
+      "path": "/v2/user/marketplaces/channelcatalogs/{channelCatalogId}/properties",
+      "summary": "Get the marketplace properties for a channel catalog",
+      "tags": [
+        "Marketplaces - Channel catalogs - Settings"
+      ],
+      "parameters": [
+        {
+          "name": "channelCatalogId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "redirectionPageUrl",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetChannelCatalogMarketplaceSettings",
+      "method": "get",
+      "path": "/v2/user/marketplaces/channelcatalogs/{channelCatalogId}/settings",
+      "summary": "Get the marketplace settings for a channel catalog",
+      "tags": [
+        "Marketplaces - Channel catalogs - Settings"
+      ],
+      "parameters": [
+        {
+          "name": "channelCatalogId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Channel Catalog Id to query (required)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SetChannelCatalogMarketplaceSettings",
+      "method": "post",
+      "path": "/v2/user/marketplaces/channelcatalogs/{channelCatalogId}/settings",
+      "summary": "Save new marketplace settings for a channel catalog",
+      "tags": [
+        "Marketplaces - Channel catalogs - Settings"
+      ],
+      "parameters": [
+        {
+          "name": "channelCatalogId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Channel Catalog Id to query"
+        }
+      ],
+      "requestBodyType": "setChannelCatalogMarketplaceSettingsRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderIndex",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/",
+      "summary": "[DEPRECATED] Get all actions you can do on the order API",
+      "tags": [
+        "Marketplaces - Orders - Global"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetAutomaticTransitions",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/automaticTransitions",
+      "summary": "Get list of configured automatic Order status transitions",
+      "tags": [
+        "Marketplaces - Orders - AutoTransitions"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The StoreId to filter by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ConfigureAutomaticTransitions",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/automaticTransitions",
+      "summary": "Configure new or existing automatic Order status transition",
+      "tags": [
+        "Marketplaces - Orders - AutoTransitions"
+      ],
+      "parameters": [],
+      "requestBodyType": "configureAutomaticTransitionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangeOrderList",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/batches/changeOrders/{changeOrderType}",
+      "summary": "[DEPRECATED] Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ClearMerchantOrderInfoList",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/batches/clearMerchantOrderInfos",
+      "summary": "[DEPRECATED] Send a batch of operations to clear an Order's merchant information (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SetMerchantOrderInfoList",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/batches/setMerchantOrderInfos",
+      "summary": "[DEPRECATED] Send a batch of operations to set an Order's merchant information  (max 100 items per call)",
+      "tags": [
+        "Marketplaces - Orders - Batches"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderExportations",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/exportations",
+      "summary": "Get a paginated list of Order report exportations",
+      "tags": [
+        "Marketplaces - Orders - Exports"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The store identifier to regroup the order exportations"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ExportOrders",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/exportations",
+      "summary": "Request a new Order report exportation to be generated",
+      "tags": [
+        "Marketplaces - Orders - Exports"
+      ],
+      "parameters": [],
+      "requestBodyType": "exportOrderListRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HarvestAll",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/harvest",
+      "summary": "[DEPRECATED] Send harvest request to all your marketplaces",
+      "tags": [
+        "Marketplaces - Orders - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The StoreId to filter by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GenerateBatchOrderInvoice",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/invoices/generate",
+      "summary": "Generate an Order Invoice batch",
+      "tags": [
+        "OM Invoice - API - Generation"
+      ],
+      "parameters": [],
+      "requestBodyType": "generateBatchOrderInvoiceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderInvoicePdf",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/invoices/getPdfInvoice",
+      "summary": "Returns the PDF version of the invoice",
+      "tags": [
+        "OM Invoice - API - Generation"
+      ],
+      "parameters": [],
+      "requestBodyType": "getOrderInvoicePdfFromHtmlInvoiceUrlRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderInvoiceDesignSettings",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/invoices/settings/design",
+      "summary": "Get Order Invoice design settings",
+      "tags": [
+        "OM Invoice - API - Settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveOrderInvoiceDesignSettings",
+      "method": "put",
+      "path": "/v2/user/marketplaces/orders/invoices/settings/design",
+      "summary": "Save Order Invoice design settings",
+      "tags": [
+        "OM Invoice - API - Settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderInvoiceDesignSettingsPreview",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/invoices/settings/design/preview",
+      "summary": "View a preview an Order Invoice using custom design settings",
+      "tags": [
+        "OM Invoice - API - Settings"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Allows the client to indicate wether it accepts a compressed encoding to reduce traffic size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderInvoiceGeneralSettings",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/invoices/settings/general",
+      "summary": "Get Order Invoice general settings",
+      "tags": [
+        "OM Invoice - API - Settings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SaveOrderInvoiceGeneralSettings",
+      "method": "put",
+      "path": "/v2/user/marketplaces/orders/invoices/settings/general",
+      "summary": "Save Order Invoice general settings",
+      "tags": [
+        "OM Invoice - API - Settings"
+      ],
+      "parameters": [],
+      "requestBodyType": "orderInvoiceGeneralSettings",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GenerateOrderInvoice",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/invoices/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderUUID}/generate",
+      "summary": "Generate an Order Invoice",
+      "tags": [
+        "OM Invoice - API - Generation"
+      ],
+      "parameters": [],
+      "requestBodyType": "generateOrderInvoiceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderInvoicePreview",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/invoices/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderUUID}/preview",
+      "summary": "View a preview an Order Invoice",
+      "tags": [
+        "OM Invoice - API - Generation"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "Allows the client to indicate wether it accepts a compressed encoding to reduce traffic size"
+        }
+      ],
+      "requestBodyType": "previewOrderInvoiceRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderListFull",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/list/full",
+      "summary": "[DEPRECATED] Get a paginated list of all Orders with all Order and Order Item(s) properties",
+      "tags": [
+        "Marketplaces - Orders - List"
+      ],
+      "parameters": [
+        {
+          "name": "Accept-Encoding",
+          "in": "header",
+          "required": true,
+          "type": "array",
+          "description": "Allows the client to indicate wether it accepts a compressed encoding to reduce traffic size"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderListLight",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/list/light",
+      "summary": "[DEPRECATED] Get a paginated list of all Orders without details",
+      "tags": [
+        "Marketplaces - Orders - List"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetMarketplaceAccountsSynchronization",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/status",
+      "summary": "[DEPRECATED] Get current synchronization status between your marketplaces and BeezUP accounts",
+      "tags": [
+        "Marketplaces - Orders - Global"
+      ],
+      "parameters": [
+        {
+          "name": "storeId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The StoreId to filter by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetSubscriptionList",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/subscriptions/",
+      "summary": "Get the subscription list",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetSubscription",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}",
+      "summary": "Get a subscription to the orders",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "CreateSubscription",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}",
+      "summary": "Creates a subscription to the orders",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "requestBodyType": "createSubscriptionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeleteSubscription",
+      "method": "delete",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}",
+      "summary": "Delete a subscription to the orders",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ActivateSubscription",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}/activate",
+      "summary": "Activate a subscription to the orders",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "requestBodyType": "activateSubscriptionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "DeactivateSubscription",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}/deactivate",
+      "summary": "Deactivate a subscription to the orders",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetSubscriptionPushReporting",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}/reporting",
+      "summary": "Get the push reporting related to this subscription",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [
+        {
+          "name": "pageNumber",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "RetryPushOrders",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/subscriptions/{id}/retry",
+      "summary": "Force retry push orders immediatly",
+      "tags": [
+        "Marketplaces - Orders - Subscriptions - Subscriptions"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrder",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}",
+      "summary": "[DEPRECATED] DEPRECATED - Get full Order and Order Item(s) properties",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HeadOrder",
+      "method": "head",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}",
+      "summary": "[DEPRECATED] DEPRECATED - Get the meta information about the order (ETag, Last-Modified)",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ClearMerchantOrderInfo",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/clearMerchantOrderInfo",
+      "summary": "[DEPRECATED] Clear an Order's merchant information",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "HarvestOrder",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/harvest",
+      "summary": "[DEPRECATED] Send harvest request for a single Order",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "GetOrderHistory",
+      "method": "get",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/history",
+      "summary": "[DEPRECATED] Get an Order's harvest and change history",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "SetMerchantOrderInfo",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/setMerchantOrderInfo",
+      "summary": "[DEPRECATED] Set an Order's merchant information",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "ChangeOrder",
+      "method": "post",
+      "path": "/v2/user/marketplaces/orders/{marketplaceTechnicalCode}/{accountId}/{beezUPOrderId}/{changeOrderType}",
+      "summary": "[DEPRECATED] Change your marketplace Order Information (accept, ship, etc.)",
+      "tags": [
+        "Marketplaces - Orders - Order"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "ChangeOrderListV3": "/** Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call) */\nfunction ChangeOrderListV3(params: void): Promise<any>;",
+    "ChangeOrderListV2": "/** Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call) */\nfunction ChangeOrderListV2(params: void, body: changeOrderListRequestV2): Promise<any>;",
+    "ClearMerchantOrderInfoListV3": "/** Send a batch of operations to clear an Order's merchant information (max 100 items per call) */\nfunction ClearMerchantOrderInfoListV3(params: void): Promise<any>;",
+    "SetMerchantOrderInfoListV3": "/** Send a batch of operations to set an Order's merchant information  (max 100 items per call) */\nfunction SetMerchantOrderInfoListV3(params: void): Promise<any>;",
+    "HarvestAllV3": "/** Send harvest request to all your marketplaces */\nfunction HarvestAllV3(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "GetOrderListFullV3": "/** Get a paginated list of all Orders with all Order and Order Item(s) properties */\nfunction GetOrderListFullV3(params: {\n    Accept-Encoding: string; // in header\n  }): Promise<any>;",
+    "GetOrderListLightV3": "/** Get a paginated list of all Orders without details */\nfunction GetOrderListLightV3(params: void): Promise<any>;",
+    "GetOrderManagementReadyMarketplaceBusinessCode": "/** Get the list of MarketplaceBusinessCode ready for Order Management */\nfunction GetOrderManagementReadyMarketplaceBusinessCode(params: void): Promise<any>;",
+    "GetMarketplaceAccountsSynchronizationV3": "/** Get current synchronization status between your marketplaces and BeezUP accounts */\nfunction GetMarketplaceAccountsSynchronizationV3(params: void): Promise<any>;",
+    "HarvestAccount": "/** Send harvest request for an Account */\nfunction HarvestAccount(params: {\n    marketplaceOrderId?: string; // in query\n    beezUPOrderId?: string; // in query\n  }): Promise<any>;",
+    "GetOrderV3": "/** Get full Order and Order Item(s) properties */\nfunction GetOrderV3(params: void): Promise<any>;",
+    "HeadOrderV3": "/** Get the meta information about the order (ETag, Last-Modified) */\nfunction HeadOrderV3(params: void): Promise<any>;",
+    "ClearMerchantOrderInfoV3": "/** Clear an Order's merchant information */\nfunction ClearMerchantOrderInfoV3(params: void): Promise<any>;",
+    "HarvestOrderV3": "/** Send harvest request for a single Order */\nfunction HarvestOrderV3(params: void): Promise<any>;",
+    "GetOrderHistoryV3": "/** Get an Order's harvest and change history */\nfunction GetOrderHistoryV3(params: void): Promise<any>;",
+    "GetOrderChangeReportingV3": "/** Get the order change reporting */\nfunction GetOrderChangeReportingV3(params: {\n    orderChangeExecutionUUID: string; // in path\n  }): Promise<any>;",
+    "SetMerchantOrderInfoV3": "/** Set an Order's merchant information */\nfunction SetMerchantOrderInfoV3(params: void): Promise<any>;",
+    "ChangeOrderV3": "/** Change your marketplace Order Information (accept, ship, etc.) */\nfunction ChangeOrderV3(params: void): Promise<any>;",
+    "GetChannelsIndex": "/** Get public channel index */\nfunction GetChannelsIndex(params: void): Promise<any>;",
+    "GetChannels": "/** The channel list for one country */\nfunction GetChannels(params: {\n    countryIsoCode: string; // in path\n  }): Promise<any>;",
+    "GetPublicLovIndex": "/** Get all list names */\nfunction GetPublicLovIndex(params: void): Promise<any>;",
+    "GetPublicListOfValues": "/** Get the list of values related to this list name */\nfunction GetPublicListOfValues(params: {\n    listName: string; // in path\n  }): Promise<any>;",
+    "Login": "/** Login */\nfunction Login(params: void, body: loginRequest): Promise<any>;",
+    "LostPassword": "/** Lost password */\nfunction LostPassword(params: void, body: BeezUP.Common.Email): Promise<any>;",
+    "Register": "/** User Registration */\nfunction Register(params: void, body: registerRequest): Promise<any>;",
+    "AnalyticsIndex": "/** Get the Analytics API operation index */\nfunction AnalyticsIndex(params: void): Promise<any>;",
+    "GetStoreReportByDayPerStore": "/** Get the report by day for a StoreId */\nfunction GetStoreReportByDayPerStore(params: void): Promise<any>;",
+    "GetTrackingStatus": "/** Get the global synchronization status of clicks and orders */\nfunction GetTrackingStatus(params: void): Promise<any>;",
+    "AnalyticsStoreIndex": "/** Get the Analytics API operation index for one store */\nfunction AnalyticsStoreIndex(params: void): Promise<any>;",
+    "OptimiseAll": "/** Optimise all products */\nfunction OptimiseAll(params: void, body: optimiseAllRequest): Promise<any>;",
+    "OptimiseByCategory": "/** Optimise products by category */\nfunction OptimiseByCategory(params: {\n    catalogCategoryId: string; // in path\n  }): Promise<any>;",
+    "OptimiseByChannel": "/** Optimise products by channel */\nfunction OptimiseByChannel(params: {\n    channelId: string; // in path\n  }): Promise<any>;",
+    "OptimiseByProduct": "/** Optimise product */\nfunction OptimiseByProduct(params: {\n    productId: string; // in path\n  }): Promise<any>;",
+    "CopyOptimisation": "/** Copy product optimisations between 2 channels */\nfunction CopyOptimisation(params: void, body: copyOptimisationRequest): Promise<any>;",
+    "Optimise": "/** Optimise products by page */\nfunction Optimise(params: void, body: optimiseRequest): Promise<any>;",
+    "GetStoreReportByCategory": "/** Get the report by category */\nfunction GetStoreReportByCategory(params: void, body: reportByCategoryRequest): Promise<any>;",
+    "GetStoreReportByChannel": "/** Get the report by channel */\nfunction GetStoreReportByChannel(params: void, body: reportByChannelRequest): Promise<any>;",
+    "GetStoreReportByDay": "/** Get the report by day for a StoreId */\nfunction GetStoreReportByDay(params: void): Promise<any>;",
+    "GetStoreReportByProduct": "/** Get the report by product */\nfunction GetStoreReportByProduct(params: void, body: reportByProductRequest): Promise<any>;",
+    "GetReportFilters": "/** Get report filter list for the given store */\nfunction GetReportFilters(params: void): Promise<any>;",
+    "GetReportFilter": "/** Get the report filter description */\nfunction GetReportFilter(params: void): Promise<any>;",
+    "SaveReportFilter": "/** Save the report filter */\nfunction SaveReportFilter(params: void, body: saveReportFilterRequest): Promise<any>;",
+    "DeleteReportFilter": "/** Delete the report filter */\nfunction DeleteReportFilter(params: void): Promise<any>;",
+    "GetRules": "/** Gets the list of rules for a given store */\nfunction GetRules(params: void): Promise<any>;",
+    "CreateRule": "/** Rule creation */\nfunction CreateRule(params: void, body: createRuleRequest): Promise<any>;",
+    "GetRulesExecutions": "/** Get the rules execution history */\nfunction GetRulesExecutions(params: {\n    pageNumber: number; // in query\n    pageSize: number; // in query\n  }): Promise<any>;",
+    "RunRules": "/** Run all rules for this store */\nfunction RunRules(params: void): Promise<any>;",
+    "GetRule": "/** Gets the rule */\nfunction GetRule(params: void): Promise<any>;",
+    "DeleteRule": "/** Delete Rule */\nfunction DeleteRule(params: void): Promise<any>;",
+    "UpdateRule": "/** Update Rule */\nfunction UpdateRule(params: void, body: updateRuleRequest): Promise<any>;",
+    "DisableRule": "/** Disable rule */\nfunction DisableRule(params: void): Promise<any>;",
+    "EnableRule": "/** Enable rule */\nfunction EnableRule(params: void): Promise<any>;",
+    "MoveDownRule": "/** Move the rule down */\nfunction MoveDownRule(params: void): Promise<any>;",
+    "MoveUpRule": "/** Move the rule up */\nfunction MoveUpRule(params: void): Promise<any>;",
+    "RunRule": "/** Run rule */\nfunction RunRule(params: void): Promise<any>;",
+    "GetStoreTrackedClicks": "/** Get the latest tracked clicks */\nfunction GetStoreTrackedClicks(params: {\n    count?: number; // in query\n  }): Promise<any>;",
+    "GetStoreTrackedExternalOrders": "/** Get the latest tracked external orders */\nfunction GetStoreTrackedExternalOrders(params: {\n    count?: number; // in query\n  }): Promise<any>;",
+    "GetStoreTrackedOrders": "/** Get the latest tracked orders */\nfunction GetStoreTrackedOrders(params: {\n    count?: number; // in query\n  }): Promise<any>;",
+    "GetStoreTrackingStatus": "/** Get the synchronization status of clicks and orders of a store */\nfunction GetStoreTrackingStatus(params: void): Promise<any>;",
+    "CatalogIndex": "/** Get the index of the catalog API */\nfunction CatalogIndex(params: void): Promise<any>;",
+    "Catalog_GetBeezUPColumns": "/** Get the BeezUP columns */\nfunction Catalog_GetBeezUPColumns(params: void): Promise<any>;",
+    "Importation_GetReportingsAllStores": "/** Get the latest catalog importation reporting for all your stores */\nfunction Importation_GetReportingsAllStores(params: void): Promise<any>;",
+    "CatalogStoreIndex": "/** Get the index of the catalog API for this store */\nfunction CatalogStoreIndex(params: void): Promise<any>;",
+    "Auto_GetAutoImportConfiguration": "/** Get the auto import configuration */\nfunction Auto_GetAutoImportConfiguration(params: void): Promise<any>;",
+    "Auto_DeleteAutoImport": "/** Delete Auto Import */\nfunction Auto_DeleteAutoImport(params: void): Promise<any>;",
+    "Importation_ActivateAutoImport": "/** Activate the auto importation of the last successful manual catalog importation. */\nfunction Importation_ActivateAutoImport(params: void): Promise<any>;",
+    "Auto_PauseAutoImport": "/** Pause Auto Import */\nfunction Auto_PauseAutoImport(params: void): Promise<any>;",
+    "Auto_ResumeAutoImport": "/** Resume Auto Import */\nfunction Auto_ResumeAutoImport(params: void): Promise<any>;",
+    "Auto_ConfigureAutoImportInterval": "/** Configure Auto Import Interval */\nfunction Auto_ConfigureAutoImportInterval(params: void, body: configureAutoImportIntervalRequest): Promise<any>;",
+    "Auto_ScheduleAutoImport": "/** Configure Auto Import Schedules */\nfunction Auto_ScheduleAutoImport(params: void, body: scheduleAutoImportRequest): Promise<any>;",
+    "Auto_StartAutoImport": "/** Start Auto Import Manually */\nfunction Auto_StartAutoImport(params: void): Promise<any>;",
+    "Catalog_GetCatalogColumns": "/** Get catalog column list */\nfunction Catalog_GetCatalogColumns(params: void): Promise<any>;",
+    "Catalog_ChangeCatalogColumnUserName": "/** Change Catalog Column User Name */\nfunction Catalog_ChangeCatalogColumnUserName(params: void): Promise<any>;",
+    "Catalog_GetCategories": "/** Get category list */\nfunction Catalog_GetCategories(params: {\n    Accept-Encoding: any[]; // in header\n  }): Promise<any>;",
+    "Catalog_GetCustomColumns": "/** Get custom column list */\nfunction Catalog_GetCustomColumns(params: void): Promise<any>;",
+    "Catalog_ComputeExpression": "/** Compute the expression for this catalog. */\nfunction Catalog_ComputeExpression(params: void, body: computeExpressionRequest): Promise<any>;",
+    "Catalog_SaveCustomColumn": "/** Create or replace a custom column */\nfunction Catalog_SaveCustomColumn(params: void, body: createCustomColumnRequest): Promise<any>;",
+    "Catalog_DeleteCustomColumn": "/** Delete custom column */\nfunction Catalog_DeleteCustomColumn(params: void): Promise<any>;",
+    "Catalog_GetCustomColumnExpression": "/** Get the encrypted custom column expression */\nfunction Catalog_GetCustomColumnExpression(params: void): Promise<any>;",
+    "Catalog_ChangeCustomColumnExpression": "/** Change custom column expression */\nfunction Catalog_ChangeCustomColumnExpression(params: void, body: changeCustomColumnExpressionRequest): Promise<any>;",
+    "Catalog_ChangeCustomColumnUserName": "/** Change Custom Column User Name */\nfunction Catalog_ChangeCustomColumnUserName(params: void): Promise<any>;",
+    "Importation_GetReportings": "/** Get the latest catalog importation reporting */\nfunction Importation_GetReportings(params: void): Promise<any>;",
+    "Importation_StartManualUpdate": "/** Start Manual Import */\nfunction Importation_StartManualUpdate(params: void, body: startManualImportRequest): Promise<any>;",
+    "Importation_GetImportationMonitoring": "/** Get the importation status */\nfunction Importation_GetImportationMonitoring(params: void): Promise<any>;",
+    "Importation_Cancel": "/** Cancel importation */\nfunction Importation_Cancel(params: void): Promise<any>;",
+    "Importation_GetDetectedCatalogColumns": "/** Get detected catalog columns during this importation. */\nfunction Importation_GetDetectedCatalogColumns(params: void): Promise<any>;",
+    "Importation_ConfigureCatalogColumn": "/** Configure catalog column */\nfunction Importation_ConfigureCatalogColumn(params: void, body: configureCatalogColumnCatalogRequest): Promise<any>;",
+    "Importation_IgnoreColumn": "/** Ignore Column */\nfunction Importation_IgnoreColumn(params: void): Promise<any>;",
+    "Importation_MapCatalogColumn": "/** Map catalog column to a BeezUP column */\nfunction Importation_MapCatalogColumn(params: void): Promise<any>;",
+    "Importation_ReattendColumn": "/** Reattend Column */\nfunction Importation_ReattendColumn(params: void): Promise<any>;",
+    "Importation_UnmapCatalogColumn": "/** Unmap catalog column */\nfunction Importation_UnmapCatalogColumn(params: void): Promise<any>;",
+    "Importation_Commit": "/** Commit Importation */\nfunction Importation_Commit(params: void): Promise<any>;",
+    "Importation_CommitColumns": "/** Commit columns */\nfunction Importation_CommitColumns(params: void): Promise<any>;",
+    "Importation_ConfigureRemainingCatalogColumns": "/** Configure remaining catalog columns */\nfunction Importation_ConfigureRemainingCatalogColumns(params: void): Promise<any>;",
+    "Importation_GetCustomColumns": "/** Get custom columns currently place in this importation */\nfunction Importation_GetCustomColumns(params: void): Promise<any>;",
+    "Importation_SaveCustomColumn": "/** Create or replace a custom column */\nfunction Importation_SaveCustomColumn(params: void, body: changeCustomColumnRequest): Promise<any>;",
+    "Importation_DeleteCustomColumn": "/** Delete Custom Column */\nfunction Importation_DeleteCustomColumn(params: void): Promise<any>;",
+    "Importation_GetCustomColumnExpression": "/** Get the encrypted custom column expression in this importation */\nfunction Importation_GetCustomColumnExpression(params: void): Promise<any>;",
+    "Importation_MapCustomColumn": "/** Map custom column to a BeezUP column */\nfunction Importation_MapCustomColumn(params: void): Promise<any>;",
+    "Importation_UnmapCustomColumn": "/** Unmap custom column */\nfunction Importation_UnmapCustomColumn(params: void): Promise<any>;",
+    "Importation_GetProductSample": "/** Get the product sample related to this importation with all columns (catalog and custom) */\nfunction Importation_GetProductSample(params: void): Promise<any>;",
+    "Importation_GetProductSampleCustomColumnValue": "/** Get product sample custom column value related to this importation. */\nfunction Importation_GetProductSampleCustomColumnValue(params: void): Promise<any>;",
+    "Importation_GetProductsReport": "/** Importation Get Products Report */\nfunction Importation_GetProductsReport(params: void, body: getImportationProductsReportRequest): Promise<any>;",
+    "Importation_GetReport": "/** Importation Get Report */\nfunction Importation_GetReport(params: void): Promise<any>;",
+    "Importation_TechnicalProgression": "/** Get technical progression */\nfunction Importation_TechnicalProgression(params: void): Promise<any>;",
+    "Importation_GetManualUpdateLastInputConfig": "/** Get the last input configuration */\nfunction Importation_GetManualUpdateLastInputConfig(params: void): Promise<any>;",
+    "Catalog_GetProductBySku": "/** Get product by Sku */\nfunction Catalog_GetProductBySku(params: {\n    sku: string; // in query\n  }): Promise<any>;",
+    "Catalog_GetProducts": "/** Get product list */\nfunction Catalog_GetProducts(params: void, body: getProductsRequest): Promise<any>;",
+    "Catalog_GetRandomProducts": "/** Get random product list */\nfunction Catalog_GetRandomProducts(params: void): Promise<any>;",
+    "Catalog_GetProductByProductId": "/** Get product by ProductId */\nfunction Catalog_GetProductByProductId(params: {\n    productId: string; // in path\n  }): Promise<any>;",
+    "GetChannelCatalogs": "/** List all your current channel catalogs */\nfunction GetChannelCatalogs(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "AddChannelCatalog": "/** Add a new channel catalog */\nfunction AddChannelCatalog(params: void, body: addChannelCatalogRequest): Promise<any>;",
+    "GetChannelCatalogFilterOperators": "/** Get channel catalog filter operators */\nfunction GetChannelCatalogFilterOperators(params: void): Promise<any>;",
+    "GetChannelCatalogProductByChannelCatalog": "/** Get channel catalog products related to these channel catalogs */\nfunction GetChannelCatalogProductByChannelCatalog(params: void, body: channelCatalogProductByChannelCatalogRequest): Promise<any>;",
+    "GetChannelCatalog": "/** Get the channel catalog information */\nfunction GetChannelCatalog(params: void): Promise<any>;",
+    "DeleteChannelCatalog": "/** Delete the channel catalog */\nfunction DeleteChannelCatalog(params: void): Promise<any>;",
+    "GetChannelCatalogCategories": "/** Get channel catalog categories */\nfunction GetChannelCatalogCategories(params: void): Promise<any>;",
+    "ConfigureChannelCatalogCategory": "/** Configure channel catalog category */\nfunction ConfigureChannelCatalogCategory(params: void, body: configureCategoryRequest): Promise<any>;",
+    "DisableChannelCatalogCategoryMapping": "/** Disable a channel catalog category mapping */\nfunction DisableChannelCatalogCategoryMapping(params: void): Promise<any>;",
+    "ReenableChannelCatalogCategoryMapping": "/** Reenable a channel catalog category mapping */\nfunction ReenableChannelCatalogCategoryMapping(params: void): Promise<any>;",
+    "ConfigureChannelCatalogColumnMappings": "/** Configure channel catalog column mappings */\nfunction ConfigureChannelCatalogColumnMappings(params: void, body: channelCatalogColumnMappingList): Promise<any>;",
+    "DisableChannelCatalog": "/** Disable a channel catalog */\nfunction DisableChannelCatalog(params: void): Promise<any>;",
+    "EnableChannelCatalog": "/** Enable a channel catalog */\nfunction EnableChannelCatalog(params: void): Promise<any>;",
+    "GetChannelCatalogExclusionFilters": "/** Get channel catalog exclusion filters */\nfunction GetChannelCatalogExclusionFilters(params: void): Promise<any>;",
+    "ConfigureChannelCatalogExclusionFilters": "/** Configure channel catalog exclusion filters */\nfunction ConfigureChannelCatalogExclusionFilters(params: void, body: exclusionFilters): Promise<any>;",
+    "GetChannelCatalogExportationCacheInfo": "/** Get the exportation cache information */\nfunction GetChannelCatalogExportationCacheInfo(params: void): Promise<any>;",
+    "ClearChannelCatalogExportationCache": "/** Clear the exportation cache */\nfunction ClearChannelCatalogExportationCache(params: void): Promise<any>;",
+    "GetChannelCatalogExportationHistory": "/** Get the exportation history */\nfunction GetChannelCatalogExportationHistory(params: void): Promise<any>;",
+    "GetChannelCatalogProductInfoList": "/** Get channel catalog product information list */\nfunction GetChannelCatalogProductInfoList(params: void): Promise<any>;",
+    "GetChannelCatalogProductsCounters": "/** Get channel catalog products' counters */\nfunction GetChannelCatalogProductsCounters(params: void): Promise<any>;",
+    "ExportChannelCatalogProductInfoList": "/** Export channel catalog product information list */\nfunction ExportChannelCatalogProductInfoList(params: void): Promise<any>;",
+    "GetChannelCatalogProductInfo": "/** Get channel catalog product information */\nfunction GetChannelCatalogProductInfo(params: void): Promise<any>;",
+    "DisableChannelCatalogProduct": "/** Disable channel catalog product */\nfunction DisableChannelCatalogProduct(params: void): Promise<any>;",
+    "OverrideChannelCatalogProductValues": "/** Override channel catalog product values */\nfunction OverrideChannelCatalogProductValues(params: void, body: productOverrides): Promise<any>;",
+    "GetChannelCatalogProductValueOverrideCopy": "/** Get channel catalog product value override compatibilities status */\nfunction GetChannelCatalogProductValueOverrideCopy(params: void): Promise<any>;",
+    "ConfigureChannelCatalogProductValueOverrideCopy": "/** Copy channel catalog product value override */\nfunction ConfigureChannelCatalogProductValueOverrideCopy(params: void): Promise<any>;",
+    "DeleteChannelCatalogProductValueOverride": "/** Delete a specific channel catalog product value override */\nfunction DeleteChannelCatalogProductValueOverride(params: {\n    channelColumnId: string; // in path\n  }): Promise<any>;",
+    "ReenableChannelCatalogProduct": "/** Reenable channel catalog product */\nfunction ReenableChannelCatalogProduct(params: void): Promise<any>;",
+    "ConfigureChannelCatalogCostSettings": "/** Configure channel catalog cost settings */\nfunction ConfigureChannelCatalogCostSettings(params: void, body: costSettings): Promise<any>;",
+    "ConfigureChannelCatalogGeneralSettings": "/** Configure channel catalog general settings */\nfunction ConfigureChannelCatalogGeneralSettings(params: void, body: generalSettings): Promise<any>;",
+    "GetAvailableChannels": "/** List all available channel for this store */\nfunction GetAvailableChannels(params: {\n    storeId: string; // in query\n  }): Promise<any>;",
+    "GetChannelInfo": "/** Get channel information */\nfunction GetChannelInfo(params: void): Promise<any>;",
+    "GetChannelCategories": "/** Get channel categories */\nfunction GetChannelCategories(params: {\n    Accept-Encoding: any[]; // in header\n  }): Promise<any>;",
+    "GetChannelColumns": "/** Get channel columns */\nfunction GetChannelColumns(params: {\n    Accept-Encoding: any[]; // in header\n  }, body: BeezUP.Common.ChannelColumnId[]): Promise<any>;",
+    "GetCustomerIndex": "/** The index of all operations and LOV */\nfunction GetCustomerIndex(params: void): Promise<any>;",
+    "GetUserAccountInfo": "/** Get user account information */\nfunction GetUserAccountInfo(params: void): Promise<any>;",
+    "ActivateUserAccount": "/** Activate the user account */\nfunction ActivateUserAccount(params: void, body: string): Promise<any>;",
+    "ChangeEmail": "/** Change user email */\nfunction ChangeEmail(params: void, body: changeEmailRequest): Promise<any>;",
+    "ChangePassword": "/** Change user password */\nfunction ChangePassword(params: void, body: changePasswordRequest): Promise<any>;",
+    "SaveCompanyInfo": "/** Change company information */\nfunction SaveCompanyInfo(params: void, body: companyInfo): Promise<any>;",
+    "GetCreditCardInfo": "/** Get credit card information */\nfunction GetCreditCardInfo(params: void): Promise<any>;",
+    "SaveCreditCardInfo": "/** Save user credit card info */\nfunction SaveCreditCardInfo(params: void, body: creditCardInfo): Promise<any>;",
+    "SavePersonalInfo": "/** Save user personal information */\nfunction SavePersonalInfo(params: void, body: personalInfo): Promise<any>;",
+    "GetProfilePictureInfo": "/** Get profile picture information */\nfunction GetProfilePictureInfo(params: void): Promise<any>;",
+    "SaveProfilePictureInfo": "/** Change user picture information */\nfunction SaveProfilePictureInfo(params: void, body: profilePictureInfo): Promise<any>;",
+    "ResendEmailActivation": "/** Resend email activation */\nfunction ResendEmailActivation(params: void): Promise<any>;",
+    "GetBillingPeriods": "/** Get billing periods conditions */\nfunction GetBillingPeriods(params: void): Promise<any>;",
+    "GetContracts": "/** Get contract list */\nfunction GetContracts(params: void): Promise<any>;",
+    "CreateContract": "/** Create a new contract */\nfunction CreateContract(params: void, body: createContract): Promise<any>;",
+    "TerminateCurrentContract": "/** Schedule termination of your current contract at the end of the commitment. */\nfunction TerminateCurrentContract(params: void, body: terminateContract): Promise<any>;",
+    "ReactivateCurrentContract": "/** Reactivate your terminated contract. */\nfunction ReactivateCurrentContract(params: void): Promise<any>;",
+    "DeleteNextContract": "/** Delete your next contract */\nfunction DeleteNextContract(params: void): Promise<any>;",
+    "GetFriendInfo": "/** Get friend information */\nfunction GetFriendInfo(params: {\n    userId: string; // in path\n  }): Promise<any>;",
+    "GetInvoices": "/** Get all your invoices */\nfunction GetInvoices(params: void): Promise<any>;",
+    "GetStandardOffers": "/** Get all standard offers */\nfunction GetStandardOffers(params: void): Promise<any>;",
+    "GetOffer": "/** Get offer pricing */\nfunction GetOffer(params: void, body: offerRequest): Promise<any>;",
+    "Logout": "/** Log out the current user from go2 */\nfunction Logout(params: void): Promise<any>;",
+    "GetStores": "/** Get store list */\nfunction GetStores(params: void): Promise<any>;",
+    "CreateStore": "/** Create a new store */\nfunction CreateStore(params: void, body: createStoreRequest): Promise<any>;",
+    "GetStore": "/** Get store's information */\nfunction GetStore(params: void): Promise<any>;",
+    "DeleteStore": "/** Delete a store */\nfunction DeleteStore(params: void): Promise<any>;",
+    "UpdateStore": "/** Update some store's information. */\nfunction UpdateStore(params: void, body: updateStoreRequest): Promise<any>;",
+    "GetStoreAlerts": "/** Get store's alerts */\nfunction GetStoreAlerts(params: void): Promise<any>;",
+    "SaveStoreAlerts": "/** Save store alerts */\nfunction SaveStoreAlerts(params: void, body: saveStoreAlertsRequest): Promise<any>;",
+    "GetRights": "/** Get store's rights */\nfunction GetRights(params: void): Promise<any>;",
+    "GetStoreShares": "/** Get shares related to this store */\nfunction GetStoreShares(params: void): Promise<any>;",
+    "ShareStore": "/** Share a store to another user */\nfunction ShareStore(params: void, body: friendEmail): Promise<any>;",
+    "DeleteStoreShare": "/** Delete a share of a store to another user */\nfunction DeleteStoreShare(params: {\n    userId: string; // in path\n  }): Promise<any>;",
+    "ZendeskToken": "/** Zendesk token */\nfunction ZendeskToken(params: void): Promise<any>;",
+    "GetLegacyTrackingChannelCatalogs": "/** List all your current channel catalogs configured to use legacy tracking format */\nfunction GetLegacyTrackingChannelCatalogs(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "GetLegacyTrackingChannelCatalog": "/** Get the channel catalog configured to use legacy tracking format information */\nfunction GetLegacyTrackingChannelCatalog(params: void): Promise<any>;",
+    "MigrateLegacyTrackingChannelCatalog": "/** Migrate a channel catalog to current tracking format */\nfunction MigrateLegacyTrackingChannelCatalog(params: void): Promise<any>;",
+    "GetUserLovIndex": "/** Get all list names */\nfunction GetUserLovIndex(params: void): Promise<any>;",
+    "GetUserListOfValues": "/** Get the list of values related to this list name */\nfunction GetUserListOfValues(params: {\n    listName: string; // in path\n  }): Promise<any>;",
+    "GetMarketplaceChannelCatalogs": "/** Get your marketplace channel catalog list */\nfunction GetMarketplaceChannelCatalogs(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "GetPublications": "/** Fetch the publication history for an account, sorted by descending start date */\nfunction GetPublications(params: {\n    marketplaceTechnicalCode: string; // in path\n    accountId: number; // in path\n    channelCatalogId?: string; // in query\n    count?: number; // in query\n    publicationTypes: any[]; // in query\n  }): Promise<any>;",
+    "PublishCatalogToMarketplace": "/** [PREVIEW] Launch a publication of the catalog to the marketplace */\nfunction PublishCatalogToMarketplace(params: {\n    marketplaceTechnicalCode: string; // in path\n    accountId: number; // in path\n  }, body: publishCatalogToMarketplaceRequest): Promise<any>;",
+    "GetChannelCatalogMarketplaceProperties": "/** Get the marketplace properties for a channel catalog */\nfunction GetChannelCatalogMarketplaceProperties(params: {\n    channelCatalogId: string; // in path\n    redirectionPageUrl: string; // in query\n  }): Promise<any>;",
+    "GetChannelCatalogMarketplaceSettings": "/** Get the marketplace settings for a channel catalog */\nfunction GetChannelCatalogMarketplaceSettings(params: {\n    channelCatalogId: string; // in path\n  }): Promise<any>;",
+    "SetChannelCatalogMarketplaceSettings": "/** Save new marketplace settings for a channel catalog */\nfunction SetChannelCatalogMarketplaceSettings(params: {\n    channelCatalogId: string; // in path\n  }, body: setChannelCatalogMarketplaceSettingsRequest): Promise<any>;",
+    "GetOrderIndex": "/** [DEPRECATED] Get all actions you can do on the order API */\nfunction GetOrderIndex(params: void): Promise<any>;",
+    "GetAutomaticTransitions": "/** Get list of configured automatic Order status transitions */\nfunction GetAutomaticTransitions(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "ConfigureAutomaticTransitions": "/** Configure new or existing automatic Order status transition */\nfunction ConfigureAutomaticTransitions(params: void, body: configureAutomaticTransitionRequest): Promise<any>;",
+    "ChangeOrderList": "/** [DEPRECATED] Send a batch of operations to change your marketplace Order information: accept, ship, etc.  (max 100 items per call) */\nfunction ChangeOrderList(params: void): Promise<any>;",
+    "ClearMerchantOrderInfoList": "/** [DEPRECATED] Send a batch of operations to clear an Order's merchant information (max 100 items per call) */\nfunction ClearMerchantOrderInfoList(params: void): Promise<any>;",
+    "SetMerchantOrderInfoList": "/** [DEPRECATED] Send a batch of operations to set an Order's merchant information  (max 100 items per call) */\nfunction SetMerchantOrderInfoList(params: void): Promise<any>;",
+    "GetOrderExportations": "/** Get a paginated list of Order report exportations */\nfunction GetOrderExportations(params: {\n    storeId: string; // in query\n  }): Promise<any>;",
+    "ExportOrders": "/** Request a new Order report exportation to be generated */\nfunction ExportOrders(params: void, body: exportOrderListRequest): Promise<any>;",
+    "HarvestAll": "/** [DEPRECATED] Send harvest request to all your marketplaces */\nfunction HarvestAll(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "GenerateBatchOrderInvoice": "/** Generate an Order Invoice batch */\nfunction GenerateBatchOrderInvoice(params: void, body: generateBatchOrderInvoiceRequest): Promise<any>;",
+    "GetOrderInvoicePdf": "/** Returns the PDF version of the invoice */\nfunction GetOrderInvoicePdf(params: void, body: getOrderInvoicePdfFromHtmlInvoiceUrlRequest): Promise<any>;",
+    "GetOrderInvoiceDesignSettings": "/** Get Order Invoice design settings */\nfunction GetOrderInvoiceDesignSettings(params: void): Promise<any>;",
+    "SaveOrderInvoiceDesignSettings": "/** Save Order Invoice design settings */\nfunction SaveOrderInvoiceDesignSettings(params: void): Promise<any>;",
+    "GetOrderInvoiceDesignSettingsPreview": "/** View a preview an Order Invoice using custom design settings */\nfunction GetOrderInvoiceDesignSettingsPreview(params: {\n    Accept-Encoding: string; // in header\n  }): Promise<any>;",
+    "GetOrderInvoiceGeneralSettings": "/** Get Order Invoice general settings */\nfunction GetOrderInvoiceGeneralSettings(params: void): Promise<any>;",
+    "SaveOrderInvoiceGeneralSettings": "/** Save Order Invoice general settings */\nfunction SaveOrderInvoiceGeneralSettings(params: void, body: orderInvoiceGeneralSettings): Promise<any>;",
+    "GenerateOrderInvoice": "/** Generate an Order Invoice */\nfunction GenerateOrderInvoice(params: void, body: generateOrderInvoiceRequest): Promise<any>;",
+    "GetOrderInvoicePreview": "/** View a preview an Order Invoice */\nfunction GetOrderInvoicePreview(params: {\n    Accept-Encoding: string; // in header\n  }, body: previewOrderInvoiceRequest): Promise<any>;",
+    "GetOrderListFull": "/** [DEPRECATED] Get a paginated list of all Orders with all Order and Order Item(s) properties */\nfunction GetOrderListFull(params: {\n    Accept-Encoding: any[]; // in header\n  }): Promise<any>;",
+    "GetOrderListLight": "/** [DEPRECATED] Get a paginated list of all Orders without details */\nfunction GetOrderListLight(params: void): Promise<any>;",
+    "GetMarketplaceAccountsSynchronization": "/** [DEPRECATED] Get current synchronization status between your marketplaces and BeezUP accounts */\nfunction GetMarketplaceAccountsSynchronization(params: {\n    storeId?: string; // in query\n  }): Promise<any>;",
+    "GetSubscriptionList": "/** Get the subscription list */\nfunction GetSubscriptionList(params: void): Promise<any>;",
+    "GetSubscription": "/** Get a subscription to the orders */\nfunction GetSubscription(params: void): Promise<any>;",
+    "CreateSubscription": "/** Creates a subscription to the orders */\nfunction CreateSubscription(params: void, body: createSubscriptionRequest): Promise<any>;",
+    "DeleteSubscription": "/** Delete a subscription to the orders */\nfunction DeleteSubscription(params: void): Promise<any>;",
+    "ActivateSubscription": "/** Activate a subscription to the orders */\nfunction ActivateSubscription(params: void, body: activateSubscriptionRequest): Promise<any>;",
+    "DeactivateSubscription": "/** Deactivate a subscription to the orders */\nfunction DeactivateSubscription(params: void): Promise<any>;",
+    "GetSubscriptionPushReporting": "/** Get the push reporting related to this subscription */\nfunction GetSubscriptionPushReporting(params: {\n    pageNumber?: number; // in query\n    pageSize?: number; // in query\n  }): Promise<any>;",
+    "RetryPushOrders": "/** Force retry push orders immediatly */\nfunction RetryPushOrders(params: void): Promise<any>;",
+    "GetOrder": "/** [DEPRECATED] DEPRECATED - Get full Order and Order Item(s) properties */\nfunction GetOrder(params: void): Promise<any>;",
+    "HeadOrder": "/** [DEPRECATED] DEPRECATED - Get the meta information about the order (ETag, Last-Modified) */\nfunction HeadOrder(params: void): Promise<any>;",
+    "ClearMerchantOrderInfo": "/** [DEPRECATED] Clear an Order's merchant information */\nfunction ClearMerchantOrderInfo(params: void): Promise<any>;",
+    "HarvestOrder": "/** [DEPRECATED] Send harvest request for a single Order */\nfunction HarvestOrder(params: void): Promise<any>;",
+    "GetOrderHistory": "/** [DEPRECATED] Get an Order's harvest and change history */\nfunction GetOrderHistory(params: void): Promise<any>;",
+    "SetMerchantOrderInfo": "/** [DEPRECATED] Set an Order's merchant information */\nfunction SetMerchantOrderInfo(params: void): Promise<any>;",
+    "ChangeOrder": "/** [DEPRECATED] Change your marketplace Order Information (accept, ship, etc.) */\nfunction ChangeOrder(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 135600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 135220,
+    "reductionPercent": 99.7,
+    "endpointCount": 226
+  },
+  "createdAt": "2026-11-21T18:21:55.220Z"
+}

@@ -1,0 +1,226 @@
+{
+  "name": "change-local",
+  "version": "v1",
+  "title": "API V1",
+  "description": "Splice Code Mode MCP server for API V1",
+  "baseUrl": "http://change.local",
+  "endpoints": [
+    {
+      "id": "get_api_v1_donations_carbon_calculate",
+      "method": "get",
+      "path": "/api/v1/donations/carbon_calculate",
+      "summary": "Calculate shipping carbon offset",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "origin_address",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The origin zip code (US only) of the shipment. If you send this parameter, also send `destination_address`."
+        },
+        {
+          "name": "destination_address",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The destination zip code (US only) of the shipment. If you send this parameter, also send `origin_address`."
+        },
+        {
+          "name": "distance_mi",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The total distance (in miles) of the shipment. You can use this parameter in place of `origin_address` and `destination_address`."
+        },
+        {
+          "name": "weight_lb",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "description": "The total weight (in pounds) of the shipment."
+        },
+        {
+          "name": "transportation_method",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The primary transportation method of the shipment."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_donations_carbon_stats",
+      "method": "get",
+      "path": "/api/v1/donations/carbon_stats",
+      "summary": "Retrieve carbon offset stats",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The id of a donation to the CarbonFund nonprofit. Ids are returned when a donation is created. If an ID is not provided, the total stats for all donations to CarbonFund are returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_api_v1_donations_create",
+      "method": "post",
+      "path": "/api/v1/donations/create",
+      "summary": "Create a donation",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "amount",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The amount of the donation in cents."
+        },
+        {
+          "name": "nonprofit_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The id of a nonprofit from the CHANGE network."
+        },
+        {
+          "name": "funding_source",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Source of the donation funds. If you are collecting payment from your customer for the donation, use `customer`."
+        },
+        {
+          "name": "zip_code",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The customer's zip code. Provide this to unlock geographic insights."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_donations_crypto_calculate",
+      "method": "get",
+      "path": "/api/v1/donations/crypto_calculate",
+      "summary": "Calculate crypto carbon offset",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "count",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The number of transactions to offset."
+        },
+        {
+          "name": "currency",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The currency of the transaction."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_donations_index",
+      "method": "get",
+      "path": "/api/v1/donations/index",
+      "summary": "List your donations",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "Which page to return. This endpoint is paginated, and returns maximum 30 donations per page."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_donations_show",
+      "method": "get",
+      "path": "/api/v1/donations/show",
+      "summary": "Retrieve a donation",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The id of a donation. Ids are returned when a donation is created."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_nonprofits_list",
+      "method": "get",
+      "path": "/api/v1/nonprofits/list",
+      "summary": "Search a nonprofit",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "A string to search."
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "description": "The page to return. This endpoint is paginated, and returns up to 30 nonprofits at a time."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_nonprofits_show",
+      "method": "get",
+      "path": "/api/v1/nonprofits/show",
+      "summary": "Show a nonprofit",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The id of a nonprofit from the CHANGE network."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_api_v1_donations_carbon_calculate": "/** Calculate shipping carbon offset */\nfunction get_api_v1_donations_carbon_calculate(params: {\n    origin_address?: number; // in query\n    destination_address?: number; // in query\n    distance_mi?: number; // in query\n    weight_lb: number; // in query\n    transportation_method?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_donations_carbon_stats": "/** Retrieve carbon offset stats */\nfunction get_api_v1_donations_carbon_stats(params: {\n    id?: number; // in query\n  }): Promise<any>;",
+    "post_api_v1_donations_create": "/** Create a donation */\nfunction post_api_v1_donations_create(params: {\n    amount: string; // in query\n    nonprofit_id: string; // in query\n    funding_source: string; // in query\n    zip_code?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_donations_crypto_calculate": "/** Calculate crypto carbon offset */\nfunction get_api_v1_donations_crypto_calculate(params: {\n    count?: number; // in query\n    currency: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_donations_index": "/** List your donations */\nfunction get_api_v1_donations_index(params: {\n    page?: number; // in query\n  }): Promise<any>;",
+    "get_api_v1_donations_show": "/** Retrieve a donation */\nfunction get_api_v1_donations_show(params: {\n    id: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_nonprofits_list": "/** Search a nonprofit */\nfunction get_api_v1_nonprofits_list(params: {\n    name?: string; // in query\n    page?: number; // in query\n  }): Promise<any>;",
+    "get_api_v1_nonprofits_show": "/** Show a nonprofit */\nfunction get_api_v1_nonprofits_show(params: {\n    id: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 4420,
+    "reductionPercent": 92.1,
+    "endpointCount": 8
+  },
+  "createdAt": "2026-11-21T18:22:21.218Z"
+}

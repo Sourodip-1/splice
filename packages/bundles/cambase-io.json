@@ -1,0 +1,1717 @@
+{
+  "name": "cambase-io",
+  "version": "1.0",
+  "title": "Cambase.io",
+  "description": "Cambase.io is a project by Evercam.io in order to make it easier for software developers to have a reliable, up to date source of model hardware information available via a public API.",
+  "baseUrl": "http://api.cambase.io/",
+  "endpoints": [
+    {
+      "id": "Api::V1::Models#index",
+      "method": "get",
+      "path": "/api/v1/models.json",
+      "summary": "Fetches all Models",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Models#create",
+      "method": "post",
+      "path": "/api/v1/models.json",
+      "summary": "Creates a new Model",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "model[model]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "model[shape]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Shape"
+        },
+        {
+          "name": "model[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "model[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "model[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "model[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "model[infrared]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Infrared"
+        },
+        {
+          "name": "model[varifocal]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Varifocal"
+        },
+        {
+          "name": "model[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "model[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "model[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "model[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "model[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "model[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "model[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "model[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "model[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Models#search",
+      "method": "get",
+      "path": "/api/v1/models/search.json",
+      "summary": "Searches all Models",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number"
+        },
+        {
+          "name": "q[model_cont]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "q[manufacturer_name_cont]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Vendor"
+        },
+        {
+          "name": "q[shape_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Shape"
+        },
+        {
+          "name": "q[resolution_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "q[onvif_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "q[psia_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "q[ptz_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "q[infrared_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Infrared"
+        },
+        {
+          "name": "q[varifocal_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Varifocal"
+        },
+        {
+          "name": "q[sd_card_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "q[upnp_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "q[audio_in_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "q[audio_out_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Models#show",
+      "method": "get",
+      "path": "/api/v1/models/{id}.json",
+      "summary": "Fetches a single Model",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Model ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_api_v1_models_id_json",
+      "method": "put",
+      "path": "/api/v1/models/{id}.json",
+      "summary": "Updates an existing Model",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Model ID"
+        },
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "model[model]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "model[shape]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Shape"
+        },
+        {
+          "name": "model[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "model[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "model[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "model[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "model[infrared]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Infrared"
+        },
+        {
+          "name": "model[varifocal]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Varifocal"
+        },
+        {
+          "name": "model[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "model[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "model[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "model[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "model[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "model[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "model[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "model[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "model[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_api_v1_models_id_json",
+      "method": "patch",
+      "path": "/api/v1/models/{id}.json",
+      "summary": "Updates an existing Model",
+      "tags": [
+        "models"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Model ID"
+        },
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "model[model]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "model[shape]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Shape"
+        },
+        {
+          "name": "model[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "model[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "model[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "model[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "model[infrared]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Infrared"
+        },
+        {
+          "name": "model[varifocal]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Varifocal"
+        },
+        {
+          "name": "model[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "model[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "model[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "model[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "model[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "model[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "model[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "model[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "model[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Recorders#index",
+      "method": "get",
+      "path": "/api/v1/recorders.json",
+      "summary": "Fetches all Recorders",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Recorders#create",
+      "method": "post",
+      "path": "/api/v1/recorders.json",
+      "summary": "Creates a new Recorder",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "recorder[model]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "recorder[name]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "recorder[recorder_type]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Type"
+        },
+        {
+          "name": "recorder[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "recorder[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "recorder[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "recorder[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "recorder[discontinued]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Discontinued"
+        },
+        {
+          "name": "recorder[support_3rdparty]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "3rd pparty Camera Support"
+        },
+        {
+          "name": "recorder[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "recorder[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "recorder[hot_swap]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Hot Swap"
+        },
+        {
+          "name": "recorder[hdmi]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "HDMI Support"
+        },
+        {
+          "name": "recorder[digital_io]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Digital I/O"
+        },
+        {
+          "name": "recorder[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "recorder[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "recorder[input_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Input Channels"
+        },
+        {
+          "name": "recorder[playback_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Playback Channels"
+        },
+        {
+          "name": "recorder[usb]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "USB Ports"
+        },
+        {
+          "name": "recorder[sdhc]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card (GB)"
+        },
+        {
+          "name": "recorder[mobile_access]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Mobile Access"
+        },
+        {
+          "name": "recorder[alarms]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Alarms"
+        },
+        {
+          "name": "recorder[raid_support]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Raid Support"
+        },
+        {
+          "name": "recorder[storage]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Internal Storage"
+        },
+        {
+          "name": "recorder[additional_information]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Additional Information"
+        },
+        {
+          "name": "recorder[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "recorder[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "recorder[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "recorder[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "recorder[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        },
+        {
+          "name": "recorder[official_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Official URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Recorders#search",
+      "method": "get",
+      "path": "/api/v1/recorders/search.json",
+      "summary": "Searches all Recorders",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number"
+        },
+        {
+          "name": "q[model_cont]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "q[vendor_name_cont]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Vendor"
+        },
+        {
+          "name": "q[sdhc_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "SD Card (GB)"
+        },
+        {
+          "name": "q[type_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Type"
+        },
+        {
+          "name": "q[resolution_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "q[input_channels_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Input Channels"
+        },
+        {
+          "name": "q[playback_channels_eq]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Playback Channels"
+        },
+        {
+          "name": "q[onvif_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "q[psia_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "q[ptz_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "q[sd_card_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "q[upnp_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "q[audio_in_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "q[audio_out_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "q[hdmi_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "HDMI Support"
+        },
+        {
+          "name": "q[hot_swap_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Hot Swap"
+        },
+        {
+          "name": "q[support_3rdparty_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "3rd pparty Camera Support"
+        },
+        {
+          "name": "q[digital_io_true]",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Digital I/O"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Recorders#show",
+      "method": "get",
+      "path": "/api/v1/recorders/{id}.json",
+      "summary": "Fetches a single Recorder",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Recorder ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_api_v1_recorders_id_json",
+      "method": "put",
+      "path": "/api/v1/recorders/{id}.json",
+      "summary": "Updates an existing Recorder",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Recorder ID"
+        },
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "recorder[model]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "recorder[name]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "recorder[recorder_type]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Type"
+        },
+        {
+          "name": "recorder[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "recorder[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "recorder[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "recorder[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "recorder[discontinued]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Discontinued"
+        },
+        {
+          "name": "recorder[support_3rdparty]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "3rd pparty Camera Support"
+        },
+        {
+          "name": "recorder[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "recorder[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "recorder[hot_swap]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Hot Swap"
+        },
+        {
+          "name": "recorder[hdmi]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "HDMI Support"
+        },
+        {
+          "name": "recorder[digital_io]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Digital I/O"
+        },
+        {
+          "name": "recorder[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "recorder[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "recorder[input_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Input Channels"
+        },
+        {
+          "name": "recorder[playback_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Playback Channels"
+        },
+        {
+          "name": "recorder[usb]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "USB Ports"
+        },
+        {
+          "name": "recorder[sdhc]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card (GB)"
+        },
+        {
+          "name": "recorder[mobile_access]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Mobile Access"
+        },
+        {
+          "name": "recorder[alarms]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Alarms"
+        },
+        {
+          "name": "recorder[raid_support]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Raid Support"
+        },
+        {
+          "name": "recorder[storage]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Internal Storage"
+        },
+        {
+          "name": "recorder[additional_information]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Additional Information"
+        },
+        {
+          "name": "recorder[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "recorder[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "recorder[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "recorder[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "recorder[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        },
+        {
+          "name": "recorder[official_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Official URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_api_v1_recorders_id_json",
+      "method": "patch",
+      "path": "/api/v1/recorders/{id}.json",
+      "summary": "Updates an existing Recorder",
+      "tags": [
+        "recorders"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Recorder ID"
+        },
+        {
+          "name": "vendor_id",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "recorder[model]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Model"
+        },
+        {
+          "name": "recorder[name]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "recorder[recorder_type]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Type"
+        },
+        {
+          "name": "recorder[resolution]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Resolution"
+        },
+        {
+          "name": "recorder[onvif]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "ONVIF"
+        },
+        {
+          "name": "recorder[psia]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PSIA"
+        },
+        {
+          "name": "recorder[ptz]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "PTZ"
+        },
+        {
+          "name": "recorder[discontinued]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Discontinued"
+        },
+        {
+          "name": "recorder[support_3rdparty]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "3rd pparty Camera Support"
+        },
+        {
+          "name": "recorder[sd_card]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card"
+        },
+        {
+          "name": "recorder[upnp]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "UPnP"
+        },
+        {
+          "name": "recorder[hot_swap]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Hot Swap"
+        },
+        {
+          "name": "recorder[hdmi]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "HDMI Support"
+        },
+        {
+          "name": "recorder[digital_io]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Digital I/O"
+        },
+        {
+          "name": "recorder[audio_in]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio In"
+        },
+        {
+          "name": "recorder[audio_out]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Audio Out"
+        },
+        {
+          "name": "recorder[input_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Input Channels"
+        },
+        {
+          "name": "recorder[playback_channels]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Playback Channels"
+        },
+        {
+          "name": "recorder[usb]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "USB Ports"
+        },
+        {
+          "name": "recorder[sdhc]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "SD Card (GB)"
+        },
+        {
+          "name": "recorder[mobile_access]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Mobile Access"
+        },
+        {
+          "name": "recorder[alarms]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Alarms"
+        },
+        {
+          "name": "recorder[raid_support]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Raid Support"
+        },
+        {
+          "name": "recorder[storage]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Internal Storage"
+        },
+        {
+          "name": "recorder[additional_information]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Additional Information"
+        },
+        {
+          "name": "recorder[default_username]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Username"
+        },
+        {
+          "name": "recorder[default_password]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Default Password"
+        },
+        {
+          "name": "recorder[jpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "JPEG URL"
+        },
+        {
+          "name": "recorder[h264_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "H264 URL"
+        },
+        {
+          "name": "recorder[mjpeg_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MJPEG URL"
+        },
+        {
+          "name": "recorder[official_url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Official URL"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Vendors#index",
+      "method": "get",
+      "path": "/api/v1/vendors.json",
+      "summary": "Fetches all Vendors",
+      "tags": [
+        "vendors"
+      ],
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Page number"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Vendors#create",
+      "method": "post",
+      "path": "/api/v1/vendors.json",
+      "summary": "Creates a new Vendor",
+      "tags": [
+        "vendors"
+      ],
+      "parameters": [
+        {
+          "name": "vendor[name]",
+          "in": "formData",
+          "required": true,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "vendor[info]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Info."
+        },
+        {
+          "name": "vendor[url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Website"
+        },
+        {
+          "name": "vendor[mac]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MAC"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "Api::V1::Vendors#show",
+      "method": "get",
+      "path": "/api/v1/vendors/{id}.json",
+      "summary": "Fetches a single Vendor",
+      "tags": [
+        "vendors"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Sort order"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_api_v1_vendors_id_json",
+      "method": "put",
+      "path": "/api/v1/vendors/{id}.json",
+      "summary": "Updates an existing Vendor",
+      "tags": [
+        "vendors"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "vendor[name]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "vendor[info]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Info."
+        },
+        {
+          "name": "vendor[url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Website"
+        },
+        {
+          "name": "vendor[mac]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MAC"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_api_v1_vendors_id_json",
+      "method": "patch",
+      "path": "/api/v1/vendors/{id}.json",
+      "summary": "Updates an existing Vendor",
+      "tags": [
+        "vendors"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Vendor ID"
+        },
+        {
+          "name": "vendor[name]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Name"
+        },
+        {
+          "name": "vendor[info]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Info."
+        },
+        {
+          "name": "vendor[url]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "Website"
+        },
+        {
+          "name": "vendor[mac]",
+          "in": "formData",
+          "required": false,
+          "type": "string",
+          "description": "MAC"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Api::V1::Models#index": "/** Fetches all Models */\nfunction Api::V1::Models#index(params: {\n    page?: number; // in query\n    order?: string; // in query\n  }): Promise<any>;",
+    "Api::V1::Models#create": "/** Creates a new Model */\nfunction Api::V1::Models#create(params: {\n    vendor_id: string; // in formData\n    model[model]: string; // in formData\n    model[shape]?: string; // in formData\n    model[resolution]?: string; // in formData\n    model[onvif]?: string; // in formData\n    model[psia]?: string; // in formData\n    model[ptz]?: string; // in formData\n    model[infrared]?: string; // in formData\n    model[varifocal]?: string; // in formData\n    model[sd_card]?: string; // in formData\n    model[upnp]?: string; // in formData\n    model[audio_in]?: string; // in formData\n    model[audio_out]?: string; // in formData\n    model[default_username]?: string; // in formData\n    model[default_password]?: string; // in formData\n    model[jpeg_url]?: string; // in formData\n    model[h264_url]?: string; // in formData\n    model[mjpeg_url]?: string; // in formData\n  }): Promise<any>;",
+    "Api::V1::Models#search": "/** Searches all Models */\nfunction Api::V1::Models#search(params: {\n    page?: number; // in query\n    q[model_cont]?: string; // in query\n    q[manufacturer_name_cont]?: string; // in query\n    q[shape_eq]?: string; // in query\n    q[resolution_eq]?: string; // in query\n    q[onvif_true]?: string; // in query\n    q[psia_true]?: string; // in query\n    q[ptz_true]?: string; // in query\n    q[infrared_true]?: string; // in query\n    q[varifocal_true]?: string; // in query\n    q[sd_card_true]?: string; // in query\n    q[upnp_true]?: string; // in query\n    q[audio_in_true]?: string; // in query\n    q[audio_out_true]?: string; // in query\n  }): Promise<any>;",
+    "Api::V1::Models#show": "/** Fetches a single Model */\nfunction Api::V1::Models#show(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "put_api_v1_models_id_json": "/** Updates an existing Model */\nfunction put_api_v1_models_id_json(params: {\n    id: string; // in path\n    vendor_id: string; // in formData\n    model[model]?: string; // in formData\n    model[shape]?: string; // in formData\n    model[resolution]?: string; // in formData\n    model[onvif]?: string; // in formData\n    model[psia]?: string; // in formData\n    model[ptz]?: string; // in formData\n    model[infrared]?: string; // in formData\n    model[varifocal]?: string; // in formData\n    model[sd_card]?: string; // in formData\n    model[upnp]?: string; // in formData\n    model[audio_in]?: string; // in formData\n    model[audio_out]?: string; // in formData\n    model[default_username]?: string; // in formData\n    model[default_password]?: string; // in formData\n    model[jpeg_url]?: string; // in formData\n    model[h264_url]?: string; // in formData\n    model[mjpeg_url]?: string; // in formData\n  }): Promise<any>;",
+    "patch_api_v1_models_id_json": "/** Updates an existing Model */\nfunction patch_api_v1_models_id_json(params: {\n    id: string; // in path\n    vendor_id: string; // in formData\n    model[model]?: string; // in formData\n    model[shape]?: string; // in formData\n    model[resolution]?: string; // in formData\n    model[onvif]?: string; // in formData\n    model[psia]?: string; // in formData\n    model[ptz]?: string; // in formData\n    model[infrared]?: string; // in formData\n    model[varifocal]?: string; // in formData\n    model[sd_card]?: string; // in formData\n    model[upnp]?: string; // in formData\n    model[audio_in]?: string; // in formData\n    model[audio_out]?: string; // in formData\n    model[default_username]?: string; // in formData\n    model[default_password]?: string; // in formData\n    model[jpeg_url]?: string; // in formData\n    model[h264_url]?: string; // in formData\n    model[mjpeg_url]?: string; // in formData\n  }): Promise<any>;",
+    "Api::V1::Recorders#index": "/** Fetches all Recorders */\nfunction Api::V1::Recorders#index(params: {\n    page?: number; // in query\n    order?: string; // in query\n  }): Promise<any>;",
+    "Api::V1::Recorders#create": "/** Creates a new Recorder */\nfunction Api::V1::Recorders#create(params: {\n    vendor_id: string; // in formData\n    recorder[model]: string; // in formData\n    recorder[name]: string; // in formData\n    recorder[recorder_type]: string; // in formData\n    recorder[resolution]?: string; // in formData\n    recorder[onvif]?: string; // in formData\n    recorder[psia]?: string; // in formData\n    recorder[ptz]?: string; // in formData\n    recorder[discontinued]?: string; // in formData\n    recorder[support_3rdparty]?: string; // in formData\n    recorder[sd_card]?: string; // in formData\n    recorder[upnp]?: string; // in formData\n    recorder[hot_swap]?: string; // in formData\n    recorder[hdmi]?: string; // in formData\n    recorder[digital_io]?: string; // in formData\n    recorder[audio_in]?: string; // in formData\n    recorder[audio_out]?: string; // in formData\n    recorder[input_channels]?: string; // in formData\n    recorder[playback_channels]?: string; // in formData\n    recorder[usb]?: string; // in formData\n    recorder[sdhc]?: string; // in formData\n    recorder[mobile_access]?: string; // in formData\n    recorder[alarms]?: string; // in formData\n    recorder[raid_support]?: string; // in formData\n    recorder[storage]?: string; // in formData\n    recorder[additional_information]?: string; // in formData\n    recorder[default_username]?: string; // in formData\n    recorder[default_password]?: string; // in formData\n    recorder[jpeg_url]?: string; // in formData\n    recorder[h264_url]?: string; // in formData\n    recorder[mjpeg_url]?: string; // in formData\n    recorder[official_url]?: string; // in formData\n  }): Promise<any>;",
+    "Api::V1::Recorders#search": "/** Searches all Recorders */\nfunction Api::V1::Recorders#search(params: {\n    page?: number; // in query\n    q[model_cont]?: string; // in query\n    q[vendor_name_cont]?: string; // in query\n    q[sdhc_eq]?: string; // in query\n    q[type_eq]?: string; // in query\n    q[resolution_eq]?: string; // in query\n    q[input_channels_eq]?: string; // in query\n    q[playback_channels_eq]?: string; // in query\n    q[onvif_true]?: string; // in query\n    q[psia_true]?: string; // in query\n    q[ptz_true]?: string; // in query\n    q[sd_card_true]?: string; // in query\n    q[upnp_true]?: string; // in query\n    q[audio_in_true]?: string; // in query\n    q[audio_out_true]?: string; // in query\n    q[hdmi_true]?: string; // in query\n    q[hot_swap_true]?: string; // in query\n    q[support_3rdparty_true]?: string; // in query\n    q[digital_io_true]?: string; // in query\n  }): Promise<any>;",
+    "Api::V1::Recorders#show": "/** Fetches a single Recorder */\nfunction Api::V1::Recorders#show(params: {\n    id: number; // in path\n  }): Promise<any>;",
+    "put_api_v1_recorders_id_json": "/** Updates an existing Recorder */\nfunction put_api_v1_recorders_id_json(params: {\n    id: string; // in path\n    vendor_id: string; // in formData\n    recorder[model]: string; // in formData\n    recorder[name]: string; // in formData\n    recorder[recorder_type]: string; // in formData\n    recorder[resolution]?: string; // in formData\n    recorder[onvif]?: string; // in formData\n    recorder[psia]?: string; // in formData\n    recorder[ptz]?: string; // in formData\n    recorder[discontinued]?: string; // in formData\n    recorder[support_3rdparty]?: string; // in formData\n    recorder[sd_card]?: string; // in formData\n    recorder[upnp]?: string; // in formData\n    recorder[hot_swap]?: string; // in formData\n    recorder[hdmi]?: string; // in formData\n    recorder[digital_io]?: string; // in formData\n    recorder[audio_in]?: string; // in formData\n    recorder[audio_out]?: string; // in formData\n    recorder[input_channels]?: string; // in formData\n    recorder[playback_channels]?: string; // in formData\n    recorder[usb]?: string; // in formData\n    recorder[sdhc]?: string; // in formData\n    recorder[mobile_access]?: string; // in formData\n    recorder[alarms]?: string; // in formData\n    recorder[raid_support]?: string; // in formData\n    recorder[storage]?: string; // in formData\n    recorder[additional_information]?: string; // in formData\n    recorder[default_username]?: string; // in formData\n    recorder[default_password]?: string; // in formData\n    recorder[jpeg_url]?: string; // in formData\n    recorder[h264_url]?: string; // in formData\n    recorder[mjpeg_url]?: string; // in formData\n    recorder[official_url]?: string; // in formData\n  }): Promise<any>;",
+    "patch_api_v1_recorders_id_json": "/** Updates an existing Recorder */\nfunction patch_api_v1_recorders_id_json(params: {\n    id: string; // in path\n    vendor_id: string; // in formData\n    recorder[model]: string; // in formData\n    recorder[name]: string; // in formData\n    recorder[recorder_type]: string; // in formData\n    recorder[resolution]?: string; // in formData\n    recorder[onvif]?: string; // in formData\n    recorder[psia]?: string; // in formData\n    recorder[ptz]?: string; // in formData\n    recorder[discontinued]?: string; // in formData\n    recorder[support_3rdparty]?: string; // in formData\n    recorder[sd_card]?: string; // in formData\n    recorder[upnp]?: string; // in formData\n    recorder[hot_swap]?: string; // in formData\n    recorder[hdmi]?: string; // in formData\n    recorder[digital_io]?: string; // in formData\n    recorder[audio_in]?: string; // in formData\n    recorder[audio_out]?: string; // in formData\n    recorder[input_channels]?: string; // in formData\n    recorder[playback_channels]?: string; // in formData\n    recorder[usb]?: string; // in formData\n    recorder[sdhc]?: string; // in formData\n    recorder[mobile_access]?: string; // in formData\n    recorder[alarms]?: string; // in formData\n    recorder[raid_support]?: string; // in formData\n    recorder[storage]?: string; // in formData\n    recorder[additional_information]?: string; // in formData\n    recorder[default_username]?: string; // in formData\n    recorder[default_password]?: string; // in formData\n    recorder[jpeg_url]?: string; // in formData\n    recorder[h264_url]?: string; // in formData\n    recorder[mjpeg_url]?: string; // in formData\n    recorder[official_url]?: string; // in formData\n  }): Promise<any>;",
+    "Api::V1::Vendors#index": "/** Fetches all Vendors */\nfunction Api::V1::Vendors#index(params: {\n    page?: number; // in query\n    order?: string; // in query\n  }): Promise<any>;",
+    "Api::V1::Vendors#create": "/** Creates a new Vendor */\nfunction Api::V1::Vendors#create(params: {\n    vendor[name]: string; // in formData\n    vendor[info]?: string; // in formData\n    vendor[url]?: string; // in formData\n    vendor[mac]?: string; // in formData\n  }): Promise<any>;",
+    "Api::V1::Vendors#show": "/** Fetches a single Vendor */\nfunction Api::V1::Vendors#show(params: {\n    id: string; // in path\n    order?: string; // in query\n  }): Promise<any>;",
+    "put_api_v1_vendors_id_json": "/** Updates an existing Vendor */\nfunction put_api_v1_vendors_id_json(params: {\n    id: string; // in path\n    vendor[name]?: string; // in formData\n    vendor[info]?: string; // in formData\n    vendor[url]?: string; // in formData\n    vendor[mac]?: string; // in formData\n  }): Promise<any>;",
+    "patch_api_v1_vendors_id_json": "/** Updates an existing Vendor */\nfunction patch_api_v1_vendors_id_json(params: {\n    id: string; // in path\n    vendor[name]?: string; // in formData\n    vendor[info]?: string; // in formData\n    vendor[url]?: string; // in formData\n    vendor[mac]?: string; // in formData\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 10200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 9820,
+    "reductionPercent": 96.3,
+    "endpointCount": 17
+  },
+  "createdAt": "2026-11-21T18:22:19.653Z"
+}

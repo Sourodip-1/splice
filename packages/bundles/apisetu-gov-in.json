@@ -1,0 +1,32 @@
+{
+  "name": "apisetu-gov-in",
+  "version": "3.0.0",
+  "title": "Department of Food, Public Distribution & Consumer Affairs (PDS), Jharkhand",
+  "description": "Public distribution system (PDS) is an Indian food security system. Established by the Government of India under Ministry of Consumer Affairs, Food, and Public Distribution and managed jointly with state governments in India. Jharkhand PDS Ration Card Certificates is available in Digilocker for Citizen.",
+  "baseUrl": "https://apisetu.gov.in/aaharjh/v3",
+  "endpoints": [
+    {
+      "id": "ratcr",
+      "method": "post",
+      "path": "/ratcr/certificate",
+      "summary": "Ration Card",
+      "tags": [
+        "APIs"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    certificateParameters?: {\n    DOB: string;\n    FullName: string;\n    GENDER: string;\n    UID: string;\n  };\n    consentArtifact?: ConsentArtifactSchema;\n    format: string;\n    txnId: string;\n  }",
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "ratcr": "/** Ration Card */\nfunction ratcr(params: void, body: {\n    certificateParameters?: {\n    DOB: string;\n    FullName: string;\n    GENDER: string;\n    UID: string;\n  };\n    consentArtifact?: ConsentArtifactSchema;\n    format: string;\n    txnId: string;\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 220,
+    "reductionPercent": 36.7,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T18:21:25.088Z"
+}

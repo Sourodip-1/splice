@@ -1,0 +1,119 @@
+{
+  "name": "axesso-de",
+  "version": "1.0.0",
+  "title": "Axesso Api",
+  "description": "Use this api to fetch information to Amazon products and more.",
+  "baseUrl": "http://api.axesso.de",
+  "endpoints": [
+    {
+      "id": "requestBuyRecommendation",
+      "method": "get",
+      "path": "/amz/amazon-lookup-buy-recommendations",
+      "summary": "request buy recommendations to a given product",
+      "tags": [
+        "amz"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The url of the requested product."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "requestProduct",
+      "method": "get",
+      "path": "/amz/amazon-lookup-product",
+      "summary": "lookup product information",
+      "tags": [
+        "amz"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The url of the requested product."
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Size parameter if available."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "keywordSearch",
+      "method": "get",
+      "path": "/amz/amazon-search-by-keyword",
+      "summary": "fetch results auf a keyword search on Amazon",
+      "tags": [
+        "amz"
+      ],
+      "parameters": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "keyword to search"
+        },
+        {
+          "name": "domainCode",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "domain for the search"
+        },
+        {
+          "name": "sortBy",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "sort option"
+        },
+        {
+          "name": "numberOfProducts",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "number of the results (max 20)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "sortOptions",
+      "method": "get",
+      "path": "/amz/sort-options",
+      "summary": "request available sort options to use in keyword search",
+      "tags": [
+        "amz"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "requestBuyRecommendation": "/** request buy recommendations to a given product */\nfunction requestBuyRecommendation(params: {\n    url: string; // in query\n  }): Promise<any>;",
+    "requestProduct": "/** lookup product information */\nfunction requestProduct(params: {\n    url: string; // in query\n    size?: string; // in query\n  }): Promise<any>;",
+    "keywordSearch": "/** fetch results auf a keyword search on Amazon */\nfunction keywordSearch(params: {\n    keyword: string; // in query\n    domainCode: string; // in query\n    sortBy?: string; // in query\n    numberOfProducts?: number; // in query\n  }): Promise<any>;",
+    "sortOptions": "/** request available sort options to use in keyword search */\nfunction sortOptions(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2400,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2020,
+    "reductionPercent": 84.2,
+    "endpointCount": 4
+  },
+  "createdAt": "2026-11-21T18:21:50.965Z"
+}

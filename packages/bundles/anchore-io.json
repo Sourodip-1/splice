@@ -1,0 +1,2441 @@
+{
+  "name": "anchore-io",
+  "version": "0.1.20",
+  "title": "Anchore Engine API Server",
+  "description": "This is the Anchore Engine API. Provides the primary external API for users of the service.",
+  "baseUrl": "/",
+  "endpoints": [
+    {
+      "id": "ping",
+      "method": "get",
+      "path": "/",
+      "summary": "Simple status check",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_users_account",
+      "method": "get",
+      "path": "/account",
+      "summary": "List the account for the authenticated user",
+      "tags": [
+        "Identity"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_accounts",
+      "method": "get",
+      "path": "/accounts",
+      "summary": "List user summaries. Only available to the system admin user.",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter accounts by state"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_account",
+      "method": "post",
+      "path": "/accounts",
+      "summary": "Create a new user. Only avaialble to admin user.",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [],
+      "requestBodyType": "AccountCreationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_account",
+      "method": "get",
+      "path": "/accounts/{accountname}",
+      "summary": "Get info about an user. Only available to admin user. Uses the main user Id, not a username.",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_account",
+      "method": "delete",
+      "path": "/accounts/{accountname}",
+      "summary": "Delete the specified account, only allowed if the account is in the disabled state. All users will be deleted along with the account and all resources will be garbage collected",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "update_account_state",
+      "method": "put",
+      "path": "/accounts/{accountname}/state",
+      "summary": "Update the state of an account to either enabled or disabled. For deletion use the DELETE route",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "AccountStatus",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_users",
+      "method": "get",
+      "path": "/accounts/{accountname}/users",
+      "summary": "List accounts for the user",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_user",
+      "method": "post",
+      "path": "/accounts/{accountname}/users",
+      "summary": "Create a new user",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "UserCreationRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_account_user",
+      "method": "get",
+      "path": "/accounts/{accountname}/users/{username}",
+      "summary": "Get a specific user in the specified account",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_user",
+      "method": "delete",
+      "path": "/accounts/{accountname}/users/{username}",
+      "summary": "Delete a specific user credential by username of the credential. Cannot be the credential used to authenticate the request.",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_user_credentials",
+      "method": "get",
+      "path": "/accounts/{accountname}/users/{username}/credentials",
+      "summary": "Get current credential summary",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_user_credential",
+      "method": "post",
+      "path": "/accounts/{accountname}/users/{username}/credentials",
+      "summary": "add/replace credential",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_user_credential",
+      "method": "delete",
+      "path": "/accounts/{accountname}/users/{username}/credentials",
+      "summary": "Delete a credential by type",
+      "tags": [
+        "User Management"
+      ],
+      "parameters": [
+        {
+          "name": "accountname",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "credential_type",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_archives",
+      "method": "get",
+      "path": "/archives",
+      "summary": "GET /archives",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_analysis_archive",
+      "method": "get",
+      "path": "/archives/images",
+      "summary": "GET /archives/images",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "archive_image_analysis",
+      "method": "post",
+      "path": "/archives/images",
+      "summary": "POST /archives/images",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [],
+      "requestBodyType": "ImageAnalysisReferences",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_archived_analysis",
+      "method": "get",
+      "path": "/archives/images/{imageDigest}",
+      "summary": "Returns the archive metadata record identifying the image and tags for the analysis in the archive.",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The image digest to identify the image analysis"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_archived_analysis",
+      "method": "delete",
+      "path": "/archives/images/{imageDigest}",
+      "summary": "Performs a synchronous archive deletion",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_analysis_archive_rules",
+      "method": "get",
+      "path": "/archives/rules",
+      "summary": "GET /archives/rules",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [
+        {
+          "name": "system_global",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If true include system global rules (owned by admin) even for non-admin users. Defaults to true if not set. Can be set to false to exclude globals"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_analysis_archive_rule",
+      "method": "post",
+      "path": "/archives/rules",
+      "summary": "POST /archives/rules",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [],
+      "requestBodyType": "AnalysisArchiveTransitionRule",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_analysis_archive_rule",
+      "method": "get",
+      "path": "/archives/rules/{ruleId}",
+      "summary": "GET /archives/rules/{ruleId}",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [
+        {
+          "name": "ruleId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_analysis_archive_rule",
+      "method": "delete",
+      "path": "/archives/rules/{ruleId}",
+      "summary": "DELETE /archives/rules/{ruleId}",
+      "tags": [
+        "Archives"
+      ],
+      "parameters": [
+        {
+          "name": "ruleId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_event_types",
+      "method": "get",
+      "path": "/event_types",
+      "summary": "List Event Types",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_events",
+      "method": "get",
+      "path": "/events",
+      "summary": "List Events",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "source_servicename",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by the originating service"
+        },
+        {
+          "name": "source_hostid",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by the originating host ID"
+        },
+        {
+          "name": "event_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by a prefix match on the event type (e.g. \"user.image.\")"
+        },
+        {
+          "name": "resource_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by the type of resource - tag, imageDigest, repository etc"
+        },
+        {
+          "name": "resource_id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by the id of the resource"
+        },
+        {
+          "name": "level",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter events by the level - INFO or ERROR"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Return events that occurred after the timestamp"
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Return events that occurred before the timestamp"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Pagination controls - return the nth page of results. Defaults to first page if left empty"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Number of events in the result set. Defaults to 100 if left empty"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_events",
+      "method": "delete",
+      "path": "/events",
+      "summary": "Delete Events",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "before",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Delete events that occurred before the timestamp"
+        },
+        {
+          "name": "since",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Delete events that occurred after the timestamp"
+        },
+        {
+          "name": "level",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Delete events that match the level - INFO or ERROR"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_event",
+      "method": "get",
+      "path": "/events/{eventId}",
+      "summary": "Get Event",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Event ID of the event for lookup"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_event",
+      "method": "delete",
+      "path": "/events/{eventId}",
+      "summary": "Delete Event",
+      "tags": [
+        "Events"
+      ],
+      "parameters": [
+        {
+          "name": "eventId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Event ID of the event to be deleted"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "health_check",
+      "method": "get",
+      "path": "/health",
+      "summary": "Health check, returns 200 and no body if service is running",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_images",
+      "method": "get",
+      "path": "/images",
+      "summary": "List all visible images",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include image history in the response"
+        },
+        {
+          "name": "fulltag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Full docker-pull string to filter results by (e.g. docker.io/library/nginx:latest, or myhost.com:5000/testimages:v1.1.1)"
+        },
+        {
+          "name": "image_status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by image_status value on the record. Default if omitted is 'active'."
+        },
+        {
+          "name": "analysis_status",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter by analysis_status value on the record."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add_image",
+      "method": "post",
+      "path": "/images",
+      "summary": "Submit a new image for analysis by the engine",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Override any existing entry in the system"
+        },
+        {
+          "name": "autosubscribe",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Instruct engine to automatically begin watching the added tag for updates from registry"
+        }
+      ],
+      "requestBodyType": "ImageAnalysisRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_images_async",
+      "method": "delete",
+      "path": "/images",
+      "summary": "Bulk mark images for deletion",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigests",
+          "in": "query",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_by_imageId",
+      "method": "get",
+      "path": "/images/by_id/{imageId}",
+      "summary": "Lookup image by docker imageId",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_image_by_imageId",
+      "method": "delete",
+      "path": "/images/by_id/{imageId}",
+      "summary": "Delete image by docker imageId",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_policy_check_by_imageId",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/check",
+      "summary": "Check policy evaluation status for image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "policyId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_image_content_by_imageid",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/content",
+      "summary": "List image content types",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_imageId_files",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/content/files",
+      "summary": "Get the content of an image by type files",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_imageId_javapackage",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/content/java",
+      "summary": "Get the content of an image by type java",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_imageId",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/content/{ctype}",
+      "summary": "Get the content of an image by type",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "ctype",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_vulnerability_types_by_imageId",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/vuln",
+      "summary": "Get vulnerability types",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_vulnerabilities_by_type_imageId",
+      "method": "get",
+      "path": "/images/by_id/{imageId}/vuln/{vtype}",
+      "summary": "Get vulnerabilities by type",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vtype",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image",
+      "method": "get",
+      "path": "/images/{imageDigest}",
+      "summary": "Get image metadata",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_image",
+      "method": "delete",
+      "path": "/images/{imageDigest}",
+      "summary": "Delete an image analysis",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_file_content_search_results",
+      "method": "get",
+      "path": "/images/{imageDigest}/artifacts/file_content_search",
+      "summary": "Return a list of analyzer artifacts of the specified type",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_retrieved_files",
+      "method": "get",
+      "path": "/images/{imageDigest}/artifacts/retrieved_files",
+      "summary": "Return a list of analyzer artifacts of the specified type",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_secret_search_results",
+      "method": "get",
+      "path": "/images/{imageDigest}/artifacts/secret_search",
+      "summary": "Return a list of analyzer artifacts of the specified type",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_policy_check",
+      "method": "get",
+      "path": "/images/{imageDigest}/check",
+      "summary": "Check policy evaluation status for image",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "policyId",
+          "in": "query",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "interactive",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_image_content",
+      "method": "get",
+      "path": "/images/{imageDigest}/content",
+      "summary": "List image content types",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_files",
+      "method": "get",
+      "path": "/images/{imageDigest}/content/files",
+      "summary": "Get the content of an image by type files",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_javapackage",
+      "method": "get",
+      "path": "/images/{imageDigest}/content/java",
+      "summary": "Get the content of an image by type java",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type_malware",
+      "method": "get",
+      "path": "/images/{imageDigest}/content/malware",
+      "summary": "Get the content of an image by type malware",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_content_by_type",
+      "method": "get",
+      "path": "/images/{imageDigest}/content/{ctype}",
+      "summary": "Get the content of an image by type",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "ctype",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_image_metadata",
+      "method": "get",
+      "path": "/images/{imageDigest}/metadata",
+      "summary": "List image metadata types",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_metadata_by_type",
+      "method": "get",
+      "path": "/images/{imageDigest}/metadata/{mtype}",
+      "summary": "Get the metadata of an image by type",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "mtype",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_sbom_native",
+      "method": "get",
+      "path": "/images/{imageDigest}/sboms/native",
+      "summary": "Get image sbom in the native Anchore format",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_vulnerability_types",
+      "method": "get",
+      "path": "/images/{imageDigest}/vuln",
+      "summary": "Get vulnerability types",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_image_vulnerabilities_by_type",
+      "method": "get",
+      "path": "/images/{imageDigest}/vuln/{vtype}",
+      "summary": "Get vulnerabilities by type",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "imageDigest",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "vtype",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "force_refresh",
+          "in": "query",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "vendor_only",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter results to include only vulnerabilities that are not marked as invalid by upstream OS vendor data. When set to true, it will filter out all vulnerabilities where `will_not_fix` is False. If false all vulnerabilities are returned regardless of `will_not_fix`"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_archive",
+      "method": "post",
+      "path": "/import/images",
+      "summary": "Import an anchore image tar.gz archive file. This is a deprecated API replaced by the \"/imports/images\" route",
+      "tags": [
+        "Import"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_operations",
+      "method": "get",
+      "path": "/imports/images",
+      "summary": "Lists in-progress imports",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_operation",
+      "method": "post",
+      "path": "/imports/images",
+      "summary": "Begin the import of an image analyzed by Syft into the system",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_operation",
+      "method": "get",
+      "path": "/imports/images/{operation_id}",
+      "summary": "Get detail on a single import",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "invalidate_operation",
+      "method": "delete",
+      "path": "/imports/images/{operation_id}",
+      "summary": "Invalidate operation ID so it can be garbage collected",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_import_dockerfiles",
+      "method": "get",
+      "path": "/imports/images/{operation_id}/dockerfile",
+      "summary": "List uploaded dockerfiles",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_dockerfile",
+      "method": "post",
+      "path": "/imports/images/{operation_id}/dockerfile",
+      "summary": "Begin the import of an image analyzed by Syft into the system",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_import_image_configs",
+      "method": "get",
+      "path": "/imports/images/{operation_id}/image_config",
+      "summary": "List uploaded image configs",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_config",
+      "method": "post",
+      "path": "/imports/images/{operation_id}/image_config",
+      "summary": "Import a docker or OCI image config to associate with the image",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "{\n\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_import_image_manifests",
+      "method": "get",
+      "path": "/imports/images/{operation_id}/manifest",
+      "summary": "List uploaded image manifests",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_manifest",
+      "method": "post",
+      "path": "/imports/images/{operation_id}/manifest",
+      "summary": "Import a docker or OCI distribution manifest to associate with the image",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_import_packages",
+      "method": "get",
+      "path": "/imports/images/{operation_id}/packages",
+      "summary": "List uploaded package manifests",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_packages",
+      "method": "post",
+      "path": "/imports/images/{operation_id}/packages",
+      "summary": "Begin the import of an image analyzed by Syft into the system",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "ImagePackageManifest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_import_parent_manifests",
+      "method": "get",
+      "path": "/imports/images/{operation_id}/parent_manifest",
+      "summary": "List uploaded parent manifests (manifest lists for a tag)",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "import_image_parent_manifest",
+      "method": "post",
+      "path": "/imports/images/{operation_id}/parent_manifest",
+      "summary": "Import a docker or OCI distribution manifest list to associate with the image",
+      "tags": [
+        "Imports"
+      ],
+      "parameters": [
+        {
+          "name": "operation_id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_oauth_token",
+      "method": "post",
+      "path": "/oauth/token",
+      "summary": "Request a jwt token for subsequent operations, this request is authenticated with normal HTTP auth",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_policies",
+      "method": "get",
+      "path": "/policies",
+      "summary": "List policies",
+      "tags": [
+        "Policies"
+      ],
+      "parameters": [
+        {
+          "name": "detail",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include policy bundle detail in the form of the full bundle content for each entry"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add_policy",
+      "method": "post",
+      "path": "/policies",
+      "summary": "Add a new policy",
+      "tags": [
+        "Policies"
+      ],
+      "parameters": [],
+      "requestBodyType": "PolicyBundle",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_policy",
+      "method": "get",
+      "path": "/policies/{policyId}",
+      "summary": "Get specific policy",
+      "tags": [
+        "Policies"
+      ],
+      "parameters": [
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Include policy bundle detail in the form of the full bundle content for each entry"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "update_policy",
+      "method": "put",
+      "path": "/policies/{policyId}",
+      "summary": "Update policy",
+      "tags": [
+        "Policies"
+      ],
+      "parameters": [
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "active",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Mark policy as active"
+        }
+      ],
+      "requestBodyType": "PolicyBundleRecord",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_policy",
+      "method": "delete",
+      "path": "/policies/{policyId}",
+      "summary": "Delete policy",
+      "tags": [
+        "Policies"
+      ],
+      "parameters": [
+        {
+          "name": "policyId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "query_images_by_package",
+      "method": "get",
+      "path": "/query/images/by_package",
+      "summary": "List of images containing given package",
+      "tags": [
+        "Query"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Name of package to search for (e.g. sed)"
+        },
+        {
+          "name": "package_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Type of package to filter on (e.g. dpkg)"
+        },
+        {
+          "name": "version",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Version of named package to filter on (e.g. 4.4-1)"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The page of results to fetch. Pages start at 1"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit the number of records for the requested page. If omitted or set to 0, return all results in a single page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "query_images_by_vulnerability",
+      "method": "get",
+      "path": "/query/images/by_vulnerability",
+      "summary": "List images vulnerable to the specific vulnerability ID.",
+      "tags": [
+        "Query"
+      ],
+      "parameters": [
+        {
+          "name": "vulnerability_id",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The ID of the vulnerability to search for within all images stored in anchore-engine (e.g. CVE-1999-0001)"
+        },
+        {
+          "name": "namespace",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter results to images within the given vulnerability namespace (e.g. debian:8, ubuntu:14.04)"
+        },
+        {
+          "name": "affected_package",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter results to images with vulnable packages with the given package name (e.g. libssl)"
+        },
+        {
+          "name": "severity",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter results to vulnerable package/vulnerability with the given severity"
+        },
+        {
+          "name": "vendor_only",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Filter results to include only vulnerabilities that are not marked as invalid by upstream OS vendor data"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The page of results to fetch. Pages start at 1"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit the number of records for the requested page. If omitted or set to 0, return all results in a single page"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "query_vulnerabilities",
+      "method": "get",
+      "path": "/query/vulnerabilities",
+      "summary": "Listing information about given vulnerability",
+      "tags": [
+        "Query"
+      ],
+      "parameters": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": true,
+          "type": "array",
+          "description": "The ID of the vulnerability (e.g. CVE-1999-0001)"
+        },
+        {
+          "name": "affected_package",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter results by specified package name (e.g. sed)"
+        },
+        {
+          "name": "affected_package_version",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Filter results by specified package version (e.g. 4.4-1)"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The page of results to fetch. Pages start at 1"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "Limit the number of records for the requested page. If omitted or set to 0, return all results in a single page"
+        },
+        {
+          "name": "namespace",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Namespace(s) to filter vulnerability records by"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_registries",
+      "method": "get",
+      "path": "/registries",
+      "summary": "List configured registries",
+      "tags": [
+        "Registries"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "create_registry",
+      "method": "post",
+      "path": "/registries",
+      "summary": "Add a new registry",
+      "tags": [
+        "Registries"
+      ],
+      "parameters": [
+        {
+          "name": "validate",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "flag to determine whether or not to validate registry/credential at registry add time"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_registry",
+      "method": "get",
+      "path": "/registries/{registry}",
+      "summary": "Get a specific registry configuration",
+      "tags": [
+        "Registries"
+      ],
+      "parameters": [
+        {
+          "name": "registry",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "update_registry",
+      "method": "put",
+      "path": "/registries/{registry}",
+      "summary": "Update/replace a registry configuration",
+      "tags": [
+        "Registries"
+      ],
+      "parameters": [
+        {
+          "name": "registry",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "validate",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "flag to determine whether or not to validate registry/credential at registry update time"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_registry",
+      "method": "delete",
+      "path": "/registries/{registry}",
+      "summary": "Delete a registry configuration",
+      "tags": [
+        "Registries"
+      ],
+      "parameters": [
+        {
+          "name": "registry",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add_repository",
+      "method": "post",
+      "path": "/repositories",
+      "summary": "Add repository to watch",
+      "tags": [
+        "Repository Credentials"
+      ],
+      "parameters": [
+        {
+          "name": "repository",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "full repository to add e.g. docker.io/library/alpine"
+        },
+        {
+          "name": "autosubscribe",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "flag to enable/disable auto tag_update activation when new images from a repo are added"
+        },
+        {
+          "name": "dryrun",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "flag to return tags in the repository without actually watching the repository, default is false"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_status",
+      "method": "get",
+      "path": "/status",
+      "summary": "Service status",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_subscriptions",
+      "method": "get",
+      "path": "/subscriptions",
+      "summary": "List all subscriptions",
+      "tags": [
+        "Subscriptions"
+      ],
+      "parameters": [
+        {
+          "name": "subscription_key",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "filter only subscriptions matching key"
+        },
+        {
+          "name": "subscription_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "filter only subscriptions matching type"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add_subscription",
+      "method": "post",
+      "path": "/subscriptions",
+      "summary": "Add a subscription of a specific type",
+      "tags": [
+        "Subscriptions"
+      ],
+      "parameters": [],
+      "requestBodyType": "SubscriptionRequest",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_subscription",
+      "method": "get",
+      "path": "/subscriptions/{subscriptionId}",
+      "summary": "Get a specific subscription set",
+      "tags": [
+        "Subscriptions"
+      ],
+      "parameters": [
+        {
+          "name": "subscriptionId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "update_subscription",
+      "method": "put",
+      "path": "/subscriptions/{subscriptionId}",
+      "summary": "Update an existing and specific subscription",
+      "tags": [
+        "Subscriptions"
+      ],
+      "parameters": [
+        {
+          "name": "subscriptionId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "requestBodyType": "SubscriptionUpdate",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_subscription",
+      "method": "delete",
+      "path": "/subscriptions/{subscriptionId}",
+      "summary": "Delete subscriptions of a specific type",
+      "tags": [
+        "Subscriptions"
+      ],
+      "parameters": [
+        {
+          "name": "subscriptionId",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_imagetags",
+      "method": "get",
+      "path": "/summaries/imagetags",
+      "summary": "List all visible image digests and tags",
+      "tags": [
+        "Summaries"
+      ],
+      "parameters": [
+        {
+          "name": "image_status",
+          "in": "query",
+          "required": false,
+          "type": "array",
+          "description": "Filter images in one or more states such as active, deleting. Defaults to active images only if unspecified"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_service_detail",
+      "method": "get",
+      "path": "/system",
+      "summary": "System status",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "describe_error_codes",
+      "method": "get",
+      "path": "/system/error_codes",
+      "summary": "Describe anchore engine error codes.",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_system_feeds",
+      "method": "get",
+      "path": "/system/feeds",
+      "summary": "list feeds operations and information",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_system_feeds",
+      "method": "post",
+      "path": "/system/feeds",
+      "summary": "trigger feeds operations",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "flush",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "instruct system to flush existing data feeds records from anchore-engine"
+        },
+        {
+          "name": "sync",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "instruct system to re-sync data feeds"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "toggle_feed_enabled",
+      "method": "put",
+      "path": "/system/feeds/{feed}",
+      "summary": "Disable the feed so that it does not sync on subsequent sync operations",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "feed",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "in": "query",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_feed",
+      "method": "delete",
+      "path": "/system/feeds/{feed}",
+      "summary": "Delete the groups and data for the feed and disable the feed itself",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "feed",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "toggle_group_enabled",
+      "method": "put",
+      "path": "/system/feeds/{feed}/{group}",
+      "summary": "Disable a specific group within a feed to not sync",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "feed",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "in": "query",
+          "required": true,
+          "type": "boolean"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_feed_group",
+      "method": "delete",
+      "path": "/system/feeds/{feed}/{group}",
+      "summary": "Delete the group data and disable the group itself",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "feed",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "group",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "describe_policy",
+      "method": "get",
+      "path": "/system/policy_spec",
+      "summary": "Describe the policy language spec implemented by this service.",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "list_services",
+      "method": "get",
+      "path": "/system/services",
+      "summary": "List system services",
+      "tags": [
+        "System"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_services_by_name",
+      "method": "get",
+      "path": "/system/services/{servicename}",
+      "summary": "Get a service configuration and state",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "servicename",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_services_by_name_and_host",
+      "method": "get",
+      "path": "/system/services/{servicename}/{hostid}",
+      "summary": "Get service config for a specific host",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "servicename",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "hostid",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_service",
+      "method": "delete",
+      "path": "/system/services/{servicename}/{hostid}",
+      "summary": "Delete the service config",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "servicename",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "hostid",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "test_webhook",
+      "method": "post",
+      "path": "/system/webhooks/{webhook_type}/test",
+      "summary": "Adds the capabilities to test a webhook delivery for the given notification type",
+      "tags": [
+        "System"
+      ],
+      "parameters": [
+        {
+          "name": "webhook_type",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The Webhook Type that we should test"
+        },
+        {
+          "name": "notification_type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "What kind of Notification to send"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_user",
+      "method": "get",
+      "path": "/user",
+      "summary": "List authenticated user info",
+      "tags": [
+        "Identity"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_credentials",
+      "method": "get",
+      "path": "/user/credentials",
+      "summary": "Get current credential summary",
+      "tags": [
+        "Identity"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "add_credential",
+      "method": "post",
+      "path": "/user/credentials",
+      "summary": "add/replace credential",
+      "tags": [
+        "Identity"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "version_check",
+      "method": "get",
+      "path": "/version",
+      "summary": "Returns the version object for the service, including db schema version info",
+      "tags": [],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "ping": "/** Simple status check */\nfunction ping(params: void): Promise<any>;",
+    "get_users_account": "/** List the account for the authenticated user */\nfunction get_users_account(params: void): Promise<any>;",
+    "list_accounts": "/** List user summaries. Only available to the system admin user. */\nfunction list_accounts(params: {\n    state?: string; // in query\n  }): Promise<any>;",
+    "create_account": "/** Create a new user. Only avaialble to admin user. */\nfunction create_account(params: void, body: AccountCreationRequest): Promise<any>;",
+    "get_account": "/** Get info about an user. Only available to admin user. Uses the main user Id, not a username. */\nfunction get_account(params: {\n    accountname: string; // in path\n  }): Promise<any>;",
+    "delete_account": "/** Delete the specified account, only allowed if the account is in the disabled state. All users will be deleted along with the account and all resources will be garbage collected */\nfunction delete_account(params: {\n    accountname: string; // in path\n  }): Promise<any>;",
+    "update_account_state": "/** Update the state of an account to either enabled or disabled. For deletion use the DELETE route */\nfunction update_account_state(params: {\n    accountname: string; // in path\n  }, body: AccountStatus): Promise<any>;",
+    "list_users": "/** List accounts for the user */\nfunction list_users(params: {\n    accountname: string; // in path\n  }): Promise<any>;",
+    "create_user": "/** Create a new user */\nfunction create_user(params: {\n    accountname: string; // in path\n  }, body: UserCreationRequest): Promise<any>;",
+    "get_account_user": "/** Get a specific user in the specified account */\nfunction get_account_user(params: {\n    accountname: string; // in path\n    username: string; // in path\n  }): Promise<any>;",
+    "delete_user": "/** Delete a specific user credential by username of the credential. Cannot be the credential used to authenticate the request. */\nfunction delete_user(params: {\n    accountname: string; // in path\n    username: string; // in path\n  }): Promise<any>;",
+    "list_user_credentials": "/** Get current credential summary */\nfunction list_user_credentials(params: {\n    accountname: string; // in path\n    username: string; // in path\n  }): Promise<any>;",
+    "create_user_credential": "/** add/replace credential */\nfunction create_user_credential(params: {\n    accountname: string; // in path\n    username: string; // in path\n  }): Promise<any>;",
+    "delete_user_credential": "/** Delete a credential by type */\nfunction delete_user_credential(params: {\n    accountname: string; // in path\n    username: string; // in path\n    credential_type: string; // in query\n  }): Promise<any>;",
+    "list_archives": "/** GET /archives */\nfunction list_archives(params: void): Promise<any>;",
+    "list_analysis_archive": "/** GET /archives/images */\nfunction list_analysis_archive(params: void): Promise<any>;",
+    "archive_image_analysis": "/** POST /archives/images */\nfunction archive_image_analysis(params: void, body: ImageAnalysisReferences): Promise<any>;",
+    "get_archived_analysis": "/** Returns the archive metadata record identifying the image and tags for the analysis in the archive. */\nfunction get_archived_analysis(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "delete_archived_analysis": "/** Performs a synchronous archive deletion */\nfunction delete_archived_analysis(params: {\n    imageDigest: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "list_analysis_archive_rules": "/** GET /archives/rules */\nfunction list_analysis_archive_rules(params: {\n    system_global?: boolean; // in query\n  }): Promise<any>;",
+    "create_analysis_archive_rule": "/** POST /archives/rules */\nfunction create_analysis_archive_rule(params: void, body: AnalysisArchiveTransitionRule): Promise<any>;",
+    "get_analysis_archive_rule": "/** GET /archives/rules/{ruleId} */\nfunction get_analysis_archive_rule(params: {\n    ruleId: string; // in path\n  }): Promise<any>;",
+    "delete_analysis_archive_rule": "/** DELETE /archives/rules/{ruleId} */\nfunction delete_analysis_archive_rule(params: {\n    ruleId: string; // in path\n  }): Promise<any>;",
+    "list_event_types": "/** List Event Types */\nfunction list_event_types(params: void): Promise<any>;",
+    "list_events": "/** List Events */\nfunction list_events(params: {\n    source_servicename?: string; // in query\n    source_hostid?: string; // in query\n    event_type?: string; // in query\n    resource_type?: string; // in query\n    resource_id?: string; // in query\n    level?: string; // in query\n    since?: string; // in query\n    before?: string; // in query\n    page?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "delete_events": "/** Delete Events */\nfunction delete_events(params: {\n    before?: string; // in query\n    since?: string; // in query\n    level?: string; // in query\n  }): Promise<any>;",
+    "get_event": "/** Get Event */\nfunction get_event(params: {\n    eventId: string; // in path\n  }): Promise<any>;",
+    "delete_event": "/** Delete Event */\nfunction delete_event(params: {\n    eventId: string; // in path\n  }): Promise<any>;",
+    "health_check": "/** Health check, returns 200 and no body if service is running */\nfunction health_check(params: void): Promise<any>;",
+    "list_images": "/** List all visible images */\nfunction list_images(params: {\n    history?: boolean; // in query\n    fulltag?: string; // in query\n    image_status?: string; // in query\n    analysis_status?: string; // in query\n  }): Promise<any>;",
+    "add_image": "/** Submit a new image for analysis by the engine */\nfunction add_image(params: {\n    force?: boolean; // in query\n    autosubscribe?: boolean; // in query\n  }, body: ImageAnalysisRequest): Promise<any>;",
+    "delete_images_async": "/** Bulk mark images for deletion */\nfunction delete_images_async(params: {\n    imageDigests: any[]; // in query\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "get_image_by_imageId": "/** Lookup image by docker imageId */\nfunction get_image_by_imageId(params: {\n    imageId: string; // in path\n  }): Promise<any>;",
+    "delete_image_by_imageId": "/** Delete image by docker imageId */\nfunction delete_image_by_imageId(params: {\n    imageId: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "get_image_policy_check_by_imageId": "/** Check policy evaluation status for image */\nfunction get_image_policy_check_by_imageId(params: {\n    imageId: string; // in path\n    policyId?: string; // in query\n    tag: string; // in query\n    detail?: boolean; // in query\n    history?: boolean; // in query\n  }): Promise<any>;",
+    "list_image_content_by_imageid": "/** List image content types */\nfunction list_image_content_by_imageid(params: {\n    imageId: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_imageId_files": "/** Get the content of an image by type files */\nfunction get_image_content_by_type_imageId_files(params: {\n    imageId: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_imageId_javapackage": "/** Get the content of an image by type java */\nfunction get_image_content_by_type_imageId_javapackage(params: {\n    imageId: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_imageId": "/** Get the content of an image by type */\nfunction get_image_content_by_type_imageId(params: {\n    imageId: string; // in path\n    ctype: string; // in path\n  }): Promise<any>;",
+    "get_image_vulnerability_types_by_imageId": "/** Get vulnerability types */\nfunction get_image_vulnerability_types_by_imageId(params: {\n    imageId: string; // in path\n  }): Promise<any>;",
+    "get_image_vulnerabilities_by_type_imageId": "/** Get vulnerabilities by type */\nfunction get_image_vulnerabilities_by_type_imageId(params: {\n    imageId: string; // in path\n    vtype: string; // in path\n  }): Promise<any>;",
+    "get_image": "/** Get image metadata */\nfunction get_image(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "delete_image": "/** Delete an image analysis */\nfunction delete_image(params: {\n    imageDigest: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "list_file_content_search_results": "/** Return a list of analyzer artifacts of the specified type */\nfunction list_file_content_search_results(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "list_retrieved_files": "/** Return a list of analyzer artifacts of the specified type */\nfunction list_retrieved_files(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "list_secret_search_results": "/** Return a list of analyzer artifacts of the specified type */\nfunction list_secret_search_results(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_policy_check": "/** Check policy evaluation status for image */\nfunction get_image_policy_check(params: {\n    imageDigest: string; // in path\n    policyId?: string; // in query\n    tag: string; // in query\n    detail?: boolean; // in query\n    history?: boolean; // in query\n    interactive?: boolean; // in query\n  }): Promise<any>;",
+    "list_image_content": "/** List image content types */\nfunction list_image_content(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_files": "/** Get the content of an image by type files */\nfunction get_image_content_by_type_files(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_javapackage": "/** Get the content of an image by type java */\nfunction get_image_content_by_type_javapackage(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type_malware": "/** Get the content of an image by type malware */\nfunction get_image_content_by_type_malware(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_content_by_type": "/** Get the content of an image by type */\nfunction get_image_content_by_type(params: {\n    imageDigest: string; // in path\n    ctype: string; // in path\n  }): Promise<any>;",
+    "list_image_metadata": "/** List image metadata types */\nfunction list_image_metadata(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_metadata_by_type": "/** Get the metadata of an image by type */\nfunction get_image_metadata_by_type(params: {\n    imageDigest: string; // in path\n    mtype: string; // in path\n  }): Promise<any>;",
+    "get_image_sbom_native": "/** Get image sbom in the native Anchore format */\nfunction get_image_sbom_native(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_vulnerability_types": "/** Get vulnerability types */\nfunction get_image_vulnerability_types(params: {\n    imageDigest: string; // in path\n  }): Promise<any>;",
+    "get_image_vulnerabilities_by_type": "/** Get vulnerabilities by type */\nfunction get_image_vulnerabilities_by_type(params: {\n    imageDigest: string; // in path\n    vtype: string; // in path\n    force_refresh?: boolean; // in query\n    vendor_only?: boolean; // in query\n  }): Promise<any>;",
+    "import_image_archive": "/** Import an anchore image tar.gz archive file. This is a deprecated API replaced by the \"/imports/images\" route */\nfunction import_image_archive(params: void): Promise<any>;",
+    "list_operations": "/** Lists in-progress imports */\nfunction list_operations(params: void): Promise<any>;",
+    "create_operation": "/** Begin the import of an image analyzed by Syft into the system */\nfunction create_operation(params: void): Promise<any>;",
+    "get_operation": "/** Get detail on a single import */\nfunction get_operation(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "invalidate_operation": "/** Invalidate operation ID so it can be garbage collected */\nfunction invalidate_operation(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "list_import_dockerfiles": "/** List uploaded dockerfiles */\nfunction list_import_dockerfiles(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "import_image_dockerfile": "/** Begin the import of an image analyzed by Syft into the system */\nfunction import_image_dockerfile(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "list_import_image_configs": "/** List uploaded image configs */\nfunction list_import_image_configs(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "import_image_config": "/** Import a docker or OCI image config to associate with the image */\nfunction import_image_config(params: {\n    operation_id: string; // in path\n  }, body: {\n\n  }): Promise<any>;",
+    "list_import_image_manifests": "/** List uploaded image manifests */\nfunction list_import_image_manifests(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "import_image_manifest": "/** Import a docker or OCI distribution manifest to associate with the image */\nfunction import_image_manifest(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "list_import_packages": "/** List uploaded package manifests */\nfunction list_import_packages(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "import_image_packages": "/** Begin the import of an image analyzed by Syft into the system */\nfunction import_image_packages(params: {\n    operation_id: string; // in path\n  }, body: ImagePackageManifest): Promise<any>;",
+    "list_import_parent_manifests": "/** List uploaded parent manifests (manifest lists for a tag) */\nfunction list_import_parent_manifests(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "import_image_parent_manifest": "/** Import a docker or OCI distribution manifest list to associate with the image */\nfunction import_image_parent_manifest(params: {\n    operation_id: string; // in path\n  }): Promise<any>;",
+    "get_oauth_token": "/** Request a jwt token for subsequent operations, this request is authenticated with normal HTTP auth */\nfunction get_oauth_token(params: void): Promise<any>;",
+    "list_policies": "/** List policies */\nfunction list_policies(params: {\n    detail?: boolean; // in query\n  }): Promise<any>;",
+    "add_policy": "/** Add a new policy */\nfunction add_policy(params: void, body: PolicyBundle): Promise<any>;",
+    "get_policy": "/** Get specific policy */\nfunction get_policy(params: {\n    policyId: string; // in path\n    detail?: boolean; // in query\n  }): Promise<any>;",
+    "update_policy": "/** Update policy */\nfunction update_policy(params: {\n    policyId: string; // in path\n    active?: boolean; // in query\n  }, body: PolicyBundleRecord): Promise<any>;",
+    "delete_policy": "/** Delete policy */\nfunction delete_policy(params: {\n    policyId: string; // in path\n  }): Promise<any>;",
+    "query_images_by_package": "/** List of images containing given package */\nfunction query_images_by_package(params: {\n    name: string; // in query\n    package_type?: string; // in query\n    version?: string; // in query\n    page?: string; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "query_images_by_vulnerability": "/** List images vulnerable to the specific vulnerability ID. */\nfunction query_images_by_vulnerability(params: {\n    vulnerability_id: string; // in query\n    namespace?: string; // in query\n    affected_package?: string; // in query\n    severity?: string; // in query\n    vendor_only?: boolean; // in query\n    page?: number; // in query\n    limit?: number; // in query\n  }): Promise<any>;",
+    "query_vulnerabilities": "/** Listing information about given vulnerability */\nfunction query_vulnerabilities(params: {\n    id: any[]; // in query\n    affected_package?: string; // in query\n    affected_package_version?: string; // in query\n    page?: string; // in query\n    limit?: number; // in query\n    namespace?: any[]; // in query\n  }): Promise<any>;",
+    "list_registries": "/** List configured registries */\nfunction list_registries(params: void): Promise<any>;",
+    "create_registry": "/** Add a new registry */\nfunction create_registry(params: {\n    validate?: boolean; // in query\n  }): Promise<any>;",
+    "get_registry": "/** Get a specific registry configuration */\nfunction get_registry(params: {\n    registry: string; // in path\n  }): Promise<any>;",
+    "update_registry": "/** Update/replace a registry configuration */\nfunction update_registry(params: {\n    registry: string; // in path\n    validate?: boolean; // in query\n  }): Promise<any>;",
+    "delete_registry": "/** Delete a registry configuration */\nfunction delete_registry(params: {\n    registry: string; // in path\n  }): Promise<any>;",
+    "add_repository": "/** Add repository to watch */\nfunction add_repository(params: {\n    repository: string; // in query\n    autosubscribe?: boolean; // in query\n    dryrun?: boolean; // in query\n  }): Promise<any>;",
+    "get_status": "/** Service status */\nfunction get_status(params: void): Promise<any>;",
+    "list_subscriptions": "/** List all subscriptions */\nfunction list_subscriptions(params: {\n    subscription_key?: string; // in query\n    subscription_type?: string; // in query\n  }): Promise<any>;",
+    "add_subscription": "/** Add a subscription of a specific type */\nfunction add_subscription(params: void, body: SubscriptionRequest): Promise<any>;",
+    "get_subscription": "/** Get a specific subscription set */\nfunction get_subscription(params: {\n    subscriptionId: string; // in path\n  }): Promise<any>;",
+    "update_subscription": "/** Update an existing and specific subscription */\nfunction update_subscription(params: {\n    subscriptionId: string; // in path\n  }, body: SubscriptionUpdate): Promise<any>;",
+    "delete_subscription": "/** Delete subscriptions of a specific type */\nfunction delete_subscription(params: {\n    subscriptionId: string; // in path\n  }): Promise<any>;",
+    "list_imagetags": "/** List all visible image digests and tags */\nfunction list_imagetags(params: {\n    image_status?: any[]; // in query\n  }): Promise<any>;",
+    "get_service_detail": "/** System status */\nfunction get_service_detail(params: void): Promise<any>;",
+    "describe_error_codes": "/** Describe anchore engine error codes. */\nfunction describe_error_codes(params: void): Promise<any>;",
+    "get_system_feeds": "/** list feeds operations and information */\nfunction get_system_feeds(params: void): Promise<any>;",
+    "post_system_feeds": "/** trigger feeds operations */\nfunction post_system_feeds(params: {\n    flush?: boolean; // in query\n    sync?: boolean; // in query\n  }): Promise<any>;",
+    "toggle_feed_enabled": "/** Disable the feed so that it does not sync on subsequent sync operations */\nfunction toggle_feed_enabled(params: {\n    feed: string; // in path\n    enabled: boolean; // in query\n  }): Promise<any>;",
+    "delete_feed": "/** Delete the groups and data for the feed and disable the feed itself */\nfunction delete_feed(params: {\n    feed: string; // in path\n  }): Promise<any>;",
+    "toggle_group_enabled": "/** Disable a specific group within a feed to not sync */\nfunction toggle_group_enabled(params: {\n    feed: string; // in path\n    group: string; // in path\n    enabled: boolean; // in query\n  }): Promise<any>;",
+    "delete_feed_group": "/** Delete the group data and disable the group itself */\nfunction delete_feed_group(params: {\n    feed: string; // in path\n    group: string; // in path\n  }): Promise<any>;",
+    "describe_policy": "/** Describe the policy language spec implemented by this service. */\nfunction describe_policy(params: void): Promise<any>;",
+    "list_services": "/** List system services */\nfunction list_services(params: void): Promise<any>;",
+    "get_services_by_name": "/** Get a service configuration and state */\nfunction get_services_by_name(params: {\n    servicename: string; // in path\n  }): Promise<any>;",
+    "get_services_by_name_and_host": "/** Get service config for a specific host */\nfunction get_services_by_name_and_host(params: {\n    servicename: string; // in path\n    hostid: string; // in path\n  }): Promise<any>;",
+    "delete_service": "/** Delete the service config */\nfunction delete_service(params: {\n    servicename: string; // in path\n    hostid: string; // in path\n  }): Promise<any>;",
+    "test_webhook": "/** Adds the capabilities to test a webhook delivery for the given notification type */\nfunction test_webhook(params: {\n    webhook_type: string; // in path\n    notification_type?: string; // in query\n  }): Promise<any>;",
+    "get_user": "/** List authenticated user info */\nfunction get_user(params: void): Promise<any>;",
+    "get_credentials": "/** Get current credential summary */\nfunction get_credentials(params: void): Promise<any>;",
+    "add_credential": "/** add/replace credential */\nfunction add_credential(params: void): Promise<any>;",
+    "version_check": "/** Returns the version object for the service, including db schema version info */\nfunction version_check(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 66416,
+    "spliceMcpTokens": 380,
+    "savedTokens": 66036,
+    "reductionPercent": 99.4,
+    "endpointCount": 112
+  },
+  "createdAt": "2026-11-21T18:21:19.335Z"
+}

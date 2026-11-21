@@ -1,0 +1,36 @@
+{
+  "name": "apimatic-io",
+  "version": "1.0",
+  "title": "APIMATIC API Transformer",
+  "description": "Transform API Descriptions from/to various formats",
+  "baseUrl": "https://apimatic.io/api/transform",
+  "endpoints": [
+    {
+      "id": "ConvertAPI",
+      "method": "post",
+      "path": "/transform",
+      "summary": "Transform API Descriptions from/to various formats",
+      "tags": [],
+      "parameters": [
+        {
+          "name": "format",
+          "in": "query",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "ConvertAPI": "/** Transform API Descriptions from/to various formats */\nfunction ConvertAPI(params: {\n    format: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 220,
+    "reductionPercent": 36.7,
+    "endpointCount": 1
+  },
+  "createdAt": "2026-11-21T18:21:25.080Z"
+}

@@ -19,7 +19,7 @@ export default async function StorePage() {
           </div>
           <h1 className="text-3xl font-extrabold text-white mt-1">MCP Store & Registry</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Browse 100+ Model Context Protocol servers — featuring ultra-thin 380-token Splice Code Mode engines alongside the open community ecosystem.
+            Browse {bundles.length + communityMcps.length}+ Model Context Protocol servers — featuring ultra-thin 380-token Splice Code Mode engines alongside the open community ecosystem.
           </p>
         </div>
 

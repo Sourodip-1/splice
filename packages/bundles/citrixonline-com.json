@@ -1,0 +1,543 @@
+{
+  "name": "citrixonline-com",
+  "version": "1.0.0",
+  "title": "GoToMeeting",
+  "description": "<br>The GoToMeeting API provides seamless integration of GoToMeeting provisioning and meeting management into your existing infrastructure or third party applications.<br><br>For customers, the ability to add, suspend or delete an organizer in your GoToMeeting Corporate account from within your primary management systems simplifies and streamlines the entire process of account management. The ability to monitor meeting schedules, history and active meeting status allows managers to leverage GoToMeeting activities through your primary applications.<br><br>For third parties, the ability to create, update or delete a meeting from within your application makes real-time collaboration possible for your customers. The ability to update meeting schedules, view history and scheduled meetings, and view attendees from past meetings allows you to enhance your users' experience and the value of your applications.",
+  "baseUrl": "https://api.citrixonline.com/G2M/rest",
+  "endpoints": [
+    {
+      "id": "get_groups",
+      "method": "get",
+      "path": "/groups",
+      "summary": "Get groups",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_groups_groupKey_attendees",
+      "method": "get",
+      "path": "/groups/{groupKey}/attendees",
+      "summary": "Get attendees by group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "End of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_groups_groupKey_historicalMeetings",
+      "method": "get",
+      "path": "/groups/{groupKey}/historicalMeetings",
+      "summary": "Get historical meetings by group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_groups_groupKey_meetings",
+      "method": "get",
+      "path": "/groups/{groupKey}/meetings",
+      "summary": "DEPRECATED: Get historical meetings by group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "history",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "description": "When 'true', returns all past meetings within date range"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "If history=true, required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "If history=true, required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_groups_groupKey_organizers",
+      "method": "get",
+      "path": "/groups/{groupKey}/organizers",
+      "summary": "Get organizers by group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_groups_groupKey_organizers",
+      "method": "post",
+      "path": "/groups/{groupKey}/organizers",
+      "summary": "Create organizer in group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The details of the organizer to be created"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_groups_groupKey_upcomingMeetings",
+      "method": "get",
+      "path": "/groups/{groupKey}/upcomingMeetings",
+      "summary": "Get upcoming meetings by group",
+      "tags": [
+        "Groups"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_historicalMeetings",
+      "method": "get",
+      "path": "/historicalMeetings",
+      "summary": "Get historical meetings",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_meetings",
+      "method": "get",
+      "path": "/meetings",
+      "summary": "DEPRECATED: Get historical meetings",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "When 'true', returns all past meetings within date range"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If history=true, required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If history=true, required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_meetings",
+      "method": "post",
+      "path": "/meetings",
+      "summary": "Create meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The meeting details"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_meetings_meetingId",
+      "method": "get",
+      "path": "/meetings/{meetingId}",
+      "summary": "Get meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_meetings_meetingId",
+      "method": "put",
+      "path": "/meetings/{meetingId}",
+      "summary": "Update meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The meeting details"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_meetings_meetingId",
+      "method": "delete",
+      "path": "/meetings/{meetingId}",
+      "summary": "Delete meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_meetings_meetingId_attendees",
+      "method": "get",
+      "path": "/meetings/{meetingId}/attendees",
+      "summary": "Get attendees by meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [
+        {
+          "name": "meetingId",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "The meeting ID"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_meetings_meetingId_start",
+      "method": "get",
+      "path": "/meetings/{meetingId}/start",
+      "summary": "Start meeting",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers",
+      "method": "get",
+      "path": "/organizers",
+      "summary": "Get organizer by email / Get all organizers",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The email address of the organizer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_organizers",
+      "method": "post",
+      "path": "/organizers",
+      "summary": "Create organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The details of the organizer to be created"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_organizers",
+      "method": "delete",
+      "path": "/organizers",
+      "summary": "Delete organizer by email",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "email",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The email address of the organizer"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers_organizerKey",
+      "method": "get",
+      "path": "/organizers/{organizerKey}",
+      "summary": "Get organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_organizers_organizerKey",
+      "method": "put",
+      "path": "/organizers/{organizerKey}",
+      "summary": "Update organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "body",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The organizer's status"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_organizers_organizerKey",
+      "method": "delete",
+      "path": "/organizers/{organizerKey}",
+      "summary": "Delete organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers_organizerKey_attendees",
+      "method": "get",
+      "path": "/organizers/{organizerKey}/attendees",
+      "summary": "Get attendees by organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "A required start of date range in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "A required end of date range in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers_organizerKey_historicalMeetings",
+      "method": "get",
+      "path": "/organizers/{organizerKey}/historicalMeetings",
+      "summary": "Get historical meetings by organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers_organizerKey_meetings",
+      "method": "get",
+      "path": "/organizers/{organizerKey}/meetings",
+      "summary": "DEPRECATED: Get meetings by organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [
+        {
+          "name": "scheduled",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "When 'true', returns all future meetings. Date range not supported."
+        },
+        {
+          "name": "history",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "When 'true', returns all past meetings within date range"
+        },
+        {
+          "name": "startDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If history is 'true', required start of date range, in ISO8601 UTC format, e.g. 2015-07-01T22:00:00Z"
+        },
+        {
+          "name": "endDate",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If history is 'true', required end of date range, in ISO8601 UTC format, e.g. 2015-07-01T23:00:00Z"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_organizers_organizerKey_upcomingMeetings",
+      "method": "get",
+      "path": "/organizers/{organizerKey}/upcomingMeetings",
+      "summary": "Get upcoming meetings by organizer",
+      "tags": [
+        "Organizers"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_upcomingMeetings",
+      "method": "get",
+      "path": "/upcomingMeetings",
+      "summary": "Get upcoming meetings",
+      "tags": [
+        "Meetings"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_groups": "/** Get groups */\nfunction get_groups(params: void): Promise<any>;",
+    "get_groups_groupKey_attendees": "/** Get attendees by group */\nfunction get_groups_groupKey_attendees(params: {\n    startDate?: string; // in query\n    endDate?: string; // in query\n  }): Promise<any>;",
+    "get_groups_groupKey_historicalMeetings": "/** Get historical meetings by group */\nfunction get_groups_groupKey_historicalMeetings(params: {\n    startDate: string; // in query\n    endDate: string; // in query\n  }): Promise<any>;",
+    "get_groups_groupKey_meetings": "/** DEPRECATED: Get historical meetings by group */\nfunction get_groups_groupKey_meetings(params: {\n    history: boolean; // in query\n    startDate: string; // in query\n    endDate: string; // in query\n  }): Promise<any>;",
+    "get_groups_groupKey_organizers": "/** Get organizers by group */\nfunction get_groups_groupKey_organizers(params: void): Promise<any>;",
+    "post_groups_groupKey_organizers": "/** Create organizer in group */\nfunction post_groups_groupKey_organizers(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_groups_groupKey_upcomingMeetings": "/** Get upcoming meetings by group */\nfunction get_groups_groupKey_upcomingMeetings(params: void): Promise<any>;",
+    "get_historicalMeetings": "/** Get historical meetings */\nfunction get_historicalMeetings(params: {\n    startDate: string; // in query\n    endDate: string; // in query\n  }): Promise<any>;",
+    "get_meetings": "/** DEPRECATED: Get historical meetings */\nfunction get_meetings(params: {\n    history?: boolean; // in query\n    startDate?: string; // in query\n    endDate?: string; // in query\n  }): Promise<any>;",
+    "post_meetings": "/** Create meeting */\nfunction post_meetings(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "get_meetings_meetingId": "/** Get meeting */\nfunction get_meetings_meetingId(params: void): Promise<any>;",
+    "put_meetings_meetingId": "/** Update meeting */\nfunction put_meetings_meetingId(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "delete_meetings_meetingId": "/** Delete meeting */\nfunction delete_meetings_meetingId(params: void): Promise<any>;",
+    "get_meetings_meetingId_attendees": "/** Get attendees by meeting */\nfunction get_meetings_meetingId_attendees(params: {\n    meetingId: number; // in path\n  }): Promise<any>;",
+    "get_meetings_meetingId_start": "/** Start meeting */\nfunction get_meetings_meetingId_start(params: void): Promise<any>;",
+    "get_organizers": "/** Get organizer by email / Get all organizers */\nfunction get_organizers(params: {\n    email?: string; // in query\n  }): Promise<any>;",
+    "post_organizers": "/** Create organizer */\nfunction post_organizers(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "delete_organizers": "/** Delete organizer by email */\nfunction delete_organizers(params: {\n    email: string; // in query\n  }): Promise<any>;",
+    "get_organizers_organizerKey": "/** Get organizer */\nfunction get_organizers_organizerKey(params: void): Promise<any>;",
+    "put_organizers_organizerKey": "/** Update organizer */\nfunction put_organizers_organizerKey(params: {\n    body: string; // in body\n  }): Promise<any>;",
+    "delete_organizers_organizerKey": "/** Delete organizer */\nfunction delete_organizers_organizerKey(params: void): Promise<any>;",
+    "get_organizers_organizerKey_attendees": "/** Get attendees by organizer */\nfunction get_organizers_organizerKey_attendees(params: {\n    startDate: string; // in query\n    endDate: string; // in query\n  }): Promise<any>;",
+    "get_organizers_organizerKey_historicalMeetings": "/** Get historical meetings by organizer */\nfunction get_organizers_organizerKey_historicalMeetings(params: {\n    startDate: string; // in query\n    endDate: string; // in query\n  }): Promise<any>;",
+    "get_organizers_organizerKey_meetings": "/** DEPRECATED: Get meetings by organizer */\nfunction get_organizers_organizerKey_meetings(params: {\n    scheduled?: boolean; // in query\n    history?: boolean; // in query\n    startDate?: string; // in query\n    endDate?: string; // in query\n  }): Promise<any>;",
+    "get_organizers_organizerKey_upcomingMeetings": "/** Get upcoming meetings by organizer */\nfunction get_organizers_organizerKey_upcomingMeetings(params: void): Promise<any>;",
+    "get_upcomingMeetings": "/** Get upcoming meetings */\nfunction get_upcomingMeetings(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 15600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 15220,
+    "reductionPercent": 97.6,
+    "endpointCount": 26
+  },
+  "createdAt": "2026-11-21T18:22:24.030Z"
+}

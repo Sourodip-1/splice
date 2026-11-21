@@ -1,0 +1,367 @@
+{
+  "name": "beanstream-com",
+  "version": "1.0.1",
+  "title": "Beanstream Payments",
+  "description": "https://www.beanstream.com/api/v1",
+  "baseUrl": "https://www.beanstream.com/api/v1",
+  "endpoints": [
+    {
+      "id": "post_payments",
+      "method": "post",
+      "path": "/payments",
+      "summary": "Make Payment",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "payment_request",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_payments_transId",
+      "method": "get",
+      "path": "/payments/{transId}",
+      "summary": "Get payment",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "transId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The transaction id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_payments_transId_completions",
+      "method": "post",
+      "path": "/payments/{transId}/completions",
+      "summary": "Complete pre-auth",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "transId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The transaction id."
+        },
+        {
+          "name": "payment_request",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_payments_transId_returns",
+      "method": "post",
+      "path": "/payments/{transId}/returns",
+      "summary": "Return payment",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "transId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The transaction id."
+        },
+        {
+          "name": "return",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_payments_transId_void",
+      "method": "post",
+      "path": "/payments/{transId}/void",
+      "summary": "Void Transaction",
+      "tags": [
+        "Payments"
+      ],
+      "parameters": [
+        {
+          "name": "transId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The transaction id to void."
+        },
+        {
+          "name": "void",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_profiles",
+      "method": "post",
+      "path": "/profiles",
+      "summary": "Create Profile",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "createProfileBody",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_profileId",
+      "method": "get",
+      "path": "/profiles/{profileId}",
+      "summary": "Get profile",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_profiles_profileId",
+      "method": "put",
+      "path": "/profiles/{profileId}",
+      "summary": "Update Profile",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        },
+        {
+          "name": "updateProfileBody",
+          "in": "body",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_profiles_profileId",
+      "method": "delete",
+      "path": "/profiles/{profileId}",
+      "summary": "Delete profile",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_profiles_profileId_cards",
+      "method": "get",
+      "path": "/profiles/{profileId}/cards",
+      "summary": "Get cards",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_profiles_profileId_cards",
+      "method": "post",
+      "path": "/profiles/{profileId}/cards",
+      "summary": "Add card",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        },
+        {
+          "name": "card",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The card that will be added to the profile."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_profiles_profileId_cards_cardId",
+      "method": "put",
+      "path": "/profiles/{profileId}/cards/{cardId}",
+      "summary": "Update card",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        },
+        {
+          "name": "cardId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The card id."
+        },
+        {
+          "name": "card",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The card that will be updated on the profile."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_profiles_profileId_cards_cardId",
+      "method": "delete",
+      "path": "/profiles/{profileId}/cards/{cardId}",
+      "summary": "Delete card",
+      "tags": [
+        "Profiles"
+      ],
+      "parameters": [
+        {
+          "name": "profileId",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The profile id. (aka CustomerCode)"
+        },
+        {
+          "name": "cardId",
+          "in": "path",
+          "required": true,
+          "type": "number",
+          "description": "The card id."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_reports",
+      "method": "post",
+      "path": "/reports",
+      "summary": "Search Query",
+      "tags": [
+        "Reporting"
+      ],
+      "parameters": [
+        {
+          "name": "search_query",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_scripts_tokenization_tokens",
+      "method": "post",
+      "path": "/scripts/tokenization/tokens",
+      "summary": "Tokenize credit card",
+      "tags": [
+        "Tokenization"
+      ],
+      "parameters": [
+        {
+          "name": "token_request",
+          "in": "body",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_payments": "/** Make Payment */\nfunction post_payments(params: {\n    payment_request?: string; // in body\n  }): Promise<any>;",
+    "get_payments_transId": "/** Get payment */\nfunction get_payments_transId(params: {\n    transId: number; // in path\n  }): Promise<any>;",
+    "post_payments_transId_completions": "/** Complete pre-auth */\nfunction post_payments_transId_completions(params: {\n    transId: number; // in path\n    payment_request?: string; // in body\n  }): Promise<any>;",
+    "post_payments_transId_returns": "/** Return payment */\nfunction post_payments_transId_returns(params: {\n    transId: number; // in path\n    return: string; // in body\n  }): Promise<any>;",
+    "post_payments_transId_void": "/** Void Transaction */\nfunction post_payments_transId_void(params: {\n    transId: number; // in path\n    void: string; // in body\n  }): Promise<any>;",
+    "post_profiles": "/** Create Profile */\nfunction post_profiles(params: {\n    createProfileBody: string; // in body\n  }): Promise<any>;",
+    "get_profiles_profileId": "/** Get profile */\nfunction get_profiles_profileId(params: {\n    profileId: string; // in path\n  }): Promise<any>;",
+    "put_profiles_profileId": "/** Update Profile */\nfunction put_profiles_profileId(params: {\n    profileId: string; // in path\n    updateProfileBody: string; // in body\n  }): Promise<any>;",
+    "delete_profiles_profileId": "/** Delete profile */\nfunction delete_profiles_profileId(params: {\n    profileId: string; // in path\n  }): Promise<any>;",
+    "get_profiles_profileId_cards": "/** Get cards */\nfunction get_profiles_profileId_cards(params: {\n    profileId: string; // in path\n  }): Promise<any>;",
+    "post_profiles_profileId_cards": "/** Add card */\nfunction post_profiles_profileId_cards(params: {\n    profileId: string; // in path\n    card: string; // in body\n  }): Promise<any>;",
+    "put_profiles_profileId_cards_cardId": "/** Update card */\nfunction put_profiles_profileId_cards_cardId(params: {\n    profileId: string; // in path\n    cardId: number; // in path\n    card: string; // in body\n  }): Promise<any>;",
+    "delete_profiles_profileId_cards_cardId": "/** Delete card */\nfunction delete_profiles_profileId_cards_cardId(params: {\n    profileId: string; // in path\n    cardId: number; // in path\n  }): Promise<any>;",
+    "post_reports": "/** Search Query */\nfunction post_reports(params: {\n    search_query?: string; // in body\n  }): Promise<any>;",
+    "post_scripts_tokenization_tokens": "/** Tokenize credit card */\nfunction post_scripts_tokenization_tokens(params: {\n    token_request?: string; // in body\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 9000,
+    "spliceMcpTokens": 380,
+    "savedTokens": 8620,
+    "reductionPercent": 95.8,
+    "endpointCount": 15
+  },
+  "createdAt": "2026-11-21T18:21:55.137Z"
+}

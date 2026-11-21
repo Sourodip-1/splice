@@ -1,0 +1,1582 @@
+{
+  "name": "bluemix-net",
+  "version": "3.0.0",
+  "title": "IBM Containers API",
+  "description": "Containers are virtual software objects that include all the elements that an app needs to run. A container has the benefits of resource isolation and allocation but is more portable and efficient than, for example, a virtual machine.\n\n This documentation describes the IBM Containers API, which is based on the Docker Remote API. The API provides endpoints that you can use to create and manage your single containers and container groups in Bluemix. Endpoints are summarized under the following tags: \n\n- **Authentication**: Retrieve and refresh your TLS certificates. \n- **Private Docker images registry**: Create your own private Docker images registry in Bluemix by setting a namespace for your organization. \n- **Images**: View, build, and push your images to your private Bluemix registry so you can use them with IBM Containers. You can also scan your container images with the Vulnerability Advisor against standard policies set by the organization manager and a database of known Ubuntu issues. \n- **Single Containers**: Create and manage single containers in Bluemix. Use a single container to implement short-lived processes or to run simple tests as you develop an app or service. To make your single container available from the internet, review the `Public IP addresses` endpoints. \n- **Container Groups**: Create and manage your container groups in Bluemix. A container group consists of multiple single containers that are all created from the same container image and as a consequence are configured in the same way. Container groups offer further options at no cost to make your app highly available. These options include in-built load balancing, auto-recovery of unhealthy container instances, and auto-scaling of container instances based on CPU and memory usage. Map a public route to your container group to make your app accessible from the internet.  \n- **Public IP addresses**: Use these endpoints to request public IP addresses for your space. You can bind this IP address to your container to make your container accessible from the internet. \n- **File shares**: Create, list and delete file shares in a space. A file share is a NFS storage system that hosts Docker volumes.  \n- **Volumes**: Create and manage container volumes in your space to persist the data of your containers.  \n\n\n Each API request requires an HTTP header that includes the 'X-Auth-Token’ and 'X-Auth-Project-Id’ parameter. \n\n- **X-Auth-Token**: The JSON web token (JWT) that you receive when logging into the Bluemix platform. It allows you to use the IBM Containers REST API, access services, and resources. Run `cf oauth-token` to retrieve your access token information.\n- **X-Auth-Project-Id**: The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID.\n\n\n For further information about how containers work in the IBM Containers service, review the documentation under https://new-console.ng.bluemix.net/docs/containers/container_index.html. ",
+  "baseUrl": "https://containers-api.ng.bluemix.net/v3",
+  "endpoints": [
+    {
+      "id": "post_build",
+      "method": "post",
+      "path": "/build",
+      "summary": "Build a Docker image from a Dockerfile",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "t",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Tag the image with the full path to your private Bluemix registry in the following format: `t=registry.ng.bluemix.net/<namespace>/<image_name>:<tag>`. This path is used to push the image to the private Bluemix registry after it is built."
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "You can choose whether or not to show the verbose build output to review every step during the container image build. If you set the query parameter to `q=false`, `q=False`, or `q=0`, the verbose build output is suppressed. To show the verbose build output, enter `q=true`, `q=True`, or `q=1`."
+        },
+        {
+          "name": "nocache",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If you set the query parameter to `nocache=true`, `nocache=True`, or `nocache=1`, the cache will not be used to build your image. To use the cache, enter `nocache=false`, `nocache=False`, or `nocache=0`."
+        },
+        {
+          "name": "pull",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If set to pull=true, pull=True, or pull=1, then a newer version of the image is always attempted to be pulled even though an older version of the image exists locally. If set to pull=false, pull=False, or pull=0, then the local image will be used if one exists."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_create",
+      "method": "post",
+      "path": "/containers/create",
+      "summary": "Create and start a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Choose a name for your container. The characters in the name can include uppercase letters, lowercase letters, numbers, periods (.), underscores (_), or hyphens (-), but the name must start with a letter."
+        }
+      ],
+      "requestBodyType": "CreateContainer",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_floating_ips",
+      "method": "get",
+      "path": "/containers/floating-ips",
+      "summary": "List available public IP addresses in a space",
+      "tags": [
+        "Public IP addresses"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "all",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "If this option is set to `all=1`, `all=True`, or `all=true`, all public IP addresses that are allocated to a space are returned. If this option is set to `all=0`, `all=False`, or `all=false`, only available public IP addresses that are allocated but not bound to a container are returned. By default, only available public IP addresses are returned."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_floating_ips_request",
+      "method": "post",
+      "path": "/containers/floating-ips/request",
+      "summary": "Request a public IP address for a space",
+      "tags": [
+        "Public IP addresses"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_floating_ips_ip_release",
+      "method": "post",
+      "path": "/containers/floating-ips/{ip}/release",
+      "summary": "Release public IP address",
+      "tags": [
+        "Public IP addresses"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "ip",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The public IP address that you want to release. Run `cf ic ip list` or call the `GET /containers/floating-ips?all=true` endpoint to review all public IP address that are allocated to your space. After a public IP address is released, it will no longer be allocated to your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_groups",
+      "method": "get",
+      "path": "/containers/groups",
+      "summary": "List all container groups in a space",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_groups",
+      "method": "post",
+      "path": "/containers/groups",
+      "summary": "Create and start a container group.",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "requestBodyType": "ContainersGroupsPostRequiredAttributes",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_groups_name_or_id",
+      "method": "get",
+      "path": "/containers/groups/{name_or_id}",
+      "summary": "Inspect a container group.",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or unique ID of the container group that you want to inspect. Run `cf ic group list` or call the `GET /containers/groups` endpoint to retrieve a list of container groups in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_containers_groups_name_or_id",
+      "method": "delete",
+      "path": "/containers/groups/{name_or_id}",
+      "summary": "Stop and delete all container instances in a container group.",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or unique ID of the container group that you want to delete. Run `cf ic group list` or call the `GET /containers/groups` endpoint to retrieve a list of container groups in your space."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "If you want to force the deletion of a container group that has running container instances, use the force option. This parameter needs to be set to either true or false. If set to `force=true`, `force=True`, or `force=1`, running container instances are deleted. If set to `force=false`, `force=False`, or `force=0`, running container instances are not deleted. If you do not specify this paramater, running container instances are not deleted by default. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "patch_containers_groups_name_or_id",
+      "method": "patch",
+      "path": "/containers/groups/{name_or_id}",
+      "summary": "Update a container group.",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or unique ID of the container group that you want to update."
+        }
+      ],
+      "requestBodyType": "ContainersGroupsNameOrIdPatchUpdatedInfo",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_groups_name_or_id_maproute",
+      "method": "post",
+      "path": "/containers/groups/{name_or_id}/maproute",
+      "summary": "Map a public route to a container group.",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or unique ID of the container group to which you want to map a public route. Run `cf ic group list` or call the `GET /containers/groups` endpoint to retrieve a list of container groups in your space."
+        }
+      ],
+      "requestBodyType": "Route",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_groups_name_or_id_unmaproute",
+      "method": "post",
+      "path": "/containers/groups/{name_or_id}/unmaproute",
+      "summary": "Unmap a public route from a container group",
+      "tags": [
+        "Container Groups"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or unique ID (UUID) of the container group that you want to inspect."
+        }
+      ],
+      "requestBodyType": "Route",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_json",
+      "method": "get",
+      "path": "/containers/json",
+      "summary": "List single containers in a space.",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "all",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "By default, the `GET /containers/json` endpoint returns a list of all single containers in a space that are in a running state. To request a list of all containers independent of their current state, set the `all` query parameter to true. Allowed values are: `all=true`, `all=True`, and `all=1`. "
+        },
+        {
+          "name": "filters",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "You can filter your containers by any environment variable key or value that is listed in the `Env` section of your CLI/ API response when you run the `cf ic inspect <container>` command, or call the `GET /containers/{id}/json` endpoint. Your search criteria does not need to be an exact match. It can also be a part of the key or value you are looking for. For example, to filter all containers with an environment variable that contains `id` in one of their environment variables, use `filter=id`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_messages",
+      "method": "get",
+      "path": "/containers/messages",
+      "summary": "List messages for the user",
+      "tags": [
+        "API info"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. To retrieve your space ID, run `cf space <space_name> --guid` and replace `<space_name>` with the name of the space where you want to create or work with your container. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_quota",
+      "method": "get",
+      "path": "/containers/quota",
+      "summary": "Retrieve organization and space specific quota",
+      "tags": [
+        "Quota"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_containers_quota",
+      "method": "put",
+      "path": "/containers/quota",
+      "summary": "Update space quota",
+      "tags": [
+        "Quota"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "requestBodyType": "ContainersQuotaList",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_usage",
+      "method": "get",
+      "path": "/containers/usage",
+      "summary": "List container sizes and quota limits",
+      "tags": [
+        "Quota"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_version",
+      "method": "get",
+      "path": "/containers/version",
+      "summary": "List latest API version",
+      "tags": [
+        "API info"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_id_status",
+      "method": "get",
+      "path": "/containers/{id}/status",
+      "summary": "List the current state of a container.",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier that represents the container. Run `cf ic ps`, or call the `GET /containers/json` endpoint to retrieve the ID of the container."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_containers_name_or_id",
+      "method": "delete",
+      "path": "/containers/{name_or_id}",
+      "summary": "Remove a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to delete. Run `cf ic ps -a` or call the `GET /containers/json?all=true` endpoint to review all containers in your space."
+        },
+        {
+          "name": "force",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "description": "Use the `force` query parameter if you want to delete the container independent of their current state. The container does not need to be stopped first. To force the deletion of a container, enter `force=true`, `force=True`, or `force=1`. If you want to delete containers that are in a non-running state only, do either not set this query parameter, or enter `force=false`, `force=False`, or `force=0`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_floating_ips_ip_bind",
+      "method": "post",
+      "path": "/containers/{name_or_id}/floating-ips/{ip}/bind",
+      "summary": "Bind a public IP address to a single container",
+      "tags": [
+        "Public IP addresses"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or ID of the container that you want to bind to the public IP address. Run the `cf ic ps` command or call the `GET /containers/json` endpoint to retrieve a list of containers in your space."
+        },
+        {
+          "name": "ip",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The public IP address that you want to bind to your container. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_floating_ips_ip_unbind",
+      "method": "post",
+      "path": "/containers/{name_or_id}/floating-ips/{ip}/unbind",
+      "summary": "Unbind a public IP address from a container",
+      "tags": [
+        "Public IP addresses"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or ID of the container that you want to bind to the public IP address. Run the `cf ic ps` command or call the `GET /containers/json` endpoint to retrieve a list of containers in your space. "
+        },
+        {
+          "name": "ip",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The public IP address that you want to unbind from your container. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_containers_name_or_id_json",
+      "method": "get",
+      "path": "/containers/{name_or_id}/json",
+      "summary": "Inspect a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name or ID of the container that you want to inspect. Run the `cf ic ps` command or call the `GET /containers/json` endpoint to retrieve a list of containers in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_pause",
+      "method": "post",
+      "path": "/containers/{name_or_id}/pause",
+      "summary": "Pause a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to pause. Run `cf ic ps` or call the `GET /containers/json` endpoint to review all containers in your space that are currently in a running state."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_rename",
+      "method": "post",
+      "path": "/containers/{name_or_id}/rename",
+      "summary": "Rename a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to rename. Run `cf ic ps -a` or call the `GET /containers/json?all=true` endpoint to review all containers in your space."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The new name for the container. The characters in the name can include uppercase letters, lowercase letters, numbers, periods (.), underscores (_), or hyphens (-), but the name must start with a letter."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_restart",
+      "method": "post",
+      "path": "/containers/{name_or_id}/restart",
+      "summary": "Restart a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to restart. Run `cf ic ps` or call the `GET /containers/json` endpoint to review all containers in your space."
+        },
+        {
+          "name": "t",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of seconds to wait before the container is restarted. For example, if you want a container to restart after 10 seconds, enter `t=10`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_start",
+      "method": "post",
+      "path": "/containers/{name_or_id}/start",
+      "summary": "Start a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to start. Run `cf ic ps -a` or call the `GET /containers/json?all=true` endpoint to review the containers in your space that are currently not in a running state."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_stop",
+      "method": "post",
+      "path": "/containers/{name_or_id}/stop",
+      "summary": "Stop a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to stop. Run `cf ic ps` or call the `GET /containers/json` endpoint to review the containers in your space that are currently in a running state."
+        },
+        {
+          "name": "t",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "description": "The number of seconds to wait before the container is stopped. For example, if you want a container to stop after 10 seconds, enter `t=10`."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_containers_name_or_id_unpause",
+      "method": "post",
+      "path": "/containers/{name_or_id}/unpause",
+      "summary": "Unpause a single container",
+      "tags": [
+        "Single containers"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier or name of the container that you want to unpause. Run `cf ic ps -a` or call the `GET /containers/json?all=true` endpoint to review all containers in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_images_json",
+      "method": "get",
+      "path": "/images/json",
+      "summary": "List all Docker images that are available in your private Bluemix registry.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_images_id",
+      "method": "delete",
+      "path": "/images/{id}",
+      "summary": "Remove a Docker image.",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The unique identifier representing a Docker image. Run `cf ic images`, or call the `GET /images/json` endpoint to review the Docker images that are available in your private Bluemix registry."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_images_name_or_id_json",
+      "method": "get",
+      "path": "/images/{name_or_id}/json",
+      "summary": "Inspect a Docker image in private Bluemix registry",
+      "tags": [
+        "Images"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name_or_id",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The full private Bluemix registry path to your image or the unique ID of the image that you want to inspect. Run `cf ic images` or call the `GET /images/json` endpoint to review the images in your private Bluemix registry. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_registry_namespaces",
+      "method": "get",
+      "path": "/registry/namespaces",
+      "summary": "Retrieve the namespace of an organization.",
+      "tags": [
+        "Private Docker images registry"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_registry_namespaces_namespace",
+      "method": "get",
+      "path": "/registry/namespaces/{namespace}",
+      "summary": "Check the availability of a namespace",
+      "tags": [
+        "Private Docker images registry"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the namespace that you would like to use for your organization and for which you would like to check availability in Bluemix."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_registry_namespaces_namespace",
+      "method": "put",
+      "path": "/registry/namespaces/{namespace}",
+      "summary": "Set a namespace for your private Bluemix registry.",
+      "tags": [
+        "Private Docker images registry"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "namespace",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name for your namespace to create your private Docker images registry in Bluemix. You cannot change the name afterward. The namespace can be 4-30 characters long, must start with at least one letter or number, and can only contain lowercase letters, numbers or underscores (_). You can test the availability of your namespace by calling the `GET /registry/namespaces/<namespace>` endpoint. When a HTTP code `404 Not Found` is returned, the namespace is available in Bluemix. "
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_tlskey",
+      "method": "get",
+      "path": "/tlskey",
+      "summary": "Retrieve the TLS Certificate",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "put_tlskey_refresh",
+      "method": "put",
+      "path": "/tlskey/refresh",
+      "summary": "Refresh the TLS Certificate",
+      "tags": [
+        "Authentication"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token. "
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_volumes_create",
+      "method": "post",
+      "path": "/volumes/create",
+      "summary": "Create a volume in a space",
+      "tags": [
+        "Volumes"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "The name of the volume. The name must be unique for a space and can contain uppercase letters, lowercase letters, numbers, underscores (_), and hyphens (-)."
+        },
+        {
+          "name": "fsName",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "The name of the file share that the volume is hosted on. File shares can have different storage sizes and IOPS based on the required workload. If this field is left blank, the volume is hosted on the default file share."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_volumes_fs_create",
+      "method": "post",
+      "path": "/volumes/fs/create",
+      "summary": "Create a file share in a space",
+      "tags": [
+        "File shares"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "requestBodyType": "FileshareParam",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_volumes_fs_flavors_json",
+      "method": "get",
+      "path": "/volumes/fs/flavors/json",
+      "summary": "List available file share sizes",
+      "tags": [
+        "File shares"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_volumes_fs_json",
+      "method": "get",
+      "path": "/volumes/fs/json",
+      "summary": "List available file shares in a space",
+      "tags": [
+        "File shares"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_volumes_fs_name",
+      "method": "delete",
+      "path": "/volumes/fs/{name}",
+      "summary": "Delete a file share",
+      "tags": [
+        "File shares"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the file share that you want to delete. Run `cf ic volume fs-list` or call the `GET /volumes/fs/json` API endpoint to retrieve a list of available file shares in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_volumes_fs_name_json",
+      "method": "get",
+      "path": "/volumes/fs/{name}/json",
+      "summary": "Inspect a file share",
+      "tags": [
+        "File shares"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the file share that you want to inspect. Run `cf ic volume fs-list` or call the `GET /volumes/fs/json` endpoint to retrieve a list of available file shares in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_volumes_json",
+      "method": "get",
+      "path": "/volumes/json",
+      "summary": "List all volumes for a space",
+      "tags": [
+        "Volumes"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_volumes_name",
+      "method": "post",
+      "path": "/volumes/{name}",
+      "summary": "Share a volume with another space",
+      "tags": [
+        "Volumes"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the volume that you want to share with another space in your organization."
+        }
+      ],
+      "requestBodyType": "UpdateVolume",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "delete_volumes_name",
+      "method": "delete",
+      "path": "/volumes/{name}",
+      "summary": "Delete a volume",
+      "tags": [
+        "Volumes"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the volume that you want to delete. Run `cf ic volume list` or call the `GET /volumes/json` endpoint to retrieve a list of all volumes that are available in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_volumes_name_json",
+      "method": "get",
+      "path": "/volumes/{name}/json",
+      "summary": "Retrieve detailed information about a volume. ",
+      "tags": [
+        "Volumes"
+      ],
+      "parameters": [
+        {
+          "name": "X-Auth-Token",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The Bluemix JSON web token that you receive when logging into Bluemix. Run `cf oauth-token` to retrieve your access token."
+        },
+        {
+          "name": "X-Auth-Project-Id",
+          "in": "header",
+          "required": true,
+          "type": "string",
+          "description": "The unique ID of your organization space where you want to create or work with your containers. Run `cf space <space_name> --guid`, where `<space_name>` is the name of your space, to retrieve your space ID."
+        },
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "The name of the volume, for which you want to retrieve detailed information. Run `cf ic volume list` or call the `GET /volumes/json` endpoint to retrieve a list of all volumes that are available in your space."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_build": "/** Build a Docker image from a Dockerfile */\nfunction post_build(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    t: string; // in query\n    q?: boolean; // in query\n    nocache?: boolean; // in query\n    pull?: boolean; // in query\n  }): Promise<any>;",
+    "post_containers_create": "/** Create and start a single container */\nfunction post_containers_create(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name?: string; // in query\n  }, body: CreateContainer): Promise<any>;",
+    "get_containers_floating_ips": "/** List available public IP addresses in a space */\nfunction get_containers_floating_ips(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    all?: boolean; // in query\n  }): Promise<any>;",
+    "post_containers_floating_ips_request": "/** Request a public IP address for a space */\nfunction post_containers_floating_ips_request(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "post_containers_floating_ips_ip_release": "/** Release public IP address */\nfunction post_containers_floating_ips_ip_release(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    ip: string; // in path\n  }): Promise<any>;",
+    "get_containers_groups": "/** List all container groups in a space */\nfunction get_containers_groups(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "post_containers_groups": "/** Create and start a container group. */\nfunction post_containers_groups(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }, body: ContainersGroupsPostRequiredAttributes): Promise<any>;",
+    "get_containers_groups_name_or_id": "/** Inspect a container group. */\nfunction get_containers_groups_name_or_id(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "delete_containers_groups_name_or_id": "/** Stop and delete all container instances in a container group. */\nfunction delete_containers_groups_name_or_id(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    force?: string; // in query\n  }): Promise<any>;",
+    "patch_containers_groups_name_or_id": "/** Update a container group. */\nfunction patch_containers_groups_name_or_id(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }, body: ContainersGroupsNameOrIdPatchUpdatedInfo): Promise<any>;",
+    "post_containers_groups_name_or_id_maproute": "/** Map a public route to a container group. */\nfunction post_containers_groups_name_or_id_maproute(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }, body: Route): Promise<any>;",
+    "post_containers_groups_name_or_id_unmaproute": "/** Unmap a public route from a container group */\nfunction post_containers_groups_name_or_id_unmaproute(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }, body: Route): Promise<any>;",
+    "get_containers_json": "/** List single containers in a space. */\nfunction get_containers_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    all?: string; // in query\n    filters?: string; // in query\n  }): Promise<any>;",
+    "get_containers_messages": "/** List messages for the user */\nfunction get_containers_messages(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "get_containers_quota": "/** Retrieve organization and space specific quota */\nfunction get_containers_quota(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "put_containers_quota": "/** Update space quota */\nfunction put_containers_quota(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }, body: ContainersQuotaList): Promise<any>;",
+    "get_containers_usage": "/** List container sizes and quota limits */\nfunction get_containers_usage(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "get_containers_version": "/** List latest API version */\nfunction get_containers_version(params: void): Promise<any>;",
+    "get_containers_id_status": "/** List the current state of a container. */\nfunction get_containers_id_status(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    id: string; // in path\n  }): Promise<any>;",
+    "delete_containers_name_or_id": "/** Remove a single container */\nfunction delete_containers_name_or_id(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    force?: boolean; // in query\n  }): Promise<any>;",
+    "post_containers_name_or_id_floating_ips_ip_bind": "/** Bind a public IP address to a single container */\nfunction post_containers_name_or_id_floating_ips_ip_bind(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    ip: string; // in path\n  }): Promise<any>;",
+    "post_containers_name_or_id_floating_ips_ip_unbind": "/** Unbind a public IP address from a container */\nfunction post_containers_name_or_id_floating_ips_ip_unbind(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    ip: string; // in path\n  }): Promise<any>;",
+    "get_containers_name_or_id_json": "/** Inspect a single container */\nfunction get_containers_name_or_id_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "post_containers_name_or_id_pause": "/** Pause a single container */\nfunction post_containers_name_or_id_pause(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "post_containers_name_or_id_rename": "/** Rename a single container */\nfunction post_containers_name_or_id_rename(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    name: string; // in query\n  }): Promise<any>;",
+    "post_containers_name_or_id_restart": "/** Restart a single container */\nfunction post_containers_name_or_id_restart(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    t?: number; // in query\n  }): Promise<any>;",
+    "post_containers_name_or_id_start": "/** Start a single container */\nfunction post_containers_name_or_id_start(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "post_containers_name_or_id_stop": "/** Stop a single container */\nfunction post_containers_name_or_id_stop(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n    t?: number; // in query\n  }): Promise<any>;",
+    "post_containers_name_or_id_unpause": "/** Unpause a single container */\nfunction post_containers_name_or_id_unpause(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "get_images_json": "/** List all Docker images that are available in your private Bluemix registry. */\nfunction get_images_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "delete_images_id": "/** Remove a Docker image. */\nfunction delete_images_id(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    id: string; // in path\n  }): Promise<any>;",
+    "get_images_name_or_id_json": "/** Inspect a Docker image in private Bluemix registry */\nfunction get_images_name_or_id_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name_or_id: string; // in path\n  }): Promise<any>;",
+    "get_registry_namespaces": "/** Retrieve the namespace of an organization. */\nfunction get_registry_namespaces(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "get_registry_namespaces_namespace": "/** Check the availability of a namespace */\nfunction get_registry_namespaces_namespace(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    namespace: string; // in path\n  }): Promise<any>;",
+    "put_registry_namespaces_namespace": "/** Set a namespace for your private Bluemix registry. */\nfunction put_registry_namespaces_namespace(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    namespace: string; // in path\n  }): Promise<any>;",
+    "get_tlskey": "/** Retrieve the TLS Certificate */\nfunction get_tlskey(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "put_tlskey_refresh": "/** Refresh the TLS Certificate */\nfunction put_tlskey_refresh(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "post_volumes_create": "/** Create a volume in a space */\nfunction post_volumes_create(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in query\n    fsName?: string; // in query\n  }): Promise<any>;",
+    "post_volumes_fs_create": "/** Create a file share in a space */\nfunction post_volumes_fs_create(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }, body: FileshareParam): Promise<any>;",
+    "get_volumes_fs_flavors_json": "/** List available file share sizes */\nfunction get_volumes_fs_flavors_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "get_volumes_fs_json": "/** List available file shares in a space */\nfunction get_volumes_fs_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "delete_volumes_fs_name": "/** Delete a file share */\nfunction delete_volumes_fs_name(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in path\n  }): Promise<any>;",
+    "get_volumes_fs_name_json": "/** Inspect a file share */\nfunction get_volumes_fs_name_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in path\n  }): Promise<any>;",
+    "get_volumes_json": "/** List all volumes for a space */\nfunction get_volumes_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n  }): Promise<any>;",
+    "post_volumes_name": "/** Share a volume with another space */\nfunction post_volumes_name(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in path\n  }, body: UpdateVolume): Promise<any>;",
+    "delete_volumes_name": "/** Delete a volume */\nfunction delete_volumes_name(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in path\n  }): Promise<any>;",
+    "get_volumes_name_json": "/** Retrieve detailed information about a volume.  */\nfunction get_volumes_name_json(params: {\n    X-Auth-Token: string; // in header\n    X-Auth-Project-Id: string; // in header\n    name: string; // in path\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 28200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 27820,
+    "reductionPercent": 98.7,
+    "endpointCount": 47
+  },
+  "createdAt": "2026-11-21T18:22:03.872Z"
+}

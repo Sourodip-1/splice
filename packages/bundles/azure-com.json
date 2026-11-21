@@ -1,0 +1,119 @@
+{
+  "name": "azure-com",
+  "version": "2018-12-03",
+  "title": "Azure Enterprise Knowledge Graph Service",
+  "description": "Azure Enterprise Knowledge Graph Service is a platform for creating knowledge graphs at scale.",
+  "baseUrl": "https://management.azure.com",
+  "endpoints": [
+    {
+      "id": "Operations_List",
+      "method": "get",
+      "path": "/providers/Microsoft.EnterpriseKnowledgeGraph/operations",
+      "summary": "Lists all the available EnterpriseKnowledgeGraph services operations.",
+      "tags": [
+        "Operations"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_List",
+      "method": "get",
+      "path": "/subscriptions/{subscriptionId}/providers/Microsoft.EnterpriseKnowledgeGraph/services",
+      "summary": "Returns all the resources of a particular type belonging to a subscription.",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_ListByResourceGroup",
+      "method": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services",
+      "summary": "Returns all the resources of a particular type belonging to a resource group",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_Get",
+      "method": "get",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}",
+      "summary": "Returns a EnterpriseKnowledgeGraph service specified by the parameters.",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_Create",
+      "method": "put",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}",
+      "summary": "Creates a EnterpriseKnowledgeGraph Service. EnterpriseKnowledgeGraph Service is a resource group wide resource type.",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [
+        {
+          "name": "parameters",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The parameters to provide for the created EnterpriseKnowledgeGraph."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_Delete",
+      "method": "delete",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}",
+      "summary": "Deletes a EnterpriseKnowledgeGraph Service from the resource group. ",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "EnterpriseKnowledgeGraph_Update",
+      "method": "patch",
+      "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EnterpriseKnowledgeGraph/services/{resourceName}",
+      "summary": "Updates a EnterpriseKnowledgeGraph Service",
+      "tags": [
+        "EnterpriseKnowledgeGraph"
+      ],
+      "parameters": [
+        {
+          "name": "parameters",
+          "in": "body",
+          "required": true,
+          "type": "string",
+          "description": "The parameters to provide for the created EnterpriseKnowledgeGraph."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "Operations_List": "/** Lists all the available EnterpriseKnowledgeGraph services operations. */\nfunction Operations_List(params: void): Promise<any>;",
+    "EnterpriseKnowledgeGraph_List": "/** Returns all the resources of a particular type belonging to a subscription. */\nfunction EnterpriseKnowledgeGraph_List(params: void): Promise<any>;",
+    "EnterpriseKnowledgeGraph_ListByResourceGroup": "/** Returns all the resources of a particular type belonging to a resource group */\nfunction EnterpriseKnowledgeGraph_ListByResourceGroup(params: void): Promise<any>;",
+    "EnterpriseKnowledgeGraph_Get": "/** Returns a EnterpriseKnowledgeGraph service specified by the parameters. */\nfunction EnterpriseKnowledgeGraph_Get(params: void): Promise<any>;",
+    "EnterpriseKnowledgeGraph_Create": "/** Creates a EnterpriseKnowledgeGraph Service. EnterpriseKnowledgeGraph Service is a resource group wide resource type. */\nfunction EnterpriseKnowledgeGraph_Create(params: {\n    parameters: string; // in body\n  }): Promise<any>;",
+    "EnterpriseKnowledgeGraph_Delete": "/** Deletes a EnterpriseKnowledgeGraph Service from the resource group.  */\nfunction EnterpriseKnowledgeGraph_Delete(params: void): Promise<any>;",
+    "EnterpriseKnowledgeGraph_Update": "/** Updates a EnterpriseKnowledgeGraph Service */\nfunction EnterpriseKnowledgeGraph_Update(params: {\n    parameters: string; // in body\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 4200,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3820,
+    "reductionPercent": 91,
+    "endpointCount": 7
+  },
+  "createdAt": "2026-11-21T18:21:50.439Z"
+}

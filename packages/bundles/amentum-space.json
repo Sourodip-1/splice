@@ -1,0 +1,55 @@
+{
+  "name": "amentum-space",
+  "version": "1.1.1",
+  "title": "Atmosphere API",
+  "description": "Instantly access empirical models of atmospheric density and  composition that are recommended by the Committee on Space Research (COSPAR) for  satellite drag calculations. <br><br>\nAPI requests must contain a key \"API-Key\" in the header (see code samples). Obtain a key from  <a href='https://developer.amentum.io'>here</a>. <br><br> \nHelp us improve the quality of our web APIs by completing our 2 minute survey <a href=\"https://www.surveymonkey.com/r/CTDTRBN\">here</a>.<br><br>\nAmentum Pty Ltd is not responsible nor liable for any loss or damage of any sort incurred as a result of using the API. <br><br>\nCopyright <a href='https://amentum.space'>Amentum Pty Ltd</a> 2021.\n",
+  "baseUrl": "https://api.example.com",
+  "endpoints": [
+    {
+      "id": "app.api.endpoints.JB2008.sample_atmosphere",
+      "method": "get",
+      "path": "/jb2008",
+      "summary": "Compute atmospheric density and temperatures\n",
+      "tags": [
+        "jb2008"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "app.api.endpoints.NRLMSISE00.sample_atmosphere",
+      "method": "get",
+      "path": "/nrlmsise00",
+      "summary": "Compute atmospheric composition, density, and temperatures\n",
+      "tags": [
+        "nrlmsise00"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "app.api_wfs.endpoints.WFS.get_values",
+      "method": "get",
+      "path": "/wam-ipe",
+      "summary": "Forecast winds, ion and molecular densities, and temperatures in the atmosphere\n",
+      "tags": [
+        "wam-ipe"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "app.api.endpoints.JB2008.sample_atmosphere": "/** Compute atmospheric density and temperatures\n */\nfunction app.api.endpoints.JB2008.sample_atmosphere(params: void): Promise<any>;",
+    "app.api.endpoints.NRLMSISE00.sample_atmosphere": "/** Compute atmospheric composition, density, and temperatures\n */\nfunction app.api.endpoints.NRLMSISE00.sample_atmosphere(params: void): Promise<any>;",
+    "app.api_wfs.endpoints.WFS.get_values": "/** Forecast winds, ion and molecular densities, and temperatures in the atmosphere\n */\nfunction app.api_wfs.endpoints.WFS.get_values(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1420,
+    "reductionPercent": 78.9,
+    "endpointCount": 3
+  },
+  "createdAt": "2026-11-21T18:21:18.001Z"
+}

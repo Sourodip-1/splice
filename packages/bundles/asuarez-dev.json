@@ -1,0 +1,72 @@
+{
+  "name": "asuarez-dev",
+  "version": "1.0",
+  "title": "SearchLy API v1",
+  "description": "# Introduction\nThe SearchLy API provides similarity searching based on song lyrics.\n\n# Operations\nThe API allows for the `/similarity/by_song` operation, which allows clients to search the similarity for an existing song in the database. Also, the API has an additional `/similarity/by_content` endpoint which allows clients to search similarity given a free String input through a JSON request body. Additional `/song/search` operation is available for searching songs given a query String.\n\n# Endpoint\nThe API endpoint for the SearchLy API v1 is as follows:\n```\nhttps://searchly.asuarez.dev/api/v1\n```\n\n# Motivation\nThis project was built in order to create an API for searching similarities based on song lyrics. There are a lot of songs in the industry and most of them are talking about the same topic. What I wanted to prove with SearchLy was to estimate how similar are two songs between them based on the meaning of their lyrics.\n\nSearchLy is using a database of 100k songs from AZLyrics, using [this scraper](https://github.com/AlbertSuarez/azlyrics-scraper), which is being updated periodically. Then, using word2vec and NMSLIB, it was possible to create an index where you can search similarities using the k-nearest neighbors (KNN) algorithm.\n\n> **Note**: I am currently using a micro-instance from DigitalOcean where the API is deployed, so you should expect a bad performance. However, if this API becomes popular I will deploy it in a bigger instance.\n",
+  "baseUrl": "https://searchly.asuarez.dev/api/v1",
+  "endpoints": [
+    {
+      "id": "src.searchly.api.v1.controllers.similarity.by_content",
+      "method": "post",
+      "path": "/similarity/by_content",
+      "summary": "API endpoint to search similarity using content",
+      "tags": [
+        "similarity"
+      ],
+      "parameters": [],
+      "requestBodyType": "{\n    content?: string;\n  }",
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "src.searchly.api.v1.controllers.similarity.by_song",
+      "method": "get",
+      "path": "/similarity/by_song",
+      "summary": "API endpoint to search similarity using a song identifier",
+      "tags": [
+        "similarity"
+      ],
+      "parameters": [
+        {
+          "name": "song_id",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "description": "Song identifier."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "src.searchly.api.v1.controllers.song.search",
+      "method": "get",
+      "path": "/song/search",
+      "summary": "API endpoint to search songs from the database given a query",
+      "tags": [
+        "song"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Query."
+        }
+      ],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "src.searchly.api.v1.controllers.similarity.by_content": "/** API endpoint to search similarity using content */\nfunction src.searchly.api.v1.controllers.similarity.by_content(params: void, body: {\n    content?: string;\n  }): Promise<any>;",
+    "src.searchly.api.v1.controllers.similarity.by_song": "/** API endpoint to search similarity using a song identifier */\nfunction src.searchly.api.v1.controllers.similarity.by_song(params: {\n    song_id: number; // in query\n  }): Promise<any>;",
+    "src.searchly.api.v1.controllers.song.search": "/** API endpoint to search songs from the database given a query */\nfunction src.searchly.api.v1.controllers.song.search(params: {\n    query: string; // in query\n  }): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 1800,
+    "spliceMcpTokens": 380,
+    "savedTokens": 1420,
+    "reductionPercent": 78.9,
+    "endpointCount": 3
+  },
+  "createdAt": "2026-11-21T18:21:36.862Z"
+}

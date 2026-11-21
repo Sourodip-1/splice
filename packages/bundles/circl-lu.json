@@ -1,0 +1,224 @@
+{
+  "name": "circl-lu",
+  "version": "1.2",
+  "title": "hashlookup CIRCL API",
+  "description": "![](https://www.circl.lu/assets/images/circl-logo.png)\n[CIRCL hash lookup](https://hashlookup.circl.lu/) is a public API to lookup hash values against known database of files. For more details about all the datasets included [visit the website of the project](https://www.circl.lu/services/hashlookup/). The API is accessible via HTTP ReST API and the API is also [described as an OpenAPI](https://hashlookup.circl.lu/swagger.json). A [documentation is available with](https://www.circl.lu/services/hashlookup/) with sample queries and software using hashlookup. An offline version as Bloom filter is also [available](https://circl.lu/services/hashlookup/#how-to-quickly-check-a-set-of-files-in-a-local-directory). The API can be tested live in the interface below.",
+  "baseUrl": "/",
+  "endpoints": [
+    {
+      "id": "post_bulkmd5",
+      "method": "post",
+      "path": "/bulk/md5",
+      "summary": "Bulk search of MD5 hashes in a JSON array with the key 'hashes'.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_bulksha1",
+      "method": "post",
+      "path": "/bulk/sha1",
+      "summary": "Bulk search of SHA1 hashes in a JSON array with the 'hashes'.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_children",
+      "method": "get",
+      "path": "/children/{sha1}/{count}/{cursor}",
+      "summary": "Return children from a given SHA1.  A number of element to return and an offset must be given. If not set it will be the 100 first elements. A cursor must be given to paginate over. The starting cursor is 0.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "sha1",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_info",
+      "method": "get",
+      "path": "/info",
+      "summary": "Info about the hashlookup database",
+      "tags": [
+        "default"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_lookup_md5",
+      "method": "get",
+      "path": "/lookup/md5/{md5}",
+      "summary": "Lookup MD5.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "md5",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_lookup_sha1",
+      "method": "get",
+      "path": "/lookup/sha1/{sha1}",
+      "summary": "Lookup SHA-1.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "sha1",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_lookup_sha256",
+      "method": "get",
+      "path": "/lookup/sha256/{sha256}",
+      "summary": "Lookup SHA-256.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "sha256",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_parents",
+      "method": "get",
+      "path": "/parents/{sha1}/{count}/{cursor}",
+      "summary": "Return parents from a given SHA1. A number of element to return and an offset must be given. If not set it will be the 100 first elements. A cursor must be given to paginate over. The starting cursor is 0.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "sha1",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "in": "path",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_session_create",
+      "method": "get",
+      "path": "/session/create/{name}",
+      "summary": "Create a session key to keep search context. The session is attached to a name. After the session is created, the header `hashlookup_session` can be set to the session name.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_session_matches",
+      "method": "get",
+      "path": "/session/get/{name}",
+      "summary": "Return set of matching and non-matching hashes from a session.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_stattop",
+      "method": "get",
+      "path": "/stats/top",
+      "summary": "Return the top 100 of most queried values.",
+      "tags": [
+        "default"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "post_bulkmd5": "/** Bulk search of MD5 hashes in a JSON array with the key 'hashes'. */\nfunction post_bulkmd5(params: void): Promise<any>;",
+    "post_bulksha1": "/** Bulk search of SHA1 hashes in a JSON array with the 'hashes'. */\nfunction post_bulksha1(params: void): Promise<any>;",
+    "get_children": "/** Return children from a given SHA1.  A number of element to return and an offset must be given. If not set it will be the 100 first elements. A cursor must be given to paginate over. The starting cursor is 0. */\nfunction get_children(params: {\n    sha1: string; // in path\n    count: number; // in path\n    cursor: string; // in path\n  }): Promise<any>;",
+    "get_info": "/** Info about the hashlookup database */\nfunction get_info(params: void): Promise<any>;",
+    "get_lookup_md5": "/** Lookup MD5. */\nfunction get_lookup_md5(params: {\n    md5: string; // in path\n  }): Promise<any>;",
+    "get_lookup_sha1": "/** Lookup SHA-1. */\nfunction get_lookup_sha1(params: {\n    sha1: string; // in path\n  }): Promise<any>;",
+    "get_lookup_sha256": "/** Lookup SHA-256. */\nfunction get_lookup_sha256(params: {\n    sha256: string; // in path\n  }): Promise<any>;",
+    "get_parents": "/** Return parents from a given SHA1. A number of element to return and an offset must be given. If not set it will be the 100 first elements. A cursor must be given to paginate over. The starting cursor is 0. */\nfunction get_parents(params: {\n    sha1: string; // in path\n    count: number; // in path\n    cursor: string; // in path\n  }): Promise<any>;",
+    "get_session_create": "/** Create a session key to keep search context. The session is attached to a name. After the session is created, the header `hashlookup_session` can be set to the session name. */\nfunction get_session_create(params: {\n    name: string; // in path\n  }): Promise<any>;",
+    "get_session_matches": "/** Return set of matching and non-matching hashes from a session. */\nfunction get_session_matches(params: {\n    name: string; // in path\n  }): Promise<any>;",
+    "get_stattop": "/** Return the top 100 of most queried values. */\nfunction get_stattop(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 2750,
+    "spliceMcpTokens": 380,
+    "savedTokens": 2370,
+    "reductionPercent": 86.2,
+    "endpointCount": 11
+  },
+  "createdAt": "2026-11-21T18:22:22.303Z"
+}

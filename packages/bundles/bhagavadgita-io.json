@@ -1,0 +1,194 @@
+{
+  "name": "bhagavadgita-io",
+  "version": "1.0",
+  "title": "Bhagavad Gita API",
+  "description": "Splice Code Mode MCP server for Bhagavad Gita API",
+  "baseUrl": "https://api.example.com",
+  "endpoints": [
+    {
+      "id": "get_api_v1_chapters",
+      "method": "get",
+      "path": "/api/v1/chapters",
+      "summary": "Get all the 18 Chapters of the Bhagavad Gita.",
+      "tags": [
+        "chapter"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Your app's access token."
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language to query. Leave blank for english."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_chapters_chapter_number",
+      "method": "get",
+      "path": "/api/v1/chapters/{chapter_number}",
+      "summary": "Get a specific chapter from the Bhagavad Gita.",
+      "tags": [
+        "chapter"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Your app's access token."
+        },
+        {
+          "name": "chapter_number",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Which Chapter Number to filter?"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language to query. Leave blank for english."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_chapters_chapter_number_verses",
+      "method": "get",
+      "path": "/api/v1/chapters/{chapter_number}/verses",
+      "summary": "Get all the Verses from a Chapter.",
+      "tags": [
+        "verse"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Your app's access token."
+        },
+        {
+          "name": "chapter_number",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Which Chapter Number to filter?"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language to query. Leave blank for english."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_chapters_chapter_number_verses_verse_number",
+      "method": "get",
+      "path": "/api/v1/chapters/{chapter_number}/verses/{verse_number}",
+      "summary": "Get a particular verse from a chapter.",
+      "tags": [
+        "verse"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Your app's access token."
+        },
+        {
+          "name": "chapter_number",
+          "in": "path",
+          "required": true,
+          "type": "integer",
+          "description": "Which Chapter Number to filter?"
+        },
+        {
+          "name": "verse_number",
+          "in": "path",
+          "required": true,
+          "type": "string",
+          "description": "Which Verse Number to filter?"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language to query. Leave blank for english."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "get_api_v1_verses",
+      "method": "get",
+      "path": "/api/v1/verses",
+      "summary": "Get all the Verses.",
+      "tags": [
+        "verse"
+      ],
+      "parameters": [
+        {
+          "name": "access_token",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "description": "Your app's access token."
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "description": "Language to query. Leave blank for english."
+        }
+      ],
+      "responseType": "Promise<any>"
+    },
+    {
+      "id": "post_auth_oauth_token",
+      "method": "post",
+      "path": "/auth/oauth/token",
+      "summary": "Send client credentials and get an access token.",
+      "tags": [
+        "auth"
+      ],
+      "parameters": [],
+      "responseType": "Promise<any>"
+    }
+  ],
+  "typeDefinitions": {
+    "get_api_v1_chapters": "/** Get all the 18 Chapters of the Bhagavad Gita. */\nfunction get_api_v1_chapters(params: {\n    access_token: string; // in query\n    language?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_chapters_chapter_number": "/** Get a specific chapter from the Bhagavad Gita. */\nfunction get_api_v1_chapters_chapter_number(params: {\n    access_token: string; // in query\n    chapter_number: number; // in path\n    language?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_chapters_chapter_number_verses": "/** Get all the Verses from a Chapter. */\nfunction get_api_v1_chapters_chapter_number_verses(params: {\n    access_token: string; // in query\n    chapter_number: number; // in path\n    language?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_chapters_chapter_number_verses_verse_number": "/** Get a particular verse from a chapter. */\nfunction get_api_v1_chapters_chapter_number_verses_verse_number(params: {\n    access_token: string; // in query\n    chapter_number: number; // in path\n    verse_number: string; // in path\n    language?: string; // in query\n  }): Promise<any>;",
+    "get_api_v1_verses": "/** Get all the Verses. */\nfunction get_api_v1_verses(params: {\n    access_token: string; // in query\n    language?: string; // in query\n  }): Promise<any>;",
+    "post_auth_oauth_token": "/** Send client credentials and get an access token. */\nfunction post_auth_oauth_token(params: void): Promise<any>;"
+  },
+  "metrics": {
+    "nativeMcpTokens": 3600,
+    "spliceMcpTokens": 380,
+    "savedTokens": 3220,
+    "reductionPercent": 89.4,
+    "endpointCount": 6
+  },
+  "createdAt": "2026-11-21T18:21:56.092Z"
+}
