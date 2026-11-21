@@ -190,3 +190,4 @@ async function scrapeCommunityMcps(targetCount = 60) {
 
 const target = parseInt(process.argv[2] || '60', 10);
 scrapeCommunityMcps(target).catch(console.error);
+

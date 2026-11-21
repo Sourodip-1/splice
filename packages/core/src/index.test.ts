@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { compileToSplice, SpliceRuntime } from './index.js';
+import {
+  compileToSplice,
+  SpliceRuntime,
+  convertMcpToolsToSpliceBundle,
+  SpliceWrapperRuntime,
+} from './index.js';
 
 const SAMPLE_OPENAPI = {
   openapi: '3.0.0',
@@ -100,4 +105,58 @@ test('Splice Core Compiler & Runtime', async (t) => {
     assert.strictEqual(parsed.total, 100);
     assert.strictEqual(parsed.message, 'Calculated in sandbox');
   });
+
+  await t.test('wrapper: converts raw MCP tools into 380-token Code Mode bundle', () => {
+    const rawTools = [
+      {
+        name: 'execute_sql',
+        description: 'Run SQL query on database',
+        inputSchema: {
+          type: 'object',
+          properties: { query: { type: 'string', description: 'SQL query' } },
+          required: ['query'],
+        },
+      },
+      {
+        name: 'list_tables',
+        description: 'List all database tables',
+        inputSchema: { type: 'object', properties: {} },
+      },
+    ];
+
+    const bundle = convertMcpToolsToSpliceBundle(rawTools, 'mock-postgres');
+    assert.strictEqual(bundle.name, 'mock-postgres');
+    assert.strictEqual(bundle.endpoints.length, 2);
+    assert.strictEqual(bundle.metrics.spliceMcpTokens, 380);
+    assert.ok(bundle.typeDefinitions['execute_sql'].includes('function execute_sql'));
+  });
+
+  await t.test('wrapper runtime: executes in-sandbox code against mock community client', async () => {
+    const rawTools = [
+      {
+        name: 'get_user_count',
+        description: 'Get total user count',
+        inputSchema: { type: 'object', properties: {} },
+      },
+    ];
+
+    const mockMcpClient: any = {
+      callTool: async (name: string) => {
+        if (name === 'get_user_count') return { count: 42 };
+        throw new Error('Unknown tool');
+      },
+    };
+
+    const wrapper = new SpliceWrapperRuntime(mockMcpClient, rawTools, 'mock-server');
+    const code = `
+      const res = await client.get_user_count();
+      return { answer: res.count * 2 };
+    `;
+
+    const result = await wrapper.execute(code);
+    assert.strictEqual(result.isError, undefined);
+    const parsed = JSON.parse(result.content[0].text);
+    assert.strictEqual(parsed.answer, 84);
+  });
 });
+
