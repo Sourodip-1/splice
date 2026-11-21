@@ -233,10 +233,13 @@ export class SpliceRuntime {
     }
   }
 
-  public async handleMcpRequest(request: {
-    method: string;
-    params?: any;
-  }): Promise<{ result?: any; error?: any }> {
+  public async handleMcpRequest(
+    request: {
+      method: string;
+      params?: any;
+    },
+    ctx?: ExecutionContext
+  ): Promise<{ result?: any; error?: any }> {
     if (request.method === 'tools/list') {
       return {
         result: {
@@ -260,7 +263,7 @@ export class SpliceRuntime {
       }
 
       if (toolName === 'execute') {
-        const res = await this.execute(args.code || '');
+        const res = await this.execute(args.code || '', ctx);
         return { result: res };
       }
 

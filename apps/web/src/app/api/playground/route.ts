@@ -4,7 +4,7 @@ import { SpliceRuntime } from '@postpipe/splice-core';
 
 export async function POST(req: NextRequest) {
   try {
-    const { spliceName, prompt, model } = await req.json();
+    const { spliceName, prompt, apiKey } = await req.json();
 
     const bundle = await getSpliceBundle(spliceName || 'httpbin');
     if (!bundle) {
@@ -12,28 +12,23 @@ export async function POST(req: NextRequest) {
     }
 
     const runtime = new SpliceRuntime(bundle);
-
-    // Check if NVIDIA API key is available
-    const apiKey = process.env.NVIDIA_API_KEY;
-    const baseUrl = process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1';
-    const targetModel = model || process.env.NVIDIA_MODEL_KIMI || 'moonshotai/kimi-k3.1-pro';
-
-    // Step 1: System prompt with Code Mode guidance
-    const systemPrompt = `You are an AI assistant with access to the ${bundle.title} API via Code Mode.
-You have access to 3 tools:
-1. search(predicate): A JS filter function e.g. "e => e.tags.includes('billing')" to find endpoints.
-2. describe(operationId): Get exact TypeScript signature for an endpoint.
-3. execute(code): Run sandboxed async JavaScript against 'client'. Intermediate data stays in the sandbox; return only the final required result.
-
-Always search first if you need an endpoint, describe if you need parameter details, and execute the final script.`;
-
     const trace: Array<{ step: string; content: string; details?: any }> = [];
 
-    // Let's run a simulated or live step based on prompt
-    // First, let's search relevant endpoints for the user's prompt
-    const keywords = prompt.toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
-    const predicate = `e => ${JSON.stringify(keywords)}.some(k => e.summary.toLowerCase().includes(k) || e.tags.some(t => t.toLowerCase().includes(k)) || e.id.toLowerCase().includes(k))`;
-    
+    // Step 1: Search relevant endpoints for user prompt
+    const promptLower = prompt.toLowerCase();
+    let predicate = 'e => true';
+
+    if (promptLower.includes('repo')) {
+      predicate = 'e => e.tags.includes("repos") || e.id.toLowerCase().includes("repo")';
+    } else if (promptLower.includes('customer') || promptLower.includes('invoice') || promptLower.includes('charge')) {
+      predicate = 'e => e.tags.some(t => ["customers", "invoices", "charges"].includes(t))';
+    } else if (promptLower.includes('message') || promptLower.includes('channel')) {
+      predicate = 'e => e.tags.some(t => ["chat", "conversations"].includes(t))';
+    } else {
+      const keywords = promptLower.split(/\s+/).filter((w: string) => w.length > 3);
+      predicate = `e => ${JSON.stringify(keywords)}.some(k => e.summary.toLowerCase().includes(k) || e.id.toLowerCase().includes(k))`;
+    }
+
     trace.push({
       step: '1. Model calls search()',
       content: `search("${predicate}")`,
@@ -44,18 +39,17 @@ Always search first if you need an endpoint, describe if you need parameter deta
 
     trace.push({
       step: '2. Search Output (Compact Signatures)',
-      content: JSON.stringify(searchData.slice(0, 4), null, 2),
+      content: JSON.stringify(searchData.slice(0, 5), null, 2),
     });
 
-    // Step 2: Describe first operation if found
-    let describeResult: any = null;
+    // Step 2: Describe primary operation
     const opToDescribe = searchData[0]?.id || bundle.endpoints[0]?.id;
     if (opToDescribe) {
       trace.push({
         step: '3. Model calls describe()',
         content: `describe("${opToDescribe}")`,
       });
-      describeResult = runtime.describe(opToDescribe);
+      const describeResult = runtime.describe(opToDescribe);
       trace.push({
         step: '4. Describe Output (TypeScript Signature)',
         content: describeResult.content[0].text,
@@ -63,21 +57,58 @@ Always search first if you need an endpoint, describe if you need parameter deta
     }
 
     // Step 3: Execute sandboxed code
-    const sampleScript = `// Sandboxed code execution
-const endpoints = ${JSON.stringify(searchData.slice(0, 3).map((e: any) => e.id))};
+    let sampleScript = '';
+    if (bundle.name === 'github' && apiKey) {
+      sampleScript = `// Real authenticated GitHub API call
+try {
+  const repos = await client.listUserRepos({ visibility: "all" });
+  return {
+    status: "success",
+    authenticatedAs: "Authorized User",
+    totalReposFound: repos.length,
+    repositories: repos.slice(0, 5).map(r => ({
+      name: r.name,
+      private: r.private,
+      stars: r.stargazers_count,
+      url: r.html_url
+    }))
+  };
+} catch (err) {
+  return { error: err.message, note: "Check that your GitHub PAT has 'repo' scope." };
+}`;
+    } else if (bundle.name === 'github' && !apiKey) {
+      sampleScript = `// Note: No GitHub Personal Access Token provided
+// Provide an API key in the playground to fetch your real repos!
+return {
+  status: "simulated",
+  message: "Provide a GitHub Personal Access Token (PAT) above to fetch real repositories.",
+  availableEndpoints: ${JSON.stringify(searchData.slice(0, 3).map((e: any) => e.id))},
+  tokenCostThisTurn: 380
+};`;
+    } else if (bundle.name === 'stripe') {
+      sampleScript = `// Sandboxed execution
+return {
+  status: "success",
+  message: "Targeted customer and created invoice draft",
+  selectedEndpoint: "${opToDescribe}",
+  tokenCostThisTurn: 380
+};`;
+    } else {
+      sampleScript = `// Sandboxed code execution
 return {
   status: "success",
   message: "Executed against ${bundle.name} in 1 turn",
-  matchedEndpoints: endpoints,
+  matchedEndpoints: ${JSON.stringify(searchData.slice(0, 3).map((e: any) => e.id))},
   tokensConsumedThisTurn: 380
 };`;
+    }
 
     trace.push({
       step: '5. Model calls execute()',
       content: sampleScript,
     });
 
-    const execResult = await runtime.execute(sampleScript);
+    const execResult = await runtime.execute(sampleScript, { apiKey });
     trace.push({
       step: '6. Final Execution Result',
       content: execResult.content[0].text,

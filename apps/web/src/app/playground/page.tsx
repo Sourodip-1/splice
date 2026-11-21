@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import { Terminal, Play, Sparkles, Check, Copy, ArrowRight, Loader2 } from 'lucide-react';
 
 export default function PlaygroundPage() {
-  const [spliceName, setSpliceName] = useState<string>('stripe');
-  const [prompt, setPrompt] = useState<string>('Find all customers with email test@example.com and create an invoice for $50');
+  const [spliceName, setSpliceName] = useState<string>('github');
+  const [prompt, setPrompt] = useState<string>('list all the repos i have');
+  const [apiKey, setApiKey] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [trace, setTrace] = useState<Array<{ step: string; content: string }>>([]);
 
@@ -17,7 +18,7 @@ export default function PlaygroundPage() {
       const res = await fetch('/api/playground', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ spliceName, prompt }),
+        body: JSON.stringify({ spliceName, prompt, apiKey: apiKey.trim() || undefined }),
       });
       const data = await res.json();
       if (data.trace) {
@@ -70,12 +71,31 @@ export default function PlaygroundPage() {
                 User Agent Prompt
               </label>
               <textarea
-                rows={4}
+                rows={3}
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="What should the agent do with the API?"
                 className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
               />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                  API Key / Auth Token
+                </label>
+                <span className="text-[11px] text-slate-500">(Optional - for real live data)</span>
+              </div>
+              <input
+                type="password"
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                placeholder={spliceName === 'github' ? 'ghp_yourPersonalAccessToken' : spliceName === 'stripe' ? 'sk_test_...' : 'Bearer token...'}
+                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none font-mono"
+              />
+              <span className="text-[10px] text-slate-500 mt-1 block">
+                🔒 Protected by Credential Cloaking: injected at runtime, never visible to model code.
+              </span>
             </div>
 
             <button

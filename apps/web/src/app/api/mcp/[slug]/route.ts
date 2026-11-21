@@ -30,7 +30,21 @@ export async function POST(
   try {
     const rpc = await req.json();
     const runtime = new SpliceRuntime(bundle);
-    const response = await runtime.handleMcpRequest(rpc);
+
+    // Extract authorization from request headers or query params
+    const authHeader = req.headers.get('authorization');
+    const tokenQuery = req.nextUrl.searchParams.get('token');
+    const apiKey = authHeader ? authHeader.replace(/^Bearer\s+/i, '') : (tokenQuery || undefined);
+
+    const headers: Record<string, string> = {};
+    if (authHeader) {
+      headers['Authorization'] = authHeader;
+    } else if (tokenQuery) {
+      headers['Authorization'] = `Bearer ${tokenQuery}`;
+    }
+
+    // Execute request with attached auth credentials
+    const response = await runtime.handleMcpRequest(rpc, { apiKey, headers });
 
     return NextResponse.json({
       jsonrpc: '2.0',
