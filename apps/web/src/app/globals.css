@@ -108,57 +108,44 @@ html, body {
 }
 
 /* ─── Announcement Banner: GPU-Composited Beam Animation ─────────────────────
-   RULE: Only `transform` and `opacity` are animated — both run on the GPU
-   compositor thread with zero layout/paint cost. `background` is NEVER animated.
-
-   Mechanic:
-     Phase A (saffron): beams have static gradients; .banner-beam-l slides RIGHT
-     (translateX: -100%→0), .banner-beam-r slides LEFT (translateX: 100%→0).
-     They meet at centre. Then .banner-bloom scaleX: 0→1 fans out from centre.
-   Phase B (base wash): same mechanic with base-colour layer, resetting the bar.
+   RULE: Only `transform` + `opacity` are ever animated.
+   The saffron gradient is BAKED into each div's background (never animated).
+   Edge fade-to-white is handled by static overlay divs in the JSX, not CSS.
    ─────────────────────────────────────────────────────────────────────────── */
 
-/* ── Left beam (gradient baked in; only transform+opacity move) ───────────── */
+/* Left beam — needle concentrated at leading (right) edge, slides inward */
 .banner-beam-l {
   will-change: transform, opacity;
-  animation: bBeamL 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bBeamL 9s ease-in-out infinite;
 }
 @keyframes bBeamL {
-  /* hidden, parked off-screen to the left */
   0%        { transform: translateX(-100%); opacity: 0; }
-  /* enter and begin sliding */
-  3%        { transform: translateX(-100%); opacity: 1; }
-  /* arrive at centre */
-  38%       { transform: translateX(0%);    opacity: 1; }
-  /* hand off to bloom */
-  43%, 100% { transform: translateX(0%);    opacity: 0; }
+  4%        { transform: translateX(-100%); opacity: 1; }   /* snap in off-screen */
+  36%       { transform: translateX(0%);    opacity: 1; }   /* arrive at centre */
+  41%, 100% { transform: translateX(0%);    opacity: 0; }   /* hand off to bloom */
 }
 
-/* ── Right beam ───────────────────────────────────────────────────────────── */
+/* Right beam — mirrored */
 .banner-beam-r {
   will-change: transform, opacity;
-  animation: bBeamR 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bBeamR 9s ease-in-out infinite;
 }
 @keyframes bBeamR {
   0%        { transform: translateX(100%);  opacity: 0; }
-  3%        { transform: translateX(100%);  opacity: 1; }
-  38%       { transform: translateX(0%);    opacity: 1; }
-  43%, 100% { transform: translateX(0%);    opacity: 0; }
+  4%        { transform: translateX(100%);  opacity: 1; }
+  36%       { transform: translateX(0%);    opacity: 1; }
+  41%, 100% { transform: translateX(0%);    opacity: 0; }
 }
 
-/* ── Saffron bloom: scaleX expands from centre ────────────────────────────── */
+/* Bloom — radial glow fans outward from centre; edges already transparent in gradient */
 .banner-bloom {
   will-change: transform, opacity;
-  animation: bBloom 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: bBloom 9s ease-in-out infinite;
 }
 @keyframes bBloom {
-  /* invisible during beam travel */
-  0%, 36%   { transform: scaleX(0);   opacity: 0; }
-  /* collision flash → expand */
-  40%       { transform: scaleX(0.04); opacity: 1; }
-  50%       { transform: scaleX(1);    opacity: 1; }
-  /* hold filled */
-  54%       { transform: scaleX(1);    opacity: 0.85; }
-  /* fade before wash cycle */
-  60%, 100% { transform: scaleX(1);    opacity: 0; }
+  0%, 34%   { transform: scaleX(0.02); opacity: 0; }   /* invisible during travel  */
+  38%       { transform: scaleX(0.08); opacity: 1; }   /* collision flash           */
+  48%       { transform: scaleX(1);    opacity: 1; }   /* full bloom               */
+  58%       { transform: scaleX(1);    opacity: 0.9; } /* hold                     */
+  66%, 100% { transform: scaleX(1);    opacity: 0; }   /* fade out                 */
 }

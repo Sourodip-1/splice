@@ -22,30 +22,35 @@ export function Navbar() {
     <>
       {/* Top Announcement Bar */}
       <div className="relative border-b border-achromatic-border py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
-        {/* GPU-only animation: only transform + opacity — no background repaints */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-          {/* Static base */}
+        {/* GPU-composited layers — only transform+opacity animate, never background */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+
+          {/* 1. Base background — always static */}
           <div className="absolute inset-0 bg-[#FAF9F6] dark:bg-[#0E0C0A]" />
 
-          {/* Left beam: fixed gradient, slides via translateX only */}
-          <div className="banner-beam-l absolute top-0 bottom-0 left-0 w-[50%]"
-            style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(232,93,42,0.0) 50%, rgba(232,93,42,0.75) 88%, rgba(232,93,42,0.95) 100%)', willChange: 'transform, opacity' }} />
+          {/* 2. Left saffron beam — concentrated needle at leading (right) edge, slides inward */}
+          <div className="banner-beam-l absolute top-0 bottom-0 left-0 w-[50%] overflow-hidden"
+            style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(232,93,42,0) 55%, rgba(232,93,42,0.5) 80%, rgba(232,93,42,0.9) 94%, rgba(232,93,42,1) 100%)', willChange: 'transform, opacity' }} />
 
-          {/* Right beam: fixed gradient, slides via translateX only */}
-          <div className="banner-beam-r absolute top-0 bottom-0 right-0 w-[50%]"
-            style={{ background: 'linear-gradient(270deg, transparent 0%, rgba(232,93,42,0.0) 50%, rgba(232,93,42,0.75) 88%, rgba(232,93,42,0.95) 100%)', willChange: 'transform, opacity' }} />
+          {/* 3. Right saffron beam — mirrored */}
+          <div className="banner-beam-r absolute top-0 bottom-0 right-0 w-[50%] overflow-hidden"
+            style={{ background: 'linear-gradient(270deg, transparent 0%, rgba(232,93,42,0) 55%, rgba(232,93,42,0.5) 80%, rgba(232,93,42,0.9) 94%, rgba(232,93,42,1) 100%)', willChange: 'transform, opacity' }} />
 
-          {/* Bloom: radial gradient, scaleX 0→1 from centre */}
+          {/* 4. Bloom — radial spreads from centre after collision; already fades at edges */}
           <div className="banner-bloom absolute inset-0"
-            style={{ background: 'radial-gradient(ellipse 100% 300% at 50% 50%, rgba(232,93,42,0.5) 0%, rgba(232,93,42,0.25) 55%, transparent 100%)', transformOrigin: 'center', willChange: 'transform, opacity' }} />
+            style={{ background: 'radial-gradient(ellipse 55% 300% at 50% 50%, rgba(232,93,42,0.52) 0%, rgba(232,93,42,0.28) 50%, rgba(232,93,42,0.06) 80%, transparent 100%)', transformOrigin: 'center', willChange: 'transform, opacity' }} />
 
-          {/* Noise grain — static */}
+          {/* 5. Film grain — prominent, blends over saffron to give grainy texture */}
           <div
-            className="absolute inset-0 opacity-30 dark:opacity-20 mix-blend-overlay"
+            className="absolute inset-0 opacity-55 dark:opacity-40 mix-blend-overlay"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")`,
             }}
           />
+
+          {/* 6. Edge fade-to-white masks — sit above animation, always fade both edges to page bg */}
+          <div className="absolute inset-y-0 left-0 w-[20%] bg-gradient-to-r from-[#FAF9F6] dark:from-[#0E0C0A] to-transparent" />
+          <div className="absolute inset-y-0 right-0 w-[20%] bg-gradient-to-l from-[#FAF9F6] dark:from-[#0E0C0A] to-transparent" />
         </div>
 
         <div className="relative z-10 flex items-center justify-center gap-2.5">
