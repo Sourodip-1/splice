@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-font="playfair" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -27,8 +27,7 @@ export default function RootLayout({
                   } else {
                     document.documentElement.classList.remove('dark');
                   }
-                  var savedFont = localStorage.getItem('splice-font') || 'playfair';
-                  document.documentElement.setAttribute('data-font', savedFont);
+                  document.documentElement.setAttribute('data-font', 'playfair');
                 } catch (e) {}
               })();
             `,

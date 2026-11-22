@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { FontToggle } from '@/components/FontToggle';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 
 export function Navbar() {
@@ -20,59 +19,7 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="relative border-b border-achromatic-border py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
-        {/* GPU-composited layers — only transform+opacity animate, never background */}
-        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-
-          {/* 1. Base background — always static */}
-          <div className="absolute inset-0 bg-[#FAF9F6] dark:bg-[#0E0C0A]" />
-
-          {/* 2. Left saffron beam — concentrated needle at leading (right) edge, slides inward */}
-          <div className="banner-beam-l absolute top-0 bottom-0 left-0 w-[50%] overflow-hidden"
-            style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(232,93,42,0) 55%, rgba(232,93,42,0.5) 80%, rgba(232,93,42,0.9) 94%, rgba(232,93,42,1) 100%)', willChange: 'transform, opacity' }} />
-
-          {/* 3. Right saffron beam — mirrored */}
-          <div className="banner-beam-r absolute top-0 bottom-0 right-0 w-[50%] overflow-hidden"
-            style={{ background: 'linear-gradient(270deg, transparent 0%, rgba(232,93,42,0) 55%, rgba(232,93,42,0.5) 80%, rgba(232,93,42,0.9) 94%, rgba(232,93,42,1) 100%)', willChange: 'transform, opacity' }} />
-
-          {/* 4. Bloom — radial spreads from centre after collision; already fades at edges */}
-          <div className="banner-bloom absolute inset-0"
-            style={{ background: 'radial-gradient(ellipse 55% 300% at 50% 50%, rgba(232,93,42,0.52) 0%, rgba(232,93,42,0.28) 50%, rgba(232,93,42,0.06) 80%, transparent 100%)', transformOrigin: 'center', willChange: 'transform, opacity' }} />
-
-          {/* 5. Film grain — prominent, blends over saffron to give grainy texture */}
-          <div
-            className="absolute inset-0 opacity-55 dark:opacity-40 mix-blend-overlay"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")`,
-            }}
-          />
-
-          {/* 6. Edge fade-to-white masks — sit above animation, always fade both edges to page bg */}
-          <div className="absolute inset-y-0 left-0 w-[20%] bg-gradient-to-r from-[#FAF9F6] dark:from-[#0E0C0A] to-transparent" />
-          <div className="absolute inset-y-0 right-0 w-[20%] bg-gradient-to-l from-[#FAF9F6] dark:from-[#0E0C0A] to-transparent" />
-        </div>
-
-        <div className="relative z-10 flex items-center justify-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-saffron/15 text-saffron border border-saffron/25 select-none">
-            <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
-            REGISTRY
-          </span>
-          <span>
-            Autonomous MCP Registry: <strong className="text-achromatic-ink font-semibold">1,028+ Servers</strong> compiled into{' '}
-            <strong className="text-achromatic-ink font-semibold">&lt;1,500 token</strong> Code Mode.{' '}
-            <Link
-              href="/store"
-              className="text-saffron hover:text-saffron-hover font-medium transition ml-1.5 inline-flex items-center gap-1 hover:underline underline-offset-2"
-            >
-              <span>Browse Store</span>
-              <span className="font-mono">&rarr;</span>
-            </Link>
-          </span>
-        </div>
-      </div>
-
-      {/* Main Navigation - Seamless without bottom border outline */}
+      {/* Main Navigation */}
       <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-3.5">
           {/* Brand Logo with Divider */}
@@ -127,9 +74,6 @@ export function Navbar() {
                 <Copy className="h-3.5 w-3.5 text-achromatic-muted" />
               )}
             </button>
-
-            {/* Typography Design Switcher */}
-            <FontToggle />
 
             {/* Circular Theme Toggle */}
             <ThemeToggle />
