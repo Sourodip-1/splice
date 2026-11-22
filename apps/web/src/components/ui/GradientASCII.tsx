@@ -6,6 +6,7 @@ import './GradientASCII.css';
 export interface GradientASCIIProps {
   colors?: string[];
   shape?: 'horizon' | 'pinch' | 'rise' | 'eclipse';
+  reversed?: boolean;
   characters?: string;
   cellSize?: number;
   density?: number;
@@ -70,6 +71,7 @@ precision highp int;
 uniform float uAspect;
 uniform float uTime;
 uniform int uShape;
+uniform int uReversed;
 uniform vec3 uRamp[8];
 uniform int uCount;
 uniform float uScale;
@@ -179,6 +181,9 @@ vec4 tone(float t) {
 
 void main() {
   vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+  if (uReversed == 1) {
+    p.y = -p.y;
+  }
   float time = uTime;
   vec2 q = p / uScale;
   vec2 warp = vec2(
@@ -463,6 +468,7 @@ const buildAtlas = (gl: WebGL2RenderingContext, characters: string, fontFamily: 
 export const GradientASCII: React.FC<GradientASCIIProps> = ({
   colors = DEFAULT_COLORS,
   shape = 'horizon',
+  reversed = false,
   characters = DEFAULT_CHARACTERS,
   cellSize = 18,
   density = 0.8,
@@ -495,6 +501,7 @@ export const GradientASCII: React.FC<GradientASCIIProps> = ({
   const settings = {
     colors: palette.length > 1 ? palette : [palette[0], palette[0]],
     shape: SHAPES[shape] ?? 0,
+    reversed: Boolean(reversed),
     characters: characters || DEFAULT_CHARACTERS,
     cellSize: clamp(cellSize, 6, 64),
     density: clamp(density, 0, 1),
@@ -678,6 +685,7 @@ export const GradientASCII: React.FC<GradientASCIIProps> = ({
       gl.uniform1f(fu.uAspect, aspect);
       gl.uniform1f(fu.uTime, time);
       gl.uniform1i(fu.uShape, s.shape);
+      gl.uniform1i(fu.uReversed, s.reversed ? 1 : 0);
       gl.uniform3fv(fu.uRamp, ramp);
       gl.uniform1i(fu.uCount, s.colors.length);
       gl.uniform1f(fu.uScale, s.scale);
@@ -828,7 +836,7 @@ export const GradientASCII: React.FC<GradientASCIIProps> = ({
       const aspect = rect.width / Math.max(1, rect.height);
       pointer.inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
       pointer.x = (x - 0.5) * aspect;
-      pointer.y = y - 0.5;
+      pointer.y = settingsRef.current.reversed ? 0.5 - y : y - 0.5;
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -924,3 +932,4 @@ export const GradientASCII: React.FC<GradientASCIIProps> = ({
 };
 
 export default GradientASCII;
+

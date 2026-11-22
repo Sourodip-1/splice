@@ -40,11 +40,12 @@ export default function HomePage() {
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
         </div>
 
-        {/* React Bits: GradientASCII Horizon Shader Background */}
+        {/* React Bits: GradientASCII Horizon Atmosphere (Reversed to glow from bottom) */}
         <div className="absolute inset-x-0 bottom-0 h-[480px] sm:h-[540px] md:h-[600px] pointer-events-none z-0 overflow-hidden">
           <GradientASCII
             colors={["#d86c1e", "#fffaf6", "#ffc6a5", "#f87a38"]}
             shape="horizon"
+            reversed={true}
             characters=" =+xX0S8#@"
             cellSize={18}
             density={0.8}
