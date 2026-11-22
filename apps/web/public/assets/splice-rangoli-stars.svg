@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 28" fill="none" role="img" aria-label="Graduated 3-Star Rangoli Motif">
+  <style>
+    .rs-1 { transform-origin: 20px 14px; animation: rsTwinkle 2.8s ease-in-out infinite 0s; }
+    .rs-2 { transform-origin: 54px 14px; animation: rsTwinkle 2.8s ease-in-out infinite 0.45s; }
+    .rs-3 { transform-origin: 94px 14px; animation: rsTwinkle 2.8s ease-in-out infinite 0.9s; }
+    @keyframes rsTwinkle {
+      0%,100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+  </style>
+  <!-- Small 4-Point Indian Star -->
+  <path class="rs-1" d="M 20 8.5 Q 20 14 25.5 14 Q 20 14 20 19.5 Q 20 14 14.5 14 Q 20 14 20 8.5 Z" fill="currentColor" />
+  <!-- Medium 4-Point Indian Star -->
+  <path class="rs-2" d="M 54 6 Q 54 14 62 14 Q 54 14 54 22 Q 54 14 46 14 Q 54 14 54 6 Z" fill="currentColor" />
+  <!-- Large Accent 4-Point Indian Star -->
+  <path class="rs-3" d="M 94 3 Q 94 14 105 14 Q 94 14 94 25 Q 94 14 83 14 Q 94 14 94 3 Z" fill="#E85D2A" />
+</svg>

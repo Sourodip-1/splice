@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Sutra Schema Scroll">
+  <style>
+    .sc-lotus { transform-origin: 21px 22px; animation: scLotus 3.6s ease-in-out infinite; }
+    .sc-cur { animation: scCur 1.1s steps(2, start) infinite; }
+    @keyframes scLotus { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.18) rotate(45deg); } }
+    @keyframes scCur { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+  <!-- Minimal Scroll Frame -->
+  <rect x="12" y="10" width="40" height="44" rx="4" stroke="currentColor" stroke-width="2" opacity="0.85" />
+  <!-- Animated Lotus Bullet -->
+  <path class="sc-lotus" d="M 21 17 L 22.8 20.2 L 26 22 L 22.8 23.8 L 21 27 L 19.2 23.8 L 16 22 L 19.2 20.2 Z" fill="#E85D2A" />
+  <!-- Stacked Schema Lines -->
+  <line x1="30" y1="22" x2="45" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="18" y1="32" x2="45" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+  <line x1="18" y1="41" x2="36" y2="41" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+  <!-- Typing Cursor -->
+  <rect class="sc-cur" x="40" y="37" width="3.5" height="8" rx="0.5" fill="#E85D2A" />
+</svg>

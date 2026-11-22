@@ -32,15 +32,15 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {/* Editorial Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-20 text-center overflow-hidden">
-        {/* Background Spirograph Lotus Dome */}
-        <div className="absolute inset-0 flex items-center justify-center -top-10 pointer-events-none opacity-20 dark:opacity-30">
-          <HeroLotusDome className="w-full max-w-4xl" />
+      {/* Editorial Hero Section with Blended Top & Animated Lotus Dome */}
+      <section className="relative -mt-[88px] pt-36 pb-20 text-center overflow-hidden">
+        {/* Background Spirograph Lotus Dome (assets/splice-hero-lotus-dome-animated.svg) */}
+        <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none -z-0">
+          <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-40 dark:opacity-60" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface px-3 py-1 text-xs font-mono text-achromatic-muted mb-6">
+        <div className="relative z-10 max-w-4xl mx-auto px-6">
+          <div className="inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface/80 px-3 py-1 text-xs font-mono text-achromatic-muted mb-6">
             <RangoliStars className="h-2.5 text-saffron" />
             <span>Splice by Postpipe · Sub-1.5k Token MCP Engine</span>
           </div>

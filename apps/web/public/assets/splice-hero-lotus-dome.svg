@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none" role="img" aria-label="Hero Spirograph Lotus Dome">
+  <style>
+    .dm-breathe { transform-origin: 320px 240px; animation: dmBreathe 9s ease-in-out infinite; }
+    .dm-star { transform-origin: 320px 136px; animation: dmStar 26s linear infinite; }
+    .dm-bindu { transform-origin: 320px 136px; animation: dmBindu 3.4s ease-in-out infinite; }
+    @keyframes dmBreathe { 0%,100% { transform: scale(1); opacity: 0.22; } 50% { transform: scale(1.025); opacity: 0.3; } }
+    @keyframes dmStar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes dmBindu { 0%,100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+  </style>
+  <defs>
+    <clipPath id="dm-clip">
+      <rect x="0" y="0" width="640" height="240" />
+    </clipPath>
+  </defs>
+
+  <!-- Architectural Spirograph Mandala Dome Rising From Bottom Edge -->
+  <g clip-path="url(#dm-clip)">
+    <g class="dm-breathe" stroke="currentColor" stroke-width="0.9">
+    <circle cx="189.3" cy="259.6" r="128" />
+    <circle cx="195.7" cy="233.5" r="128" />
+    <circle cx="207.4" cy="209.2" r="128" />
+    <circle cx="223.7" cy="187.7" r="128" />
+    <circle cx="244.0" cy="170.1" r="128" />
+    <circle cx="267.5" cy="156.9" r="128" />
+    <circle cx="293.2" cy="148.7" r="128" />
+    <circle cx="320.0" cy="146.0" r="128" />
+    <circle cx="346.8" cy="148.7" r="128" />
+    <circle cx="372.5" cy="156.9" r="128" />
+    <circle cx="396.0" cy="170.1" r="128" />
+    <circle cx="416.3" cy="187.7" r="128" />
+    <circle cx="432.6" cy="209.2" r="128" />
+    <circle cx="444.3" cy="233.5" r="128" />
+    <circle cx="450.7" cy="259.6" r="128" />
+    </g>
+  </g>
+
+  <!-- Crisp 8-Point Indian Lotus Star (4 Cardinal Long Petals + 4 Diagonal Shorter Petals) -->
+  <g class="dm-star">
+    <!-- 4 Cardinal Long Petals -->
+    <path d="M 320 112 C 324 124, 324 128, 320 136 C 316 128, 316 124, 320 112 Z" fill="currentColor" />
+    <path d="M 320 160 C 324 148, 324 144, 320 136 C 316 144, 316 148, 320 160 Z" fill="currentColor" />
+    <path d="M 296 136 C 308 132, 312 132, 320 136 C 312 140, 308 140, 296 136 Z" fill="currentColor" />
+    <path d="M 344 136 C 332 132, 328 132, 320 136 C 328 140, 332 140, 344 136 Z" fill="currentColor" />
+    <!-- 4 Diagonal Shorter Petals -->
+    <g transform="rotate(45 320 136)" opacity="0.72">
+      <path d="M 320 120 C 323 128, 323 130, 320 136 C 317 130, 317 128, 320 120 Z" fill="currentColor" />
+      <path d="M 320 152 C 323 144, 323 142, 320 136 C 317 142, 317 144, 320 152 Z" fill="currentColor" />
+      <path d="M 304 136 C 312 133, 314 133, 320 136 C 314 139, 312 139, 304 136 Z" fill="currentColor" />
+      <path d="M 336 136 C 328 133, 326 133, 320 136 C 326 139, 328 139, 336 136 Z" fill="currentColor" />
+    </g>
+  </g>
+
+  <!-- Central Accent Bindu -->
+  <circle class="dm-bindu" cx="320" cy="136" r="3.2" fill="#E85D2A" />
+</svg>

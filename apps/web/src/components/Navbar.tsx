@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { JaliFullLogo } from '@/components/svg/JaliLogo';
@@ -10,11 +10,21 @@ import { Terminal, ArrowUpRight } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 15);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="border-b border-achromatic-border bg-achromatic-bg py-1.5 px-4 text-center text-[11px] font-mono text-achromatic-muted flex items-center justify-center gap-3">
+      {/* Top Announcement Bar - Seamlessly blended, no dividing border line */}
+      <div className="bg-transparent py-2 px-4 text-center text-[11px] font-mono text-achromatic-muted flex items-center justify-center gap-3 transition-colors">
         <RangoliStars className="hidden sm:inline-flex text-saffron" />
         <span>
           Autonomous MCP Registry: <strong className="text-achromatic-ink">1,028+ Servers</strong> compiled & wrapped in{' '}
@@ -23,8 +33,14 @@ export function Navbar() {
         <RangoliStars className="hidden sm:inline-flex text-saffron transform scale-x-[-1]" />
       </div>
 
-      {/* Sticky Main Navigation */}
-      <header className="sticky top-0 z-40 border-b border-achromatic-border bg-achromatic-bg/95 backdrop-blur-none">
+      {/* Sticky Main Navigation - Blended when at top (no bar seen), frosted hairline when scrolled */}
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          isScrolled
+            ? 'border-b border-achromatic-border bg-achromatic-bg/90 backdrop-blur-md'
+            : 'border-b border-transparent bg-transparent'
+        }`}
+      >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 transition hover:opacity-85 text-achromatic-ink">
@@ -64,7 +80,7 @@ export function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-            <div className="hidden lg:inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface px-3 py-1 font-mono text-xs text-achromatic-muted">
+            <div className="hidden lg:inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface/80 px-3 py-1 font-mono text-xs text-achromatic-muted">
               <span>CLI:</span>
               <code className="text-achromatic-ink">npx @postpipe/splice</code>
             </div>

@@ -1,5 +1,11 @@
 import React from 'react';
 
+/**
+ * Hero Spirograph Lotus Dome (800×320)
+ * Exact match to /assets/splice-hero-lotus-dome-animated.svg
+ * 14 Intersecting spirograph dome arcs rising from baseline with traveling line traces
+ * Centered above dome apex: gently rotating & breathing 8-point Indian lotus star with saffron bindu
+ */
 export function HeroLotusDome({ className = '' }: { className?: string }) {
   return (
     <div className={`pointer-events-none select-none overflow-hidden ${className}`}>
@@ -7,65 +13,100 @@ export function HeroLotusDome({ className = '' }: { className?: string }) {
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 800 320"
         fill="none"
-        className="w-full max-w-5xl mx-auto h-auto text-current opacity-25 dark:opacity-30"
+        role="img"
+        aria-label="Hero Spirograph Lotus Dome"
+        className="w-full h-auto text-current"
       >
         <style>{`
-          @keyframes lotus-rotate {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(45deg) scale(1.08); }
-            100% { transform: rotate(90deg) scale(1); }
+          .dm-trace {
+            stroke-dasharray: 180 840;
+            stroke-linecap: round;
+            animation: dmTrace 6.4s linear infinite;
           }
-          @keyframes arc-travel {
-            from { stroke-dashoffset: 400; }
-            to { stroke-dashoffset: 0; }
+          .dm-star {
+            transform-origin: 400px 142px;
+            animation: dmStar 28s linear infinite;
+          }
+          .dm-star-scale {
+            transform-origin: 400px 142px;
+            animation: dmBreathe 4.2s ease-in-out infinite;
+          }
+          @keyframes dmTrace {
+            0% { stroke-dashoffset: 1020; opacity: 0.15; }
+            30% { opacity: 0.55; }
+            70% { opacity: 0.55; }
+            100% { stroke-dashoffset: 0; opacity: 0.15; }
+          }
+          @keyframes dmStar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes dmBreathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
           }
         `}</style>
+        <defs>
+          <clipPath id="dm-clip">
+            <rect x="0" y="0" width="800" height="320" />
+          </clipPath>
+        </defs>
 
-        {/* 14 Intersecting Mandala / Spirograph Arcs rising from baseline */}
-        <g stroke="currentColor" strokeWidth="0.75" opacity="0.6">
-          <path d="M 50 320 Q 200 60 400 40 Q 600 60 750 320" strokeDasharray="6 6" />
-          <path d="M 100 320 Q 220 80 400 60 Q 580 80 700 320" />
-          <path d="M 150 320 Q 250 100 400 80 Q 550 100 650 320" strokeDasharray="4 4" />
-          <path d="M 200 320 Q 280 120 400 100 Q 520 120 600 320" />
-          <path d="M 250 320 Q 310 140 400 120 Q 490 140 550 320" strokeDasharray="6 6" />
-          <path d="M 300 320 Q 340 160 400 140 Q 460 160 500 320" />
-          <path d="M 350 320 Q 370 180 400 160 Q 430 180 450 320" />
-
-          {/* Mirrored diagonal crossing arcs */}
-          <path d="M 80 320 C 150 150, 320 80, 400 70" />
-          <path d="M 720 320 C 650 150, 480 80, 400 70" />
-          <path d="M 160 320 C 220 180, 340 120, 400 110" strokeDasharray="3 3" />
-          <path d="M 640 320 C 580 180, 460 120, 400 110" strokeDasharray="3 3" />
-          <path d="M 240 320 C 280 210, 360 160, 400 150" />
-          <path d="M 560 320 C 520 210, 440 160, 400 150" />
-          <path d="M 320 320 C 350 240, 380 200, 400 190" strokeDasharray="4 4" />
+        {/* 14 Intersecting Spirograph Dome Arcs (Faint Hairline Base + Animated Line Trace) */}
+        <g clipPath="url(#dm-clip)">
+          <g stroke="currentColor" strokeWidth="0.8" opacity="0.14">
+            <circle cx="237.5" cy="323.3" r="162" />
+            <circle cx="247.3" cy="289.4" r="162" />
+            <circle cx="264.2" cy="258.3" r="162" />
+            <circle cx="287.3" cy="231.5" r="162" />
+            <circle cx="315.6" cy="210.2" r="162" />
+            <circle cx="347.7" cy="195.5" r="162" />
+            <circle cx="382.3" cy="188.0" r="162" />
+            <circle cx="417.7" cy="188.0" r="162" />
+            <circle cx="452.3" cy="195.5" r="162" />
+            <circle cx="484.4" cy="210.2" r="162" />
+            <circle cx="512.7" cy="231.5" r="162" />
+            <circle cx="535.8" cy="258.3" r="162" />
+            <circle cx="552.7" cy="289.4" r="162" />
+            <circle cx="562.5" cy="323.3" r="162" />
+          </g>
+          <g stroke="currentColor" strokeWidth="1.05">
+            <circle className="dm-trace" cx="237.5" cy="323.3" r="162" style={{ animationDelay: '0.00s' }} />
+            <circle className="dm-trace" cx="247.3" cy="289.4" r="162" style={{ animationDelay: '0.28s' }} />
+            <circle className="dm-trace" cx="264.2" cy="258.3" r="162" style={{ animationDelay: '0.56s' }} />
+            <circle className="dm-trace" cx="287.3" cy="231.5" r="162" style={{ animationDelay: '0.84s' }} />
+            <circle className="dm-trace" cx="315.6" cy="210.2" r="162" style={{ animationDelay: '1.12s' }} />
+            <circle className="dm-trace" cx="347.7" cy="195.5" r="162" style={{ animationDelay: '1.40s' }} />
+            <circle className="dm-trace" cx="382.3" cy="188.0" r="162" style={{ animationDelay: '1.68s' }} />
+            <circle className="dm-trace" cx="417.7" cy="188.0" r="162" style={{ animationDelay: '1.96s' }} />
+            <circle className="dm-trace" cx="452.3" cy="195.5" r="162" style={{ animationDelay: '2.24s' }} />
+            <circle className="dm-trace" cx="484.4" cy="210.2" r="162" style={{ animationDelay: '2.52s' }} />
+            <circle className="dm-trace" cx="512.7" cy="231.5" r="162" style={{ animationDelay: '2.80s' }} />
+            <circle className="dm-trace" cx="535.8" cy="258.3" r="162" style={{ animationDelay: '3.08s' }} />
+            <circle className="dm-trace" cx="552.7" cy="289.4" r="162" style={{ animationDelay: '3.36s' }} />
+            <circle className="dm-trace" cx="562.5" cy="323.3" r="162" style={{ animationDelay: '3.64s' }} />
+          </g>
         </g>
 
-        {/* 8-Point Indian Lotus Star at Apex */}
-        <g
-          style={{
-            transformBox: 'fill-box',
-            transformOrigin: 'center',
-            animation: 'lotus-rotate 14s ease-in-out infinite alternate',
-          }}
-        >
-          <circle cx="400" cy="36" r="16" stroke="currentColor" strokeWidth="0.8" fill="none" opacity="0.4" />
-          <circle cx="400" cy="36" r="26" stroke="currentColor" strokeWidth="0.6" strokeDasharray="2 3" fill="none" opacity="0.3" />
-          {/* Diamond 1 */}
-          <polygon points="400,20 412,36 400,52 388,36" stroke="#E85D2A" strokeWidth="1.2" fill="none" />
-          {/* Diamond 2 (Rotated 45 deg) */}
-          <polygon
-            points="400,20 412,36 400,52 388,36"
-            stroke="currentColor"
-            strokeWidth="0.8"
-            fill="none"
-            transform="rotate(45 400 36)"
-          />
-          {/* Center bindu */}
-          <circle cx="400" cy="36" r="2.5" fill="#E85D2A" />
+        {/* Centerpiece: Crisp 8-Point Indian Lotus Star Above Dome Crest */}
+        <g className="dm-star-scale">
+          <g className="dm-star">
+            {/* 4 Cardinal Long Petals */}
+            <path d="M 400 118 C 403.8 130, 403.8 134, 400 142 C 396.2 134, 396.2 130, 400 118 Z" fill="currentColor" />
+            <path d="M 400 166 C 403.8 154, 403.8 150, 400 142 C 396.2 150, 396.2 154, 400 166 Z" fill="currentColor" />
+            <path d="M 376 142 C 388 138.2, 392 138.2, 400 142 C 392 145.8, 388 145.8, 376 142 Z" fill="currentColor" />
+            <path d="M 424 142 C 412 138.2, 408 138.2, 400 142 C 408 145.8, 412 145.8, 424 142 Z" fill="currentColor" />
+            {/* 4 Diagonal Shorter Petals */}
+            <g transform="rotate(45 400 142)" opacity="0.65">
+              <path d="M 400 126 C 402.8 134, 402.8 136, 400 142 C 397.2 136, 397.2 134, 400 126 Z" fill="currentColor" />
+              <path d="M 400 158 C 402.8 150, 402.8 148, 400 142 C 397.2 148, 397.2 150, 400 158 Z" fill="currentColor" />
+              <path d="M 384 142 C 392 139.2, 394 139.2, 400 142 C 394 144.8, 392 144.8, 384 142 Z" fill="currentColor" />
+              <path d="M 416 142 C 408 139.2, 406 139.2, 400 142 C 406 144.8, 408 144.8, 416 142 Z" fill="currentColor" />
+            </g>
+          </g>
+          <circle cx="400" cy="142" r="3" fill="#E85D2A" />
         </g>
       </svg>
     </div>
   );
 }
-
