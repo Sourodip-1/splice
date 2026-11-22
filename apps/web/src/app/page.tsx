@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import TokenCalculator from '@/components/TokenCalculator';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
@@ -10,6 +11,7 @@ import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButto
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
+import { rubberySpring, bouncySpring, smoothSpring, staggerContainerVariants } from '@/lib/animate-ui';
 
 const FEATURED_SPLICES = [
   { name: 'stripe', title: 'Stripe Payments', endpoints: 612, reduction: '99.9%', category: 'Billing' },
@@ -42,25 +44,45 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto">
-          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.12]">
+          <motion.h1
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={smoothSpring}
+            className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.12]"
+          >
             {/* Perfectly Symmetrical 3-Column Grid guarantees the Star is at EXACTLY 50% dead-center of the Dome Apex */}
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 w-full">
               <span className="text-right whitespace-nowrap">The Registry</span>
-              <HeroLotusStar className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto" />
+              <motion.div
+                whileHover={{ rotate: 180, scale: 1.25, transition: rubberySpring }}
+                className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto cursor-pointer"
+              >
+                <HeroLotusStar className="w-full h-full" />
+              </motion.div>
               <span className="text-left whitespace-nowrap">Engine for</span>
             </div>
             <span className="block italic text-saffron font-editorial mt-1 text-center">
               Thin MCPs
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed">
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...smoothSpring, delay: 0.1 }}
+            className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed"
+          >
             Stop dumping 50,000 tokens of JSON schemas into your model. Splice compiles your entire API into a{' '}
             <strong className="text-achromatic-ink font-medium">3-tool Code Mode server</strong> consuming{' '}
             <span className="text-saffron font-medium">under 380 tokens.</span>
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...smoothSpring, delay: 0.18 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
+          >
             <ZariButton href="/store">
               Browse 1,028+ Store
             </ZariButton>
@@ -71,12 +93,17 @@ export default function HomePage() {
             <KolamButton href="#calculator">
               <span>Test Token Diet</span>
             </KolamButton>
-          </div>
+          </motion.div>
 
           {/* Local CLI Command Banner (Kolam Artisanal Treatment) */}
-          <div className="mt-8 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...smoothSpring, delay: 0.24 }}
+            className="mt-8 flex items-center justify-center"
+          >
             <KolamCliButton command="npx @postpipe/splice serve ./openapi.json" />
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -94,27 +121,42 @@ export default function HomePage() {
             </p>
           </div>
 
-          <Link
-            href="/store"
-            className="text-xs font-mono text-saffron hover:underline flex items-center gap-1 shrink-0"
-          >
-            <span>View all 1,028+ servers &rarr;</span>
-          </Link>
+          <motion.div whileHover={{ x: 3, transition: rubberySpring }}>
+            <Link
+              href="/store"
+              className="text-xs font-mono text-saffron hover:underline flex items-center gap-1 shrink-0"
+            >
+              <span>View all 1,028+ servers &rarr;</span>
+            </Link>
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <motion.div
+          variants={staggerContainerVariants}
+          initial="initial"
+          animate="animate"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
           {FEATURED_SPLICES.map((s) => (
-            <div key={s.name} className="flat-card p-5 flex flex-col justify-between group">
+            <motion.div
+              key={s.name}
+              whileHover={{ y: -5, scale: 1.025, transition: rubberySpring }}
+              whileTap={{ scale: 0.97, transition: bouncySpring }}
+              className="flat-card p-5 flex flex-col justify-between group cursor-pointer shadow-sm"
+            >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="p-2 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+                  <motion.div
+                    whileHover={{ rotate: [-3, 3, 0], scale: 1.15, transition: rubberySpring }}
+                    className="p-2 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0"
+                  >
                     {getMcpIcon(s.name, "w-6 h-6")}
-                  </div>
+                  </motion.div>
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
                     {s.reduction} Saved
                   </span>
                 </div>
-                <h3 className="font-sans font-bold text-achromatic-ink group-hover:text-saffron transition">{s.title}</h3>
+                <h3 className="font-sans font-bold text-achromatic-ink group-hover:text-saffron transition-colors">{s.title}</h3>
                 <span className="text-xs font-mono text-achromatic-muted">{s.endpoints} Endpoints</span>
               </div>
 
@@ -128,9 +170,9 @@ export default function HomePage() {
                   <ArrowUpRight className="h-3 w-3" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* Jali Divider */}
@@ -179,7 +221,10 @@ export default function HomePage() {
           {/* Right: Interactive Tabs & Schemas */}
           <div className="lg:col-span-7 border border-achromatic-border bg-achromatic-surface p-6">
             <div className="flex items-center gap-2 border-b border-achromatic-border pb-4 mb-4">
-              <button
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setActiveProtocolTab('search')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'search'
@@ -188,8 +233,11 @@ export default function HomePage() {
                 }`}
               >
                 01 search()
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setActiveProtocolTab('describe')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'describe'
@@ -198,8 +246,11 @@ export default function HomePage() {
                 }`}
               >
                 02 describe()
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setActiveProtocolTab('execute')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'execute'
@@ -208,7 +259,7 @@ export default function HomePage() {
                 }`}
               >
                 03 execute()
-              </button>
+              </motion.button>
             </div>
 
             {activeProtocolTab === 'search' && (

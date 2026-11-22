@@ -9,12 +9,14 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@neondatabase/serverless": "^0.10.4",
     "@postpipe/splice-core": "*",
     "@postpipe/splice-store": "*",
     "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
+    "motion": "^14.14.0",
     "next": "^15.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

@@ -3,7 +3,9 @@
 import React, { useState, useId } from 'react';
 import Link from 'next/link';
 import { ExternalLink, Zap, FileText } from 'lucide-react';
+import { motion } from 'motion/react';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
+import { plinthCardVariants, rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 export interface MandapaPlinthCardProps {
   id?: string;
@@ -61,9 +63,14 @@ export function MandapaPlinthCard({
   };
 
   return (
-    <article
+    <motion.article
       onClick={onInspect}
-      className="group relative flex flex-col justify-between overflow-hidden border transition-all duration-200 cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] hover:border-[#F05A28]/40 dark:hover:border-[#F05A28]/40 shadow-sm"
+      variants={plinthCardVariants}
+      initial="initial"
+      animate="animate"
+      whileHover="hover"
+      whileTap="tap"
+      className="group relative flex flex-col justify-between overflow-hidden border cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] hover:border-[#F05A28]/40 dark:hover:border-[#F05A28]/40 shadow-sm"
     >
       {/* Clipped Grainy SVG Motif (Grain OFF) */}
       <svg
@@ -93,14 +100,17 @@ export function MandapaPlinthCard({
           {/* Header Row: MCP Logo, Title, Slug, Savings Badge */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-sm p-1.5 border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#0B0B0B] flex items-center justify-center shrink-0 shadow-sm">
+              <motion.div
+                whileHover={{ rotate: [-2, 2, 0], scale: 1.1, transition: rubberySpring }}
+                className="w-8 h-8 rounded-sm p-1.5 border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#0B0B0B] flex items-center justify-center shrink-0 shadow-sm"
+              >
                 <McpIcon
                   slug={slug}
                   title={title}
                   githubUrl={githubUrl}
                   className="w-5 h-5"
                 />
-              </div>
+              </motion.div>
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-semibold text-[#1A1816] dark:text-[#F4F4F5] group-hover:text-[#F05A28] transition-colors">
                   {title}
@@ -112,7 +122,8 @@ export function MandapaPlinthCard({
             </div>
 
             {savings && (
-              <span
+              <motion.span
+                whileHover={{ scale: 1.08, transition: rubberySpring }}
                 className="shrink-0 border px-2 py-1 font-mono text-[11px]"
                 style={{
                   color: '#F05A28',
@@ -121,7 +132,7 @@ export function MandapaPlinthCard({
                 }}
               >
                 {savings}
-              </span>
+              </motion.span>
             )}
           </div>
 
@@ -136,8 +147,9 @@ export function MandapaPlinthCard({
               className="flex items-center justify-between border border-[#E5DFD5] dark:border-[#222222] p-1 bg-[#F5F2EB] dark:bg-[#0B0B0B]"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.95 }}
                 onClick={onToggleMode}
                 className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
                   !isRawMode
@@ -147,9 +159,10 @@ export function MandapaPlinthCard({
               >
                 <Zap className="h-3 w-3" />
                 <span>Code Mode (380 tok)</span>
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.95 }}
                 onClick={onToggleMode}
                 className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
                   isRawMode
@@ -159,7 +172,7 @@ export function MandapaPlinthCard({
               >
                 <FileText className="h-3 w-3" />
                 <span>Raw MCP (~16k tok)</span>
-              </button>
+              </motion.button>
             </div>
           ) : (
             <div
@@ -184,9 +197,11 @@ export function MandapaPlinthCard({
             </div>
           )}
 
-          {/* Copy CLI Bar */}
-          <button
+          {/* Copy CLI Bar with spring click feedback */}
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.01, transition: rubberySpring }}
+            whileTap={{ scale: 0.98, transition: bouncySpring }}
             onClick={handleCopy}
             className="flex w-full items-center justify-between border px-3 py-2 text-left font-mono text-[11.5px] transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B]"
             style={{
@@ -200,7 +215,7 @@ export function MandapaPlinthCard({
             >
               {copied ? 'Copied' : 'Copy'}
             </span>
-          </button>
+          </motion.button>
         </div>
 
         {/* Action Buttons Row */}
@@ -208,57 +223,70 @@ export function MandapaPlinthCard({
           className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5DFD5] dark:border-[#222222]"
           onClick={(e) => e.stopPropagation()}
         >
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.94 }}
             onClick={handleCopy}
             className="border px-2.5 py-1.5 text-xs font-mono transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B] border-[#E5DFD5] dark:border-[#222222] text-[#55524E] dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-white hover:border-[#F05A28]/40"
           >
             {copied ? 'Copied CLI' : 'Run CLI'}
-          </button>
+          </motion.button>
 
           <div className="flex items-center gap-2">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+              whileTap={{ scale: 0.94 }}
               onClick={onInspect}
               className="border px-2.5 py-1.5 text-xs font-mono transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B] border-[#E5DFD5] dark:border-[#222222] text-[#55524E] dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-white"
             >
               Inspect
-            </button>
+            </motion.button>
 
             {sandboxHref ? (
-              <Link
-                href={sandboxHref}
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1"
-                style={{ backgroundColor: '#F05A28' }}
+              <motion.div
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
               >
-                <span>Sandbox</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
+                <Link
+                  href={sandboxHref}
+                  className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-sm"
+                  style={{ backgroundColor: '#F05A28' }}
+                >
+                  <span>Sandbox</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+              </motion.div>
             ) : githubUrl ? (
-              <a
+              <motion.a
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1"
+                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-sm"
                 style={{ backgroundColor: '#F05A28' }}
               >
                 <span>GitHub</span>
                 <ExternalLink className="h-3 w-3" />
-              </a>
+              </motion.a>
             ) : (
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
                 onClick={onSandbox}
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 shadow-sm"
                 style={{ backgroundColor: '#F05A28' }}
               >
                 Sandbox &rarr;
-              </button>
+              </motion.button>
             )}
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 

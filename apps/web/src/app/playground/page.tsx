@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { Terminal, Play, ShieldCheck, Zap, Check } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useSearchParams } from 'next/navigation';
 import { JaliLoader } from '@/components/svg/JaliLoader';
 import { RangoliStars } from '@/components/svg/IndianIcons';
+import { rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 const PRESET_PROMPTS: Record<string, string[]> = {
   github: [
@@ -142,13 +144,15 @@ function PlaygroundContent() {
               {/* Preset prompt pills */}
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {samplePrompts.map((p) => (
-                  <button
+                  <motion.button
                     key={p}
+                    whileHover={{ scale: 1.04, y: -1, transition: rubberySpring }}
+                    whileTap={{ scale: 0.94 }}
                     onClick={() => setPrompt(p)}
-                    className="px-2 py-1 border border-achromatic-border bg-achromatic-bg hover:border-achromatic-muted text-[10px] font-mono text-achromatic-muted hover:text-achromatic-ink transition text-left"
+                    className="px-2 py-1 border border-achromatic-border bg-achromatic-bg hover:border-achromatic-muted text-[10px] font-mono text-achromatic-muted hover:text-achromatic-ink transition text-left shadow-sm"
                   >
                     ↳ {p}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -173,10 +177,12 @@ function PlaygroundContent() {
               </span>
             </div>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.02, y: -1.5, transition: rubberySpring }}
+              whileTap={{ scale: 0.96, transition: bouncySpring }}
               onClick={handleRun}
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition disabled:opacity-50 shadow-sm cursor-pointer"
             >
               {loading ? (
                 <>
@@ -189,11 +195,14 @@ function PlaygroundContent() {
                   <span>Run Agent Execution</span>
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
 
           {/* Context Token Guarantee Badge */}
-          <div className="border border-saffron bg-saffron/5 p-4 text-xs font-mono">
+          <motion.div
+            whileHover={{ scale: 1.015, transition: rubberySpring }}
+            className="border border-saffron bg-saffron/5 p-4 text-xs font-mono shadow-sm cursor-default"
+          >
             <span className="font-bold text-saffron mb-1 flex items-center gap-1.5">
               <Zap className="h-3.5 w-3.5 shrink-0" />
               Fixed 380-Token Context Guarantee
@@ -201,12 +210,12 @@ function PlaygroundContent() {
             <p className="text-achromatic-muted leading-relaxed">
               This entire interaction took exactly <strong className="text-achromatic-ink">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded the full OpenAPI spec.
             </p>
-          </div>
+          </motion.div>
         </div>
 
         {/* Live Trace Column */}
         <div className="lg:col-span-7">
-          <div className="border border-achromatic-border bg-achromatic-surface p-6 min-h-[500px] flex flex-col justify-between">
+          <div className="border border-achromatic-border bg-achromatic-surface p-6 min-h-[500px] flex flex-col justify-between shadow-sm">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-achromatic-border mb-4 font-mono text-xs">
                 <span className="font-bold uppercase tracking-wider text-achromatic-ink flex items-center gap-2">
@@ -225,17 +234,25 @@ function PlaygroundContent() {
                 </div>
               ) : (
                 <div className="space-y-4 overflow-y-auto max-h-[550px] pr-2">
-                  {trace.map((item, idx) => (
-                    <div key={idx} className="border border-achromatic-border bg-achromatic-bg p-4 font-mono text-xs space-y-2">
-                      <div className="flex items-center justify-between text-achromatic-muted border-b border-achromatic-border pb-2">
-                        <span className="text-saffron font-bold">STEP 0{idx + 1}: {item.step.toUpperCase()}</span>
-                        <span className="text-[10px]">QuickJS Isolate</span>
-                      </div>
-                      <pre className="text-achromatic-ink text-[11px] whitespace-pre-wrap overflow-x-auto leading-relaxed">
-                        {item.content}
-                      </pre>
-                    </div>
-                  ))}
+                  <AnimatePresence>
+                    {trace.map((item, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={bouncySpring}
+                        className="border border-achromatic-border bg-achromatic-bg p-4 font-mono text-xs space-y-2 shadow-sm"
+                      >
+                        <div className="flex items-center justify-between text-achromatic-muted border-b border-achromatic-border pb-2">
+                          <span className="text-saffron font-bold">STEP 0{idx + 1}: {item.step.toUpperCase()}</span>
+                          <span className="text-[10px]">QuickJS Isolate</span>
+                        </div>
+                        <pre className="text-achromatic-ink text-[11px] whitespace-pre-wrap overflow-x-auto leading-relaxed">
+                          {item.content}
+                        </pre>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </div>
               )}
             </div>

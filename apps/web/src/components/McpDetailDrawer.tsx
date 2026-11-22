@@ -3,9 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Copy, ExternalLink, X, Globe, Zap } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { JaliMark } from './svg/JaliLogo';
 import { getMcpIcon } from './svg/McpBrandIcons';
+import { rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 export type DetailItem =
   | { type: 'splice'; data: SpliceBundle }
@@ -92,18 +94,31 @@ export function McpDetailDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-none animate-fadeIn" onClick={onClose}>
-      <div
-        className="relative w-full max-w-xl h-full bg-achromatic-surface border-l border-achromatic-border text-achromatic-ink flex flex-col justify-between overflow-y-auto"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-none"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={bouncySpring}
+        className="relative w-full max-w-xl h-full bg-achromatic-surface border-l border-achromatic-border text-achromatic-ink flex flex-col justify-between overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar */}
         <div>
           <div className="flex items-center justify-between p-6 border-b border-achromatic-border bg-achromatic-bg">
             <div className="flex items-center gap-3">
-              <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+              <motion.div
+                whileHover={{ rotate: [-2, 2, 0], scale: 1.15, transition: rubberySpring }}
+                className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0"
+              >
                 {getMcpIcon(slug, "w-6 h-6")}
-              </div>
+              </motion.div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-sans font-bold text-lg text-achromatic-ink leading-tight">{title}</h2>
@@ -115,12 +130,14 @@ export function McpDetailDrawer({
               </div>
             </div>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.15, rotate: 90, transition: rubberySpring }}
+              whileTap={{ scale: 0.9 }}
               onClick={onClose}
               className="p-1.5 border border-achromatic-border hover:bg-achromatic-elevated text-achromatic-muted hover:text-achromatic-ink transition"
             >
               <X className="h-4 w-4" />
-            </button>
+            </motion.button>
           </div>
 
           <div className="p-6 space-y-6">
@@ -266,17 +283,24 @@ export function McpDetailDrawer({
 
           <div className="flex items-center gap-2 ml-auto">
             {isSplice && (
-              <Link
-                href={`/playground?splice=${slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
+              <motion.div
+                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.94 }}
               >
-                <span>Test in Playground</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                <Link
+                  href={`/playground?splice=${slug}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition shadow-sm"
+                >
+                  <span>Test in Playground</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </motion.div>
             )}
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
+              whileTap={{ scale: 0.94 }}
               onClick={handleCopy}
-              className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
+              className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition shadow-sm"
             >
               {copied ? (
                 <span className="flex items-center gap-1.5 text-emerald-500 font-semibold">
@@ -289,10 +313,10 @@ export function McpDetailDrawer({
                   <span>Copy Config</span>
                 </span>
               )}
-            </button>
+            </motion.button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

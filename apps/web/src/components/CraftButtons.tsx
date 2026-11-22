@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { Check } from 'lucide-react';
+import { rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 /* =========================================================================
    1. Lotus Bloom Fill Button (Terracotta Saffron)
@@ -61,21 +63,33 @@ export function LotusButton({
 
   if (href) {
     return (
-      <Link href={href} className={`btn-lotus ${className}`}>
-        {content}
-      </Link>
+      <motion.div
+        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        className="inline-flex"
+      >
+        <Link href={href} className={`btn-lotus ${className}`}>
+          {content}
+        </Link>
+      </motion.div>
     );
   }
 
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`btn-lotus ${className}`}
+    <motion.div
+      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      className="inline-flex"
     >
-      {content}
-    </button>
+      <button
+        type={type}
+        onClick={onClick}
+        disabled={disabled}
+        className={`btn-lotus ${className}`}
+      >
+        {content}
+      </button>
+    </motion.div>
   );
 }
 
@@ -133,21 +147,33 @@ export function ZariButton({
 
   if (href) {
     return (
-      <Link href={href} className={`btn-zari ${className}`}>
-        {content}
-      </Link>
+      <motion.div
+        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        className="inline-flex"
+      >
+        <Link href={href} className={`btn-zari ${className}`}>
+          {content}
+        </Link>
+      </motion.div>
     );
   }
 
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`btn-zari ${className}`}
+    <motion.div
+      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      className="inline-flex"
     >
-      {content}
-    </button>
+      <button
+        type={type}
+        onClick={onClick}
+        disabled={disabled}
+        className={`btn-zari ${className}`}
+      >
+        {content}
+      </button>
+    </motion.div>
   );
 }
 
@@ -167,19 +193,19 @@ interface KolamButtonProps {
 export function KolamCorners() {
   return (
     <>
-      <svg className="kc tl" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <svg className="kc tl absolute w-3.5 h-3.5 top-[-4px] left-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M1 13V4C1 2 2 1 4 1H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="5" cy="5" r="1.2" fill="currentColor" />
       </svg>
-      <svg className="kc tr" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <svg className="kc tr absolute w-3.5 h-3.5 top-[-4px] right-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M13 13V4C13 2 12 1 10 1H1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="9" cy="5" r="1.2" fill="currentColor" />
       </svg>
-      <svg className="kc bl" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <svg className="kc bl absolute w-3.5 h-3.5 bottom-[-4px] left-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M1 1V10C1 12 2 13 4 13H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="5" cy="9" r="1.2" fill="currentColor" />
       </svg>
-      <svg className="kc br" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <svg className="kc br absolute w-3.5 h-3.5 bottom-[-4px] right-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M13 1V10C13 12 12 13 10 13H1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="9" cy="9" r="1.2" fill="currentColor" />
       </svg>
@@ -205,27 +231,45 @@ export function KolamButton({
   if (href) {
     if (href.startsWith('#')) {
       return (
-        <a href={href} className={`btn-kolam ${className}`}>
-          {content}
-        </a>
+        <motion.div
+          whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+          whileTap={{ scale: 0.95, transition: bouncySpring }}
+          className="inline-flex"
+        >
+          <a href={href} className={`btn-kolam ${className}`}>
+            {content}
+          </a>
+        </motion.div>
       );
     }
     return (
-      <Link href={href} className={`btn-kolam ${className}`}>
-        {content}
-      </Link>
+      <motion.div
+        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        className="inline-flex"
+      >
+        <Link href={href} className={`btn-kolam ${className}`}>
+          {content}
+        </Link>
+      </motion.div>
     );
   }
 
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`btn-kolam ${className}`}
+    <motion.div
+      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
+      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      className="inline-flex"
     >
-      {content}
-    </button>
+      <button
+        type={type}
+        onClick={onClick}
+        disabled={disabled}
+        className={`btn-kolam ${className}`}
+      >
+        {content}
+      </button>
+    </motion.div>
   );
 }
 
@@ -244,61 +288,39 @@ export function KolamCliButton({
   className = '',
 }: KolamCliButtonProps) {
   const [copied, setCopied] = useState(false);
-  const [copying, setCopying] = useState(false);
 
   const handleCopy = () => {
-    setCopying(true);
-    navigator.clipboard.writeText(command);
-    setTimeout(() => {
-      setCopying(false);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    }, 280);
+    navigator.clipboard?.writeText(command);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div
-      onClick={handleCopy}
-      className={`btn-kolam-cli ${className}`}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleCopy();
-        }
-      }}
-      title="Click to copy CLI command"
+    <motion.div
+      whileHover={{ scale: 1.025, y: -1.5, transition: rubberySpring }}
+      whileTap={{ scale: 0.97, transition: bouncySpring }}
+      className="inline-flex"
     >
-      <KolamCorners />
-
-      {/* Saffron Prompt Symbol */}
-      <span className="text-saffron font-bold text-sm shrink-0 select-none">$</span>
-
-      {/* Command String */}
-      <span className="text-achromatic-ink font-mono text-xs sm:text-[13px] tracking-tight selection:bg-saffron/20">
-        {command}
-      </span>
-
-      {/* Status / Badge */}
-      <div className="ml-1 shrink-0 inline-flex items-center">
-        {copying ? (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-saffron/10 text-saffron">
-            <SpliceLoader size={12} className="w-3 h-3 text-saffron" />
-            <span>COPYING...</span>
-          </span>
-        ) : copied ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold animate-pulse">
-            <Check className="w-3 h-3" />
-            <span>COPIED!</span>
-          </span>
-        ) : (
-          <span className="text-[10px] bg-achromatic-line/60 dark:bg-achromatic-line/40 px-2 py-0.5 rounded text-achromatic-muted uppercase font-sans tracking-wide">
-            Air-gapped QuickJS
-          </span>
-        )}
-      </div>
-    </div>
+      <button
+        type="button"
+        onClick={handleCopy}
+        className={`group relative flex items-center gap-3 px-5 py-2.5 rounded-sm border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] text-zinc-900 dark:text-[#F4F4F5] font-mono text-xs cursor-pointer shadow-sm transition-colors hover:border-[#F05A28]/50 ${className}`}
+        title="Click to copy CLI command"
+      >
+        <KolamCorners />
+        <span className="text-[#F05A28] font-bold select-none">$</span>
+        <span className="font-mono text-xs">{command}</span>
+        <span className="ml-2 px-2 py-0.5 rounded text-[10px] uppercase font-mono tracking-wider border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#161616] text-zinc-500 dark:text-[#71717A] group-hover:text-zinc-800 dark:group-hover:text-[#F4F4F5] group-hover:border-[#F05A28]/40 transition-colors">
+          {copied ? (
+            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-[#10B981] font-semibold">
+              <Check className="h-3 w-3" /> Copied!
+            </span>
+          ) : (
+            'AIR-GAPPED QUICKJS'
+          )}
+        </span>
+      </button>
+    </motion.div>
   );
 }
 

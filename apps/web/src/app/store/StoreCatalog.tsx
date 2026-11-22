@@ -3,10 +3,12 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, FileText, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { YantraSearchReticle } from '@/components/svg/IndianIcons';
 import { MandapaPlinthCard } from '@/components/MandapaPlinthCard';
+import { rubberySpring, bouncySpring, filterChipVariants, staggerContainerVariants } from '@/lib/animate-ui';
 
 export default function StoreCatalog({
   bundles,
@@ -114,10 +116,12 @@ export default function StoreCatalog({
           <div className="pointer-events-none absolute -top-[1px] left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-[#F05A28]/50 to-transparent" />
 
           {/* All Servers Tab */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04, transition: rubberySpring }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleTabChange('all')}
-            className={`relative px-3.5 py-1.5 text-xs font-mono transition-all duration-200 flex items-center gap-1.5 rounded-sm ${
+            className={`relative px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 flex items-center gap-1.5 rounded-sm ${
               activeTab === 'all'
                 ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-sm'
                 : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-[#F05A28]/5'
@@ -126,13 +130,15 @@ export default function StoreCatalog({
             <span className={`w-1.5 h-1.5 rounded-full ${activeTab === 'all' ? 'bg-[#F05A28]' : 'bg-transparent border border-zinc-400'}`} />
             <span>All Servers</span>
             <span className="text-[10px] opacity-75 font-mono">({bundles.length + communityMcps.length})</span>
-          </button>
+          </motion.button>
 
           {/* Thin Splices Tab */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04, transition: rubberySpring }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleTabChange('splices')}
-            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-all duration-200 rounded-sm ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 rounded-sm ${
               activeTab === 'splices'
                 ? 'bg-gradient-to-r from-[#D9531E] to-[#F05A28] text-white font-bold shadow-sm'
                 : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#F05A28] hover:bg-[#F05A28]/5'
@@ -141,13 +147,15 @@ export default function StoreCatalog({
             <Zap className={`h-3 w-3 ${activeTab === 'splices' ? 'text-white' : 'text-[#F05A28]'}`} />
             <span>Thin Splices</span>
             <span className="text-[10px] opacity-80 font-mono">({bundles.length})</span>
-          </button>
+          </motion.button>
 
           {/* Community Wrapped Tab */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.04, transition: rubberySpring }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => handleTabChange('community')}
-            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-all duration-200 rounded-sm ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 rounded-sm ${
               activeTab === 'community'
                 ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-sm'
                 : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-[#F05A28]/5'
@@ -156,11 +164,14 @@ export default function StoreCatalog({
             <Globe className={`h-3 w-3 ${activeTab === 'community' ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-500'}`} />
             <span>Community</span>
             <span className="text-[10px] opacity-75 font-mono">({communityMcps.length})</span>
-          </button>
+          </motion.button>
         </div>
 
         {/* Unique Indian Yantra Search Bar with Kolam Corners */}
-        <div className="relative w-full md:w-96 group">
+        <motion.div
+          whileFocus={{ scale: 1.01 }}
+          className="relative w-full md:w-96 group"
+        >
           {/* 4 Kolam corner brackets */}
           <span className="pointer-events-none absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
           <span className="pointer-events-none absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
@@ -193,7 +204,7 @@ export default function StoreCatalog({
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Unique Indian Category Filter Matrix */}
@@ -203,10 +214,13 @@ export default function StoreCatalog({
             {categories.map((cat) => {
               const isActive = activeCategory === cat;
               return (
-                <button
+                <motion.button
                   key={cat}
+                  variants={filterChipVariants}
+                  whileHover="hover"
+                  whileTap="tap"
                   onClick={() => handleCategoryChange(cat)}
-                  className={`group relative px-3 py-1.5 text-[11px] font-mono whitespace-nowrap transition-all duration-200 border rounded-sm ${
+                  className={`group relative px-3 py-1.5 text-[11px] font-mono whitespace-nowrap transition-colors duration-200 border rounded-sm ${
                     isActive
                       ? 'border-[#F05A28] bg-[#F05A28]/10 text-[#F05A28] font-bold shadow-sm'
                       : 'border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6]/80 dark:bg-[#0B0B0B]/80 text-zinc-600 dark:text-[#A1A1AA] hover:text-[#F05A28] hover:border-[#F05A28]/40'
@@ -222,15 +236,20 @@ export default function StoreCatalog({
                     </span>
                     <span>{cat}</span>
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </div>
       )}
 
-      {/* Grid of Results — Rendered as MandapaPlinthCards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {/* Grid of Results — Rendered as MandapaPlinthCards with Staggered Entrance */}
+      <motion.div
+        variants={staggerContainerVariants}
+        initial="initial"
+        animate="animate"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+      >
         {/* 1. Thin Splices (Native Code Mode) */}
         {(activeTab === 'all' || activeTab === 'splices') &&
           displayedSplices.map((bundle) => (
@@ -279,23 +298,27 @@ export default function StoreCatalog({
               />
             );
           })}
-      </div>
+      </motion.div>
 
       {/* Pagination Controls */}
       {totalVisible > displayLimit && (
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05, y: -2, transition: rubberySpring }}
+            whileTap={{ scale: 0.94 }}
             onClick={() => setDisplayLimit((prev) => prev + 48)}
-            className="w-full sm:w-auto px-6 py-2.5 border border-saffron bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
+            className="w-full sm:w-auto px-6 py-2.5 border border-[#F05A28] bg-[#F05A28] hover:bg-[#D9531E] text-white text-xs font-mono font-bold transition shadow-sm"
           >
             Load More (+48)
-          </button>
-          <button
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.05, y: -2, transition: rubberySpring }}
+            whileTap={{ scale: 0.94 }}
             onClick={() => setDisplayLimit(99999)}
             className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink text-xs font-mono transition"
           >
             Show All ({totalVisible})
-          </button>
+          </motion.button>
         </div>
       )}
 
