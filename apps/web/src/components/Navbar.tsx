@@ -35,12 +35,12 @@ export function Navbar() {
 
   // Dynamic header appearance:
   // Over marquee section: 100% solid opaque background with zero transparency & zero blur to prevent flicker
-  // Everywhere else: deep translucent frosted glassmorphism (more transparent with rich acrylic blur)
+  // Everywhere else: light, crisp glassmorphism with high transparency and subtle blur
   const headerAppearanceClass = isOverMarquee
     ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6] dark:bg-[#000000] backdrop-blur-none shadow-sm'
     : isScrolled
-    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/40 dark:bg-black/40 backdrop-blur-xl shadow-xs'
-    : 'border-transparent bg-[#FAF9F6]/20 dark:bg-black/20 backdrop-blur-md';
+    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/25 dark:bg-black/25 backdrop-blur-md shadow-xs'
+    : 'border-transparent bg-[#FAF9F6]/10 dark:bg-black/10 backdrop-blur-sm';
 
   return (
     <>
