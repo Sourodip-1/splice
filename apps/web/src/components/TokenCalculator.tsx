@@ -4,214 +4,159 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { StripeIcon, GitHubIcon, SlackIcon } from '@/components/svg/McpBrandIcons';
+import {
+  FourPointSparkle,
+  KolamArchBackdrop,
+  GrainNoiseOverlay,
+} from '@/components/svg/ArtisanalEmblems';
 import { SpliceCoworkLoomSvg } from '@/components/svg/SpliceCoworkLoom';
 import { rubberySpring } from '@/lib/animate-ui';
 
-interface ComparisonItem {
-  name: string;
-  endpoints: number;
-  rawTokens: number;
-  spliceTokens: number;
-  savings: string;
-  icon: React.ReactNode;
+interface ValuePillar {
+  title: string;
+  description: string;
 }
 
-const COMPARISON_DATA: ComparisonItem[] = [
+const VALUE_PILLARS: ValuePillar[] = [
   {
-    name: 'Stripe Payments',
-    endpoints: 612,
-    rawTokens: 367200,
-    spliceTokens: 380,
-    savings: '99.9%',
-    icon: <StripeIcon className="w-4 h-4" />,
+    title: '99.9% Context Window Diet',
+    description:
+      'Traditional MCP dumps 380,000+ tokens of raw JSON into prompt context. Splice compiles the entire schema down to 380 tokens.',
   },
   {
-    name: 'GitHub v3 REST',
-    endpoints: 845,
-    rawTokens: 507000,
-    spliceTokens: 380,
-    savings: '99.9%',
-    icon: <GitHubIcon className="w-4 h-4" />,
+    title: 'Multi-API Braid Concurrency',
+    description:
+      'Concurrently splice Stripe, GitHub, Slack, and any OpenAPI server into a single session without context exhaustion.',
   },
   {
-    name: 'Slack Web API',
-    endpoints: 174,
-    rawTokens: 104400,
-    spliceTokens: 380,
-    savings: '99.6%',
-    icon: <SlackIcon className="w-4 h-4" />,
+    title: '1-Turn Sandboxed Execution',
+    description:
+      'Agents write JavaScript to filter, transform, and chain endpoints inside an air-gapped QuickJS isolate in < 14ms.',
   },
 ];
 
 export default function TokenComparisonSection() {
   return (
-    <div className="w-full space-y-6">
-      {/* Clean, Non-Overwhelming Editorial Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06] dark:border-white/[0.06]">
-        <div>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink tracking-tight">
-            The Token Diet Difference
-          </h2>
-          <p className="text-xs sm:text-sm text-achromatic-muted mt-1.5 font-mono">
-            Traditional raw OpenAPI schema dumps vs. Splice 3-tool lean isolates across 3 major APIs.
-          </p>
-        </div>
+    <div className="w-full">
+      {/* 2-Column Comparison Layout (Modeled after Image 2) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Column: Artisanal Periwinkle Visual Card with Loom & Arch Backdrop */}
+        <div className="lg:col-span-5 relative rounded-2xl sm:rounded-3xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden p-6 sm:p-8 flex flex-col justify-between min-h-[380px] sm:min-h-[440px] bg-gradient-to-br from-[#E2ECFE] via-[#D3E2FD] to-[#B8D3FC] dark:from-[#112347] dark:via-[#0D1B37] dark:to-[#081226] shadow-sm">
+          {/* Subtle Grain Overlay */}
+          <GrainNoiseOverlay opacity={0.22} />
 
-        <motion.div whileHover={{ x: 2, transition: rubberySpring }}>
-          <Link
-            href="/store"
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-saffron hover:underline shrink-0"
-          >
-            <span>Explore 1,028+ Servers</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </motion.div>
-      </div>
+          {/* Background Kolam Arch Backdrop */}
+          <div className="absolute inset-x-0 bottom-0 h-48 sm:h-56 pointer-events-none z-0">
+            <KolamArchBackdrop className="w-full h-full text-white/35 dark:text-blue-200/10" />
+          </div>
 
-      {/* Main 2-Column Comparison Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Column: 3-API Comparison Table */}
-        <div className="lg:col-span-7 flex flex-col justify-between border border-black/[0.08] dark:border-white/[0.08] bg-achromatic-surface/90 overflow-hidden">
-          {/* Table Header */}
-          <div className="p-4 sm:p-5 border-b border-black/[0.06] dark:border-white/[0.06] bg-achromatic-elevated/40 flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-achromatic-muted font-bold">
-              3-API Benchmark Teardown
+          {/* Top Card Badge */}
+          <div className="relative z-20 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/70 dark:bg-white/10 text-achromatic-ink backdrop-blur-sm border border-white/40 dark:border-white/10 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
+              Multi-API Splicing Loom
             </span>
-            <span className="text-[11px] font-mono text-saffron font-bold">
-              Zero JSON Prompt Dumps
+            <span className="text-[10px] font-mono text-achromatic-ink/70 font-semibold">
+              3 APIs → 1 Isolate
             </span>
           </div>
 
-          {/* Table Body */}
-          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.06]">
-            {/* Header Row */}
-            <div className="grid grid-cols-12 px-4 sm:px-5 py-2.5 text-[10px] font-mono uppercase tracking-wider text-achromatic-muted font-bold bg-achromatic-bg/50">
-              <div className="col-span-5">API & Endpoints</div>
-              <div className="col-span-3 text-right">Raw MCP Bloat</div>
-              <div className="col-span-2 text-right">Splice</div>
-              <div className="col-span-2 text-right">Saved</div>
+          {/* Centered CoWork Multi-Splicing Loom SVG */}
+          <div className="relative z-20 my-auto py-4 flex items-center justify-center">
+            <div className="w-full max-w-[440px] drop-shadow-sm text-achromatic-ink">
+              <SpliceCoworkLoomSvg className="w-full h-auto" />
             </div>
+          </div>
 
-            {/* 3 API Rows */}
-            {COMPARISON_DATA.map((item) => (
-              <div
-                key={item.name}
-                className="grid grid-cols-12 items-center px-4 sm:px-5 py-3.5 text-xs font-mono transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
-              >
-                {/* API Name + Icon */}
-                <div className="col-span-5 flex items-center gap-2.5 min-w-0 pr-2">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                    {item.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-sans font-bold text-xs sm:text-sm text-achromatic-ink block truncate">
-                      {item.name}
-                    </span>
-                    <span className="text-[10px] text-achromatic-muted block font-mono">
-                      {item.endpoints} endpoints
-                    </span>
-                  </div>
+          {/* Bottom Card Summary */}
+          <div className="relative z-20 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-achromatic-ink/80 font-medium">
+            <span>Air-Gapped QuickJS</span>
+            <span className="text-saffron font-bold">99.9% Token Compression</span>
+          </div>
+        </div>
+
+        {/* Right Column: Editorial Value Pillars & Action */}
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
+          {/* Header */}
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <FourPointSparkle className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+              <span className="text-[11px] font-mono uppercase tracking-widest text-saffron font-bold">
+                Benchmark Comparison
+              </span>
+            </div>
+            <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-normal text-achromatic-ink tracking-tight">
+              The Token Diet Difference
+            </h2>
+            <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
+              Comparing traditional raw JSON schema dumps vs. Splice 3-tool lean isolates.
+            </p>
+          </div>
+
+          {/* 3 Value Pillars with Four-Point Sparkles (Modeled directly on Image 2) */}
+          <div className="space-y-6">
+            {VALUE_PILLARS.map((pillar) => (
+              <div key={pillar.title} className="flex items-start gap-3.5">
+                <div className="mt-1 shrink-0">
+                  <FourPointSparkle className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
                 </div>
-
-                {/* Raw MCP Tokens */}
-                <div className="col-span-3 text-right">
-                  <span className="text-red-500/90 font-bold block">
-                    ~{Math.round(item.rawTokens / 1000)}k tok
-                  </span>
-                  <span className="text-[9px] text-achromatic-muted block line-through hidden sm:block">
-                    {item.rawTokens.toLocaleString()}
-                  </span>
-                </div>
-
-                {/* Splice Tokens */}
-                <div className="col-span-2 text-right">
-                  <span className="text-emerald-500 font-bold block">
-                    {item.spliceTokens} tok
-                  </span>
-                  <span className="text-[9px] text-emerald-500/70 block hidden sm:block">
-                    3 tools
-                  </span>
-                </div>
-
-                {/* Reduction Badge */}
-                <div className="col-span-2 text-right">
-                  <span className="inline-block text-[10px] font-bold px-1.5 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
-                    {item.savings}
-                  </span>
+                <div className="space-y-1">
+                  <h3 className="font-sans font-bold text-base sm:text-lg text-achromatic-ink leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-achromatic-muted leading-relaxed font-sans max-w-xl">
+                    {pillar.description}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Combined Total Summary Row */}
-          <div className="p-4 sm:p-5 border-t border-black/[0.08] dark:border-white/[0.08] bg-achromatic-elevated/60">
-            <div className="grid grid-cols-12 items-center text-xs font-mono">
-              <div className="col-span-5">
-                <span className="font-bold text-achromatic-ink text-xs sm:text-sm block">
-                  All 3 Combined
-                </span>
-                <span className="text-[10px] text-achromatic-muted block">
-                  1,631 total endpoints
-                </span>
+          {/* Concise 3-API Comparison Stats Bar */}
+          <div className="p-3 sm:p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-achromatic-surface/60 backdrop-blur-sm grid grid-cols-3 gap-2 text-center font-mono">
+            <div className="space-y-0.5">
+              <span className="text-[10px] text-achromatic-muted uppercase block">Stripe</span>
+              <div className="text-xs sm:text-sm font-bold text-achromatic-ink">
+                367k <span className="text-achromatic-muted font-normal">→</span>{' '}
+                <span className="text-saffron">380</span>
               </div>
-              <div className="col-span-3 text-right">
-                <span className="text-red-500 font-bold text-xs sm:text-sm block">
-                  ~978k tok
-                </span>
-                <span className="text-[9px] text-red-500/80 block uppercase">
-                  Context Overflow
-                </span>
-              </div>
-              <div className="col-span-2 text-right">
-                <span className="text-emerald-500 font-bold text-xs sm:text-sm block">
-                  1,140 tok
-                </span>
-                <span className="text-[9px] text-emerald-500/80 block uppercase">
-                  &lt; 0.6% Context
-                </span>
-              </div>
-              <div className="col-span-2 text-right">
-                <span className="inline-block text-[10px] font-bold px-2 py-0.5 bg-saffron text-white shadow-xs">
-                  -99.9%
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Multi-Splicing CoWork Loom */}
-        <div className="lg:col-span-5 flex flex-col justify-between border border-black/[0.08] dark:border-white/[0.08] bg-achromatic-surface/90 p-5 sm:p-6 overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-black/[0.06] dark:border-white/[0.06]">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-achromatic-muted font-bold">
-              Multi-API Braid Architecture
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-500 font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Concurrently Spliced</span>
-            </span>
-          </div>
-
-          {/* Animated CoWork Loom SVG */}
-          <div className="py-4 my-auto flex items-center justify-center">
-            <SpliceCoworkLoomSvg className="w-full max-w-[480px] h-auto text-achromatic-ink" />
-          </div>
-
-          {/* Bottom Architecture Indicators */}
-          <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.06] grid grid-cols-2 gap-3 text-xs font-mono">
-            <div className="p-2 border border-black/[0.06] dark:border-white/[0.06] bg-achromatic-elevated/40">
-              <span className="text-[10px] text-achromatic-muted block uppercase">Runtime Protocol</span>
-              <span className="text-[11px] text-achromatic-ink font-bold block truncate">
-                3 Tools: search · desc · exec
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">
+                -99.9%
               </span>
             </div>
-            <div className="p-2 border border-black/[0.06] dark:border-white/[0.06] bg-achromatic-elevated/40">
-              <span className="text-[10px] text-achromatic-muted block uppercase">Execution Latency</span>
-              <span className="text-[11px] text-saffron font-bold block truncate">
-                &lt; 14ms QuickJS Isolate
+            <div className="space-y-0.5 border-x border-black/[0.06] dark:border-white/[0.06]">
+              <span className="text-[10px] text-achromatic-muted uppercase block">GitHub</span>
+              <div className="text-xs sm:text-sm font-bold text-achromatic-ink">
+                507k <span className="text-achromatic-muted font-normal">→</span>{' '}
+                <span className="text-saffron">380</span>
+              </div>
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">
+                -99.9%
               </span>
             </div>
+            <div className="space-y-0.5">
+              <span className="text-[10px] text-achromatic-muted uppercase block">Slack</span>
+              <div className="text-xs sm:text-sm font-bold text-achromatic-ink">
+                104k <span className="text-achromatic-muted font-normal">→</span>{' '}
+                <span className="text-saffron">380</span>
+              </div>
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">
+                -99.6%
+              </span>
+            </div>
+          </div>
+
+          {/* Pill Action Button (Matching Image 2) */}
+          <div className="pt-2">
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                href="/store"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-achromatic-ink text-achromatic-bg hover:opacity-90 font-sans font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm"
+              >
+                <span>Explore 1,028+ Production Schemas</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -219,5 +164,5 @@ export default function TokenComparisonSection() {
   );
 }
 
-// Retain alias for backward compatibility
-export const TokenCalculator = TokenComparisonSection;
+// Retain named export alias for backward compatibility
+export { TokenComparisonSection as TokenCalculator };

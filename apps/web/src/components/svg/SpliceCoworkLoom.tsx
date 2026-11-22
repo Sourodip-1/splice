@@ -106,3 +106,4 @@ export function SpliceCoworkLoomSvg({ className = 'w-full h-auto' }: { className
 }
 
 export default SpliceCoworkLoomSvg;
+

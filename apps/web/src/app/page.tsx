@@ -5,17 +5,16 @@ import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import TokenCalculator from '@/components/TokenCalculator';
+import ProtocolThreeToolsSection from '@/components/ProtocolThreeToolsSection';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
 import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
-import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
-import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
+import { QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { rubberySpring, bouncySpring, smoothSpring, staggerContainerVariants } from '@/lib/animate-ui';
 
 export default function HomePage() {
-  const [activeProtocolTab, setActiveProtocolTab] = useState<'search' | 'describe' | 'execute'>('search');
   const [copiedCli, setCopiedCli] = useState(false);
 
   const handleCopyCli = () => {
@@ -108,154 +107,9 @@ export default function HomePage() {
         <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
       </div>
 
-      {/* 3-Tool Protocol Explorer */}
-      <section id="protocol" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Protocol Architecture</span>
-          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink mt-2">
-            The 3-Tool Code Mode Runtime
-          </h2>
-          <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
-            How Splice replaces 500 endpoint tools with 3 universal primitives.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: Protocol Mandala */}
-          <div className="lg:col-span-5 p-6 border border-achromatic-border bg-achromatic-surface flex flex-col items-center justify-center">
-            <ProtocolMandalaDiagram className="w-full max-w-xs h-auto text-achromatic-muted mb-4" />
-            <div className="grid grid-cols-3 gap-2 w-full pt-4 border-t border-achromatic-border text-center font-mono text-xs">
-              <div className="p-2 border border-achromatic-border bg-achromatic-elevated">
-                <span className="text-[10px] text-achromatic-muted block">01</span>
-                <strong className="text-achromatic-ink text-[11px]">SEARCH</strong>
-              </div>
-              <div className="p-2 border border-achromatic-border bg-achromatic-elevated">
-                <span className="text-[10px] text-achromatic-muted block">02</span>
-                <strong className="text-achromatic-ink text-[11px]">DESCRIBE</strong>
-              </div>
-              <div className="p-2 border border-achromatic-border bg-saffron/10 text-saffron">
-                <span className="text-[10px] text-saffron/80 block">03</span>
-                <strong className="text-saffron text-[11px]">EXECUTE</strong>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Interactive Tabs & Schemas */}
-          <div className="lg:col-span-7 border border-achromatic-border bg-achromatic-surface p-6">
-            <div className="flex items-center gap-2 border-b border-achromatic-border pb-4 mb-4">
-              <motion.button
-                type="button"
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setActiveProtocolTab('search')}
-                className={`px-3 py-1.5 text-xs font-mono transition border ${
-                  activeProtocolTab === 'search'
-                    ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
-                }`}
-              >
-                01 search()
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setActiveProtocolTab('describe')}
-                className={`px-3 py-1.5 text-xs font-mono transition border ${
-                  activeProtocolTab === 'describe'
-                    ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
-                }`}
-              >
-                02 describe()
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setActiveProtocolTab('execute')}
-                className={`px-3 py-1.5 text-xs font-mono transition border ${
-                  activeProtocolTab === 'execute'
-                    ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
-                }`}
-              >
-                03 execute()
-              </motion.button>
-            </div>
-
-            {activeProtocolTab === 'search' && (
-              <div className="space-y-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-saffron">
-                  <YantraSearchReticle className="h-4 w-4 text-saffron" />
-                  <strong className="text-achromatic-ink">In-Sandbox Predicate Filtering</strong>
-                </div>
-                <p className="text-achromatic-muted text-xs leading-relaxed">
-                  Instead of polluting context with 500 endpoint schemas, the model passes a JavaScript filter function to discover exact IDs on demand.
-                </p>
-                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
-                  <pre className="text-[11px]">
-{`// Model calls search tool:
-search({ predicate: "e => e.tags.includes('charges') && e.method === 'POST'" })
-
-// Result:
-[{ "id": "createCharge", "path": "/v1/charges", "summary": "Create a charge" }]`}
-                  </pre>
-                </div>
-              </div>
-            )}
-
-            {activeProtocolTab === 'describe' && (
-              <div className="space-y-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-achromatic-ink">
-                  <SutraSchemaScroll className="h-4 w-4 text-achromatic-ink" />
-                  <strong className="text-achromatic-ink">Just-In-Time TypeScript Signatures</strong>
-                </div>
-                <p className="text-achromatic-muted text-xs leading-relaxed">
-                  Fetches the compact TypeScript interface for only the specific endpoint the agent needs.
-                </p>
-                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
-                  <pre className="text-[11px]">
-{`// Model inspects createCharge:
-describe({ id: "createCharge" })
-
-// Result:
-interface CreateChargeParams {
-  amount: number;       // in cents
-  currency: string;     // e.g. "usd"
-  customer?: string;
-}`}
-                  </pre>
-                </div>
-              </div>
-            )}
-
-            {activeProtocolTab === 'execute' && (
-              <div className="space-y-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-saffron">
-                  <AgniExecuteCore className="h-4 w-4 text-saffron" />
-                  <strong className="text-saffron">One-Turn Sandbox Loop Execution</strong>
-                </div>
-                <p className="text-achromatic-muted text-xs leading-relaxed">
-                  The model writes an async function. Pagination, sorting, and field-extraction happen inside the isolated sandbox—never leaking intermediate rows into context.
-                </p>
-                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
-                  <pre className="text-[11px]">
-{`// Model writes loop inside sandbox:
-execute({
-  code: \`
-    const repos = await client.listUserRepos({ username: "octocat" });
-    return repos.filter(r => r.stargazers_count > 50).map(r => r.name);
-  \`
-})
-
-// Result: ["Spoon-Knife", "Hello-World"] (Only clean answers enter context!)`}
-                  </pre>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+      {/* 3-Tool Protocol Explorer (Modeled after Image 1) */}
+      <section id="protocol" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+        <ProtocolThreeToolsSection />
       </section>
 
       {/* Editorial Hairline Divider */}
