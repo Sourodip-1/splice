@@ -26,10 +26,11 @@ export function Navbar() {
     <>
       {/* Fixed Navigation Bar - Clean Editorial Frosted Glass Header */}
       <header
+        style={{ transform: 'translateZ(0)', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-md ${
           isScrolled
-            ? 'border-black/[0.06] dark:border-white/[0.06] bg-achromatic-bg/85'
-            : 'border-transparent bg-achromatic-bg/95'
+            ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/92 dark:bg-[#000000]/92'
+            : 'border-transparent bg-[#FAF9F6] dark:bg-[#000000]'
         }`}
       >
         <div

@@ -64,12 +64,20 @@ export function FeaturedSplicesSection() {
         .animate-splice-left {
           display: flex;
           width: max-content;
-          animation: spliceMarqueeLeft 38s linear infinite;
+          will-change: transform;
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+          transform: translate3d(0, 0, 0);
+          animation: spliceMarqueeLeft 40s linear infinite;
         }
         .animate-splice-right {
           display: flex;
           width: max-content;
-          animation: spliceMarqueeRight 44s linear infinite;
+          will-change: transform;
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+          transform: translate3d(0, 0, 0);
+          animation: spliceMarqueeRight 46s linear infinite;
         }
         .animate-splice-left:hover,
         .animate-splice-right:hover {
@@ -107,11 +115,14 @@ export function FeaturedSplicesSection() {
         </div>
       </div>
 
-      {/* Calm, Dual-Row Infinite Marquee */}
-      <div className="relative w-full space-y-3">
-        {/* Soft Edge Gradient Vignettes */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 md:w-36 z-20 bg-gradient-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 md:w-36 z-20 bg-gradient-to-l from-background to-transparent" />
+      {/* Calm, Dual-Row Infinite Marquee with Native Hardware Mask Image */}
+      <div
+        className="relative w-full space-y-3"
+        style={{
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+        }}
+      >
 
         {/* Row 1: Leftward Ambient Drift */}
         <div className="overflow-hidden py-1">
