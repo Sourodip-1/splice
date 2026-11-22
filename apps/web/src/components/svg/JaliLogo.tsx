@@ -56,14 +56,14 @@ export function JaliFullLogo({ className = 'h-8' }: { className?: string }) {
     <div className={`inline-flex items-center gap-3 ${className}`}>
       <JaliMark className="h-7 w-7 text-current shrink-0" />
       <div className="flex flex-col">
-        <span className="font-sans font-semibold tracking-[-0.03em] text-lg leading-none text-current">
+        <span className="font-sans font-bold tracking-[-0.03em] text-lg leading-none text-current">
           splice
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground mt-0.5 leading-none opacity-70">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-achromatic-muted mt-0.5 leading-none opacity-70">
           BY POSTPIPE
         </span>
       </div>
+      <div className="h-6 w-[1px] bg-achromatic-border ml-2" />
     </div>
   );
 }
-

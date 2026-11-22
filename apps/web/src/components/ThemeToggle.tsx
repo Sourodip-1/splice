@@ -34,14 +34,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-8 h-8 border border-achromatic-border bg-achromatic-surface" />
+      <div className="w-8 h-8 rounded-full border border-achromatic-border bg-achromatic-surface" />
     );
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="p-1.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink transition flex items-center justify-center cursor-pointer"
+      className="w-8 h-8 rounded-full border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center justify-center cursor-pointer"
       title={isDark ? 'Switch to Light (Warm Alabaster)' : 'Switch to Dark (Strictly Achromatic)'}
       aria-label="Toggle Theme"
     >

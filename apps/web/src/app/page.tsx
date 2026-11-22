@@ -32,60 +32,63 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {/* Editorial Hero Section with Blended Top & Animated Lotus Dome */}
-      <section className="relative -mt-[88px] pt-36 pb-20 text-center overflow-hidden">
-        {/* Background Spirograph Lotus Dome (assets/splice-hero-lotus-dome-animated.svg) */}
-        <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none -z-0">
-          <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-40 dark:opacity-60" />
+      {/* Editorial Hero Section */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-8 pb-20 text-center overflow-hidden">
+        {/* Background Spirograph Lotus Dome */}
+        <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
+          <HeroLotusDome className="w-full max-w-4xl mx-auto h-auto text-achromatic-ink opacity-30 dark:opacity-45" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <div className="inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface/80 px-3 py-1 text-xs font-mono text-achromatic-muted mb-6">
-            <RangoliStars className="h-2.5 text-saffron" />
-            <span>Splice by Postpipe · Sub-1.5k Token MCP Engine</span>
-          </div>
+        <div className="relative z-10 max-w-4xl mx-auto">
+          {/* Clearance so the 8-point Lotus Star sits cleanly centered right above the headline */}
+          <div className="h-28 sm:h-32 pointer-events-none" />
 
-          <h1 className="font-editorial text-5xl sm:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.08]">
-            The Registry & Engine for{' '}
+          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.08]">
+            The Registry &amp; Engine for{' '}
             <span className="italic text-saffron font-editorial">Thin MCPs</span>
           </h1>
 
           <p className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed">
             Stop dumping 50,000 tokens of JSON schemas into your model. Splice compiles your entire API into a{' '}
             <strong className="text-achromatic-ink font-medium">3-tool Code Mode server</strong> consuming{' '}
-            <span className="text-saffron font-bold font-mono">under 380 tokens</span>.
+            <span className="text-saffron font-medium">under 380 tokens.</span>
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 font-mono text-xs">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs">
             <Link
               href="/store"
-              className="px-5 py-2.5 bg-saffron hover:bg-saffron-hover text-white font-bold transition flex items-center gap-1.5"
+              className="px-6 py-2.5 bg-saffron hover:bg-saffron-hover text-white font-semibold rounded-sm transition flex items-center gap-2 shadow-none"
             >
               <span>Browse 1,028+ Store</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               href="/playground"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center gap-1.5"
+              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink font-mono rounded-sm transition flex items-center gap-2"
             >
-              <Terminal className="h-3.5 w-3.5 text-saffron" />
+              <span className="text-achromatic-muted">&gt;_</span>
               <span>Agent Playground</span>
             </Link>
             <a
               href="#calculator"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink transition"
+              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink rounded-sm transition"
             >
               <span>Test Token Diet</span>
             </a>
           </div>
 
           {/* Local CLI Banner */}
-          <div className="mt-8 inline-flex items-center gap-3 border border-achromatic-border bg-achromatic-surface px-4 py-2 font-mono text-xs text-achromatic-muted">
+          <div
+            onClick={handleCopyCli}
+            className="mt-8 inline-flex items-center gap-3 border border-achromatic-border bg-achromatic-surface px-4 py-2 font-mono text-xs rounded-sm cursor-pointer hover:border-achromatic-ink transition"
+            title="Click to copy CLI command"
+          >
             <span className="text-saffron font-bold">$</span>
             <code className="text-achromatic-ink">npx @postpipe/splice serve ./openapi.json</code>
-            <span className="px-1.5 py-0.5 border border-achromatic-border bg-achromatic-elevated text-[10px] uppercase text-achromatic-muted">
-              Air-Gapped QuickJS
+            <span className="px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-[10px] tracking-wider uppercase text-achromatic-muted font-mono rounded-xs">
+              AIR-GAPPED QUICKJS
             </span>
+            {copiedCli && <Check className="h-3.5 w-3.5 text-emerald-500 ml-1" />}
           </div>
         </div>
       </section>
