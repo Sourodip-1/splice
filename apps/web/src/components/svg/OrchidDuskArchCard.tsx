@@ -84,16 +84,45 @@ export function OrchidDuskArchCard({
           <path d="M342 310 C358 286 388 288 404 310 Z" fill="url(#arch-base-orchid-dusk-arch)" />
         </g>
 
-        {/* Crisp White Interlocking Geometric Mandala Crest with Center Diamond */}
+        {/* Signature Splice Jali Mark (White Woven Loops + Central Saffron Diamond Bindu) */}
         {showMandala && (
-          <g className="arch-mandala-crest" transform="translate(200, 96)">
-            <g stroke="#FFFFFF" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
-              <rect x="-24" y="-24" width="48" height="48" rx="4" transform="rotate(0)" />
-              <rect x="-24" y="-24" width="48" height="48" rx="4" transform="rotate(30)" />
-              <rect x="-24" y="-24" width="48" height="48" rx="4" transform="rotate(60)" />
+          <g className="arch-mandala-crest" transform="translate(200, 96) scale(1.15) translate(-32, -32)">
+            {/* Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right */}
+            <g transform="rotate(45 32 32)">
+              <path
+                d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </g>
-            {/* Crisp Center Diamond */}
-            <polygon points="0,-5.2 5.2,0 0,5.2 -5.2,0" fill="#FFFFFF" />
+            {/* Loop 2 (-45 deg): Over at left/right, spliced under at top/bottom */}
+            <g transform="rotate(-45 32 32)">
+              <path
+                d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
+            {/* Central Saffron Diamond Bindu */}
+            <path d="M 32 26.80 L 37.20 32 L 32 37.20 L 26.80 32 Z" fill="#E85D2A" />
           </g>
         )}
       </svg>

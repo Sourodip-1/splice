@@ -32,13 +32,13 @@ export default function TokenComparisonSection() {
   return (
     <div className="w-full">
       {/* 
-        Aligned 2-Column Showcase (Direct Artwork Display - No Outer Card Container):
+        Aligned 2-Column Showcase (Bottom-Aligned with Button):
         - Left: Headline, Subtitle, Numbered Pillars (01, 02, 03), Comparison Stats Box, and Inverted Pill CTA
-        - Right: Expansive OrchidDuskArchCard standing prominently on its own
+        - Right: Expansive OrchidDuskArchCard bottom-aligned with the Explore button
       */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-end">
         {/* Left Column */}
-        <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center space-y-7 sm:space-y-8">
+        <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between space-y-7 sm:space-y-8">
           {/* Header */}
           <div className="space-y-2.5">
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-achromatic-ink tracking-tight">
@@ -122,8 +122,8 @@ export default function TokenComparisonSection() {
           </div>
         </div>
 
-        {/* Right Column: Direct, Large OrchidDuskArchCard (No Outer Card Container) */}
-        <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center w-full">
+        {/* Right Column: Direct, Large OrchidDuskArchCard (Bottom-aligned with button) */}
+        <div className="lg:col-span-6 xl:col-span-6 flex items-end justify-center w-full">
           <OrchidDuskArchCard className="w-full aspect-[4/3] rounded-[24px] sm:rounded-[32px]" />
         </div>
       </div>
