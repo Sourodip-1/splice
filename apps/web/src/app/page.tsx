@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
-import GradientASCII from '@/components/ui/GradientASCII';
 import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
@@ -38,20 +37,6 @@ export default function HomePage() {
         {/* Background Spirograph Lotus Dome with Enlarged Lotus Star */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
-        </div>
-
-        {/* React Bits: GradientASCII Horizon Atmosphere (Reversed to glow from bottom) */}
-        <div className="absolute inset-x-0 bottom-0 h-[480px] sm:h-[540px] md:h-[600px] pointer-events-none z-0 overflow-hidden">
-          <GradientASCII
-            colors={["#d86c1e", "#fffaf6", "#ffc6a5", "#f87a38"]}
-            shape="horizon"
-            reversed={true}
-            characters=" =+xX0S8#@"
-            cellSize={18}
-            density={0.8}
-            mouseInteraction={true}
-            className="w-full h-full"
-          />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">

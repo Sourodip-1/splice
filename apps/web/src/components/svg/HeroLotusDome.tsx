@@ -49,13 +49,19 @@ export function HeroLotusDome({ className = '' }: { className?: string }) {
           }
         `}</style>
         <defs>
-          <clipPath id="dm-clip">
-            <rect x="0" y="0" width="800" height="320" />
-          </clipPath>
+          <linearGradient id="dm-fade-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="white" />
+            <stop offset="60%" stopColor="white" />
+            <stop offset="85%" stopColor="white" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <mask id="dm-fade-mask">
+            <rect x="0" y="0" width="800" height="320" fill="url(#dm-fade-grad)" />
+          </mask>
         </defs>
 
-        {/* 14 Intersecting Spirograph Dome Arcs (Faint Hairline Base + Animated Line Trace) */}
-        <g clipPath="url(#dm-clip)">
+        {/* 14 Intersecting Spirograph Dome Arcs (Smoothly feathered at bottom baseline) */}
+        <g mask="url(#dm-fade-mask)">
           <g stroke="currentColor" strokeWidth="0.85" opacity="0.22">
             <circle cx="237.5" cy="323.3" r="162" />
             <circle cx="247.3" cy="289.4" r="162" />
