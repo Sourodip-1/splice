@@ -53,12 +53,9 @@ export default function HomePage() {
             {/* Perfectly Symmetrical 3-Column Grid guarantees the Star is at EXACTLY 50% dead-center of the Dome Apex */}
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 w-full">
               <span className="text-right whitespace-nowrap">The Registry</span>
-              <motion.div
-                whileHover={{ rotate: 90, transition: rubberySpring }}
-                className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto cursor-pointer"
-              >
+              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto select-none pointer-events-none">
                 <HeroLotusStar className="w-full h-full" />
-              </motion.div>
+              </div>
               <span className="text-left whitespace-nowrap">Engine for</span>
             </div>
             <span className="block italic text-saffron font-editorial mt-1 text-center">
