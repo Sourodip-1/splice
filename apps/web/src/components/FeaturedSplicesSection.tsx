@@ -50,7 +50,7 @@ export function FeaturedSplicesSection() {
   };
 
   return (
-    <section className="relative w-full py-12 sm:py-16 overflow-hidden">
+    <section id="featured-catalog" className="relative w-full py-12 sm:py-16 overflow-hidden">
       {/* Smooth GPU Marquee Keyframes */}
       <style>{`
         @keyframes spliceMarqueeLeft {

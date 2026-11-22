@@ -12,25 +12,40 @@ import { rubberySpring, smoothSpring } from '@/lib/animate-ui';
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isOverMarquee, setIsOverMarquee] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 16);
+
+      const marqueeEl = document.getElementById('featured-catalog');
+      if (marqueeEl) {
+        const rect = marqueeEl.getBoundingClientRect();
+        // If the marquee section reaches the navbar and hasn't completely scrolled past
+        setIsOverMarquee(rect.top <= 75 && rect.bottom >= 10);
+      } else {
+        setIsOverMarquee(false);
+      }
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Dynamic header appearance:
+  // Over marquee section: darker nearly-opaque solid background with zero blur to prevent flicker
+  // Everywhere else: luxury frosted glassmorphic backdrop-blur
+  const headerAppearanceClass = isOverMarquee
+    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/98 dark:bg-[#030303]/98 backdrop-blur-none shadow-sm'
+    : isScrolled
+    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/75 dark:bg-[#000000]/75 backdrop-blur-md shadow-xs'
+    : 'border-transparent bg-[#FAF9F6]/50 dark:bg-[#000000]/50 backdrop-blur-md';
+
   return (
     <>
-      {/* Fixed Navigation Bar - Solid Editorial Header (Zero Blur Flicker) */}
+      {/* Fixed Navigation Bar - Dynamic Frosted Glass with Safe Darker State Over Marquee */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b bg-[#FAF9F6] dark:bg-[#000000] ${
-          isScrolled
-            ? 'border-black/[0.06] dark:border-white/[0.06]'
-            : 'border-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b ${headerAppearanceClass}`}
       >
         <div
           className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300 text-achromatic-ink ${
