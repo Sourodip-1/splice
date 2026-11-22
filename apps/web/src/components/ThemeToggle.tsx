@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = 'w-9 h-9' }: { className?: string }) {
   const [isDark, setIsDark] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
 
@@ -34,14 +34,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-8 h-8 rounded-full border border-achromatic-border bg-achromatic-surface" />
+      <div className={`${className} rounded-full border border-achromatic-border bg-achromatic-surface`} />
     );
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="w-8 h-8 rounded-full border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center justify-center cursor-pointer"
+      className={`${className} rounded-full border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center justify-center cursor-pointer`}
       title={isDark ? 'Switch to Light (Warm Alabaster)' : 'Switch to Dark (Strictly Achromatic)'}
       aria-label="Toggle Theme"
     >
