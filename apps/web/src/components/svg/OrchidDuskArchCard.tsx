@@ -10,16 +10,16 @@ interface OrchidDuskArchCardProps {
 }
 
 /**
- * OrchidDuskArchCard — React + Tailwind (Grain 50% · Watermark ON · Splice Loader Engine)
+ * OrchidDuskArchCard — React + Tailwind (Grain 50% · Splice Loader Engine)
  * Features:
  * - Taller architectural aspect ratio reaching up to 01 Context Window Diet
- * - Official splice-loader.svg counter-rotating weave traces with slow, hypnotic timing (5.4s)
+ * - Official splice-loader.svg counter-rotating weave traces in high-contrast dark ink (#111111)
  * - Stepping rotating saffron diamond bindu (#E85D2A)
- * - "Lift up" animation applied strictly to the inside designs (arches, watermark, logo) on hover,
- *   keeping the outer card container frame perfectly stable
- * - Multi-layer floating parallax arches (Back & Front Jharokha ogee curves)
- * - Concentric rotating watermark halo
- * - Luminous breathing atmospheric radial vignette
+ * - Hypnotic slow timing (5.4s loop)
+ * - Rotating circle watermark behind logo removed per user request
+ * - Logo perfectly anchored in center (no hover transform shift to left corner)
+ * - "Lift up" animation applied strictly to the inside designs (arches, sparkles, logo) on hover
+ * - Outer card container frame remains rock solid
  */
 export function OrchidDuskArchCard({
   className = 'w-full aspect-[4/3.85] rounded-[24px] sm:rounded-[32px]',
@@ -150,18 +150,6 @@ export function OrchidDuskArchCard({
             />
           </g>
 
-          {/* Animated Concentric Dotted Watermark Halo */}
-          <motion.g
-            className="arch-watermark-detail"
-            stroke="#FFFFFF"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
-            style={{ transformOrigin: '200px 122px' }}
-          >
-            <circle cx="200" cy="122" r="62" strokeWidth="1.2" strokeOpacity="0.32" strokeDasharray="3 6" />
-            <circle cx="200" cy="122" r="82" strokeWidth="0.8" strokeOpacity="0.18" strokeDasharray="2 8" />
-          </motion.g>
-
           {/* Layer 1 (Back): Animated Wide Multi-Cusped Mughal / Jharokha Arch */}
           <motion.g
             className="arch-layer-back"
@@ -189,21 +177,39 @@ export function OrchidDuskArchCard({
             <path d="M342 385 C358 354 388 356 404 385 Z" fill="url(#arch-base-orchid-dusk-arch)" />
           </motion.g>
 
-          {/* Signature Splice Loader Logo (Hypnotic Slow Weave Traces + Stepping Saffron Bindu) */}
+          {/* Signature Splice Loader Logo (High-Contrast Dark Ink Traces + Stepping Saffron Bindu) */}
           {showMandala && (
             <g
-              className="arch-mandala-crest transition-transform duration-700 ease-out group-hover:scale-105"
+              className="arch-mandala-crest"
               transform="translate(200, 122) scale(1.25) translate(-32, -32)"
             >
-              {/* Base Structural White Track (opacity 0.22) */}
-              <g mask="url(#arch-jali-load-m1)" opacity="0.22">
-                <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="#FFFFFF" strokeWidth="2.8" />
+              {/* Base Structural Track (high-contrast dark ink, opacity 0.2) */}
+              <g mask="url(#arch-jali-load-m1)" opacity="0.2">
+                <rect
+                  x="10"
+                  y="22"
+                  width="44"
+                  height="20"
+                  rx="10"
+                  transform="rotate(45 32 32)"
+                  stroke="#111111"
+                  strokeWidth="2.8"
+                />
               </g>
-              <g mask="url(#arch-jali-load-m2)" opacity="0.22">
-                <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="#FFFFFF" strokeWidth="2.8" />
+              <g mask="url(#arch-jali-load-m2)" opacity="0.2">
+                <rect
+                  x="10"
+                  y="22"
+                  width="44"
+                  height="20"
+                  rx="10"
+                  transform="rotate(-45 32 32)"
+                  stroke="#111111"
+                  strokeWidth="2.8"
+                />
               </g>
 
-              {/* Active Slow Counter-Rotating Weave Traces from splice-loader.svg */}
+              {/* Active Slow Counter-Rotating Dark Ink Weave Traces from splice-loader.svg */}
               <g mask="url(#arch-jali-load-m1)">
                 <rect
                   className="arch-trace-a"
@@ -213,8 +219,8 @@ export function OrchidDuskArchCard({
                   height="20"
                   rx="10"
                   transform="rotate(45 32 32)"
-                  stroke="#FFFFFF"
-                  strokeWidth="3.2"
+                  stroke="#111111"
+                  strokeWidth="3.4"
                 />
               </g>
               <g mask="url(#arch-jali-load-m2)">
@@ -226,8 +232,8 @@ export function OrchidDuskArchCard({
                   height="20"
                   rx="10"
                   transform="rotate(-45 32 32)"
-                  stroke="#FFFFFF"
-                  strokeWidth="3.2"
+                  stroke="#111111"
+                  strokeWidth="3.4"
                 />
               </g>
 
