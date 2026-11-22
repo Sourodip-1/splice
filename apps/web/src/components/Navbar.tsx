@@ -25,51 +25,52 @@ export function Navbar() {
 
   return (
     <>
-      {/* Sticky Navigation Wrapper - Smoothly transitions up and small on scroll */}
+      {/* Sticky Navigation Bar - Edge-to-edge, full-width, scrolls with the page, compacts on scroll */}
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 pointer-events-none ${
+        className={`sticky top-0 z-40 w-full transition-all duration-300 border-b ${
           isScrolled
-            ? 'pt-2 sm:pt-3 px-3 sm:px-6'
-            : 'pt-0 px-0 bg-achromatic-bg/90 backdrop-blur-sm'
+            ? 'border-[#F05A28]/45 bg-transparent'
+            : 'border-transparent bg-achromatic-bg/90 backdrop-blur-sm'
         }`}
       >
+        {/* Scrolled Saffron Grainient Glassmorphism Background Canvas - Edge-to-edge across entire screen */}
         <div
-          className={`relative mx-auto flex items-center justify-between pointer-events-auto transition-all duration-300 ${
-            isScrolled
-              ? 'max-w-4xl lg:max-w-5xl rounded-full px-5 sm:px-7 py-2 sm:py-2.5 shadow-[0_12px_40px_rgba(217,83,30,0.22)] border border-[#F05A28]/45 text-white'
-              : 'max-w-7xl px-6 sm:px-8 py-4.5 sm:py-5 border-transparent bg-transparent text-achromatic-ink'
+          className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none ${
+            isScrolled ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {/* Scrolled Saffron Grainient Glassmorphism Background Canvas */}
-          <div
-            className={`absolute inset-0 -z-10 rounded-full overflow-hidden transition-opacity duration-300 pointer-events-none ${
-              isScrolled ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <Grainient
-              colors={[
-                '#190a04', // deep obsidian saffron root
-                '#3c1406',
-                '#852707',
-                '#cc4616',
-                '#f05a28', // vibrant saffron
-                '#ffa073', // golden saffron highlight
-              ]}
-              angle={50}
-              flow={0.75}
-              speed={0.4}
-              silk={0.3}
-              grainAmount={0.14}
-              grainSize={1.3}
-              grainAnimated={true}
-              contrast={1.12}
-              saturation={1.25}
-              interactive={false}
-              className="w-full h-full"
-            />
-            {/* Glassmorphism Backdrop Blur & Tint Filter */}
-            <div className="absolute inset-0 backdrop-blur-xl bg-[#0C0C0C]/50 dark:bg-[#050505]/65 border border-white/10 dark:border-white/5" />
-          </div>
+          <Grainient
+            colors={[
+              '#190a04', // deep obsidian saffron root
+              '#3c1406',
+              '#852707',
+              '#cc4616',
+              '#f05a28', // vibrant saffron
+              '#ffa073', // golden saffron highlight
+            ]}
+            angle={50}
+            flow={0.75}
+            speed={0.4}
+            silk={0.3}
+            grainAmount={0.14}
+            grainSize={1.3}
+            grainAnimated={true}
+            contrast={1.12}
+            saturation={1.25}
+            interactive={false}
+            className="w-full h-full"
+          />
+          {/* Glassmorphism Backdrop Blur & Translucent Tint Filter */}
+          <div className="absolute inset-0 backdrop-blur-xl bg-[#0C0C0C]/50 dark:bg-[#050505]/65" />
+        </div>
+
+        <div
+          className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300 ${
+            isScrolled
+              ? 'py-2.5 sm:py-3 text-white'
+              : 'py-4.5 sm:py-5 text-achromatic-ink'
+          }`}
+        >
 
           {/* Brand Logo with Divider */}
           <Link href="/" className="flex items-center gap-3.5 shrink-0 group">
