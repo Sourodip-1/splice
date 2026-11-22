@@ -14,6 +14,8 @@
   --border: #E7E5E0;
   --accent: #E85D2A;
   --accent-subtle: rgba(232, 93, 42, 0.08);
+  --banner-wash: #FAF9F6;
+  --banner-wash-soft: rgba(250, 249, 246, 0.7);
 
   /* Default Typography: Playfair Editorial Luxury + Plus Jakarta Sans */
   --font-serif: 'Playfair Display', 'Instrument Serif', Georgia, serif;
@@ -46,6 +48,8 @@
   --border: #262626;
   --accent: #E85D2A;
   --accent-subtle: rgba(232, 93, 42, 0.14);
+  --banner-wash: #0E0C0A;
+  --banner-wash-soft: rgba(14, 12, 10, 0.7);
 }
 
 html, body {
@@ -101,4 +105,82 @@ html, body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
+}
+
+/* Dual-Wave Converging Grainy Announcement Banner Animation */
+.banner-saffron-wave {
+  animation: saffronWaveLoop 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.banner-base-wave {
+  animation: baseWaveLoop 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes saffronWaveLoop {
+  0% {
+    /* Waves off-screen on the left and right */
+    background: 
+      radial-gradient(circle at -20% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.6) 20%, transparent 45%),
+      radial-gradient(circle at 120% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.6) 20%, transparent 45%);
+    opacity: 0.75;
+  }
+  20% {
+    /* Moving inward towards center */
+    background: 
+      radial-gradient(circle at 25% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.75) 25%, transparent 50%),
+      radial-gradient(circle at 75% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.75) 25%, transparent 50%);
+    opacity: 0.95;
+  }
+  35% {
+    /* Meet and collide in the middle (50%) */
+    background: 
+      radial-gradient(ellipse 45% 150% at 47% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.9) 30%, transparent 60%),
+      radial-gradient(ellipse 45% 150% at 53% 50%, #E85D2A 0%, rgba(232, 93, 42, 0.9) 30%, transparent 60%);
+    opacity: 1;
+  }
+  44%, 54% {
+    /* Spread the warm saffron color to the whole banner */
+    background: linear-gradient(90deg, rgba(232, 93, 42, 0.3) 0%, rgba(232, 93, 42, 0.55) 50%, rgba(232, 93, 42, 0.3) 100%);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes baseWaveLoop {
+  0%, 48% {
+    opacity: 0;
+  }
+  54% {
+    /* Base/white waves entering from left and right */
+    background: 
+      radial-gradient(circle at -20% 50%, var(--banner-wash) 0%, var(--banner-wash-soft) 25%, transparent 50%),
+      radial-gradient(circle at 120% 50%, var(--banner-wash) 0%, var(--banner-wash-soft) 25%, transparent 50%);
+    opacity: 0.75;
+  }
+  68% {
+    /* Traveling toward center */
+    background: 
+      radial-gradient(circle at 25% 50%, var(--banner-wash) 0%, var(--banner-wash-soft) 30%, transparent 55%),
+      radial-gradient(circle at 75% 50%, var(--banner-wash) 0%, var(--banner-wash-soft) 30%, transparent 55%);
+    opacity: 0.95;
+  }
+  78% {
+    /* Meet and collide in the middle */
+    background: 
+      radial-gradient(ellipse 50% 150% at 50% 50%, var(--banner-wash) 0%, var(--banner-wash-soft) 40%, transparent 65%);
+    opacity: 1;
+  }
+  88%, 96% {
+    /* Spread base color across the whole banner */
+    background: var(--banner-wash);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }

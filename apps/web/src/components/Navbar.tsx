@@ -20,19 +20,30 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Announcement Bar with Grainy / Noise Texture and Warm Saffron Tone */}
-      <div className="relative border-b border-achromatic-border bg-[#F5EFEB] dark:bg-[#120E0B] py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
-        {/* Grain / Noise Texture Overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-25 mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          }}
-          aria-hidden="true"
-        />
+      {/* Top Announcement Bar with Converging Dual-Wave Grainy Gradient */}
+      <div className="relative border-b border-achromatic-border py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
+        {/* Animated Converging Gradients Container */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+          {/* Base Background */}
+          <div className="absolute inset-0 bg-[#FAF9F6] dark:bg-[#0E0C0A]" />
+
+          {/* Saffron Wave (moves from left & right, meets in middle, blooms to whole banner) */}
+          <div className="absolute inset-0 banner-saffron-wave pointer-events-none" />
+
+          {/* White / Base Wave (moves from left & right, meets in middle, restores base color) */}
+          <div className="absolute inset-0 banner-base-wave pointer-events-none" />
+
+          {/* Procedural SVG Noise Grain Overlay across the entire moving gradient */}
+          <div
+            className="absolute inset-0 opacity-40 dark:opacity-30 mix-blend-overlay pointer-events-none"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            }}
+          />
+        </div>
 
         <div className="relative z-10 flex items-center justify-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-saffron/12 text-saffron border border-saffron/25 select-none">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-saffron/15 text-saffron border border-saffron/25 select-none">
             <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
             REGISTRY
           </span>

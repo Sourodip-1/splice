@@ -41,12 +41,13 @@ export default function HomePage() {
 
         <div className="relative z-10 max-w-5xl mx-auto">
           <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.12]">
-            <span className="flex items-center justify-center flex-nowrap gap-2 sm:gap-3 md:gap-4 whitespace-nowrap">
-              <span>The Registry</span>
-              <HeroLotusStar className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0" />
-              <span>Engine for</span>
-            </span>
-            <span className="block italic text-saffron font-editorial mt-1">
+            {/* Perfectly Symmetrical 3-Column Grid guarantees the Star is at EXACTLY 50% dead-center of the Dome Apex */}
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 w-full">
+              <span className="text-right whitespace-nowrap">The Registry</span>
+              <HeroLotusStar className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto" />
+              <span className="text-left whitespace-nowrap">Engine for</span>
+            </div>
+            <span className="block italic text-saffron font-editorial mt-1 text-center">
               Thin MCPs
             </span>
           </h1>

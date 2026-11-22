@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -22,10 +22,10 @@ export default function RootLayout({
               (function() {
                 try {
                   var savedTheme = localStorage.getItem('splice-theme');
-                  if (savedTheme === 'light') {
-                    document.documentElement.classList.remove('dark');
-                  } else {
+                  if (savedTheme === 'dark') {
                     document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
                   }
                   var savedFont = localStorage.getItem('splice-font') || 'playfair';
                   document.documentElement.setAttribute('data-font', savedFont);
