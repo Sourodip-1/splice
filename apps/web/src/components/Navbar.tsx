@@ -1,21 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { Copy, Check, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
-  const [copiedCli, setCopiedCli] = useState(false);
-
-  const handleCopyCli = () => {
-    navigator.clipboard.writeText('npx @postpipe/splice');
-    setCopiedCli(true);
-    setTimeout(() => setCopiedCli(false), 2000);
-  };
 
   return (
     <>
@@ -54,20 +47,6 @@ export function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-3.5 shrink-0">
-            {/* CLI Pill with Copy Button */}
-            <button
-              onClick={handleCopyCli}
-              className="hidden lg:inline-flex items-center gap-2 rounded-full border border-achromatic-border bg-achromatic-surface px-4.5 py-2 font-mono text-xs sm:text-[13px] text-achromatic-ink hover:border-achromatic-ink transition cursor-pointer"
-              title="Copy CLI command"
-            >
-              <span>@postpipe/splice</span>
-              {copiedCli ? (
-                <Check className="h-4 w-4 text-emerald-500" />
-              ) : (
-                <Copy className="h-4 w-4 text-achromatic-muted" />
-              )}
-            </button>
-
             {/* Circular Theme Toggle */}
             <ThemeToggle className="w-9 h-9" />
 
