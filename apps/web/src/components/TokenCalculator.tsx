@@ -33,14 +33,18 @@ export default function TokenComparisonSection() {
     <div className="w-full">
       {/* 
         Aligned 2-Column Showcase (Bottom-Aligned with Button):
-        - Left: Headline, Subtitle, Numbered Pillars (01, 02, 03), Comparison Stats Box, and Inverted Pill CTA
-        - Right: Expansive OrchidDuskArchCard bottom-aligned with the Explore button
+        - Left: Benchmark Kicker, Headline, Subtitle, Numbered Pillars (01, 02, 03), Comparison Stats Box, and Pill Button
+        - Right: Expansive OrchidDuskArchCard featuring official Splice Jali Mark, bottom-aligned with Explore button
       */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-end">
         {/* Left Column */}
         <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between space-y-7 sm:space-y-8">
           {/* Header */}
           <div className="space-y-2.5">
+            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-saffron uppercase tracking-widest">
+              <span>✦</span>
+              <span>Benchmark Comparison</span>
+            </div>
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-achromatic-ink tracking-tight">
               The Token Diet Difference
             </h2>
@@ -110,7 +114,7 @@ export default function TokenComparisonSection() {
             </div>
           </div>
 
-          {/* Solid White/Ink Pill Action Button */}
+          {/* Solid White/Ink Pill Action Button (Bottom Baseline Alignment) */}
           <div className="pt-1">
             <Link
               href="/store"
