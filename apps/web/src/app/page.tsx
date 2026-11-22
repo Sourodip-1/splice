@@ -7,22 +7,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import TokenCalculator from '@/components/TokenCalculator';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
+import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
 import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
 import { rubberySpring, bouncySpring, smoothSpring, staggerContainerVariants } from '@/lib/animate-ui';
-
-const FEATURED_SPLICES = [
-  { name: 'stripe', title: 'Stripe Payments', endpoints: 612, reduction: '99.9%', category: 'Billing' },
-  { name: 'github', title: 'GitHub v3 REST', endpoints: 845, reduction: '99.9%', category: 'DevOps' },
-  { name: 'slack', title: 'Slack Web API', endpoints: 174, reduction: '99.6%', category: 'Comms' },
-  { name: 'cloudflare', title: 'Cloudflare API', endpoints: 310, reduction: '99.8%', category: 'Cloud' },
-  { name: 'linear', title: 'Linear Issues', endpoints: 140, reduction: '99.4%', category: 'DevTools' },
-  { name: 'twilio', title: 'Twilio Voice & SMS', endpoints: 320, reduction: '99.8%', category: 'Comms' },
-  { name: 'supabase', title: 'Supabase Data API', endpoints: 95, reduction: '99.1%', category: 'Database' },
-  { name: 'resend', title: 'Resend Transactional', endpoints: 24, reduction: '97.2%', category: 'Comms' },
-];
 
 export default function HomePage() {
   const [activeProtocolTab, setActiveProtocolTab] = useState<'search' | 'describe' | 'execute'>('search');
@@ -104,84 +94,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Jali Divider */}
-      <JaliDivider />
-
-      {/* Popular Pre-Compiled Splices */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Featured Catalog</span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink mt-1">Pre-Compiled Thin Splices</h2>
-            <p className="text-xs text-achromatic-muted mt-1 font-mono">
-              Ready to paste into Claude Desktop, Cursor, or your local terminal.
-            </p>
-          </div>
-
-          <motion.div whileHover={{ x: 3, transition: rubberySpring }}>
-            <Link
-              href="/store"
-              className="text-xs font-mono text-saffron hover:underline flex items-center gap-1 shrink-0"
-            >
-              <span>View all 1,028+ servers &rarr;</span>
-            </Link>
-          </motion.div>
-        </div>
-
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="initial"
-          animate="animate"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {FEATURED_SPLICES.map((s) => (
-            <motion.div
-              key={s.name}
-              whileHover={{ y: -3, transition: rubberySpring }}
-              whileTap={{ scale: 0.98, transition: bouncySpring }}
-              className="flat-card p-5 flex flex-col justify-between group cursor-pointer shadow-sm"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <motion.div
-                    whileHover={{ rotate: 6, transition: rubberySpring }}
-                    className="p-2 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0"
-                  >
-                    {getMcpIcon(s.name, "w-6 h-6")}
-                  </motion.div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
-                    {s.reduction} Saved
-                  </span>
-                </div>
-                <h3 className="font-sans font-bold text-achromatic-ink group-hover:text-saffron transition-colors">{s.title}</h3>
-                <span className="text-xs font-mono text-achromatic-muted">{s.endpoints} Endpoints</span>
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between">
-                <code className="text-[11px] font-mono text-achromatic-muted">/{s.name}</code>
-                <Link
-                  href={`/store?q=${s.name}`}
-                  className="text-xs font-mono font-bold text-achromatic-ink hover:text-saffron flex items-center gap-1"
-                >
-                  <span>Install</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* Jali Divider */}
-      <JaliDivider />
+      {/* Featured Catalog & Pre-Compiled Thin Splices Showcase */}
+      <FeaturedSplicesSection />
 
       {/* Token Calculator Section */}
       <section id="calculator" className="mx-auto max-w-5xl px-6 py-16">
         <TokenCalculator />
       </section>
 
-      {/* Jali Divider */}
-      <JaliDivider />
+      {/* Editorial Hairline Divider */}
+      <div className="mx-auto max-w-7xl px-6 my-4">
+        <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
+      </div>
 
       {/* 3-Tool Protocol Explorer */}
       <section id="protocol" className="mx-auto max-w-7xl px-6 py-20">
@@ -333,8 +257,10 @@ execute({
         </div>
       </section>
 
-      {/* Jali Divider */}
-      <JaliDivider />
+      {/* Editorial Hairline Divider */}
+      <div className="mx-auto max-w-7xl px-6 my-4">
+        <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
+      </div>
 
       {/* CoWork & Enterprise CLI Section */}
       <section className="mx-auto max-w-7xl px-6 py-20">

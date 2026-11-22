@@ -28,7 +28,7 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-md ${
           isScrolled
-            ? 'border-achromatic-border/60 bg-achromatic-bg/85'
+            ? 'border-black/[0.06] dark:border-white/[0.06] bg-achromatic-bg/85'
             : 'border-transparent bg-achromatic-bg/95'
         }`}
       >
@@ -52,7 +52,7 @@ export function Navbar() {
                 }`}
               />
               <div
-                className={`w-[1px] ml-1 hidden sm:block bg-achromatic-border transition-all duration-300 ${
+                className={`w-[1px] ml-1 hidden sm:block bg-black/10 dark:bg-white/[0.08] transition-all duration-300 ${
                   isScrolled ? 'h-5 sm:h-6' : 'h-7 sm:h-8'
                 }`}
               />
