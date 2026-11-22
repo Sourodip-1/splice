@@ -20,18 +20,34 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="border-b border-achromatic-border bg-achromatic-bg py-2 px-4 text-center text-xs font-sans text-achromatic-muted flex items-center justify-center gap-3">
-        <span className="text-saffron font-bold text-xs tracking-widest select-none">★★★</span>
-        <span>
-          Autonomous MCP Registry: <strong className="text-achromatic-ink font-medium">1,028+ Servers</strong> compiled into{' '}
-          <strong className="text-achromatic-ink font-medium">&lt;1,500 token</strong> Code Mode.{' '}
-          <Link href="/store" className="hover:text-achromatic-ink text-achromatic-ink font-medium transition ml-1 inline-flex items-center gap-1 underline-offset-2 hover:underline">
-            <span>Browse Store</span>
-            <span>&rarr;</span>
-          </Link>
-        </span>
-        <span className="text-saffron font-bold text-xs tracking-widest select-none">★★★</span>
+      {/* Top Announcement Bar with Grainy / Noise Texture and Warm Saffron Tone */}
+      <div className="relative border-b border-achromatic-border bg-[#F5EFEB] dark:bg-[#120E0B] py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
+        {/* Grain / Noise Texture Overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-40 dark:opacity-25 mix-blend-overlay"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex items-center justify-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wide bg-saffron/12 text-saffron border border-saffron/25 select-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
+            REGISTRY
+          </span>
+          <span>
+            Autonomous MCP Registry: <strong className="text-achromatic-ink font-semibold">1,028+ Servers</strong> compiled into{' '}
+            <strong className="text-achromatic-ink font-semibold">&lt;1,500 token</strong> Code Mode.{' '}
+            <Link
+              href="/store"
+              className="text-saffron hover:text-saffron-hover font-medium transition ml-1.5 inline-flex items-center gap-1 hover:underline underline-offset-2"
+            >
+              <span>Browse Store</span>
+              <span className="font-mono">&rarr;</span>
+            </Link>
+          </span>
+        </div>
       </div>
 
       {/* Main Navigation - Seamless without bottom border outline */}

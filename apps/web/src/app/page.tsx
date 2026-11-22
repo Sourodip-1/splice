@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
+import { GrainyHorizonShader } from '@/components/ui/grainy-horizon-shader';
 import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
@@ -37,6 +38,23 @@ export default function HomePage() {
         {/* Background Spirograph Lotus Dome with Enlarged Lotus Star */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
+        </div>
+
+        {/* Grainy Horizon Shader (kilo/ui) on top of the SVG to cleanly dissolve the bottom edge */}
+        <div className="absolute inset-x-0 bottom-0 h-64 sm:h-72 md:h-80 pointer-events-none z-[1] overflow-hidden">
+          <GrainyHorizonShader
+            color="#ea580c"
+            secondaryColor="#f59e0b"
+            glowIntensity={1.1}
+            glowSpread={1}
+            grain={0.16}
+            liquidCursor={true}
+            cursorIntensity={1.05}
+            bgColor="transparent"
+            className="w-full h-full bg-transparent"
+          />
+          {/* Feathering gradient so bottom edge seamlessly transitions into page background */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-achromatic-bg to-transparent pointer-events-none opacity-90" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">
