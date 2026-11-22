@@ -77,8 +77,8 @@ export default function HomePage() {
               <span className="text-saffron font-bold">&gt;_</span>
               <span>Agent Playground</span>
             </KolamButton>
-            <KolamButton href="#calculator">
-              <span>Test Token Diet</span>
+            <KolamButton href="#comparison">
+              <span>View Comparison</span>
             </KolamButton>
           </motion.div>
 
@@ -97,8 +97,9 @@ export default function HomePage() {
       {/* Featured Catalog & Pre-Compiled Thin Splices Showcase */}
       <FeaturedSplicesSection />
 
-      {/* Token Calculator Section */}
-      <section id="calculator" className="mx-auto max-w-5xl px-6 py-16">
+      {/* Token Diet Comparison & Multi-Splicing Loom Section */}
+      <section id="comparison" className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+        <div id="calculator" className="sr-only" />
         <TokenCalculator />
       </section>
 

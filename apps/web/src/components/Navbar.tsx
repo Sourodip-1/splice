@@ -96,10 +96,10 @@ export function Navbar() {
 
             <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
-                href="/#calculator"
+                href="/#comparison"
                 className="transition-colors hover:text-achromatic-ink"
               >
-                Calculator
+                Comparison
               </Link>
             </motion.div>
 
