@@ -4,6 +4,7 @@ import { RangoliStars } from '@/components/svg/IndianIcons';
 import { JaliMark } from '@/components/svg/JaliLogo';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
+import { Zap, Globe } from 'lucide-react';
 
 export default async function StorePage() {
   const [bundles, communityMcps] = await Promise.all([
@@ -38,12 +39,14 @@ export default async function StorePage() {
 
         {/* Live Counters */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink">
-            <span className="text-achromatic-muted mr-1.5">⚡ Thin Splices:</span>
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink flex items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-saffron" />
+            <span className="text-achromatic-muted">Thin Splices:</span>
             <strong className="text-saffron font-bold">{bundles.length}</strong>
           </div>
-          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink">
-            <span className="text-achromatic-muted mr-1.5">🌐 Community:</span>
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink flex items-center gap-1.5">
+            <Globe className="h-3.5 w-3.5 text-emerald-500" />
+            <span className="text-achromatic-muted">Community:</span>
             <strong className="text-emerald-500 font-bold">{communityMcps.length}</strong>
           </div>
         </div>

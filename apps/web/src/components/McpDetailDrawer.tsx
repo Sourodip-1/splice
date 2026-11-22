@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, X, Globe } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, X, Globe, Zap } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { JaliMark } from './svg/JaliLogo';
+import { getMcpIcon } from './svg/McpBrandIcons';
 
 export type DetailItem =
   | { type: 'splice'; data: SpliceBundle }
@@ -100,7 +101,9 @@ export function McpDetailDrawer({
         <div>
           <div className="flex items-center justify-between p-6 border-b border-achromatic-border bg-achromatic-bg">
             <div className="flex items-center gap-3">
-              <JaliMark className="h-6 w-6 text-saffron shrink-0" />
+              <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+                {getMcpIcon(slug, "w-6 h-6")}
+              </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-sans font-bold text-lg text-achromatic-ink leading-tight">{title}</h2>
@@ -147,8 +150,9 @@ export function McpDetailDrawer({
 
                 <div>
                   <div className="flex justify-between text-[11px] font-mono mb-1">
-                    <span className="text-saffron font-bold flex items-center gap-1">
-                      <span>⚡ Splice Code Mode</span>
+                    <span className="text-saffron font-bold flex items-center gap-1.5">
+                      <Zap className="h-3 w-3 text-saffron" />
+                      <span>Splice Code Mode</span>
                       <span className="text-[9px] px-1 bg-saffron/20 border border-saffron/40 text-saffron">3 TOOLS</span>
                     </span>
                     <span className="text-emerald-500 font-bold">{spliceTokens} tokens</span>
@@ -274,7 +278,17 @@ export function McpDetailDrawer({
               onClick={handleCopy}
               className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
             >
-              {copied ? '✓ Copied' : 'Copy Config'}
+              {copied ? (
+                <span className="flex items-center gap-1.5 text-emerald-500 font-semibold">
+                  <Check className="h-3.5 w-3.5" />
+                  <span>Copied!</span>
+                </span>
+              ) : (
+                <span className="flex items-center gap-1.5">
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy Config</span>
+                </span>
+              )}
             </button>
           </div>
         </div>

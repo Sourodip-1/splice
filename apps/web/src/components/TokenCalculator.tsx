@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Copy, Flame, Layers, ShieldCheck, Zap } from 'lucide-react';
+import { Check, Copy, Flame, Layers, ShieldCheck, Zap, AlertCircle } from 'lucide-react';
 import { TokenTeardownDiagram } from './svg/TeardownDiagrams';
 import { RangoliStars } from './svg/IndianIcons';
 
@@ -141,8 +141,9 @@ export default function TokenCalculator() {
               <span className="text-xs text-red-500/80 ml-1.5 font-mono">tokens</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-red-500/20 text-[11px] font-mono text-achromatic-muted">
-            ❌ Consumes 40–90% of context window
+          <div className="mt-4 pt-3 border-t border-red-500/20 text-[11px] font-mono text-achromatic-muted flex items-center gap-1.5">
+            <AlertCircle className="h-3.5 w-3.5 text-red-500 shrink-0" />
+            <span>Consumes 40–90% of context window</span>
           </div>
         </div>
 
@@ -182,8 +183,9 @@ export default function TokenCalculator() {
               <span className="text-xs text-saffron ml-1.5 font-mono">Saved</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-achromatic-border text-[11px] font-mono text-achromatic-muted">
-            ⚡ {active.endpoints} endpoints ready instantly
+          <div className="mt-4 pt-3 border-t border-achromatic-border text-[11px] font-mono text-achromatic-muted flex items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-saffron shrink-0" />
+            <span>{active.endpoints} endpoints ready instantly</span>
           </div>
         </div>
       </div>

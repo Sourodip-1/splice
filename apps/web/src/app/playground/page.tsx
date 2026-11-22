@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { Terminal, Play } from 'lucide-react';
+import { Terminal, Play, ShieldCheck, Zap, Check } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { JaliLoader } from '@/components/svg/JaliLoader';
 import { RangoliStars } from '@/components/svg/IndianIcons';
@@ -167,8 +167,9 @@ function PlaygroundContent() {
                 placeholder={spliceName === 'github' ? 'ghp_yourPersonalAccessToken' : spliceName === 'stripe' ? 'sk_test_...' : 'Bearer token...'}
                 className="w-full border border-achromatic-border bg-achromatic-bg px-3 py-2 text-xs text-achromatic-ink focus:border-achromatic-ink focus:outline-none font-mono"
               />
-              <span className="text-[10px] font-mono text-achromatic-muted mt-1.5 block">
-                🔒 Credential Cloaking: Injected at sandbox runtime, zero leakage to model.
+              <span className="text-[10px] font-mono text-achromatic-muted mt-1.5 flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                <span>Credential Cloaking: Injected at sandbox runtime, zero leakage to model.</span>
               </span>
             </div>
 
@@ -193,7 +194,10 @@ function PlaygroundContent() {
 
           {/* Context Token Guarantee Badge */}
           <div className="border border-saffron bg-saffron/5 p-4 text-xs font-mono">
-            <span className="font-bold text-saffron block mb-1">⚡ Fixed 380-Token Context Guarantee</span>
+            <span className="font-bold text-saffron mb-1 flex items-center gap-1.5">
+              <Zap className="h-3.5 w-3.5 shrink-0" />
+              Fixed 380-Token Context Guarantee
+            </span>
             <p className="text-achromatic-muted leading-relaxed">
               This entire interaction took exactly <strong className="text-achromatic-ink">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded the full OpenAPI spec.
             </p>
@@ -239,7 +243,10 @@ function PlaygroundContent() {
             {trace.length > 0 && (
               <div className="mt-4 pt-3 border-t border-achromatic-border flex items-center justify-between font-mono text-[11px] text-achromatic-muted">
                 <span>Execution complete</span>
-                <span className="text-emerald-500 font-bold">✓ Status 200 OK</span>
+                <span className="text-emerald-500 font-bold inline-flex items-center gap-1">
+                  <Check className="h-3.5 w-3.5" />
+                  Status 200 OK
+                </span>
               </div>
             )}
           </div>

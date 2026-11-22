@@ -2,55 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, FileText } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { YantraSearchReticle } from '@/components/svg/IndianIcons';
-
-const LOGO_MAP: Record<string, string> = {
-  stripe: '💳',
-  github: '🐙',
-  slack: '💬',
-  resend: '📧',
-  httpbin: '⚡',
-  spotify: '🎵',
-  digitalocean: '🌊',
-  gitlab: '🦊',
-  sendgrid: '📬',
-  box: '📦',
-  bitbucket: '🪣',
-  netlify: '🌐',
-  postman: '🚀',
-  twilio: '📞',
-  zoom: '📹',
-  vimeo: '🎬',
-  docker: '🐳',
-  asana: '📋',
-  ably: '📡',
-  adyen: '💎',
-  '1password': '🔐',
-  neon: '🐘',
-  obsidian: '📓',
-  snowflake: '❄️',
-  kubernetes: '☸️',
-  firecrawl: '🔥',
-  cloudflare: '☁️',
-  vercel: '▲',
-  browserbase: '🌐',
-  figma: '🎨',
-  google: '🔍',
-  mysql: '🐬',
-  postgres: '🐘',
-  sqlite: '🪶',
-};
-
-function getLogo(name: string): string {
-  const clean = name.toLowerCase();
-  for (const [key, emoji] of Object.entries(LOGO_MAP)) {
-    if (clean.includes(key)) return emoji;
-  }
-  return '📦';
-}
+import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 
 export default function StoreCatalog({
   bundles,
@@ -173,7 +129,7 @@ export default function StoreCatalog({
             }`}
           >
             <Zap className="h-3 w-3" />
-            <span>⚡ Thin Splices ({bundles.length})</span>
+            <span>Thin Splices ({bundles.length})</span>
           </button>
           <button
             onClick={() => handleTabChange('community')}
@@ -184,7 +140,7 @@ export default function StoreCatalog({
             }`}
           >
             <Globe className="h-3 w-3" />
-            <span>🌐 Community Wrapped ({communityMcps.length})</span>
+            <span>Community Wrapped ({communityMcps.length})</span>
           </button>
         </div>
 
@@ -227,7 +183,6 @@ export default function StoreCatalog({
         {/* 1. Thin Splices (Native Code Mode) */}
         {(activeTab === 'all' || activeTab === 'splices') &&
           displayedSplices.map((bundle) => {
-            const logo = getLogo(bundle.name);
             const isCopied = copiedSlug === bundle.name;
 
             return (
@@ -239,7 +194,9 @@ export default function StoreCatalog({
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
+                      <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+                        {getMcpIcon(bundle.name, "w-5 h-5")}
+                      </div>
                       <div>
                         <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
                           {bundle.title}
@@ -309,7 +266,6 @@ export default function StoreCatalog({
         {/* 2. Community MCPs (Universal Code Mode Wrapped) */}
         {(activeTab === 'all' || activeTab === 'community') &&
           displayedCommunity.map((mcp) => {
-            const logo = getLogo(mcp.slug);
             const isCopied = copiedSlug === mcp.slug;
             const isRawMode = !!rawModeCards[mcp.slug];
 
@@ -327,7 +283,9 @@ export default function StoreCatalog({
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
+                      <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+                        {getMcpIcon(mcp.slug, "w-5 h-5")}
+                      </div>
                       <div>
                         <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
                           {mcp.title}
@@ -351,22 +309,24 @@ export default function StoreCatalog({
                         e.stopPropagation();
                         if (isRawMode) toggleRawMode(mcp.slug, e);
                       }}
-                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
+                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
                         !isRawMode ? 'bg-saffron text-white font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                       }`}
                     >
-                      ⚡ Code Mode (380 tok)
+                      <Zap className="h-3 w-3" />
+                      <span>Code Mode (380 tok)</span>
                     </button>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         if (!isRawMode) toggleRawMode(mcp.slug, e);
                       }}
-                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
+                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
                         isRawMode ? 'bg-achromatic-border text-achromatic-ink font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                       }`}
                     >
-                      🐢 Raw MCP (~16k tok)
+                      <FileText className="h-3 w-3" />
+                      <span>Raw MCP (~16k tok)</span>
                     </button>
                   </div>
 

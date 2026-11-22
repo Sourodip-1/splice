@@ -7,18 +7,19 @@ import TokenCalculator from '@/components/TokenCalculator';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
+import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
 
 const FEATURED_SPLICES = [
-  { name: 'stripe', title: 'Stripe Payments', endpoints: 612, reduction: '99.9%', logo: '💳', category: 'Billing' },
-  { name: 'github', title: 'GitHub v3 REST', endpoints: 845, reduction: '99.9%', logo: '🐙', category: 'DevOps' },
-  { name: 'slack', title: 'Slack Web API', endpoints: 174, reduction: '99.6%', logo: '💬', category: 'Comms' },
-  { name: 'cloudflare', title: 'Cloudflare API', endpoints: 310, reduction: '99.8%', logo: '☁️', category: 'Cloud' },
-  { name: 'linear', title: 'Linear Issues', endpoints: 140, reduction: '99.4%', logo: '📐', category: 'DevTools' },
-  { name: 'twilio', title: 'Twilio Voice & SMS', endpoints: 320, reduction: '99.8%', logo: '📞', category: 'Comms' },
-  { name: 'supabase', title: 'Supabase Data API', endpoints: 95, reduction: '99.1%', logo: '⚡', category: 'Database' },
-  { name: 'resend', title: 'Resend Transactional', endpoints: 24, reduction: '97.2%', logo: '📧', category: 'Comms' },
+  { name: 'stripe', title: 'Stripe Payments', endpoints: 612, reduction: '99.9%', category: 'Billing' },
+  { name: 'github', title: 'GitHub v3 REST', endpoints: 845, reduction: '99.9%', category: 'DevOps' },
+  { name: 'slack', title: 'Slack Web API', endpoints: 174, reduction: '99.6%', category: 'Comms' },
+  { name: 'cloudflare', title: 'Cloudflare API', endpoints: 310, reduction: '99.8%', category: 'Cloud' },
+  { name: 'linear', title: 'Linear Issues', endpoints: 140, reduction: '99.4%', category: 'DevTools' },
+  { name: 'twilio', title: 'Twilio Voice & SMS', endpoints: 320, reduction: '99.8%', category: 'Comms' },
+  { name: 'supabase', title: 'Supabase Data API', endpoints: 95, reduction: '99.1%', category: 'Database' },
+  { name: 'resend', title: 'Resend Transactional', endpoints: 24, reduction: '97.2%', category: 'Comms' },
 ];
 
 export default function HomePage() {
@@ -106,7 +107,9 @@ export default function HomePage() {
             <div key={s.name} className="flat-card p-5 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{s.logo}</span>
+                  <div className="p-2 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
+                    {getMcpIcon(s.name, "w-6 h-6")}
+                  </div>
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
                     {s.reduction} Saved
                   </span>
