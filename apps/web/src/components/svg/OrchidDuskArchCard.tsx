@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { motion } from 'motion/react';
 
 interface OrchidDuskArchCardProps {
   className?: string;
@@ -7,122 +10,208 @@ interface OrchidDuskArchCardProps {
 }
 
 /**
- * OrchidDuskArchCard — React + Tailwind (Grain 50% · Watermark ON)
- * Modeled from Grainy SVG Studio with multi-cusped Mughal / Jharokha Ogee Arch,
- * interlocking geometric mandala crest, and 50% contrast-boosted fractal grain overlay.
+ * OrchidDuskArchCard — React + Tailwind (Grain 50% · Watermark ON · Full Motion Suite)
+ * Features:
+ * - Taller architectural aspect ratio reaching up to 01 Context Window Diet
+ * - Animated Splice Jali Mark (swaying woven loops + pulsing saffron diamond bindu)
+ * - Animated rotating concentric watermark halo
+ * - Layered floating parallax arches (Back & Front Jharokha ogee curves)
+ * - Luminous breathing atmospheric radial vignette
+ * - Sacred diamond bindu star sparkles
+ * - In-view spring entrance & interactive hover physics
  */
 export function OrchidDuskArchCard({
-  className = 'w-full aspect-[4/3] rounded-[24px] sm:rounded-[30px]',
+  className = 'w-full aspect-[4/3.85] rounded-[24px] sm:rounded-[32px]',
   showMandala = true,
   children,
 }: OrchidDuskArchCardProps) {
   return (
-    <div
-      className={`group relative overflow-hidden isolate shadow-[0_16px_56px_-12px_rgba(192,148,232,0.4)] dark:shadow-[0_16px_56px_-12px_rgba(192,148,232,0.25)] ${className}`}
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ type: 'spring', damping: 25, stiffness: 120 }}
+      whileHover={{ y: -4, scale: 1.012 }}
+      className={`group relative overflow-hidden isolate shadow-[0_20px_64px_-12px_rgba(192,148,232,0.45)] dark:shadow-[0_20px_64px_-12px_rgba(192,148,232,0.3)] hover:shadow-[0_28px_80px_-12px_rgba(192,148,232,0.65)] transition-all duration-500 ${className}`}
     >
       <svg
-        viewBox="0 0 400 300"
+        viewBox="0 0 400 370"
         className="w-full h-full block"
         preserveAspectRatio="xMidYMid slice"
         fill="none"
         aria-hidden="true"
       >
         <defs>
-          {/* Soft atmospheric radial vignette fading into bright luminous center */}
-          <radialGradient id="vig-orchid-dusk-arch" cx="50%" cy="40%" r="72%" fx="50%" fy="38%">
-            <stop offset="0%" stopColor="#F8F1FE" />
-            <stop offset="56%" stopColor="#DFC5F5" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#C094E8" />
+          {/* Atmospheric Radial Vignette */}
+          <radialGradient id="vig-orchid-dusk-arch" cx="50%" cy="36%" r="76%" fx="50%" fy="34%">
+            <stop offset="0%" stopColor="#FBF4FE" />
+            <stop offset="52%" stopColor="#DFC5F5" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#BE94E8" />
           </radialGradient>
 
           {/* Back cusped Jharokha arch vertical fade gradient */}
           <linearGradient id="arch-back-orchid-dusk-arch" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#9D66D6" stopOpacity="0.92" />
-            <stop offset="52%" stopColor="#BE94E8" stopOpacity="0.58" />
-            <stop offset="100%" stopColor="#EADBF9" stopOpacity="0.12" />
+            <stop offset="0%" stopColor="#9B62D4" stopOpacity="0.94" />
+            <stop offset="50%" stopColor="#BD92E8" stopOpacity="0.62" />
+            <stop offset="100%" stopColor="#EADBF9" stopOpacity="0.14" />
           </linearGradient>
 
           {/* Front nested cusped Jharokha arch vertical fade gradient */}
           <linearGradient id="arch-front-orchid-dusk-arch" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#9058CD" stopOpacity="0.94" />
-            <stop offset="65%" stopColor="#DEC6F6" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#F8F1FE" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#8E52CD" stopOpacity="0.96" />
+            <stop offset="62%" stopColor="#DCBFFA" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#FAF5FE" stopOpacity="0.08" />
           </linearGradient>
 
-          {/* Subtle foreground bottom side-scallops */}
+          {/* Foreground bottom side-scallops */}
           <linearGradient id="arch-base-orchid-dusk-arch" x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#9058CD" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#DEC6F6" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#8E52CD" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#DCBFFA" stopOpacity="0.1" />
           </linearGradient>
         </defs>
 
-        {/* Atmospheric Background */}
-        <rect width="400" height="300" fill="#C094E8" />
-        <rect width="400" height="300" fill="url(#vig-orchid-dusk-arch)" />
+        {/* Base Atmospheric Canvas */}
+        <rect width="400" height="370" fill="#BE94E8" />
 
-        {/* Subtle decorative inner watermark halo behind mandala */}
-        <g className="arch-watermark-detail" stroke="#FFFFFF" strokeWidth="1" strokeOpacity="0.28">
-          <circle cx="200" cy="96" r="56" strokeDasharray="2 5" />
-        </g>
+        {/* Animated Luminous Radial Glow Vignette */}
+        <motion.rect
+          width="400"
+          height="370"
+          fill="url(#vig-orchid-dusk-arch)"
+          animate={{ opacity: [0.9, 1, 0.9], scale: [1, 1.03, 1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '200px 125px' }}
+        />
 
-        {/* Layer 1 (Back): Wide Multi-Cusped Mughal / Jharokha Ogee Arch rising from bottom */}
-        <g className="arch-layer-back">
-          <path
-            d="M-12 310 V248 C14 214 58 208 88 232 C92 192 122 174 162 176 C180 177 194 164 200 146 C206 164 220 177 238 176 C278 174 308 192 312 232 C342 208 386 214 412 248 V310 Z"
-            fill="url(#arch-back-orchid-dusk-arch)"
+        {/* Sacred Star Bindu Sparkles (Ambient Floating Lights) */}
+        <g className="sacred-star-bindus">
+          {/* Top Center Star */}
+          <motion.path
+            d="M 200 42 L 202 46 L 206 48 L 202 50 L 200 54 L 198 50 L 194 48 L 198 46 Z"
+            fill="#FFFFFF"
+            animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.25, 0.85] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '200px 48px' }}
+          />
+          {/* Left Wing Star */}
+          <motion.path
+            d="M 108 82 L 109.8 85.5 L 113.5 87 L 109.8 88.5 L 108 92 L 106.2 88.5 L 102.5 87 L 106.2 85.5 Z"
+            fill="#FFFFFF"
+            animate={{ opacity: [0.25, 0.85, 0.25], scale: [0.8, 1.15, 0.8] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+            style={{ transformOrigin: '108px 87px' }}
+          />
+          {/* Right Wing Star */}
+          <motion.path
+            d="M 292 80 L 293.8 83.5 L 297.5 85 L 293.8 86.5 L 292 90 L 290.2 86.5 L 286.5 85 L 290.2 83.5 Z"
+            fill="#FFFFFF"
+            animate={{ opacity: [0.25, 0.85, 0.25], scale: [0.8, 1.15, 0.8] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 1.8 }}
+            style={{ transformOrigin: '292px 85px' }}
           />
         </g>
 
-        {/* Layer 2 (Front): Nested Foreground Cusped Jharokha Arch + Side Scallops */}
-        <g className="arch-layer-front">
+        {/* Animated Concentric Dotted Watermark Halo */}
+        <motion.g
+          className="arch-watermark-detail"
+          stroke="#FFFFFF"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
+          style={{ transformOrigin: '200px 122px' }}
+        >
+          <circle cx="200" cy="122" r="62" strokeWidth="1.2" strokeOpacity="0.32" strokeDasharray="3 6" />
+          <circle cx="200" cy="122" r="82" strokeWidth="0.8" strokeOpacity="0.18" strokeDasharray="2 8" />
+        </motion.g>
+
+        {/* Layer 1 (Back): Animated Wide Multi-Cusped Mughal / Jharokha Arch */}
+        <motion.g
+          className="arch-layer-back"
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        >
           <path
-            d="M58 310 C68 294 90 290 106 302 C110 264 138 250 168 252 C184 253 195 243 200 228 C205 243 216 253 232 252 C262 250 290 264 294 302 C310 290 332 294 342 310 Z"
+            d="M-12 385 V315 C14 270 58 262 88 294 C92 245 122 224 162 226 C180 227 194 206 200 185 C206 206 220 227 238 226 C278 224 308 245 312 294 C342 262 386 270 412 315 V385 Z"
+            fill="url(#arch-back-orchid-dusk-arch)"
+          />
+        </motion.g>
+
+        {/* Layer 2 (Front): Animated Nested Foreground Cusped Jharokha Arch + Scallops */}
+        <motion.g
+          className="arch-layer-front"
+          animate={{ y: [0, -3.5, 0] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        >
+          <path
+            d="M58 385 C68 365 90 358 106 374 C110 326 138 308 168 310 C184 311 195 298 200 275 C205 298 216 311 232 310 C262 308 290 326 294 374 C310 358 332 365 342 385 Z"
             fill="url(#arch-front-orchid-dusk-arch)"
           />
           {/* Subtle side foreground scallops */}
-          <path d="M-4 310 C12 288 42 286 58 310 Z" fill="url(#arch-base-orchid-dusk-arch)" />
-          <path d="M342 310 C358 286 388 288 404 310 Z" fill="url(#arch-base-orchid-dusk-arch)" />
-        </g>
+          <path d="M-4 385 C12 356 42 354 58 385 Z" fill="url(#arch-base-orchid-dusk-arch)" />
+          <path d="M342 385 C358 354 388 356 404 385 Z" fill="url(#arch-base-orchid-dusk-arch)" />
+        </motion.g>
 
-        {/* Signature Splice Jali Mark (White Woven Loops + Central Saffron Diamond Bindu) */}
+        {/* Signature Splice Jali Mark (Fully Animated Brand Crest) */}
         {showMandala && (
-          <g className="arch-mandala-crest" transform="translate(200, 96) scale(1.15) translate(-32, -32)">
-            {/* Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right */}
-            <g transform="rotate(45 32 32)">
+          <g className="arch-mandala-crest" transform="translate(200, 122) scale(1.22) translate(-32, -32)">
+            {/* Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right with micro-floating sway */}
+            <motion.g
+              animate={{ rotate: [45, 47, 45, 43, 45] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '32px 32px' }}
+            >
               <path
                 d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
                 stroke="#FFFFFF"
-                strokeWidth="4.2"
+                strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
                 stroke="#FFFFFF"
-                strokeWidth="4.2"
+                strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-            </g>
-            {/* Loop 2 (-45 deg): Over at left/right, spliced under at top/bottom */}
-            <g transform="rotate(-45 32 32)">
+            </motion.g>
+
+            {/* Loop 2 (-45 deg): Over at left/right, spliced under at top/bottom with synchronized counter-sway */}
+            <motion.g
+              animate={{ rotate: [-45, -43, -45, -47, -45] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '32px 32px' }}
+            >
               <path
                 d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
                 stroke="#FFFFFF"
-                strokeWidth="4.2"
+                strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
                 stroke="#FFFFFF"
-                strokeWidth="4.2"
+                strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-            </g>
-            {/* Central Saffron Diamond Bindu */}
-            <path d="M 32 26.80 L 37.20 32 L 32 37.20 L 26.80 32 Z" fill="#E85D2A" />
+            </motion.g>
+
+            {/* Central Saffron Diamond Bindu: Animated Breathing Jewel Pulse with Radiant Glow */}
+            <motion.path
+              d="M 32 26.80 L 37.20 32 L 32 37.20 L 26.80 32 Z"
+              fill="#E85D2A"
+              animate={{
+                scale: [1, 1.25, 1],
+                filter: [
+                  'drop-shadow(0 0 0px #E85D2A)',
+                  'drop-shadow(0 0 10px #E85D2A)',
+                  'drop-shadow(0 0 0px #E85D2A)',
+                ],
+              }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ transformOrigin: '32px 32px' }}
+            />
           </g>
         )}
       </svg>
@@ -165,6 +254,6 @@ export function OrchidDuskArchCard({
         </defs>
         <rect width="320" height="200" filter="url(#grain-orchid-dusk-arch)" />
       </svg>
-    </div>
+    </motion.div>
   );
 }

@@ -2,12 +2,20 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
+import { smoothSpring } from '@/lib/animate-ui';
 
 export default function ProtocolThreeToolsSection() {
   return (
     <div className="w-full">
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={smoothSpring}
+        className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
+      >
         <span className="text-[11px] font-mono uppercase tracking-widest text-saffron font-bold">
           Protocol Architecture
         </span>
@@ -17,12 +25,19 @@ export default function ProtocolThreeToolsSection() {
         <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
           How Splice replaces 500+ bloated OpenAPI endpoint tools with 3 sandboxed primitives.
         </p>
-      </div>
+      </motion.div>
 
-      {/* 3 Grainy SVG Studio Feature Cards */}
+      {/* 3 Grainy SVG Studio Feature Cards with Staggered Motion */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
         {/* Card 1: VioletDuskCard — search() In-Sandbox Filter */}
-        <article className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-xl hover:border-zinc-400 dark:hover:border-zinc-700">
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ ...smoothSpring, delay: 0.05 }}
+          whileHover={{ y: -6 }}
+          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+        >
           <div
             className="group relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-2xl isolate"
             style={{
@@ -122,10 +137,17 @@ export default function ProtocolThreeToolsSection() {
               <span>&rarr;</span>
             </Link>
           </div>
-        </article>
+        </motion.article>
 
         {/* Card 2: MarigoldRoseCard — describe() Just-In-Time Hydration */}
-        <article className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-xl hover:border-zinc-400 dark:hover:border-zinc-700">
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ ...smoothSpring, delay: 0.14 }}
+          whileHover={{ y: -6 }}
+          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+        >
           <div
             className="group relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-2xl isolate"
             style={{
@@ -145,7 +167,7 @@ export default function ProtocolThreeToolsSection() {
               fill="none"
               aria-hidden="true"
             >
-              <g stroke="rgba(255,255,255,0.22)" strokeWidth="1.35">
+              <g stroke="rgba(255,255,225,0.22)" strokeWidth="1.35">
                 <path d="M160 65 C195 28 242 26 276 65 C242 104 195 102 160 65 Z" transform="rotate(0 160 65)" />
                 <path d="M160 65 C195 28 242 26 276 65 C242 104 195 102 160 65 Z" transform="rotate(30 160 65)" />
                 <path d="M160 65 C195 28 242 26 276 65 C242 104 195 102 160 65 Z" transform="rotate(60 160 65)" />
@@ -220,10 +242,17 @@ export default function ProtocolThreeToolsSection() {
               <span>&rarr;</span>
             </Link>
           </div>
-        </article>
+        </motion.article>
 
         {/* Card 3: FeatureExecuteCard — execute() Isolated Code Mode */}
-        <article className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-xl hover:border-zinc-400 dark:hover:border-zinc-700">
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ ...smoothSpring, delay: 0.22 }}
+          whileHover={{ y: -6 }}
+          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+        >
           <div
             className="group relative flex aspect-[16/7] items-center justify-center overflow-hidden rounded-2xl isolate"
             style={{
@@ -327,7 +356,7 @@ export default function ProtocolThreeToolsSection() {
               <span>&rarr;</span>
             </Link>
           </div>
-        </article>
+        </motion.article>
       </div>
     </div>
   );

@@ -1,11 +1,21 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import 'lenis/dist/lenis.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { SmoothScroll } from '@/components/SmoothScroll';
 
 export const metadata: Metadata = {
   title: 'Splice by Postpipe — Ultra-Lean Model Context Protocol (MCP) Registry',
   description: 'Your whole API in under 1,500 tokens. 99% less context window bloat for Cursor, Claude Desktop, and Windsurf.',
+  icons: {
+    icon: [
+      { url: '/splice-tab.png', type: 'image/png' },
+      { url: '/favicon.ico' },
+    ],
+    shortcut: '/splice-tab.png',
+    apple: '/splice-tab.png',
+  },
 };
 
 export default function RootLayout({
@@ -16,6 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en" data-font="playfair" suppressHydrationWarning>
       <head>
+        <link rel="icon" type="image/png" href="/splice-tab.png" />
+        <link rel="shortcut icon" href="/splice-tab.png" />
+        <link rel="apple-touch-icon" href="/splice-tab.png" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -36,6 +49,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-achromatic-bg text-achromatic-ink antialiased selection:bg-saffron selection:text-white">
+        <SmoothScroll />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
