@@ -20,28 +20,30 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Announcement Bar with Converging Dual-Wave Grainy Gradient */}
+      {/* Top Announcement Bar */}
       <div className="relative border-b border-achromatic-border py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
-        {/* Animated Converging Beam Gradients Container */}
+        {/* GPU-only animation: only transform + opacity — no background repaints */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
-          {/* Base Background */}
+          {/* Static base */}
           <div className="absolute inset-0 bg-[#FAF9F6] dark:bg-[#0E0C0A]" />
 
-          {/* ── Saffron cycle: two narrow beams travel inward then bloom from centre ── */}
-          <div className="absolute inset-0 banner-beam-left pointer-events-none" />
-          <div className="absolute inset-0 banner-beam-right pointer-events-none" />
-          <div className="absolute inset-0 banner-bloom pointer-events-none" />
+          {/* Left beam: fixed gradient, slides via translateX only */}
+          <div className="banner-beam-l absolute top-0 bottom-0 left-0 w-[50%]"
+            style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(232,93,42,0.0) 50%, rgba(232,93,42,0.75) 88%, rgba(232,93,42,0.95) 100%)', willChange: 'transform, opacity' }} />
 
-          {/* ── Base-wash cycle: two beams then bloom washes banner back to base ─── */}
-          <div className="absolute inset-0 banner-beam-left-wash pointer-events-none" />
-          <div className="absolute inset-0 banner-beam-right-wash pointer-events-none" />
-          <div className="absolute inset-0 banner-bloom-wash pointer-events-none" />
+          {/* Right beam: fixed gradient, slides via translateX only */}
+          <div className="banner-beam-r absolute top-0 bottom-0 right-0 w-[50%]"
+            style={{ background: 'linear-gradient(270deg, transparent 0%, rgba(232,93,42,0.0) 50%, rgba(232,93,42,0.75) 88%, rgba(232,93,42,0.95) 100%)', willChange: 'transform, opacity' }} />
 
-          {/* Procedural SVG Noise Grain Overlay */}
+          {/* Bloom: radial gradient, scaleX 0→1 from centre */}
+          <div className="banner-bloom absolute inset-0"
+            style={{ background: 'radial-gradient(ellipse 100% 300% at 50% 50%, rgba(232,93,42,0.5) 0%, rgba(232,93,42,0.25) 55%, transparent 100%)', transformOrigin: 'center', willChange: 'transform, opacity' }} />
+
+          {/* Noise grain — static */}
           <div
-            className="absolute inset-0 opacity-35 dark:opacity-25 mix-blend-overlay pointer-events-none"
+            className="absolute inset-0 opacity-30 dark:opacity-20 mix-blend-overlay"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
             }}
           />
         </div>

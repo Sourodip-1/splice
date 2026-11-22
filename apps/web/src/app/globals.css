@@ -107,164 +107,58 @@ html, body {
   background: var(--muted);
 }
 
-/* ─── Announcement Banner: Beam-Converge Animation ───────────────────────────
-   Two slim gradient beams travel from outer edges → meet at exact center →
-   a radial bloom spreads from the collision point outward to fill the bar.
-   The cycle then repeats with the base-wash colour.
+/* ─── Announcement Banner: GPU-Composited Beam Animation ─────────────────────
+   RULE: Only `transform` and `opacity` are animated — both run on the GPU
+   compositor thread with zero layout/paint cost. `background` is NEVER animated.
+
+   Mechanic:
+     Phase A (saffron): beams have static gradients; .banner-beam-l slides RIGHT
+     (translateX: -100%→0), .banner-beam-r slides LEFT (translateX: 100%→0).
+     They meet at centre. Then .banner-bloom scaleX: 0→1 fans out from centre.
+   Phase B (base wash): same mechanic with base-colour layer, resetting the bar.
    ─────────────────────────────────────────────────────────────────────────── */
 
-/* Left beam: saffron */
-.banner-beam-left {
-  animation: beamLeft 10s ease-in-out infinite;
+/* ── Left beam (gradient baked in; only transform+opacity move) ───────────── */
+.banner-beam-l {
+  will-change: transform, opacity;
+  animation: bBeamL 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
-/* Right beam: saffron */
-.banner-beam-right {
-  animation: beamRight 10s ease-in-out infinite;
+@keyframes bBeamL {
+  /* hidden, parked off-screen to the left */
+  0%        { transform: translateX(-100%); opacity: 0; }
+  /* enter and begin sliding */
+  3%        { transform: translateX(-100%); opacity: 1; }
+  /* arrive at centre */
+  38%       { transform: translateX(0%);    opacity: 1; }
+  /* hand off to bloom */
+  43%, 100% { transform: translateX(0%);    opacity: 0; }
 }
-/* Centre bloom: saffron spreads outward from 50% */
+
+/* ── Right beam ───────────────────────────────────────────────────────────── */
+.banner-beam-r {
+  will-change: transform, opacity;
+  animation: bBeamR 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes bBeamR {
+  0%        { transform: translateX(100%);  opacity: 0; }
+  3%        { transform: translateX(100%);  opacity: 1; }
+  38%       { transform: translateX(0%);    opacity: 1; }
+  43%, 100% { transform: translateX(0%);    opacity: 0; }
+}
+
+/* ── Saffron bloom: scaleX expands from centre ────────────────────────────── */
 .banner-bloom {
-  animation: bannerBloom 10s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: bBloom 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
-/* Second cycle: base-wash beams + bloom */
-.banner-beam-left-wash {
-  animation: beamLeftWash 10s ease-in-out infinite;
-}
-.banner-beam-right-wash {
-  animation: beamRightWash 10s ease-in-out infinite;
-}
-.banner-bloom-wash {
-  animation: bannerBloomWash 10s ease-in-out infinite;
-}
-
-/* ── Saffron left beam ────────────────────────────────────────────────────── */
-@keyframes beamLeft {
-  /* Beam starts just off the left edge, tiny and bright */
-  0%   { background: linear-gradient(90deg,
-           transparent 0%,
-           rgba(232,93,42,0.0) 0%,  rgba(232,93,42,0.0) 0%,
-           transparent 0%);
-         opacity: 0; }
-  /* Enter: 2% wide beam at x=0 */
-  5%   { background: linear-gradient(90deg,
-           transparent 0%,
-           rgba(232,93,42,0.9) 0%,  rgba(232,93,42,0.9) 2%,
-           transparent 4%);
-         opacity: 1; }
-  /* Travel to center: beam at x=48% (leading edge just left of 50%) */
-  30%  { background: linear-gradient(90deg,
-           transparent 44%,
-           rgba(232,93,42,0.9) 46%, rgba(232,93,42,0.9) 48%,
-           transparent 50%);
-         opacity: 1; }
-  /* Arrive at center: beam collapses to a hairline at 50% */
-  38%  { background: linear-gradient(90deg,
-           transparent 48%,
-           rgba(232,93,42,1.0) 49%, rgba(232,93,42,1.0) 50%,
-           transparent 52%);
-         opacity: 1; }
-  /* Hold for bloom to take over */
-  44%, 100% { opacity: 0; }
-}
-
-/* ── Saffron right beam ───────────────────────────────────────────────────── */
-@keyframes beamRight {
-  0%   { background: linear-gradient(90deg,
-           transparent 100%,
-           rgba(232,93,42,0.0) 100%,
-           transparent 100%);
-         opacity: 0; }
-  5%   { background: linear-gradient(90deg,
-           transparent 96%,
-           rgba(232,93,42,0.9) 98%, rgba(232,93,42,0.9) 100%,
-           transparent 100%);
-         opacity: 1; }
-  30%  { background: linear-gradient(90deg,
-           transparent 50%,
-           rgba(232,93,42,0.9) 52%, rgba(232,93,42,0.9) 54%,
-           transparent 56%);
-         opacity: 1; }
-  38%  { background: linear-gradient(90deg,
-           transparent 48%,
-           rgba(232,93,42,1.0) 50%, rgba(232,93,42,1.0) 51%,
-           transparent 52%);
-         opacity: 1; }
-  44%, 100% { opacity: 0; }
-}
-
-/* ── Saffron centre bloom (radial spreads outward from 50%) ──────────────── */
-@keyframes bannerBloom {
+@keyframes bBloom {
   /* invisible during beam travel */
-  0%, 36% { background: radial-gradient(ellipse 0% 200% at 50% 50%,
-               rgba(232,93,42,1.0) 0%, transparent 0%);
-             opacity: 0; }
-  /* collision flash: tiny bright dot at centre */
-  39%  { background: radial-gradient(ellipse 4% 200% at 50% 50%,
-               rgba(232,93,42,1.0) 0%, rgba(232,93,42,0.6) 60%, transparent 100%);
-         opacity: 1; }
-  /* bloom spreads to fill whole bar */
-  47%  { background: radial-gradient(ellipse 100% 200% at 50% 50%,
-               rgba(232,93,42,0.55) 0%, rgba(232,93,42,0.3) 60%, transparent 100%);
-         opacity: 1; }
+  0%, 36%   { transform: scaleX(0);   opacity: 0; }
+  /* collision flash → expand */
+  40%       { transform: scaleX(0.04); opacity: 1; }
+  50%       { transform: scaleX(1);    opacity: 1; }
   /* hold filled */
-  52%  { background: radial-gradient(ellipse 100% 200% at 50% 50%,
-               rgba(232,93,42,0.4) 0%, rgba(232,93,42,0.2) 70%, transparent 100%);
-         opacity: 1; }
-  /* fade out before wash cycle */
-  58%, 100% { opacity: 0; }
-}
-
-/* ── Base-wash left beam ──────────────────────────────────────────────────── */
-@keyframes beamLeftWash {
-  0%, 56% { opacity: 0; }
-  60%  { background: linear-gradient(90deg,
-           transparent 0%,
-           var(--banner-wash-soft) 0%, var(--banner-wash-soft) 2%,
-           transparent 4%);
-         opacity: 1; }
-  83%  { background: linear-gradient(90deg,
-           transparent 44%,
-           var(--banner-wash-soft) 46%, var(--banner-wash-soft) 48%,
-           transparent 50%);
-         opacity: 1; }
-  90%  { background: linear-gradient(90deg,
-           transparent 48%,
-           var(--banner-wash) 49%, var(--banner-wash) 50%,
-           transparent 52%);
-         opacity: 1; }
-  96%, 100% { opacity: 0; }
-}
-
-/* ── Base-wash right beam ─────────────────────────────────────────────────── */
-@keyframes beamRightWash {
-  0%, 56% { opacity: 0; }
-  60%  { background: linear-gradient(90deg,
-           transparent 96%,
-           var(--banner-wash-soft) 98%, var(--banner-wash-soft) 100%,
-           transparent 100%);
-         opacity: 1; }
-  83%  { background: linear-gradient(90deg,
-           transparent 50%,
-           var(--banner-wash-soft) 52%, var(--banner-wash-soft) 54%,
-           transparent 56%);
-         opacity: 1; }
-  90%  { background: linear-gradient(90deg,
-           transparent 48%,
-           var(--banner-wash) 50%, var(--banner-wash) 51%,
-           transparent 52%);
-         opacity: 1; }
-  96%, 100% { opacity: 0; }
-}
-
-/* ── Base-wash centre bloom ───────────────────────────────────────────────── */
-@keyframes bannerBloomWash {
-  0%, 88% { background: radial-gradient(ellipse 0% 200% at 50% 50%,
-               var(--banner-wash) 0%, transparent 0%);
-             opacity: 0; }
-  91%  { background: radial-gradient(ellipse 4% 200% at 50% 50%,
-               var(--banner-wash) 0%, transparent 100%);
-         opacity: 1; }
-  97%  { background: radial-gradient(ellipse 100% 200% at 50% 50%,
-               var(--banner-wash) 0%, var(--banner-wash-soft) 60%, transparent 100%);
-         opacity: 1; }
-  100% { opacity: 0; }
+  54%       { transform: scaleX(1);    opacity: 0.85; }
+  /* fade before wash cycle */
+  60%, 100% { transform: scaleX(1);    opacity: 0; }
 }
