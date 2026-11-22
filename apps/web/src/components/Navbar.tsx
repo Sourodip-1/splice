@@ -33,8 +33,8 @@ export function Navbar() {
         <span className="text-saffron font-bold text-xs tracking-widest select-none">★★★</span>
       </div>
 
-      {/* Main Navigation */}
-      <header className="sticky top-0 z-40 border-b border-achromatic-border bg-achromatic-bg/95 backdrop-blur-sm">
+      {/* Main Navigation - Seamless without bottom border outline */}
+      <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-3.5">
           {/* Brand Logo with Divider */}
           <Link href="/" className="flex items-center gap-2 transition hover:opacity-85 text-achromatic-ink">
