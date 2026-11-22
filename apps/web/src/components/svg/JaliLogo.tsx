@@ -66,3 +66,4 @@ export function JaliFullLogo({ className = 'h-8' }: { className?: string }) {
     </div>
   );
 }
+

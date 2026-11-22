@@ -68,3 +68,4 @@ export function HeroLotusDome({ className = '' }: { className?: string }) {
     </div>
   );
 }
+

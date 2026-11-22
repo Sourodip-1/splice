@@ -17,7 +17,7 @@ export function Navbar() {
       <div className="border-b border-achromatic-border bg-achromatic-bg py-1.5 px-4 text-center text-[11px] font-mono text-achromatic-muted flex items-center justify-center gap-3">
         <RangoliStars className="hidden sm:inline-flex text-saffron" />
         <span>
-          Autonomous MCP Registry: <strong className="text-white">1,028+ Servers</strong> compiled & wrapped in{' '}
+          Autonomous MCP Registry: <strong className="text-achromatic-ink">1,028+ Servers</strong> compiled & wrapped in{' '}
           <span className="text-saffron font-bold">380-token Code Mode</span>.
         </span>
         <RangoliStars className="hidden sm:inline-flex text-saffron transform scale-x-[-1]" />
@@ -27,7 +27,7 @@ export function Navbar() {
       <header className="sticky top-0 z-40 border-b border-achromatic-border bg-achromatic-bg/95 backdrop-blur-none">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 transition hover:opacity-85">
+          <Link href="/" className="flex items-center gap-2 transition hover:opacity-85 text-achromatic-ink">
             <JaliFullLogo />
           </Link>
 
@@ -35,25 +35,25 @@ export function Navbar() {
           <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-tight text-achromatic-muted">
             <Link
               href="/store"
-              className={`transition hover:text-white ${pathname === '/store' ? 'text-white font-bold' : ''}`}
+              className={`transition hover:text-achromatic-ink ${pathname === '/store' ? 'text-achromatic-ink font-bold' : ''}`}
             >
               Registry
             </Link>
             <Link
               href="/#calculator"
-              className="transition hover:text-white"
+              className="transition hover:text-achromatic-ink"
             >
               Calculator
             </Link>
             <Link
               href="/#protocol"
-              className="transition hover:text-white"
+              className="transition hover:text-achromatic-ink"
             >
               3-Tool Protocol
             </Link>
             <Link
               href="/playground"
-              className={`inline-flex items-center gap-1.5 transition hover:text-white ${
+              className={`inline-flex items-center gap-1.5 transition hover:text-achromatic-ink ${
                 pathname === '/playground' ? 'text-saffron font-bold' : ''
               }`}
             >
@@ -66,7 +66,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <div className="hidden lg:inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface px-3 py-1 font-mono text-xs text-achromatic-muted">
               <span>CLI:</span>
-              <code className="text-white">npx @postpipe/splice</code>
+              <code className="text-achromatic-ink">npx @postpipe/splice</code>
             </div>
 
             <ThemeToggle />

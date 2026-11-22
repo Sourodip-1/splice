@@ -166,3 +166,4 @@ export function JaliSplashModal({ isOpen, onClose }: { isOpen: boolean; onClose:
     </div>
   );
 }
+

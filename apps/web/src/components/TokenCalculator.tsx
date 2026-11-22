@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, Flame, Layers, ShieldCheck, Zap } from 'lucide-react';
 import { TokenTeardownDiagram } from './svg/TeardownDiagrams';
-import { JaliLoader } from './svg/JaliLoader';
 import { RangoliStars } from './svg/IndianIcons';
 
 interface Preset {
@@ -78,7 +77,7 @@ export default function TokenCalculator() {
             <RangoliStars className="h-2.5 text-saffron" />
             <span>Token Diet Teardown Calculator</span>
           </div>
-          <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-white mt-1">
+          <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-achromatic-ink mt-1">
             Calculate your context window savings
           </h3>
         </div>
@@ -91,8 +90,8 @@ export default function TokenCalculator() {
               onClick={() => setSelectedKey(key)}
               className={`px-3 py-1 text-xs font-mono transition ${
                 selectedKey === key
-                  ? 'bg-white text-black font-bold'
-                  : 'text-achromatic-muted hover:text-white'
+                  ? 'bg-achromatic-ink text-achromatic-bg font-bold'
+                  : 'text-achromatic-muted hover:text-achromatic-ink'
               }`}
             >
               {item.name}
@@ -106,7 +105,7 @@ export default function TokenCalculator() {
         <div className="p-4 border border-achromatic-border bg-achromatic-bg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
           <div className="flex items-center gap-2">
             <span className="text-achromatic-muted uppercase">Endpoints in Spec:</span>
-            <strong className="text-white text-sm">{customEndpoints}</strong>
+            <strong className="text-achromatic-ink text-sm">{customEndpoints}</strong>
           </div>
           <input
             type="range"
@@ -121,28 +120,28 @@ export default function TokenCalculator() {
       )}
 
       {/* Visual Teardown Diagram */}
-      <div className="p-4 border border-achromatic-border bg-black">
+      <div className="p-4 border border-achromatic-border bg-achromatic-bg">
         <TokenTeardownDiagram className="w-full max-w-xl mx-auto h-auto text-achromatic-muted" />
       </div>
 
       {/* 3 Metric Comparison Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Traditional MCP Card */}
-        <div className="border border-red-900/50 bg-achromatic-bg p-5 flex flex-col justify-between">
+        <div className="border border-red-500/40 bg-achromatic-bg p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-red-400 uppercase">
+            <div className="flex items-center justify-between text-xs font-mono text-red-500 uppercase">
               <span>Traditional MCP</span>
-              <Flame className="h-4 w-4 text-red-400" />
+              <Flame className="h-4 w-4 text-red-500" />
             </div>
             <p className="text-xs text-achromatic-muted mt-1 font-mono">Dumps full JSON schemas</p>
             <div className="mt-4">
-              <span className="text-3xl font-mono font-bold text-red-400">
+              <span className="text-3xl font-mono font-bold text-red-500">
                 {active.nativeTokens.toLocaleString()}
               </span>
-              <span className="text-xs text-red-400/80 ml-1.5 font-mono">tokens</span>
+              <span className="text-xs text-red-500/80 ml-1.5 font-mono">tokens</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-red-900/30 text-[11px] font-mono text-achromatic-muted">
+          <div className="mt-4 pt-3 border-t border-red-500/20 text-[11px] font-mono text-achromatic-muted">
             ❌ Consumes 40–90% of context window
           </div>
         </div>
@@ -156,13 +155,13 @@ export default function TokenCalculator() {
             </div>
             <p className="text-xs text-achromatic-muted mt-1 font-mono">Fixed 3-tool lean protocol</p>
             <div className="mt-4">
-              <span className="text-3xl font-mono font-bold text-emerald-400">
+              <span className="text-3xl font-mono font-bold text-emerald-500">
                 {active.spliceTokens}
               </span>
-              <span className="text-xs text-emerald-400/80 ml-1.5 font-mono">tokens</span>
+              <span className="text-xs text-emerald-500/80 ml-1.5 font-mono">tokens</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-saffron/30 text-[11px] font-mono text-white flex items-center gap-1.5">
+          <div className="mt-4 pt-3 border-t border-saffron/30 text-[11px] font-mono text-achromatic-ink flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-saffron" />
             <span>Under 0.2% of context window</span>
           </div>
@@ -171,13 +170,13 @@ export default function TokenCalculator() {
         {/* Total Savings Card */}
         <div className="border border-achromatic-border bg-achromatic-bg p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-white uppercase font-bold">
+            <div className="flex items-center justify-between text-xs font-mono text-achromatic-ink uppercase font-bold">
               <span>Token Reduction</span>
-              <Layers className="h-4 w-4 text-white" />
+              <Layers className="h-4 w-4 text-achromatic-ink" />
             </div>
             <p className="text-xs text-achromatic-muted mt-1 font-mono">Zero intermediate bloat</p>
             <div className="mt-4">
-              <span className="text-3xl font-mono font-bold text-white">
+              <span className="text-3xl font-mono font-bold text-achromatic-ink">
                 {active.savings}
               </span>
               <span className="text-xs text-saffron ml-1.5 font-mono">Saved</span>
@@ -195,7 +194,7 @@ export default function TokenCalculator() {
           <button
             onClick={() => setActiveTab('claude')}
             className={`px-3 py-1 text-xs font-mono transition ${
-              activeTab === 'claude' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+              activeTab === 'claude' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             Claude Desktop
@@ -203,7 +202,7 @@ export default function TokenCalculator() {
           <button
             onClick={() => setActiveTab('cursor')}
             className={`px-3 py-1 text-xs font-mono transition ${
-              activeTab === 'cursor' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+              activeTab === 'cursor' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             Cursor
@@ -211,7 +210,7 @@ export default function TokenCalculator() {
           <button
             onClick={() => setActiveTab('cli')}
             className={`px-3 py-1 text-xs font-mono transition ${
-              activeTab === 'cli' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+              activeTab === 'cli' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             CLI

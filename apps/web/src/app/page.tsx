@@ -2,13 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Terminal, Zap, Shield, Sparkles, Layers, Cpu, Code2, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
 import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
-import { JaliMark } from '@/components/svg/JaliLogo';
 
 const FEATURED_SPLICES = [
   { name: 'stripe', title: 'Stripe Payments', endpoints: 612, reduction: '99.9%', logo: '💳', category: 'Billing' },
@@ -36,7 +35,7 @@ export default function HomePage() {
       {/* Editorial Hero Section */}
       <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-20 text-center overflow-hidden">
         {/* Background Spirograph Lotus Dome */}
-        <div className="absolute inset-0 flex items-center justify-center -top-10 pointer-events-none opacity-30">
+        <div className="absolute inset-0 flex items-center justify-center -top-10 pointer-events-none opacity-20 dark:opacity-30">
           <HeroLotusDome className="w-full max-w-4xl" />
         </div>
 
@@ -46,14 +45,14 @@ export default function HomePage() {
             <span>Splice by Postpipe · Sub-1.5k Token MCP Engine</span>
           </div>
 
-          <h1 className="font-editorial text-5xl sm:text-7xl font-normal tracking-tight text-white leading-[1.08]">
+          <h1 className="font-editorial text-5xl sm:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.08]">
             The Registry & Engine for{' '}
             <span className="italic text-saffron font-editorial">Thin MCPs</span>
           </h1>
 
           <p className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed">
             Stop dumping 50,000 tokens of JSON schemas into your model. Splice compiles your entire API into a{' '}
-            <strong className="text-white font-medium">3-tool Code Mode server</strong> consuming{' '}
+            <strong className="text-achromatic-ink font-medium">3-tool Code Mode server</strong> consuming{' '}
             <span className="text-saffron font-bold font-mono">under 380 tokens</span>.
           </p>
 
@@ -67,23 +66,23 @@ export default function HomePage() {
             </Link>
             <Link
               href="/playground"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-white text-white transition flex items-center gap-1.5"
+              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center gap-1.5"
             >
               <Terminal className="h-3.5 w-3.5 text-saffron" />
               <span>Agent Playground</span>
             </Link>
             <a
               href="#calculator"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-white text-achromatic-muted hover:text-white transition"
+              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink transition"
             >
               <span>Test Token Diet</span>
             </a>
           </div>
 
           {/* Local CLI Banner */}
-          <div className="mt-8 inline-flex items-center gap-3 border border-achromatic-border bg-black px-4 py-2 font-mono text-xs text-achromatic-muted">
-            <span className="text-saffron">$</span>
-            <code className="text-white">npx @postpipe/splice serve ./openapi.json</code>
+          <div className="mt-8 inline-flex items-center gap-3 border border-achromatic-border bg-achromatic-surface px-4 py-2 font-mono text-xs text-achromatic-muted">
+            <span className="text-saffron font-bold">$</span>
+            <code className="text-achromatic-ink">npx @postpipe/splice serve ./openapi.json</code>
             <span className="px-1.5 py-0.5 border border-achromatic-border bg-achromatic-elevated text-[10px] uppercase text-achromatic-muted">
               Air-Gapped QuickJS
             </span>
@@ -99,7 +98,7 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Featured Catalog</span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-white mt-1">Pre-Compiled Thin Splices</h2>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink mt-1">Pre-Compiled Thin Splices</h2>
             <p className="text-xs text-achromatic-muted mt-1 font-mono">
               Ready to paste into Claude Desktop, Cursor, or your local terminal.
             </p>
@@ -123,7 +122,7 @@ export default function HomePage() {
                     {s.reduction} Saved
                   </span>
                 </div>
-                <h3 className="font-sans font-bold text-white group-hover:text-saffron transition">{s.title}</h3>
+                <h3 className="font-sans font-bold text-achromatic-ink group-hover:text-saffron transition">{s.title}</h3>
                 <span className="text-xs font-mono text-achromatic-muted">{s.endpoints} Endpoints</span>
               </div>
 
@@ -131,7 +130,7 @@ export default function HomePage() {
                 <code className="text-[11px] font-mono text-achromatic-muted">/{s.name}</code>
                 <Link
                   href={`/store?q=${s.name}`}
-                  className="text-xs font-mono font-bold text-white hover:text-saffron flex items-center gap-1"
+                  className="text-xs font-mono font-bold text-achromatic-ink hover:text-saffron flex items-center gap-1"
                 >
                   <span>Install</span>
                   <ArrowUpRight className="h-3 w-3" />
@@ -157,7 +156,7 @@ export default function HomePage() {
       <section id="protocol" className="mx-auto max-w-7xl px-6 py-20">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Protocol Architecture</span>
-          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-white mt-2">
+          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink mt-2">
             The 3-Tool Code Mode Runtime
           </h2>
           <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
@@ -170,13 +169,13 @@ export default function HomePage() {
           <div className="lg:col-span-5 p-6 border border-achromatic-border bg-achromatic-surface flex flex-col items-center justify-center">
             <ProtocolMandalaDiagram className="w-full max-w-xs h-auto text-achromatic-muted mb-4" />
             <div className="grid grid-cols-3 gap-2 w-full pt-4 border-t border-achromatic-border text-center font-mono text-xs">
-              <div className="p-2 border border-achromatic-border bg-achromatic-bg">
+              <div className="p-2 border border-achromatic-border bg-achromatic-elevated">
                 <span className="text-[10px] text-achromatic-muted block">01</span>
-                <strong className="text-white text-[11px]">SEARCH</strong>
+                <strong className="text-achromatic-ink text-[11px]">SEARCH</strong>
               </div>
-              <div className="p-2 border border-achromatic-border bg-achromatic-bg">
+              <div className="p-2 border border-achromatic-border bg-achromatic-elevated">
                 <span className="text-[10px] text-achromatic-muted block">02</span>
-                <strong className="text-white text-[11px]">DESCRIBE</strong>
+                <strong className="text-achromatic-ink text-[11px]">DESCRIBE</strong>
               </div>
               <div className="p-2 border border-achromatic-border bg-saffron/10 text-saffron">
                 <span className="text-[10px] text-saffron/80 block">03</span>
@@ -193,7 +192,7 @@ export default function HomePage() {
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'search'
                     ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-white'
+                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
                 }`}
               >
                 01 search()
@@ -203,7 +202,7 @@ export default function HomePage() {
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'describe'
                     ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-white'
+                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
                 }`}
               >
                 02 describe()
@@ -213,7 +212,7 @@ export default function HomePage() {
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'execute'
                     ? 'border-saffron bg-saffron text-white font-bold'
-                    : 'border-achromatic-border text-achromatic-muted hover:text-white'
+                    : 'border-achromatic-border text-achromatic-muted hover:text-achromatic-ink'
                 }`}
               >
                 03 execute()
@@ -224,12 +223,12 @@ export default function HomePage() {
               <div className="space-y-3 font-mono text-xs">
                 <div className="flex items-center gap-2 text-saffron">
                   <YantraSearchReticle className="h-4 w-4 text-saffron" />
-                  <strong className="text-white">In-Sandbox Predicate Filtering</strong>
+                  <strong className="text-achromatic-ink">In-Sandbox Predicate Filtering</strong>
                 </div>
                 <p className="text-achromatic-muted text-xs leading-relaxed">
                   Instead of polluting context with 500 endpoint schemas, the model passes a JavaScript filter function to discover exact IDs on demand.
                 </p>
-                <div className="p-3 border border-achromatic-border bg-black text-slate-300">
+                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
                   <pre className="text-[11px]">
 {`// Model calls search tool:
 search({ predicate: "e => e.tags.includes('charges') && e.method === 'POST'" })
@@ -243,14 +242,14 @@ search({ predicate: "e => e.tags.includes('charges') && e.method === 'POST'" })
 
             {activeProtocolTab === 'describe' && (
               <div className="space-y-3 font-mono text-xs">
-                <div className="flex items-center gap-2 text-white">
-                  <SutraSchemaScroll className="h-4 w-4 text-white" />
-                  <strong className="text-white">Just-In-Time TypeScript Signatures</strong>
+                <div className="flex items-center gap-2 text-achromatic-ink">
+                  <SutraSchemaScroll className="h-4 w-4 text-achromatic-ink" />
+                  <strong className="text-achromatic-ink">Just-In-Time TypeScript Signatures</strong>
                 </div>
                 <p className="text-achromatic-muted text-xs leading-relaxed">
                   Fetches the compact TypeScript interface for only the specific endpoint the agent needs.
                 </p>
-                <div className="p-3 border border-achromatic-border bg-black text-slate-300">
+                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
                   <pre className="text-[11px]">
 {`// Model inspects createCharge:
 describe({ id: "createCharge" })
@@ -275,7 +274,7 @@ interface CreateChargeParams {
                 <p className="text-achromatic-muted text-xs leading-relaxed">
                   The model writes an async function. Pagination, sorting, and field-extraction happen inside the isolated sandbox—never leaking intermediate rows into context.
                 </p>
-                <div className="p-3 border border-achromatic-border bg-black text-slate-300">
+                <div className="p-3 border border-achromatic-border bg-achromatic-bg text-achromatic-ink">
                   <pre className="text-[11px]">
 {`// Model writes loop inside sandbox:
 execute({
@@ -301,7 +300,7 @@ execute({
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Enterprise & Multi-Agent</span>
-          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-white mt-2">
+          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink mt-2">
             CoWork Loom & Air-Gapped CLI
           </h2>
           <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
@@ -319,11 +318,11 @@ execute({
                   Cross-API Sandbox
                 </span>
               </div>
-              <h3 className="font-sans font-bold text-white text-lg">CoWork Multi-Splicing Loom</h3>
+              <h3 className="font-sans font-bold text-achromatic-ink text-lg">CoWork Multi-Splicing Loom</h3>
               <p className="text-xs text-achromatic-muted mt-2 leading-relaxed font-mono">
                 Combine Stripe + Slack + GitHub into one unified QuickJS sandbox. Cross-API pipelines execute in 1 turn without inter-agent context roundtrips.
               </p>
-              <div className="mt-4 p-3 border border-achromatic-border bg-black">
+              <div className="mt-4 p-3 border border-achromatic-border bg-achromatic-bg">
                 <CoWorkLoomDiagram className="w-full h-auto text-achromatic-muted" />
               </div>
             </div>
@@ -333,30 +332,30 @@ execute({
           <div className="flat-card p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Edge Security</span>
+                <span className="text-xs font-mono font-bold text-emerald-500 uppercase">Edge Security</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted">
                   Zero VPC Leak
                 </span>
               </div>
-              <h3 className="font-sans font-bold text-white text-lg">QuickJS Yantra Fortress</h3>
+              <h3 className="font-sans font-bold text-achromatic-ink text-lg">QuickJS Yantra Fortress</h3>
               <p className="text-xs text-achromatic-muted mt-2 leading-relaxed font-mono">
                 Hardened isolate with 150ms CPU ceiling, 16MB heap cap, and strict edge credential cloaking. Tokens and keys are injected at edge proxy—never exposed to the LLM.
               </p>
-              <div className="mt-4 p-3 border border-achromatic-border bg-black">
+              <div className="mt-4 p-3 border border-achromatic-border bg-achromatic-bg">
                 <QuickJSYantraFortressDiagram className="w-full h-auto text-achromatic-muted" />
               </div>
             </div>
 
             {/* CLI Snippet */}
             <div className="mt-6 pt-4 border-t border-achromatic-border flex items-center justify-between gap-2">
-              <code className="text-[11px] font-mono text-slate-300 truncate">
+              <code className="text-[11px] font-mono text-achromatic-ink truncate">
                 npx @postpipe/splice serve ./internal-api.json --safe-only
               </code>
               <button
                 onClick={handleCopyCli}
-                className="px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition shrink-0"
+                className="px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition shrink-0"
               >
-                {copiedCli ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedCli ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
             </div>
           </div>

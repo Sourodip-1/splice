@@ -26,3 +26,4 @@ export function JaliDivider({ className = 'w-full my-12' }: { className?: string
     </div>
   );
 }
+

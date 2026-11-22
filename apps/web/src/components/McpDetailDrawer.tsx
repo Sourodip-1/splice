@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, Terminal, X, Zap, Shield, Code2, Globe } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, X, Globe } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { JaliMark } from './svg/JaliLogo';
 
@@ -103,7 +103,7 @@ export function McpDetailDrawer({
               <JaliMark className="h-6 w-6 text-saffron shrink-0" />
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-sans font-bold text-lg text-white leading-tight">{title}</h2>
+                  <h2 className="font-sans font-bold text-lg text-achromatic-ink leading-tight">{title}</h2>
                   <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted uppercase">
                     {category}
                   </span>
@@ -114,7 +114,7 @@ export function McpDetailDrawer({
 
             <button
               onClick={onClose}
-              className="p-1.5 border border-achromatic-border hover:bg-achromatic-elevated text-achromatic-muted hover:text-white transition"
+              className="p-1.5 border border-achromatic-border hover:bg-achromatic-elevated text-achromatic-muted hover:text-achromatic-ink transition"
             >
               <X className="h-4 w-4" />
             </button>
@@ -138,7 +138,7 @@ export function McpDetailDrawer({
                 <div>
                   <div className="flex justify-between text-[11px] font-mono mb-1">
                     <span className="text-achromatic-muted">Raw JSON-RPC MCP</span>
-                    <span className="text-red-400 font-bold">{rawTokens.toLocaleString()} tokens</span>
+                    <span className="text-red-500 font-bold">{rawTokens.toLocaleString()} tokens</span>
                   </div>
                   <div className="w-full h-1.5 bg-achromatic-border overflow-hidden">
                     <div className="h-full bg-red-500/70 w-full" />
@@ -151,7 +151,7 @@ export function McpDetailDrawer({
                       <span>⚡ Splice Code Mode</span>
                       <span className="text-[9px] px-1 bg-saffron/20 border border-saffron/40 text-saffron">3 TOOLS</span>
                     </span>
-                    <span className="text-emerald-400 font-bold">{spliceTokens} tokens</span>
+                    <span className="text-emerald-500 font-bold">{spliceTokens} tokens</span>
                   </div>
                   <div className="w-full h-1.5 bg-achromatic-border overflow-hidden">
                     <div className="h-full bg-emerald-500 w-[4%]" />
@@ -168,12 +168,12 @@ export function McpDetailDrawer({
             {/* Code Mode Integration Generator */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold uppercase text-white">One-Click Code Mode Config</span>
+                <span className="text-xs font-mono font-bold uppercase text-achromatic-ink">One-Click Code Mode Config</span>
                 <div className="flex items-center gap-1 border border-achromatic-border p-0.5">
                   <button
                     onClick={() => setActiveTab('claude')}
                     className={`px-2.5 py-1 text-[11px] font-mono transition ${
-                      activeTab === 'claude' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                      activeTab === 'claude' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                     }`}
                   >
                     Claude Desktop
@@ -181,7 +181,7 @@ export function McpDetailDrawer({
                   <button
                     onClick={() => setActiveTab('cursor')}
                     className={`px-2.5 py-1 text-[11px] font-mono transition ${
-                      activeTab === 'cursor' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                      activeTab === 'cursor' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                     }`}
                   >
                     Cursor
@@ -189,7 +189,7 @@ export function McpDetailDrawer({
                   <button
                     onClick={() => setActiveTab('cli')}
                     className={`px-2.5 py-1 text-[11px] font-mono transition ${
-                      activeTab === 'cli' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                      activeTab === 'cli' ? 'bg-achromatic-ink text-achromatic-bg font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                     }`}
                   >
                     CLI
@@ -197,46 +197,46 @@ export function McpDetailDrawer({
                 </div>
               </div>
 
-              <div className="relative border border-achromatic-border bg-black p-3 font-mono text-xs text-slate-300 overflow-x-auto">
+              <div className="relative border border-achromatic-border bg-achromatic-bg p-3 font-mono text-xs text-achromatic-ink overflow-x-auto">
                 <button
                   onClick={handleCopy}
-                  className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 border border-achromatic-border bg-achromatic-elevated text-[11px] font-mono text-white hover:border-white transition"
+                  className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 border border-achromatic-border bg-achromatic-surface text-[11px] font-mono text-achromatic-ink hover:border-achromatic-ink transition"
                 >
-                  {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
-                <pre className="text-[11px] text-slate-300 pr-16">{currentSnippet}</pre>
+                <pre className="text-[11px] text-achromatic-ink pr-16">{currentSnippet}</pre>
               </div>
             </div>
 
             {/* Tool & Protocol Surface */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold uppercase text-white">Exposed Runtime API</span>
+                <span className="text-xs font-mono font-bold uppercase text-achromatic-ink">Exposed Runtime API</span>
                 <span className="text-[11px] font-mono text-achromatic-muted">
                   {isSplice ? `${endpointCount} REST Endpoints` : 'Wrapped JSON-RPC'}
                 </span>
               </div>
 
-              <div className="border border-achromatic-border divide-y divide-achromatic-border bg-black font-mono text-xs">
+              <div className="border border-achromatic-border divide-y divide-achromatic-border bg-achromatic-bg font-mono text-xs">
                 <div className="p-2.5 flex items-start gap-2">
                   <span className="px-1.5 py-0.5 bg-saffron/15 text-saffron text-[10px] border border-saffron/30">TOOL</span>
                   <div>
-                    <strong className="text-white">search(predicate)</strong>
+                    <strong className="text-achromatic-ink">search(predicate)</strong>
                     <p className="text-[11px] text-achromatic-muted mt-0.5">Filter endpoints/tools inside model sandbox via JavaScript.</p>
                   </div>
                 </div>
                 <div className="p-2.5 flex items-start gap-2">
-                  <span className="px-1.5 py-0.5 bg-white/10 text-white text-[10px] border border-achromatic-border">TOOL</span>
+                  <span className="px-1.5 py-0.5 bg-achromatic-surface text-achromatic-ink text-[10px] border border-achromatic-border">TOOL</span>
                   <div>
-                    <strong className="text-white">describe(id)</strong>
+                    <strong className="text-achromatic-ink">describe(id)</strong>
                     <p className="text-[11px] text-achromatic-muted mt-0.5">Inspect exact TypeScript signature for an endpoint on demand.</p>
                   </div>
                 </div>
                 <div className="p-2.5 flex items-start gap-2">
-                  <span className="px-1.5 py-0.5 bg-emerald-500/15 text-emerald-400 text-[10px] border border-emerald-500/30">TOOL</span>
+                  <span className="px-1.5 py-0.5 bg-emerald-500/15 text-emerald-500 text-[10px] border border-emerald-500/30">TOOL</span>
                   <div>
-                    <strong className="text-white">execute(code)</strong>
+                    <strong className="text-achromatic-ink">execute(code)</strong>
                     <p className="text-[11px] text-achromatic-muted mt-0.5">Execute in-sandbox fetch/call with cloaked keys and pagination loops.</p>
                   </div>
                 </div>
@@ -252,7 +252,7 @@ export function McpDetailDrawer({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
             >
               <Globe className="h-3.5 w-3.5" />
               <span>GitHub Source</span>
@@ -272,7 +272,7 @@ export function McpDetailDrawer({
             )}
             <button
               onClick={handleCopy}
-              className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
+              className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
             >
               {copied ? '✓ Copied' : 'Copy Config'}
             </button>

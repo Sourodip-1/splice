@@ -22,24 +22,24 @@ export default async function StorePage() {
             </span>
           </div>
 
-          <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-white tracking-tight">
+          <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink tracking-tight">
             MCP Store & Registry
           </h1>
 
           <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-2 max-w-2xl leading-relaxed">
-            Browse <strong className="text-white font-mono">{bundles.length + communityMcps.length}+</strong> Model Context Protocol servers. Every server is compiled into or wrapped by Splice’s 3-tool Code Mode runtime, keeping context window consumption strictly under 1,500 tokens.
+            Browse <strong className="text-achromatic-ink font-mono">{bundles.length + communityMcps.length}+</strong> Model Context Protocol servers. Every server is compiled into or wrapped by Splice’s 3-tool Code Mode runtime, keeping context window consumption strictly under 1,500 tokens.
           </p>
         </div>
 
         {/* Live Counters */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-white">
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink">
             <span className="text-achromatic-muted mr-1.5">⚡ Thin Splices:</span>
             <strong className="text-saffron font-bold">{bundles.length}</strong>
           </div>
-          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-white">
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-achromatic-ink">
             <span className="text-achromatic-muted mr-1.5">🌐 Community:</span>
-            <strong className="text-emerald-400 font-bold">{communityMcps.length}</strong>
+            <strong className="text-emerald-500 font-bold">{communityMcps.length}</strong>
           </div>
         </div>
       </div>

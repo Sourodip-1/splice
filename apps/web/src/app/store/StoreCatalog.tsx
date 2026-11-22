@@ -2,11 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
-import { YantraSearchReticle, RangoliStars } from '@/components/svg/IndianIcons';
-import { JaliMark } from '@/components/svg/JaliLogo';
+import { YantraSearchReticle } from '@/components/svg/IndianIcons';
 
 const LOGO_MAP: Record<string, string> = {
   stripe: '💳',
@@ -159,8 +158,8 @@ export default function StoreCatalog({
             onClick={() => handleTabChange('all')}
             className={`px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'all'
-                ? 'bg-white text-black font-bold'
-                : 'text-achromatic-muted hover:text-white'
+                ? 'bg-achromatic-ink text-achromatic-bg font-bold'
+                : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             All Servers ({bundles.length + communityMcps.length})
@@ -170,7 +169,7 @@ export default function StoreCatalog({
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'splices'
                 ? 'bg-saffron text-white font-bold'
-                : 'text-achromatic-muted hover:text-white'
+                : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             <Zap className="h-3 w-3" />
@@ -180,8 +179,8 @@ export default function StoreCatalog({
             onClick={() => handleTabChange('community')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'community'
-                ? 'bg-white text-black font-bold'
-                : 'text-achromatic-muted hover:text-white'
+                ? 'bg-achromatic-ink text-achromatic-bg font-bold'
+                : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             <Globe className="h-3 w-3" />
@@ -191,15 +190,15 @@ export default function StoreCatalog({
 
         {/* Search */}
         <div className="relative w-full md:w-96">
-          <div className="absolute left-3.5 top-3 text-achromatic-muted">
-            <YantraSearchReticle className="h-4 w-4 text-achromatic-muted" />
+          <div className="absolute left-3.5 top-3 text-achromatic-muted pointer-events-none">
+            <YantraSearchReticle className="h-4 w-4" />
           </div>
           <input
             type="text"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
-            className="w-full border border-achromatic-border bg-achromatic-surface pl-10 pr-4 py-2 text-xs font-mono text-white placeholder:text-achromatic-muted focus:border-white focus:outline-none"
+            className="w-full border border-achromatic-border bg-achromatic-surface pl-10 pr-4 py-2 text-xs font-mono text-achromatic-ink placeholder:text-achromatic-muted focus:border-achromatic-ink focus:outline-none"
           />
         </div>
       </div>
@@ -214,7 +213,7 @@ export default function StoreCatalog({
               className={`px-3 py-1 text-[11px] font-mono whitespace-nowrap transition border ${
                 activeCategory === cat
                   ? 'border-saffron bg-saffron/10 text-saffron font-bold'
-                  : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:text-white hover:border-achromatic-muted'
+                  : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:text-achromatic-ink hover:border-achromatic-ink'
               }`}
             >
               {cat}
@@ -242,7 +241,7 @@ export default function StoreCatalog({
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
                       <div>
-                        <h2 className="font-sans font-bold text-white text-base leading-tight group-hover:text-saffron transition">
+                        <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
                           {bundle.title}
                         </h2>
                         <span className="text-[11px] text-achromatic-muted font-mono">/{bundle.name}</span>
@@ -258,19 +257,19 @@ export default function StoreCatalog({
                   </p>
 
                   {/* Metrics Badges */}
-                  <div className="mt-4 grid grid-cols-2 gap-2 p-2.5 border border-achromatic-border bg-achromatic-bg text-xs font-mono">
+                  <div className="mt-4 grid grid-cols-2 gap-2 p-2.5 border border-achromatic-border bg-achromatic-elevated text-xs font-mono">
                     <div>
                       <span className="text-achromatic-muted text-[10px] block uppercase">Endpoints</span>
-                      <strong className="text-white">{bundle.endpoints.length}</strong>
+                      <strong className="text-achromatic-ink">{bundle.endpoints.length}</strong>
                     </div>
                     <div>
                       <span className="text-achromatic-muted text-[10px] block uppercase">Schema Context</span>
-                      <strong className="text-emerald-400 font-bold">{bundle.metrics.spliceMcpTokens} tokens</strong>
+                      <strong className="text-emerald-500 font-bold">{bundle.metrics.spliceMcpTokens} tokens</strong>
                     </div>
                   </div>
 
                   {/* Command preview */}
-                  <div className="mt-3 p-2 border border-achromatic-border bg-black text-[11px] font-mono text-slate-300 truncate">
+                  <div className="mt-3 p-2 border border-achromatic-border bg-achromatic-bg text-[11px] font-mono text-achromatic-ink truncate">
                     <code>npx @postpipe/splice serve {bundle.name}</code>
                   </div>
                 </div>
@@ -279,17 +278,17 @@ export default function StoreCatalog({
                 <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
                   <button
                     onClick={(e) => handleCopy(`npx @postpipe/splice serve ${bundle.name}`, bundle.name, e)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
                     title="Copy CLI command"
                   >
-                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                     <span>{isCopied ? 'Copied' : 'Run CLI'}</span>
                   </button>
 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedItem({ type: 'splice', data: bundle })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
                     >
                       <Info className="h-3.5 w-3.5" />
                       <span>Inspect</span>
@@ -330,7 +329,7 @@ export default function StoreCatalog({
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
                       <div>
-                        <h2 className="font-sans font-bold text-white text-base leading-tight group-hover:text-saffron transition">
+                        <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
                           {mcp.title}
                         </h2>
                         <span className="text-[11px] text-achromatic-muted font-mono">@{mcp.slug}</span>
@@ -345,15 +344,15 @@ export default function StoreCatalog({
                     {mcp.description || 'Community Model Context Protocol server.'}
                   </p>
 
-                  {/* Mode Selector Toggle: Splice Code Mode (380 tok) vs Raw MCP (~15k tok) */}
-                  <div className="mt-4 flex items-center justify-between border border-achromatic-border p-1 bg-achromatic-bg" onClick={(e) => e.stopPropagation()}>
+                  {/* Mode Selector Toggle: Splice Code Mode (380 tok) vs Raw MCP (~16k tok) */}
+                  <div className="mt-4 flex items-center justify-between border border-achromatic-border p-1 bg-achromatic-elevated" onClick={(e) => e.stopPropagation()}>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         if (isRawMode) toggleRawMode(mcp.slug, e);
                       }}
                       className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
-                        !isRawMode ? 'bg-saffron text-white font-bold' : 'text-achromatic-muted hover:text-white'
+                        !isRawMode ? 'bg-saffron text-white font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                       }`}
                     >
                       ⚡ Code Mode (380 tok)
@@ -364,7 +363,7 @@ export default function StoreCatalog({
                         if (!isRawMode) toggleRawMode(mcp.slug, e);
                       }}
                       className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
-                        isRawMode ? 'bg-achromatic-border text-white font-bold' : 'text-achromatic-muted hover:text-white'
+                        isRawMode ? 'bg-achromatic-border text-achromatic-ink font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
                       }`}
                     >
                       🐢 Raw MCP (~16k tok)
@@ -372,7 +371,7 @@ export default function StoreCatalog({
                   </div>
 
                   {/* Command snippet display */}
-                  <div className="mt-2 p-2 border border-achromatic-border bg-black text-[11px] font-mono text-slate-300 truncate">
+                  <div className="mt-2 p-2 border border-achromatic-border bg-achromatic-bg text-[11px] font-mono text-achromatic-ink truncate">
                     <code>{displayedCmd}</code>
                   </div>
                 </div>
@@ -403,17 +402,17 @@ export default function StoreCatalog({
                         e
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
                     title={isRawMode ? 'Copy raw MCP config' : 'Copy 380-token Splice Code Mode config'}
                   >
-                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                     <span>{isCopied ? 'Copied' : isRawMode ? 'Copy Raw' : 'Copy Code Mode'}</span>
                   </button>
 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedItem({ type: 'community', data: mcp })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
                     >
                       <Info className="h-3.5 w-3.5" />
                       <span>Inspect</span>
@@ -424,7 +423,7 @@ export default function StoreCatalog({
                         href={mcp.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 border border-achromatic-border text-achromatic-muted hover:text-white transition"
+                        className="p-1.5 border border-achromatic-border text-achromatic-muted hover:text-achromatic-ink transition"
                         title="GitHub Source"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -448,7 +447,7 @@ export default function StoreCatalog({
           </button>
           <button
             onClick={() => setDisplayLimit(99999)}
-            className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-white text-achromatic-muted hover:text-white text-xs font-mono transition"
+            className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink text-xs font-mono transition"
           >
             Show All ({totalVisible})
           </button>

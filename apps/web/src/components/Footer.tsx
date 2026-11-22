@@ -15,29 +15,29 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <JaliMark className="h-5 w-5 text-saffron shrink-0" />
             <div className="flex flex-col">
-              <span className="font-bold text-white tracking-tight">Splice by Postpipe</span>
+              <span className="font-bold text-achromatic-ink tracking-tight">Splice by Postpipe</span>
               <span className="text-[11px] text-achromatic-muted">The Registry & Engine for Sub-1.5k Token MCPs.</span>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs">
-            <Link href="/store" className="hover:text-white transition">
+            <Link href="/store" className="hover:text-achromatic-ink transition">
               Registry
             </Link>
-            <Link href="/playground" className="hover:text-white transition">
+            <Link href="/playground" className="hover:text-achromatic-ink transition">
               Agent Playground
             </Link>
             <a
               href="https://github.com/postpipe/splice"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition"
+              className="hover:text-achromatic-ink transition"
             >
               GitHub
             </a>
             <button
               onClick={() => setIsSplashOpen(true)}
-              className="px-2 py-1 border border-achromatic-border hover:border-white text-saffron transition text-[11px]"
+              className="px-2 py-1 border border-achromatic-border hover:border-achromatic-ink text-saffron transition text-[11px]"
             >
               ↺ Replay Splash
             </button>

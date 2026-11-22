@@ -187,3 +187,4 @@ export function CoWorkLoomDiagram({ className = 'w-full h-auto' }: { className?:
     </svg>
   );
 }
+
