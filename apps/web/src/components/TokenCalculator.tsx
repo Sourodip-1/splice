@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Zap, Check, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { StripeIcon, GitHubIcon, SlackIcon } from '@/components/svg/McpBrandIcons';
 import { SpliceCoworkLoomSvg } from '@/components/svg/SpliceCoworkLoom';
 import { rubberySpring } from '@/lib/animate-ui';
@@ -78,9 +78,8 @@ export default function TokenComparisonSection() {
             <span className="text-[11px] font-mono uppercase tracking-widest text-achromatic-muted font-bold">
               3-API Benchmark Teardown
             </span>
-            <span className="text-[11px] font-mono text-saffron font-bold flex items-center gap-1">
-              <Zap className="w-3 h-3 text-saffron" />
-              <span>Zero JSON Prompt Dumps</span>
+            <span className="text-[11px] font-mono text-saffron font-bold">
+              Zero JSON Prompt Dumps
             </span>
           </div>
 
