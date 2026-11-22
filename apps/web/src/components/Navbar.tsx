@@ -21,8 +21,9 @@ export function Navbar() {
       const marqueeEl = document.getElementById('featured-catalog');
       if (marqueeEl) {
         const rect = marqueeEl.getBoundingClientRect();
-        // If the marquee section reaches the navbar and hasn't completely scrolled past
-        setIsOverMarquee(rect.top <= 75 && rect.bottom >= 10);
+        // The navbar is fixed top-0 with ~70-84px height.
+        // It stays fully opaque while any part of the marquee is under the navbar:
+        setIsOverMarquee(rect.top <= 85 && rect.bottom >= 0);
       } else {
         setIsOverMarquee(false);
       }
@@ -33,13 +34,13 @@ export function Navbar() {
   }, []);
 
   // Dynamic header appearance:
-  // Over marquee section: darker nearly-opaque solid background with zero blur to prevent flicker
+  // Over marquee section: 100% solid opaque background with zero transparency & zero blur to prevent flicker
   // Everywhere else: luxury frosted glassmorphic backdrop-blur
   const headerAppearanceClass = isOverMarquee
-    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/98 dark:bg-[#030303]/98 backdrop-blur-none shadow-sm'
+    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6] dark:bg-[#000000] backdrop-blur-none shadow-sm'
     : isScrolled
-    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/75 dark:bg-[#000000]/75 backdrop-blur-md shadow-xs'
-    : 'border-transparent bg-[#FAF9F6]/50 dark:bg-[#000000]/50 backdrop-blur-md';
+    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/80 dark:bg-black/80 backdrop-blur-md shadow-xs'
+    : 'border-transparent bg-[#FAF9F6]/60 dark:bg-black/60 backdrop-blur-md';
 
   return (
     <>
