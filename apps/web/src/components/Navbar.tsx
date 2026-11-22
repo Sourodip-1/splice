@@ -22,22 +22,26 @@ export function Navbar() {
     <>
       {/* Top Announcement Bar with Converging Dual-Wave Grainy Gradient */}
       <div className="relative border-b border-achromatic-border py-2 px-4 text-center text-xs font-sans text-achromatic-muted overflow-hidden">
-        {/* Animated Converging Gradients Container */}
+        {/* Animated Converging Beam Gradients Container */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
           {/* Base Background */}
           <div className="absolute inset-0 bg-[#FAF9F6] dark:bg-[#0E0C0A]" />
 
-          {/* Saffron Wave (moves from left & right, meets in middle, blooms to whole banner) */}
-          <div className="absolute inset-0 banner-saffron-wave pointer-events-none" />
+          {/* ── Saffron cycle: two narrow beams travel inward then bloom from centre ── */}
+          <div className="absolute inset-0 banner-beam-left pointer-events-none" />
+          <div className="absolute inset-0 banner-beam-right pointer-events-none" />
+          <div className="absolute inset-0 banner-bloom pointer-events-none" />
 
-          {/* White / Base Wave (moves from left & right, meets in middle, restores base color) */}
-          <div className="absolute inset-0 banner-base-wave pointer-events-none" />
+          {/* ── Base-wash cycle: two beams then bloom washes banner back to base ─── */}
+          <div className="absolute inset-0 banner-beam-left-wash pointer-events-none" />
+          <div className="absolute inset-0 banner-beam-right-wash pointer-events-none" />
+          <div className="absolute inset-0 banner-bloom-wash pointer-events-none" />
 
-          {/* Procedural SVG Noise Grain Overlay across the entire moving gradient */}
+          {/* Procedural SVG Noise Grain Overlay */}
           <div
-            className="absolute inset-0 opacity-40 dark:opacity-30 mix-blend-overlay pointer-events-none"
+            className="absolute inset-0 opacity-35 dark:opacity-25 mix-blend-overlay pointer-events-none"
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
             }}
           />
         </div>
