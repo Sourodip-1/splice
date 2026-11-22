@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { Check } from 'lucide-react';
-import { rubberySpring, bouncySpring } from '@/lib/animate-ui';
+import { rubberySpring, bouncySpring, smoothSpring } from '@/lib/animate-ui';
 
 /* =========================================================================
    1. Lotus Bloom Fill Button (Terracotta Saffron)
@@ -190,25 +190,53 @@ interface KolamButtonProps {
   disabled?: boolean;
 }
 
-export function KolamCorners() {
+export function KolamCorners({ isCopied = false }: { isCopied?: boolean }) {
   return (
     <>
-      <svg className="kc tl absolute w-3.5 h-3.5 top-[-4px] left-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <motion.svg
+        animate={isCopied ? { scale: 1.15, x: -1, y: -1 } : { scale: 1, x: 0, y: 0 }}
+        transition={rubberySpring}
+        className="kc tl absolute w-3.5 h-3.5 top-[-4px] left-[-4px] text-[#F05A28] pointer-events-none"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+      >
         <path d="M1 13V4C1 2 2 1 4 1H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="5" cy="5" r="1.2" fill="currentColor" />
-      </svg>
-      <svg className="kc tr absolute w-3.5 h-3.5 top-[-4px] right-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      </motion.svg>
+      <motion.svg
+        animate={isCopied ? { scale: 1.15, x: 1, y: -1 } : { scale: 1, x: 0, y: 0 }}
+        transition={rubberySpring}
+        className="kc tr absolute w-3.5 h-3.5 top-[-4px] right-[-4px] text-[#F05A28] pointer-events-none"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+      >
         <path d="M13 13V4C13 2 12 1 10 1H1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="9" cy="5" r="1.2" fill="currentColor" />
-      </svg>
-      <svg className="kc bl absolute w-3.5 h-3.5 bottom-[-4px] left-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      </motion.svg>
+      <motion.svg
+        animate={isCopied ? { scale: 1.15, x: -1, y: 1 } : { scale: 1, x: 0, y: 0 }}
+        transition={rubberySpring}
+        className="kc bl absolute w-3.5 h-3.5 bottom-[-4px] left-[-4px] text-[#F05A28] pointer-events-none"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+      >
         <path d="M1 1V10C1 12 2 13 4 13H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="5" cy="9" r="1.2" fill="currentColor" />
-      </svg>
-      <svg className="kc br absolute w-3.5 h-3.5 bottom-[-4px] right-[-4px] text-[#F05A28] pointer-events-none" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      </motion.svg>
+      <motion.svg
+        animate={isCopied ? { scale: 1.15, x: 1, y: 1 } : { scale: 1, x: 0, y: 0 }}
+        transition={rubberySpring}
+        className="kc br absolute w-3.5 h-3.5 bottom-[-4px] right-[-4px] text-[#F05A28] pointer-events-none"
+        viewBox="0 0 14 14"
+        fill="none"
+        aria-hidden="true"
+      >
         <path d="M13 1V10C13 12 12 13 10 13H1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="9" cy="9" r="1.2" fill="currentColor" />
-      </svg>
+      </motion.svg>
     </>
   );
 }
@@ -290,34 +318,77 @@ export function KolamCliButton({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(command);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(command);
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <motion.div
       whileHover={{ y: -1, transition: rubberySpring }}
-      whileTap={{ scale: 0.99, transition: bouncySpring }}
+      whileTap={{ scale: 0.985, transition: smoothSpring }}
       className="inline-flex"
     >
       <button
         type="button"
         onClick={handleCopy}
-        className={`group relative flex items-center gap-3 px-5 py-2.5 rounded-sm border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] text-zinc-900 dark:text-[#F4F4F5] font-mono text-xs cursor-pointer shadow-sm transition-colors hover:border-[#F05A28]/50 ${className}`}
+        className={`group relative flex items-center gap-3 px-5 py-2.5 rounded-sm border font-mono text-xs cursor-pointer shadow-sm transition-all duration-300 ${
+          copied
+            ? 'border-emerald-500/60 dark:border-emerald-500/50 bg-emerald-500/[0.04]'
+            : 'border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] hover:border-[#F05A28]/60'
+        } text-zinc-900 dark:text-[#F4F4F5] ${className}`}
         title="Click to copy CLI command"
       >
-        <KolamCorners />
-        <span className="text-[#F05A28] font-bold select-none">$</span>
-        <span className="font-mono text-xs">{command}</span>
-        <span className="ml-2 px-2 py-0.5 rounded text-[10px] uppercase font-mono tracking-wider border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#161616] text-zinc-500 dark:text-[#71717A] group-hover:text-zinc-800 dark:group-hover:text-[#F4F4F5] group-hover:border-[#F05A28]/40 transition-colors">
-          {copied ? (
-            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-[#10B981] font-semibold">
-              <Check className="h-3 w-3" /> Copied!
-            </span>
-          ) : (
-            'AIR-GAPPED QUICKJS'
-          )}
+        <KolamCorners isCopied={copied} />
+        <span
+          className={`font-bold select-none transition-colors duration-300 ${
+            copied ? 'text-emerald-500' : 'text-[#F05A28]'
+          }`}
+        >
+          $
+        </span>
+        <span className="font-mono text-xs select-all">{command}</span>
+        <span
+          className={`ml-2 w-[142px] h-6 inline-flex items-center justify-center px-2 py-0.5 rounded text-[10px] uppercase font-mono tracking-wider border transition-all duration-300 relative overflow-hidden select-none ${
+            copied
+              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+              : 'border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#161616] text-zinc-500 dark:text-[#71717A] group-hover:text-zinc-800 dark:group-hover:text-[#F4F4F5] group-hover:border-[#F05A28]/40'
+          }`}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {copied ? (
+              <motion.span
+                key="copied"
+                initial={{ opacity: 0, y: 7 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -7 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400"
+              >
+                <motion.span
+                  initial={{ scale: 0.5 }}
+                  animate={{ scale: 1 }}
+                  transition={rubberySpring}
+                >
+                  <Check className="h-3 w-3 stroke-[2.5]" />
+                </motion.span>
+                <span>Copied!</span>
+              </motion.span>
+            ) : (
+              <motion.span
+                key="badge"
+                initial={{ opacity: 0, y: -7 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 7 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center tracking-wider"
+              >
+                AIR-GAPPED QUICKJS
+              </motion.span>
+            )}
+          </AnimatePresence>
         </span>
       </button>
     </motion.div>
