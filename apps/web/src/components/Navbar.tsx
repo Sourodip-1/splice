@@ -25,59 +25,47 @@ export function Navbar() {
 
   return (
     <>
-      {/* Fixed Navigation Bar - True Glassmorphic Saffron & Grainy Header */}
+      {/* Fixed Navigation Bar - High Transparency Saffron Glassmorphic Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-xl backdrop-saturate-150 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-md backdrop-saturate-150 ${
           isScrolled
-            ? 'border-[#F05A28]/40 bg-[#160703]/65 dark:bg-[#0A0301]/75'
-            : 'border-transparent bg-achromatic-bg/85'
+            ? 'border-[#F05A28]/30 bg-[#0A0A0A]/40 dark:bg-[#050505]/45'
+            : 'border-transparent bg-achromatic-bg/80'
         }`}
       >
-        {/* Scrolled Saffron Grainient Fluid & Tactile Grain Layers */}
+        {/* Scrolled Saffron Translucent Glass & Subtle Micro-Grain */}
         <div
           className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none ${
             isScrolled ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {/* Warm saffron translucent wash */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F05A28]/15 via-[#D9531E]/25 to-[#F05A28]/15" />
+          {/* Subtle warm saffron glass tint */}
+          <div className="absolute inset-0 bg-[#F05A28]/[0.08] dark:bg-[#F05A28]/[0.07]" />
 
-          {/* Animated Saffron Grainient Fluid Waves (semi-transparent for true see-through frosted glass) */}
-          <div className="absolute inset-0 opacity-40 mix-blend-screen">
+          {/* Soft, translucent Grainient fluid waves with delicate micro-grain */}
+          <div className="absolute inset-0 opacity-25 mix-blend-screen">
             <Grainient
               colors={[
-                '#190a04',
-                '#3c1406',
-                '#852707',
-                '#cc4616',
+                '#1a0803',
+                '#5c1b05',
+                '#a8330c',
+                '#e04e18',
                 '#f05a28',
-                '#ffa073',
+                '#ff9d6c',
               ]}
-              angle={50}
-              flow={0.75}
-              speed={0.4}
-              silk={0.3}
-              grainAmount={0.3}
-              grainSize={1.4}
+              angle={55}
+              flow={0.6}
+              speed={0.3}
+              silk={0.25}
+              grainAmount={0.06}
+              grainSize={1.1}
               grainAnimated={true}
-              contrast={1.2}
-              saturation={1.3}
+              contrast={1.05}
+              saturation={1.15}
               interactive={false}
               className="w-full h-full"
             />
           </div>
-
-          {/* High-Frequency Frosted Film Grain Overlay Texture */}
-          <svg
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-35 mix-blend-overlay"
-            aria-hidden="true"
-          >
-            <filter id="nav-grain-tex">
-              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-            <rect width="100%" height="100%" filter="url(#nav-grain-tex)" />
-          </svg>
         </div>
 
         <div
