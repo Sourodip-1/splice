@@ -16,7 +16,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 28);
+      setIsScrolled(window.scrollY > 16);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -25,17 +25,17 @@ export function Navbar() {
 
   return (
     <>
-      {/* Sticky Navigation Bar - Edge-to-edge, full-width, scrolls with the page, compacts on scroll */}
+      {/* Fixed Navigation Bar - Anchored to viewport, scrolls with page, edge-to-edge with bottom border */}
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 border-b ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b ${
           isScrolled
             ? 'border-[#F05A28]/45 bg-transparent'
-            : 'border-transparent bg-achromatic-bg/90 backdrop-blur-sm'
+            : 'border-transparent bg-achromatic-bg/95 backdrop-blur-sm'
         }`}
       >
-        {/* Scrolled Saffron Grainient Glassmorphism Background Canvas - Edge-to-edge across entire screen */}
+        {/* Scrolled Saffron Grainient Glassmorphism Background Canvas - Edge-to-edge */}
         <div
-          className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none ${
+          className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none bg-gradient-to-r from-[#140803] via-[#3a1306] to-[#140803] ${
             isScrolled ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -161,6 +161,9 @@ export function Navbar() {
           </div>
         </div>
       </header>
+
+      {/* Spacer so page content begins seamlessly below the fixed navbar */}
+      <div className="h-[76px] sm:h-[84px] w-full shrink-0 pointer-events-none" aria-hidden="true" />
     </>
   );
 }
