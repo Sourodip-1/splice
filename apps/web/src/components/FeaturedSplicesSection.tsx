@@ -115,14 +115,8 @@ export function FeaturedSplicesSection() {
         </div>
       </div>
 
-      {/* Calm, Dual-Row Infinite Marquee with Native Hardware Mask Image */}
-      <div
-        className="relative w-full space-y-3"
-        style={{
-          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-        }}
-      >
+      {/* Calm, Dual-Row Infinite Marquee */}
+      <div className="relative w-full space-y-3 overflow-hidden">
 
         {/* Row 1: Leftward Ambient Drift */}
         <div className="overflow-hidden py-1">

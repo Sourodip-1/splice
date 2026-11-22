@@ -24,13 +24,12 @@ export function Navbar() {
 
   return (
     <>
-      {/* Fixed Navigation Bar - Clean Editorial Frosted Glass Header */}
+      {/* Fixed Navigation Bar - Solid Editorial Header (Zero Blur Flicker) */}
       <header
-        style={{ transform: 'translateZ(0)', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-md ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b bg-[#FAF9F6] dark:bg-[#000000] ${
           isScrolled
-            ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/92 dark:bg-[#000000]/92'
-            : 'border-transparent bg-[#FAF9F6] dark:bg-[#000000]'
+            ? 'border-black/[0.06] dark:border-white/[0.06]'
+            : 'border-transparent'
         }`}
       >
         <div
