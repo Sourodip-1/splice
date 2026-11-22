@@ -21,35 +21,26 @@ export function HeroLotusStar({ className = 'w-12 h-12' }: { className?: string 
             transform-origin: 32px 32px;
             animation: starRotate 24s linear infinite;
           }
-          .star-scale {
-            transform-origin: 32px 32px;
-            animation: starPulse 3.8s ease-in-out infinite;
-          }
           @keyframes starRotate {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
           }
-          @keyframes starPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.14); }
-          }
         `}</style>
-        <g className="star-scale">
-          <g className="star-spin">
-            {/* 4 Cardinal Long Petals */}
-            <path d="M 32 8 C 35.8 20, 35.8 24, 32 32 C 28.2 24, 28.2 20, 32 8 Z" fill="currentColor" opacity="0.9" />
-            <path d="M 32 56 C 35.8 44, 35.8 40, 32 32 C 28.2 40, 28.2 44, 32 56 Z" fill="currentColor" opacity="0.9" />
-            <path d="M 8 32 C 20 28.2, 24 28.2, 32 32 C 24 35.8, 20 35.8, 8 32 Z" fill="currentColor" opacity="0.9" />
-            <path d="M 56 32 C 44 28.2, 40 28.2, 32 32 C 40 35.8, 44 35.8, 56 32 Z" fill="currentColor" opacity="0.9" />
+        <g className="star-spin">
+          {/* 4 Cardinal Long Petals */}
+          <path d="M 32 8 C 35.8 20, 35.8 24, 32 32 C 28.2 24, 28.2 20, 32 8 Z" fill="currentColor" opacity="0.9" />
+          <path d="M 32 56 C 35.8 44, 35.8 40, 32 32 C 28.2 40, 28.2 44, 32 56 Z" fill="currentColor" opacity="0.9" />
+          <path d="M 8 32 C 20 28.2, 24 28.2, 32 32 C 24 35.8, 20 35.8, 8 32 Z" fill="currentColor" opacity="0.9" />
+          <path d="M 56 32 C 44 28.2, 40 28.2, 32 32 C 40 35.8, 44 35.8, 56 32 Z" fill="currentColor" opacity="0.9" />
 
-            {/* 4 Diagonal Shorter Petals */}
-            <g transform="rotate(45 32 32)" opacity="0.75">
-              <path d="M 32 16 C 34.8 24, 34.8 26, 32 32 C 29.2 26, 29.2 24, 32 16 Z" fill="currentColor" />
-              <path d="M 32 48 C 34.8 40, 34.8 38, 32 32 C 29.2 38, 29.2 40, 32 48 Z" fill="currentColor" />
-              <path d="M 16 32 C 24 29.2, 26 29.2, 32 32 C 26 34.8, 24 34.8, 16 32 Z" fill="currentColor" />
-              <path d="M 48 32 C 40 29.2, 38 29.2, 32 32 C 38 34.8, 40 34.8, 48 32 Z" fill="currentColor" />
-            </g>
+          {/* 4 Diagonal Shorter Petals */}
+          <g transform="rotate(45 32 32)" opacity="0.75">
+            <path d="M 32 16 C 34.8 24, 34.8 26, 32 32 C 29.2 26, 29.2 24, 32 16 Z" fill="currentColor" />
+            <path d="M 32 48 C 34.8 40, 34.8 38, 32 32 C 29.2 38, 29.2 40, 32 48 Z" fill="currentColor" />
+            <path d="M 16 32 C 24 29.2, 26 29.2, 32 32 C 26 34.8, 24 34.8, 16 32 Z" fill="currentColor" />
+            <path d="M 48 32 C 40 29.2, 38 29.2, 32 32 C 38 34.8, 40 34.8, 48 32 Z" fill="currentColor" />
           </g>
+
           {/* Central Sacred Saffron Bindu Dot */}
           <circle cx="32" cy="32" r="3.6" fill="#E85D2A" />
         </g>

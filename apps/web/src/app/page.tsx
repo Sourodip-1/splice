@@ -39,15 +39,16 @@ export default function HomePage() {
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-tight text-achromatic-ink leading-[1.12]">
-            <span className="inline-flex items-center justify-center flex-wrap gap-x-3 sm:gap-x-5">
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.12]">
+            <span className="flex items-center justify-center flex-nowrap gap-2 sm:gap-3 md:gap-4 whitespace-nowrap">
               <span>The Registry</span>
-              <HeroLotusStar className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 mx-1 sm:mx-2 align-middle" />
+              <HeroLotusStar className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0" />
               <span>Engine for</span>
             </span>
-            <br />
-            <span className="italic text-saffron font-editorial">Thin MCPs</span>
+            <span className="block italic text-saffron font-editorial mt-1">
+              Thin MCPs
+            </span>
           </h1>
 
           <p className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed">
