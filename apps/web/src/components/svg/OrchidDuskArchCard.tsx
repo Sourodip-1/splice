@@ -12,13 +12,13 @@ interface OrchidDuskArchCardProps {
  * interlocking geometric mandala crest, and 50% contrast-boosted fractal grain overlay.
  */
 export function OrchidDuskArchCard({
-  className = 'w-full aspect-[4/3]',
+  className = 'w-full aspect-[4/3] rounded-[24px] sm:rounded-[30px]',
   showMandala = true,
   children,
 }: OrchidDuskArchCardProps) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-[18px] isolate shadow-[0_12px_44px_-12px_rgba(192,148,232,0.35)] dark:shadow-[0_12px_44px_-12px_rgba(192,148,232,0.2)] ${className}`}
+      className={`group relative overflow-hidden isolate shadow-[0_16px_56px_-12px_rgba(192,148,232,0.4)] dark:shadow-[0_16px_56px_-12px_rgba(192,148,232,0.25)] ${className}`}
     >
       <svg
         viewBox="0 0 400 300"
