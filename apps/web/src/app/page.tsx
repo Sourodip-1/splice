@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
-import { HeroLotusDome, LotusStar } from '@/components/svg/HeroLotusDome';
+import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
@@ -33,20 +33,15 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* Editorial Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-10 sm:pt-14 pb-20 text-center overflow-hidden">
-        {/* Background Spirograph Lotus Dome - Bigger & Brought Down */}
-        <div className="absolute inset-x-0 top-8 sm:top-12 md:top-14 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
-          <HeroLotusDome
-            showStar={false}
-            className="w-full max-w-5xl lg:max-w-6xl mx-auto h-auto text-achromatic-ink opacity-85 dark:opacity-90 scale-105 sm:scale-110"
-          />
+      <section className="relative mx-auto max-w-7xl px-6 pt-6 sm:pt-8 pb-20 text-center overflow-hidden">
+        {/* Background Spirograph Lotus Dome with Enlarged Lotus Star */}
+        <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
+          <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">
-          {/* Centered 8-Point Indian Lotus Star - Guaranteed Zero Overlap with Headline */}
-          <div className="flex justify-center mb-6 sm:mb-8 pointer-events-none select-none">
-            <LotusStar className="w-10 h-10 sm:w-11 sm:h-11 text-achromatic-ink" />
-          </div>
+          {/* Clearance so the enlarged Lotus Star sits cleanly above the headline with zero overlap */}
+          <div className="h-44 sm:h-48 md:h-52 pointer-events-none" />
 
           <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.08]">
             The Registry &amp; Engine for{' '}
