@@ -97,7 +97,7 @@ export default function HomePage() {
       <FeaturedSplicesSection />
 
       {/* Token Diet Comparison & Multi-Splicing Loom Section */}
-      <section id="comparison" className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+      <section id="comparison" className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:py-28">
         <div id="calculator" className="sr-only" />
         <TokenCalculator />
       </section>
