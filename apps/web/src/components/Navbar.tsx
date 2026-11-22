@@ -21,15 +21,15 @@ export function Navbar() {
     <>
       {/* Main Navigation */}
       <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-3.5">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-3.5">
           {/* Brand Logo with Divider */}
-          <Link href="/" className="flex items-center gap-3 transition hover:opacity-85 text-achromatic-ink">
+          <Link href="/" className="flex items-center gap-3 transition hover:opacity-85 text-achromatic-ink shrink-0">
             <SpliceFullLogo className="h-8 w-auto text-current" />
             <div className="h-6 w-[1px] bg-achromatic-border ml-1 hidden sm:block" />
           </Link>
 
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-sans font-medium text-achromatic-muted">
+          {/* Centered Navigation Links - Exactly at 50% dead-center of header */}
+          <nav className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-8 text-sm font-sans font-medium text-achromatic-muted">
             <Link
               href="/store"
               className={`transition hover:text-achromatic-ink ${pathname === '/store' ? 'text-achromatic-ink font-bold' : ''}`}
@@ -43,13 +43,6 @@ export function Navbar() {
               Calculator
             </Link>
             <Link
-              href="/#protocol"
-              className="inline-flex items-center gap-1 transition hover:text-achromatic-ink"
-            >
-              <span>3-Tool Protocol</span>
-              <span className="text-saffron text-xs leading-none">✦</span>
-            </Link>
-            <Link
               href="/playground"
               className={`transition hover:text-achromatic-ink ${
                 pathname === '/playground' ? 'text-saffron font-bold' : ''
@@ -60,7 +53,7 @@ export function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             {/* CLI Pill with Copy Button */}
             <button
               onClick={handleCopyCli}
