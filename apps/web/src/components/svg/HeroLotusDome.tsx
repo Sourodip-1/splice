@@ -1,10 +1,67 @@
 import React from 'react';
 
 /**
+ * 8-Point Indian Lotus Star
+ * Sits directly in the center of the editorial headline between "The Registry" and "Engine for"
+ * Features continuous smooth rotation, breathing pulse, and central sacred saffron bindu
+ */
+export function HeroLotusStar({ className = 'w-12 h-12' }: { className?: string }) {
+  return (
+    <span className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64"
+        fill="none"
+        role="img"
+        aria-label="Indian Lotus Star"
+        className="w-full h-full text-current"
+      >
+        <style>{`
+          .star-spin {
+            transform-origin: 32px 32px;
+            animation: starRotate 24s linear infinite;
+          }
+          .star-scale {
+            transform-origin: 32px 32px;
+            animation: starPulse 3.8s ease-in-out infinite;
+          }
+          @keyframes starRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes starPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+          }
+        `}</style>
+        <g className="star-scale">
+          <g className="star-spin">
+            {/* 4 Cardinal Long Petals */}
+            <path d="M 32 8 C 35.8 20, 35.8 24, 32 32 C 28.2 24, 28.2 20, 32 8 Z" fill="currentColor" opacity="0.9" />
+            <path d="M 32 56 C 35.8 44, 35.8 40, 32 32 C 28.2 40, 28.2 44, 32 56 Z" fill="currentColor" opacity="0.9" />
+            <path d="M 8 32 C 20 28.2, 24 28.2, 32 32 C 24 35.8, 20 35.8, 8 32 Z" fill="currentColor" opacity="0.9" />
+            <path d="M 56 32 C 44 28.2, 40 28.2, 32 32 C 40 35.8, 44 35.8, 56 32 Z" fill="currentColor" opacity="0.9" />
+
+            {/* 4 Diagonal Shorter Petals */}
+            <g transform="rotate(45 32 32)" opacity="0.75">
+              <path d="M 32 16 C 34.8 24, 34.8 26, 32 32 C 29.2 26, 29.2 24, 32 16 Z" fill="currentColor" />
+              <path d="M 32 48 C 34.8 40, 34.8 38, 32 32 C 29.2 38, 29.2 40, 32 48 Z" fill="currentColor" />
+              <path d="M 16 32 C 24 29.2, 26 29.2, 32 32 C 26 34.8, 24 34.8, 16 32 Z" fill="currentColor" />
+              <path d="M 48 32 C 40 29.2, 38 29.2, 32 32 C 38 34.8, 40 34.8, 48 32 Z" fill="currentColor" />
+            </g>
+          </g>
+          {/* Central Sacred Saffron Bindu Dot */}
+          <circle cx="32" cy="32" r="3.6" fill="#E85D2A" />
+        </g>
+      </svg>
+    </span>
+  );
+}
+
+/**
  * Hero Spirograph Lotus Dome (800×320)
  * 14 Intersecting spirograph dome arcs rising from baseline with traveling line traces.
- * Centered above dome apex: enlarged, rotating & breathing 8-point Indian lotus star with saffron bindu.
- * Matches original splice-hero-lotus-dome-animated.svg animation style.
+ * Features a smooth feathered bottom mask so baseline edges fade naturally into the page background.
  */
 export function HeroLotusDome({ className = '' }: { className?: string }) {
   return (
@@ -25,27 +82,11 @@ export function HeroLotusDome({ className = '' }: { className?: string }) {
             opacity: 0;
             animation: dmTrace 6.4s linear infinite;
           }
-          .dm-star {
-            transform-origin: 400px 142px;
-            animation: dmStar 28s linear infinite;
-          }
-          .dm-star-scale {
-            transform-origin: 400px 142px;
-            animation: dmBreathe 4.2s ease-in-out infinite;
-          }
           @keyframes dmTrace {
             0% { stroke-dashoffset: 1020; opacity: 0.15; }
             30% { opacity: 0.60; }
             70% { opacity: 0.60; }
             100% { stroke-dashoffset: 0; opacity: 0.15; }
-          }
-          @keyframes dmStar {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          @keyframes dmBreathe {
-            0%, 100% { transform: scale(1.42); }
-            50% { transform: scale(1.54); }
           }
         `}</style>
         <defs>
@@ -94,25 +135,6 @@ export function HeroLotusDome({ className = '' }: { className?: string }) {
             <circle className="dm-trace" cx="552.7" cy="289.4" r="162" style={{ animationDelay: '3.36s' }} />
             <circle className="dm-trace" cx="562.5" cy="323.3" r="162" style={{ animationDelay: '3.64s' }} />
           </g>
-        </g>
-
-        {/* Centerpiece: Enlarged Crisp 8-Point Indian Lotus Star Above Dome Crest */}
-        <g className="dm-star-scale">
-          <g className="dm-star">
-            {/* 4 Cardinal Long Petals */}
-            <path d="M 400 118 C 403.8 130, 403.8 134, 400 142 C 396.2 134, 396.2 130, 400 118 Z" fill="currentColor" opacity="0.88" />
-            <path d="M 400 166 C 403.8 154, 403.8 150, 400 142 C 396.2 150, 396.2 154, 400 166 Z" fill="currentColor" opacity="0.88" />
-            <path d="M 376 142 C 388 138.2, 392 138.2, 400 142 C 392 145.8, 388 145.8, 376 142 Z" fill="currentColor" opacity="0.88" />
-            <path d="M 424 142 C 412 138.2, 408 138.2, 400 142 C 408 145.8, 412 145.8, 424 142 Z" fill="currentColor" opacity="0.88" />
-            {/* 4 Diagonal Shorter Petals */}
-            <g transform="rotate(45 400 142)" opacity="0.68">
-              <path d="M 400 126 C 402.8 134, 402.8 136, 400 142 C 397.2 136, 397.2 134, 400 126 Z" fill="currentColor" />
-              <path d="M 400 158 C 402.8 150, 402.8 148, 400 142 C 397.2 148, 397.2 150, 400 158 Z" fill="currentColor" />
-              <path d="M 384 142 C 392 139.2, 394 139.2, 400 142 C 394 144.8, 392 144.8, 384 142 Z" fill="currentColor" />
-              <path d="M 416 142 C 408 139.2, 406 139.2, 400 142 C 406 144.8, 408 144.8, 416 142 Z" fill="currentColor" />
-            </g>
-          </g>
-          <circle cx="400" cy="142" r="3.4" fill="#E85D2A" />
         </g>
       </svg>
     </div>

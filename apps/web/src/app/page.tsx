@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
-import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
+import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
@@ -33,18 +33,20 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* Editorial Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-6 sm:pt-8 pb-20 text-center overflow-hidden">
-        {/* Background Spirograph Lotus Dome with Enlarged Lotus Star */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-10 sm:pt-14 md:pt-16 pb-20 text-center overflow-hidden">
+        {/* Background Spirograph Lotus Dome Framing the Headline */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">
-          {/* Clearance so the enlarged Lotus Star sits cleanly above the headline with zero overlap */}
-          <div className="h-44 sm:h-48 md:h-52 pointer-events-none" />
-
-          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.08]">
-            The Registry &amp; Engine for{' '}
+          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-tight text-achromatic-ink leading-[1.12]">
+            <span className="inline-flex items-center justify-center flex-wrap gap-x-3 sm:gap-x-5">
+              <span>The Registry</span>
+              <HeroLotusStar className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 mx-1 sm:mx-2 align-middle" />
+              <span>Engine for</span>
+            </span>
+            <br />
             <span className="italic text-saffron font-editorial">Thin MCPs</span>
           </h1>
 
