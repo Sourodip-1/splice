@@ -15,7 +15,7 @@ export function Navbar() {
   return (
     <>
       {/* Main Navigation */}
-      <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm border-b border-achromatic-border/40">
+      <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm">
         <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-4.5 sm:py-5">
           {/* Brand Logo with Divider - Increased scale for confident prominence */}
           <Link href="/" className="flex items-center gap-3.5 text-achromatic-ink shrink-0 group">
