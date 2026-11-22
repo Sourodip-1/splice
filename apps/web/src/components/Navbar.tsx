@@ -25,43 +25,59 @@ export function Navbar() {
 
   return (
     <>
-      {/* Fixed Navigation Bar - Anchored to viewport, scrolls with page, edge-to-edge with bottom border */}
+      {/* Fixed Navigation Bar - True Glassmorphic Saffron & Grainy Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b backdrop-blur-xl backdrop-saturate-150 ${
           isScrolled
-            ? 'border-[#F05A28]/45 bg-transparent'
-            : 'border-transparent bg-achromatic-bg/95 backdrop-blur-sm'
+            ? 'border-[#F05A28]/40 bg-[#160703]/65 dark:bg-[#0A0301]/75'
+            : 'border-transparent bg-achromatic-bg/85'
         }`}
       >
-        {/* Scrolled Saffron Grainient Glassmorphism Background Canvas - Edge-to-edge */}
+        {/* Scrolled Saffron Grainient Fluid & Tactile Grain Layers */}
         <div
-          className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none bg-gradient-to-r from-[#140803] via-[#3a1306] to-[#140803] ${
+          className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300 pointer-events-none ${
             isScrolled ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <Grainient
-            colors={[
-              '#190a04', // deep obsidian saffron root
-              '#3c1406',
-              '#852707',
-              '#cc4616',
-              '#f05a28', // vibrant saffron
-              '#ffa073', // golden saffron highlight
-            ]}
-            angle={50}
-            flow={0.75}
-            speed={0.4}
-            silk={0.3}
-            grainAmount={0.14}
-            grainSize={1.3}
-            grainAnimated={true}
-            contrast={1.12}
-            saturation={1.25}
-            interactive={false}
-            className="w-full h-full"
-          />
-          {/* Glassmorphism Backdrop Blur & Translucent Tint Filter */}
-          <div className="absolute inset-0 backdrop-blur-xl bg-[#0C0C0C]/50 dark:bg-[#050505]/65" />
+          {/* Warm saffron translucent wash */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F05A28]/15 via-[#D9531E]/25 to-[#F05A28]/15" />
+
+          {/* Animated Saffron Grainient Fluid Waves (semi-transparent for true see-through frosted glass) */}
+          <div className="absolute inset-0 opacity-40 mix-blend-screen">
+            <Grainient
+              colors={[
+                '#190a04',
+                '#3c1406',
+                '#852707',
+                '#cc4616',
+                '#f05a28',
+                '#ffa073',
+              ]}
+              angle={50}
+              flow={0.75}
+              speed={0.4}
+              silk={0.3}
+              grainAmount={0.3}
+              grainSize={1.4}
+              grainAnimated={true}
+              contrast={1.2}
+              saturation={1.3}
+              interactive={false}
+              className="w-full h-full"
+            />
+          </div>
+
+          {/* High-Frequency Frosted Film Grain Overlay Texture */}
+          <svg
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-35 mix-blend-overlay"
+            aria-hidden="true"
+          >
+            <filter id="nav-grain-tex">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#nav-grain-tex)" />
+          </svg>
         </div>
 
         <div

@@ -360,7 +360,7 @@ export const Grainient: React.FC<GrainientProps> = ({
     const canvas = canvasRef.current;
     if (!container || !canvas) return undefined;
     const gl = canvas.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
       antialias: false,
       depth: false,
       stencil: false
@@ -692,3 +692,4 @@ export const Grainient: React.FC<GrainientProps> = ({
 };
 
 export default Grainient;
+
