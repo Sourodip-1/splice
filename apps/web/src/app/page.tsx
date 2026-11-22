@@ -54,7 +54,7 @@ export default function HomePage() {
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 w-full">
               <span className="text-right whitespace-nowrap">The Registry</span>
               <motion.div
-                whileHover={{ rotate: 180, scale: 1.25, transition: rubberySpring }}
+                whileHover={{ rotate: 90, transition: rubberySpring }}
                 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto cursor-pointer"
               >
                 <HeroLotusStar className="w-full h-full" />
@@ -140,14 +140,14 @@ export default function HomePage() {
           {FEATURED_SPLICES.map((s) => (
             <motion.div
               key={s.name}
-              whileHover={{ y: -5, scale: 1.025, transition: rubberySpring }}
-              whileTap={{ scale: 0.97, transition: bouncySpring }}
+              whileHover={{ y: -3, transition: rubberySpring }}
+              whileTap={{ scale: 0.98, transition: bouncySpring }}
               className="flat-card p-5 flex flex-col justify-between group cursor-pointer shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <motion.div
-                    whileHover={{ rotate: [-3, 3, 0], scale: 1.15, transition: rubberySpring }}
+                    whileHover={{ rotate: 6, transition: rubberySpring }}
                     className="p-2 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0"
                   >
                     {getMcpIcon(s.name, "w-6 h-6")}
@@ -223,8 +223,8 @@ export default function HomePage() {
             <div className="flex items-center gap-2 border-b border-achromatic-border pb-4 mb-4">
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.94 }}
+                whileHover={{ y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveProtocolTab('search')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'search'
@@ -236,8 +236,8 @@ export default function HomePage() {
               </motion.button>
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.94 }}
+                whileHover={{ y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveProtocolTab('describe')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'describe'
@@ -249,8 +249,8 @@ export default function HomePage() {
               </motion.button>
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.94 }}
+                whileHover={{ y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveProtocolTab('execute')}
                 className={`px-3 py-1.5 text-xs font-mono transition border ${
                   activeProtocolTab === 'execute'

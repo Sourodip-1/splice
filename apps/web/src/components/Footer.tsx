@@ -16,7 +16,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <motion.div
-              whileHover={{ rotate: [-4, 4, 0], scale: 1.15, transition: rubberySpring }}
+              whileHover={{ rotate: 12, transition: rubberySpring }}
               className="cursor-pointer"
             >
               <JaliMark className="h-5 w-5 text-saffron shrink-0" />
@@ -46,8 +46,8 @@ export function Footer() {
               GitHub
             </a>
             <motion.button
-              whileHover={{ scale: 1.06, y: -1, transition: rubberySpring }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ y: -1, transition: rubberySpring }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => setIsSplashOpen(true)}
               className="px-2 py-1 border border-achromatic-border hover:border-achromatic-ink text-saffron transition text-[11px] cursor-pointer shadow-sm"
             >

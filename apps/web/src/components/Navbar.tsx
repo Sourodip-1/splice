@@ -7,7 +7,7 @@ import { motion } from 'motion/react';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LotusButton } from '@/components/CraftButtons';
-import { rubberySpring } from '@/lib/animate-ui';
+import { rubberySpring, smoothSpring } from '@/lib/animate-ui';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -20,8 +20,8 @@ export function Navbar() {
           {/* Brand Logo with Divider - Increased scale for confident prominence */}
           <Link href="/" className="flex items-center gap-3.5 text-achromatic-ink shrink-0 group">
             <motion.div
-              whileHover={{ scale: 1.05, rotate: [-1, 1, 0], transition: rubberySpring }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ opacity: 0.85, transition: smoothSpring }}
+              whileTap={{ scale: 0.98 }}
               className="flex items-center gap-3.5"
             >
               <SpliceFullLogo className="h-10 sm:h-11 w-auto text-current" />
@@ -31,7 +31,7 @@ export function Navbar() {
 
           {/* Centered Navigation Links - Exactly at 50% dead-center of header */}
           <nav className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-9 lg:gap-10 text-[15px] sm:text-base font-sans font-medium text-achromatic-muted">
-            <motion.div whileHover={{ y: -2, scale: 1.05, transition: rubberySpring }} whileTap={{ scale: 0.95 }}>
+            <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/store"
                 className={`transition-colors hover:text-achromatic-ink ${pathname === '/store' ? 'text-achromatic-ink font-bold' : ''}`}
@@ -40,7 +40,7 @@ export function Navbar() {
               </Link>
             </motion.div>
 
-            <motion.div whileHover={{ y: -2, scale: 1.05, transition: rubberySpring }} whileTap={{ scale: 0.95 }}>
+            <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/#calculator"
                 className="transition-colors hover:text-achromatic-ink"
@@ -49,7 +49,7 @@ export function Navbar() {
               </Link>
             </motion.div>
 
-            <motion.div whileHover={{ y: -2, scale: 1.05, transition: rubberySpring }} whileTap={{ scale: 0.95 }}>
+            <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/playground"
                 className={`transition-colors hover:text-achromatic-ink ${pathname === '/playground' ? 'text-saffron font-bold' : ''}`}
@@ -62,16 +62,14 @@ export function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-3.5 shrink-0">
             {/* Circular Theme Toggle */}
-            <motion.div whileHover={{ scale: 1.1, rotate: 15, transition: rubberySpring }} whileTap={{ scale: 0.9 }}>
+            <motion.div whileHover={{ rotate: 20, transition: rubberySpring }} whileTap={{ scale: 0.92 }}>
               <ThemeToggle className="w-9 h-9" />
             </motion.div>
 
             {/* Lotus Bloom Fill Signup Button */}
-            <motion.div whileHover={{ scale: 1.04, y: -1, transition: rubberySpring }} whileTap={{ scale: 0.95 }}>
-              <LotusButton href="/signup">
-                Signup
-              </LotusButton>
-            </motion.div>
+            <LotusButton href="/signup">
+              Signup
+            </LotusButton>
           </div>
         </div>
       </header>

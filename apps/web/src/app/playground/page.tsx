@@ -146,8 +146,8 @@ function PlaygroundContent() {
                 {samplePrompts.map((p) => (
                   <motion.button
                     key={p}
-                    whileHover={{ scale: 1.04, y: -1, transition: rubberySpring }}
-                    whileTap={{ scale: 0.94 }}
+                    whileHover={{ y: -1, transition: rubberySpring }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => setPrompt(p)}
                     className="px-2 py-1 border border-achromatic-border bg-achromatic-bg hover:border-achromatic-muted text-[10px] font-mono text-achromatic-muted hover:text-achromatic-ink transition text-left shadow-sm"
                   >
@@ -178,8 +178,8 @@ function PlaygroundContent() {
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.02, y: -1.5, transition: rubberySpring }}
-              whileTap={{ scale: 0.96, transition: bouncySpring }}
+              whileHover={{ y: -1, transition: rubberySpring }}
+              whileTap={{ scale: 0.98, transition: bouncySpring }}
               onClick={handleRun}
               disabled={loading}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition disabled:opacity-50 shadow-sm cursor-pointer"
@@ -199,10 +199,7 @@ function PlaygroundContent() {
           </div>
 
           {/* Context Token Guarantee Badge */}
-          <motion.div
-            whileHover={{ scale: 1.015, transition: rubberySpring }}
-            className="border border-saffron bg-saffron/5 p-4 text-xs font-mono shadow-sm cursor-default"
-          >
+          <div className="border border-saffron bg-saffron/5 p-4 text-xs font-mono shadow-sm cursor-default">
             <span className="font-bold text-saffron mb-1 flex items-center gap-1.5">
               <Zap className="h-3.5 w-3.5 shrink-0" />
               Fixed 380-Token Context Guarantee
@@ -210,7 +207,7 @@ function PlaygroundContent() {
             <p className="text-achromatic-muted leading-relaxed">
               This entire interaction took exactly <strong className="text-achromatic-ink">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded the full OpenAPI spec.
             </p>
-          </motion.div>
+          </div>
         </div>
 
         {/* Live Trace Column */}

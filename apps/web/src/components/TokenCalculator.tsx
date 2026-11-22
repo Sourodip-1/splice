@@ -89,8 +89,7 @@ export default function TokenCalculator() {
           {Object.entries(PRESETS).map(([key, item]) => (
             <motion.button
               key={key}
-              whileHover={{ scale: 1.05, transition: rubberySpring }}
-              whileTap={{ scale: 0.94 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setSelectedKey(key)}
               className={`px-3 py-1 text-xs font-mono transition-colors ${
                 selectedKey === key
@@ -136,7 +135,7 @@ export default function TokenCalculator() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Traditional MCP Card */}
         <motion.div
-          whileHover={{ y: -4, scale: 1.02, transition: rubberySpring }}
+          whileHover={{ y: -3, transition: rubberySpring }}
           className="border border-red-500/40 bg-achromatic-bg p-5 flex flex-col justify-between shadow-sm cursor-default"
         >
           <div>
@@ -160,7 +159,7 @@ export default function TokenCalculator() {
 
         {/* Splice Code Mode Card */}
         <motion.div
-          whileHover={{ y: -4, scale: 1.02, transition: rubberySpring }}
+          whileHover={{ y: -3, transition: rubberySpring }}
           className="border border-saffron bg-saffron/5 p-5 flex flex-col justify-between shadow-sm cursor-default"
         >
           <div>
@@ -184,7 +183,7 @@ export default function TokenCalculator() {
 
         {/* Total Savings Card */}
         <motion.div
-          whileHover={{ y: -4, scale: 1.02, transition: rubberySpring }}
+          whileHover={{ y: -3, transition: rubberySpring }}
           className="border border-achromatic-border bg-achromatic-bg p-5 flex flex-col justify-between shadow-sm cursor-default"
         >
           <div>
@@ -240,8 +239,8 @@ export default function TokenCalculator() {
         </div>
 
         <motion.button
-          whileHover={{ scale: 1.04, y: -1, transition: rubberySpring }}
-          whileTap={{ scale: 0.94 }}
+          whileHover={{ y: -1, transition: rubberySpring }}
+          whileTap={{ scale: 0.97 }}
           onClick={handleCopy}
           className="px-4 py-2 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition flex items-center justify-center gap-1.5 shrink-0 shadow-sm"
         >

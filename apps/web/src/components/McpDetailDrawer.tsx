@@ -114,7 +114,7 @@ export function McpDetailDrawer({
           <div className="flex items-center justify-between p-6 border-b border-achromatic-border bg-achromatic-bg">
             <div className="flex items-center gap-3">
               <motion.div
-                whileHover={{ rotate: [-2, 2, 0], scale: 1.15, transition: rubberySpring }}
+                whileHover={{ rotate: 6, transition: rubberySpring }}
                 className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0"
               >
                 {getMcpIcon(slug, "w-6 h-6")}
@@ -131,8 +131,8 @@ export function McpDetailDrawer({
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.15, rotate: 90, transition: rubberySpring }}
-              whileTap={{ scale: 0.9 }}
+              whileHover={{ rotate: 90, transition: rubberySpring }}
+              whileTap={{ scale: 0.92 }}
               onClick={onClose}
               className="p-1.5 border border-achromatic-border hover:bg-achromatic-elevated text-achromatic-muted hover:text-achromatic-ink transition"
             >
@@ -284,8 +284,8 @@ export function McpDetailDrawer({
           <div className="flex items-center gap-2 ml-auto">
             {isSplice && (
               <motion.div
-                whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.94 }}
+                whileHover={{ y: -1, transition: rubberySpring }}
+                whileTap={{ scale: 0.97 }}
               >
                 <Link
                   href={`/playground?splice=${slug}`}
@@ -297,8 +297,8 @@ export function McpDetailDrawer({
               </motion.div>
             )}
             <motion.button
-              whileHover={{ scale: 1.05, y: -1, transition: rubberySpring }}
-              whileTap={{ scale: 0.94 }}
+              whileHover={{ y: -1, transition: rubberySpring }}
+              whileTap={{ scale: 0.97 }}
               onClick={handleCopy}
               className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition shadow-sm"
             >

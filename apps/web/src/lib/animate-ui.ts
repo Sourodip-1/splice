@@ -41,7 +41,7 @@ export const plinthCardVariants = {
   initial: {
     opacity: 0,
     y: 18,
-    scale: 0.97,
+    scale: 0.98,
   },
   animate: {
     opacity: 1,
@@ -50,39 +50,36 @@ export const plinthCardVariants = {
     transition: smoothSpring,
   },
   hover: {
-    y: -5,
-    scale: 1.018,
+    y: -3,
     transition: rubberySpring,
   },
   tap: {
-    scale: 0.98,
-    transition: { type: 'spring' as const, stiffness: 500, damping: 14 },
+    scale: 0.99,
+    transition: { type: 'spring' as const, stiffness: 500, damping: 16 },
   },
 };
 
-// Button press & hover spring
+// Button press & hover spring (clean micro-lift and tactile tap, zero ballooning scale)
 export const rubberyButtonVariants = {
   hover: {
-    scale: 1.04,
-    y: -1.5,
+    y: -1,
     transition: rubberySpring,
   },
   tap: {
-    scale: 0.94,
-    transition: { type: 'spring' as const, stiffness: 600, damping: 12 },
+    scale: 0.97,
+    transition: { type: 'spring' as const, stiffness: 600, damping: 14 },
   },
 };
 
-// Filter chip bounce
+// Filter chip bounce (subtle lift and press)
 export const filterChipVariants = {
   hover: {
-    scale: 1.06,
-    y: -2,
+    y: -1,
     transition: rubberySpring,
   },
   tap: {
-    scale: 0.93,
-    transition: { type: 'spring' as const, stiffness: 600, damping: 10 },
+    scale: 0.97,
+    transition: { type: 'spring' as const, stiffness: 600, damping: 14 },
   },
 };
 

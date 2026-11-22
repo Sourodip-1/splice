@@ -64,8 +64,8 @@ export function LotusButton({
   if (href) {
     return (
       <motion.div
-        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        whileHover={{ y: -1, transition: rubberySpring }}
+        whileTap={{ scale: 0.98, transition: bouncySpring }}
         className="inline-flex"
       >
         <Link href={href} className={`btn-lotus ${className}`}>
@@ -77,8 +77,8 @@ export function LotusButton({
 
   return (
     <motion.div
-      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.98, transition: bouncySpring }}
       className="inline-flex"
     >
       <button
@@ -148,8 +148,8 @@ export function ZariButton({
   if (href) {
     return (
       <motion.div
-        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        whileHover={{ y: -1, transition: rubberySpring }}
+        whileTap={{ scale: 0.98, transition: bouncySpring }}
         className="inline-flex"
       >
         <Link href={href} className={`btn-zari ${className}`}>
@@ -161,8 +161,8 @@ export function ZariButton({
 
   return (
     <motion.div
-      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.98, transition: bouncySpring }}
       className="inline-flex"
     >
       <button
@@ -232,8 +232,8 @@ export function KolamButton({
     if (href.startsWith('#')) {
       return (
         <motion.div
-          whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-          whileTap={{ scale: 0.95, transition: bouncySpring }}
+          whileHover={{ y: -1, transition: rubberySpring }}
+          whileTap={{ scale: 0.98, transition: bouncySpring }}
           className="inline-flex"
         >
           <a href={href} className={`btn-kolam ${className}`}>
@@ -244,8 +244,8 @@ export function KolamButton({
     }
     return (
       <motion.div
-        whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-        whileTap={{ scale: 0.95, transition: bouncySpring }}
+        whileHover={{ y: -1, transition: rubberySpring }}
+        whileTap={{ scale: 0.98, transition: bouncySpring }}
         className="inline-flex"
       >
         <Link href={href} className={`btn-kolam ${className}`}>
@@ -257,8 +257,8 @@ export function KolamButton({
 
   return (
     <motion.div
-      whileHover={{ scale: 1.04, y: -2, transition: rubberySpring }}
-      whileTap={{ scale: 0.95, transition: bouncySpring }}
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.98, transition: bouncySpring }}
       className="inline-flex"
     >
       <button
@@ -297,8 +297,8 @@ export function KolamCliButton({
 
   return (
     <motion.div
-      whileHover={{ scale: 1.025, y: -1.5, transition: rubberySpring }}
-      whileTap={{ scale: 0.97, transition: bouncySpring }}
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.99, transition: bouncySpring }}
       className="inline-flex"
     >
       <button

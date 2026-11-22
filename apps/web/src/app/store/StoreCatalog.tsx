@@ -118,8 +118,8 @@ export default function StoreCatalog({
           {/* All Servers Tab */}
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04, transition: rubberySpring }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('all')}
             className={`relative px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 flex items-center gap-1.5 rounded-sm ${
               activeTab === 'all'
@@ -135,8 +135,8 @@ export default function StoreCatalog({
           {/* Thin Splices Tab */}
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04, transition: rubberySpring }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('splices')}
             className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 rounded-sm ${
               activeTab === 'splices'
@@ -152,8 +152,8 @@ export default function StoreCatalog({
           {/* Community Wrapped Tab */}
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04, transition: rubberySpring }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('community')}
             className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 rounded-sm ${
               activeTab === 'community'
@@ -304,16 +304,16 @@ export default function StoreCatalog({
       {totalVisible > displayLimit && (
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
           <motion.button
-            whileHover={{ scale: 1.05, y: -2, transition: rubberySpring }}
-            whileTap={{ scale: 0.94 }}
+            whileHover={{ y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => setDisplayLimit((prev) => prev + 48)}
             className="w-full sm:w-auto px-6 py-2.5 border border-[#F05A28] bg-[#F05A28] hover:bg-[#D9531E] text-white text-xs font-mono font-bold transition shadow-sm"
           >
             Load More (+48)
           </motion.button>
           <motion.button
-            whileHover={{ scale: 1.05, y: -2, transition: rubberySpring }}
-            whileTap={{ scale: 0.94 }}
+            whileHover={{ y: -1, transition: rubberySpring }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => setDisplayLimit(99999)}
             className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink text-xs font-mono transition"
           >
