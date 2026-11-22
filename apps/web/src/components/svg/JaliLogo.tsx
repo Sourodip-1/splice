@@ -1,69 +1,138 @@
 import React from 'react';
 
+/**
+ * Splice Icon Mark (64x64) - Concept A "Jali Splice"
+ * Two perpendicular ±45° loops with true spliced weave cuts and central saffron diamond bindu.
+ */
 export function JaliMark({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 64 64"
       fill="none"
-      aria-label="Splice"
+      role="img"
+      aria-label="Splice — Jali Splice"
       className={className}
     >
-      <defs>
-        <mask id="jali-cut-mark">
-          <rect width="64" height="64" fill="white" />
-          <rect
-            x="20"
-            y="6"
-            width="24"
-            height="52"
-            rx="12"
-            transform="rotate(-45 32 32)"
-            stroke="black"
-            strokeWidth="7.5"
-            fill="none"
-          />
-        </mask>
-      </defs>
-      <rect
-        x="20"
-        y="6"
-        width="24"
-        height="52"
-        rx="12"
-        transform="rotate(45 32 32)"
-        stroke="currentColor"
-        strokeWidth="2.8"
-        mask="url(#jali-cut-mark)"
-      />
-      <rect
-        x="20"
-        y="6"
-        width="24"
-        height="52"
-        rx="12"
-        transform="rotate(-45 32 32)"
-        stroke="currentColor"
-        strokeWidth="2.8"
-      />
-      <polygon points="32,26 38,32 32,38 26,32" fill="#E85D2A" />
+      {/* Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right */}
+      <g transform="rotate(45 32 32)">
+        <path
+          d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Loop 2 (-45 deg): Over at left/right, spliced under at top/bottom */}
+      <g transform="rotate(-45 32 32)">
+        <path
+          d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Central Accent Bindu Diamond */}
+      <path d="M 32 26.80 L 37.20 32 L 32 37.20 L 26.80 32 Z" fill="#E85D2A" />
     </svg>
   );
 }
 
-export function JaliFullLogo({ className = 'h-8' }: { className?: string }) {
+/**
+ * Splice Full Logo (240x64) from apps/web/public/splice-full.svg
+ * Icon Mark + Geometric Sans "splice" + Mono Sub-label "BY POSTPIPE"
+ */
+export function SpliceFullLogo({ className = 'h-8 w-auto' }: { className?: string }) {
   return (
-    <div className={`inline-flex items-center gap-3 ${className}`}>
-      <JaliMark className="h-7 w-7 text-current shrink-0" />
-      <div className="flex flex-col">
-        <span className="font-sans font-bold tracking-[-0.03em] text-lg leading-none text-current">
-          splice
-        </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-achromatic-muted mt-0.5 leading-none opacity-70">
-          BY POSTPIPE
-        </span>
-      </div>
-      <div className="h-6 w-[1px] bg-achromatic-border ml-2" />
-    </div>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 64"
+      fill="none"
+      role="img"
+      aria-label="Splice by Postpipe — Jali Splice"
+      className={className}
+    >
+      {/* Icon Mark (64x64) */}
+      {/* Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right */}
+      <g transform="rotate(45 32 32)">
+        <path
+          d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Loop 2 (-45 deg): Over at left/right, spliced under at top/bottom */}
+      <g transform="rotate(-45 32 32)">
+        <path
+          d="M 47.40 21.5 L 49.5 21.5 A 10.5 10.5 0 0 1 49.5 42.5 L 26.40 42.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 16.60 42.5 L 14.5 42.5 A 10.5 10.5 0 0 1 14.5 21.5 L 37.60 21.5"
+          stroke="currentColor"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Central Accent Bindu Diamond */}
+      <path d="M 32 26.80 L 37.20 32 L 32 37.20 L 26.80 32 Z" fill="#E85D2A" />
+      {/* Geometric Sans Wordmark */}
+      <text
+        x="76"
+        y="37"
+        fill="currentColor"
+        fontFamily="Inter, system-ui, -apple-system, sans-serif"
+        fontSize="28"
+        fontWeight="600"
+        letterSpacing="-0.03em"
+      >
+        splice
+      </text>
+      {/* Mono Sub-label */}
+      <text
+        x="77"
+        y="52"
+        fill="currentColor"
+        opacity="0.55"
+        fontFamily="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        fontSize="10"
+        fontWeight="500"
+        letterSpacing="0.08em"
+      >
+        BY POSTPIPE
+      </text>
+    </svg>
   );
 }
+
+// Backward-compatible alias
+export const JaliFullLogo = SpliceFullLogo;

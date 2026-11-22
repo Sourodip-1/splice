@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none" role="img" aria-label="Splice by Postpipe — Jali Splice">
+  <style>
+    :root {
+      color: #111111;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color: #FAFAFA;
+      }
+    }
+  </style>
   <!-- Icon Mark (64x64) -->
   <!-- Loop 1 (+45 deg): Over at top/bottom, spliced under at left/right -->
   <g transform="rotate(45 32 32)">

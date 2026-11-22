@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { JaliFullLogo } from '@/components/svg/JaliLogo';
+import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { FontToggle } from '@/components/FontToggle';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
@@ -38,8 +38,9 @@ export function Navbar() {
       <header className="sticky top-0 z-40 bg-achromatic-bg/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-3.5">
           {/* Brand Logo with Divider */}
-          <Link href="/" className="flex items-center gap-2 transition hover:opacity-85 text-achromatic-ink">
-            <JaliFullLogo />
+          <Link href="/" className="flex items-center gap-3 transition hover:opacity-85 text-achromatic-ink">
+            <SpliceFullLogo className="h-8 w-auto text-current" />
+            <div className="h-6 w-[1px] bg-achromatic-border ml-1 hidden sm:block" />
           </Link>
 
           {/* Navigation Links */}
