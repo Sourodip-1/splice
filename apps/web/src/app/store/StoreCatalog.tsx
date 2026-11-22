@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, FileText } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, FileText, X } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { YantraSearchReticle } from '@/components/svg/IndianIcons';
-import { getMcpIcon } from '@/components/svg/McpBrandIcons';
+import { MandapaPlinthCard } from '@/components/MandapaPlinthCard';
 
 export default function StoreCatalog({
   bundles,
@@ -106,292 +106,177 @@ export default function StoreCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Search Bar & Type Tabs */}
+      {/* Indian Theme Tab Switcher & Unique Search Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-4">
-        {/* Tabs */}
-        <div className="flex items-center gap-1 border border-achromatic-border p-1 bg-achromatic-surface self-start">
+        {/* Mandapa Toran Tab Switcher */}
+        <div className="relative inline-flex items-center gap-1.5 p-1 rounded-sm border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] shadow-sm self-start">
+          {/* Subtle Toran Accent Line */}
+          <div className="pointer-events-none absolute -top-[1px] left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-[#F05A28]/50 to-transparent" />
+
+          {/* All Servers Tab */}
           <button
+            type="button"
             onClick={() => handleTabChange('all')}
-            className={`px-3 py-1.5 text-xs font-mono transition ${
+            className={`relative px-3.5 py-1.5 text-xs font-mono transition-all duration-200 flex items-center gap-1.5 rounded-sm ${
               activeTab === 'all'
-                ? 'bg-achromatic-ink text-achromatic-bg font-bold'
-                : 'text-achromatic-muted hover:text-achromatic-ink'
+                ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-sm'
+                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-[#F05A28]/5'
             }`}
           >
-            All Servers ({bundles.length + communityMcps.length})
+            <span className={`w-1.5 h-1.5 rounded-full ${activeTab === 'all' ? 'bg-[#F05A28]' : 'bg-transparent border border-zinc-400'}`} />
+            <span>All Servers</span>
+            <span className="text-[10px] opacity-75 font-mono">({bundles.length + communityMcps.length})</span>
           </button>
+
+          {/* Thin Splices Tab */}
           <button
+            type="button"
             onClick={() => handleTabChange('splices')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-all duration-200 rounded-sm ${
               activeTab === 'splices'
-                ? 'bg-saffron text-white font-bold'
-                : 'text-achromatic-muted hover:text-achromatic-ink'
+                ? 'bg-gradient-to-r from-[#D9531E] to-[#F05A28] text-white font-bold shadow-sm'
+                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#F05A28] hover:bg-[#F05A28]/5'
             }`}
           >
-            <Zap className="h-3 w-3" />
-            <span>Thin Splices ({bundles.length})</span>
+            <Zap className={`h-3 w-3 ${activeTab === 'splices' ? 'text-white' : 'text-[#F05A28]'}`} />
+            <span>Thin Splices</span>
+            <span className="text-[10px] opacity-80 font-mono">({bundles.length})</span>
           </button>
+
+          {/* Community Wrapped Tab */}
           <button
+            type="button"
             onClick={() => handleTabChange('community')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
+            className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono transition-all duration-200 rounded-sm ${
               activeTab === 'community'
-                ? 'bg-achromatic-ink text-achromatic-bg font-bold'
-                : 'text-achromatic-muted hover:text-achromatic-ink'
+                ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-sm'
+                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-[#F05A28]/5'
             }`}
           >
-            <Globe className="h-3 w-3" />
-            <span>Community Wrapped ({communityMcps.length})</span>
+            <Globe className={`h-3 w-3 ${activeTab === 'community' ? 'text-emerald-400' : 'text-emerald-600 dark:text-emerald-500'}`} />
+            <span>Community</span>
+            <span className="text-[10px] opacity-75 font-mono">({communityMcps.length})</span>
           </button>
         </div>
 
-        {/* Search */}
-        <div className="relative w-full md:w-96">
-          <div className="absolute left-3.5 top-3 text-achromatic-muted pointer-events-none">
-            <YantraSearchReticle className="h-4 w-4" />
+        {/* Unique Indian Yantra Search Bar with Kolam Corners */}
+        <div className="relative w-full md:w-96 group">
+          {/* 4 Kolam corner brackets */}
+          <span className="pointer-events-none absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
+          <span className="pointer-events-none absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
+          <span className="pointer-events-none absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
+          <span className="pointer-events-none absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-[#F05A28]/50 group-focus-within:border-[#F05A28] transition-colors" />
+
+          <div className="relative flex items-center border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] group-focus-within:border-[#F05A28] group-focus-within:ring-2 group-focus-within:ring-[#F05A28]/15 transition-all shadow-sm">
+            <div className="pl-3.5 pr-2 text-[#F05A28] shrink-0">
+              <YantraSearchReticle className="h-4 w-4" />
+            </div>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
+              className="w-full bg-transparent py-2.5 text-xs font-mono text-zinc-900 dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-[#71717A] focus:outline-none"
+            />
+            {search ? (
+              <button
+                type="button"
+                onClick={() => handleSearchChange('')}
+                className="px-3 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+                title="Clear search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <div className="pr-3 flex items-center gap-1 font-mono text-[10px] text-zinc-400 dark:text-[#71717A]">
+                <span className="border border-[#E5DFD5] dark:border-[#222222] px-1.5 py-0.5 rounded-sm bg-white dark:bg-[#161616]">/</span>
+              </div>
+            )}
           </div>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
-            className="w-full border border-achromatic-border bg-achromatic-surface pl-10 pr-4 py-2 text-xs font-mono text-achromatic-ink placeholder:text-achromatic-muted focus:border-achromatic-ink focus:outline-none"
-          />
         </div>
       </div>
 
-      {/* Category Chips */}
+      {/* Unique Indian Category Filter Matrix */}
       {activeTab !== 'splices' && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => handleCategoryChange(cat)}
-              className={`px-3 py-1 text-[11px] font-mono whitespace-nowrap transition border ${
-                activeCategory === cat
-                  ? 'border-saffron bg-saffron/10 text-saffron font-bold'
-                  : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:text-achromatic-ink hover:border-achromatic-ink'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="relative">
+          <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`group relative px-3 py-1.5 text-[11px] font-mono whitespace-nowrap transition-all duration-200 border rounded-sm ${
+                    isActive
+                      ? 'border-[#F05A28] bg-[#F05A28]/10 text-[#F05A28] font-bold shadow-sm'
+                      : 'border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6]/80 dark:bg-[#0B0B0B]/80 text-zinc-600 dark:text-[#A1A1AA] hover:text-[#F05A28] hover:border-[#F05A28]/40'
+                  }`}
+                >
+                  {/* Active saffron corner marker */}
+                  {isActive && (
+                    <span className="absolute -top-[2px] -right-[2px] w-1.5 h-1.5 bg-[#F05A28] rounded-full" />
+                  )}
+                  <span className="flex items-center gap-1.5">
+                    <span className={`text-[9px] ${isActive ? 'text-[#F05A28]' : 'text-zinc-400 dark:text-zinc-600 group-hover:text-[#F05A28]'}`}>
+                      ◆
+                    </span>
+                    <span>{cat}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* Grid of Results */}
+      {/* Grid of Results — Rendered as MandapaPlinthCards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {/* 1. Thin Splices (Native Code Mode) */}
         {(activeTab === 'all' || activeTab === 'splices') &&
-          displayedSplices.map((bundle) => {
-            const isCopied = copiedSlug === bundle.name;
-
-            return (
-              <div
-                key={`splice-${bundle.name}`}
-                onClick={() => setSelectedItem({ type: 'splice', data: bundle })}
-                className="flat-card p-5 flex flex-col justify-between cursor-pointer group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
-                        {getMcpIcon(bundle.name, "w-5 h-5")}
-                      </div>
-                      <div>
-                        <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
-                          {bundle.title}
-                        </h2>
-                        <span className="text-[11px] text-achromatic-muted font-mono">/{bundle.name}</span>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
-                      {bundle.metrics.reductionPercent}% saved
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-achromatic-muted line-clamp-2 leading-relaxed min-h-[32px]">
-                    {bundle.description || `Autonomously compiled Splice Code Mode MCP for ${bundle.title}.`}
-                  </p>
-
-                  {/* Metrics Badges */}
-                  <div className="mt-4 grid grid-cols-2 gap-2 p-2.5 border border-achromatic-border bg-achromatic-elevated text-xs font-mono">
-                    <div>
-                      <span className="text-achromatic-muted text-[10px] block uppercase">Endpoints</span>
-                      <strong className="text-achromatic-ink">{bundle.endpoints.length}</strong>
-                    </div>
-                    <div>
-                      <span className="text-achromatic-muted text-[10px] block uppercase">Schema Context</span>
-                      <strong className="text-emerald-500 font-bold">{bundle.metrics.spliceMcpTokens} tokens</strong>
-                    </div>
-                  </div>
-
-                  {/* Command preview */}
-                  <div className="mt-3 p-2 border border-achromatic-border bg-achromatic-bg text-[11px] font-mono text-achromatic-ink truncate">
-                    <code>npx @postpipe/splice serve {bundle.name}</code>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    onClick={(e) => handleCopy(`npx @postpipe/splice serve ${bundle.name}`, bundle.name, e)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
-                    title="Copy CLI command"
-                  >
-                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{isCopied ? 'Copied' : 'Run CLI'}</span>
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setSelectedItem({ type: 'splice', data: bundle })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
-                    >
-                      <Info className="h-3.5 w-3.5" />
-                      <span>Inspect</span>
-                    </button>
-                    <Link
-                      href={`/playground?splice=${bundle.name}`}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
-                    >
-                      <span>Sandbox</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          displayedSplices.map((bundle) => (
+            <MandapaPlinthCard
+              key={`splice-${bundle.name}`}
+              id={`splice-${bundle.name}`}
+              title={bundle.title}
+              slug={`/${bundle.name}`}
+              savings={`${bundle.metrics.reductionPercent}% saved`}
+              description={bundle.description || `Autonomously compiled Splice Code Mode MCP for ${bundle.title}.`}
+              endpoints={bundle.endpoints.length}
+              tokens={`${bundle.metrics.spliceMcpTokens} tokens`}
+              cli={`npx @postpipe/splice serve ${bundle.name}`}
+              sandboxHref={`/playground?splice=${bundle.name}`}
+              onInspect={() => setSelectedItem({ type: 'splice', data: bundle })}
+              onCopyCli={(e) => handleCopy(`npx @postpipe/splice serve ${bundle.name}`, bundle.name, e)}
+            />
+          ))}
 
         {/* 2. Community MCPs (Universal Code Mode Wrapped) */}
         {(activeTab === 'all' || activeTab === 'community') &&
           displayedCommunity.map((mcp) => {
-            const isCopied = copiedSlug === mcp.slug;
             const isRawMode = !!rawModeCards[mcp.slug];
-
-            // Code Mode command vs raw command
             const rawCmd = mcp.installCmd || `npx -y ${mcp.slug}`;
             const codeModeCmd = `npx @postpipe/splice wrap ${rawCmd}`;
             const displayedCmd = isRawMode ? rawCmd : codeModeCmd;
 
             return (
-              <div
+              <MandapaPlinthCard
                 key={`comm-${mcp.slug}`}
-                onClick={() => setSelectedItem({ type: 'community', data: mcp })}
-                className="flat-card p-5 flex flex-col justify-between cursor-pointer group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 border border-achromatic-border bg-achromatic-elevated inline-flex items-center justify-center shrink-0">
-                        {getMcpIcon(mcp.slug, "w-5 h-5")}
-                      </div>
-                      <div>
-                        <h2 className="font-sans font-bold text-achromatic-ink text-base leading-tight group-hover:text-saffron transition">
-                          {mcp.title}
-                        </h2>
-                        <span className="text-[11px] text-achromatic-muted font-mono">@{mcp.slug}</span>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted uppercase">
-                      {mcp.category || 'Ecosystem'}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-achromatic-muted line-clamp-2 leading-relaxed min-h-[32px]">
-                    {mcp.description || 'Community Model Context Protocol server.'}
-                  </p>
-
-                  {/* Mode Selector Toggle: Splice Code Mode (380 tok) vs Raw MCP (~16k tok) */}
-                  <div className="mt-4 flex items-center justify-between border border-achromatic-border p-1 bg-achromatic-elevated" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (isRawMode) toggleRawMode(mcp.slug, e);
-                      }}
-                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
-                        !isRawMode ? 'bg-saffron text-white font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
-                      }`}
-                    >
-                      <Zap className="h-3 w-3" />
-                      <span>Code Mode (380 tok)</span>
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (!isRawMode) toggleRawMode(mcp.slug, e);
-                      }}
-                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
-                        isRawMode ? 'bg-achromatic-border text-achromatic-ink font-bold' : 'text-achromatic-muted hover:text-achromatic-ink'
-                      }`}
-                    >
-                      <FileText className="h-3 w-3" />
-                      <span>Raw MCP (~16k tok)</span>
-                    </button>
-                  </div>
-
-                  {/* Command snippet display */}
-                  <div className="mt-2 p-2 border border-achromatic-border bg-achromatic-bg text-[11px] font-mono text-achromatic-ink truncate">
-                    <code>{displayedCmd}</code>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
-                  <button
-                    onClick={(e) =>
-                      handleCopy(
-                        JSON.stringify(
-                          {
-                            mcpServers: {
-                              [mcp.slug]: isRawMode
-                                ? {
-                                    command: mcp.installCmd?.split(' ')[0] || 'npx',
-                                    args: mcp.installCmd ? mcp.installCmd.split(' ').slice(1) : ['-y', mcp.slug],
-                                  }
-                                : {
-                                    command: 'npx',
-                                    args: ['-y', '@postpipe/splice', 'wrap', ...rawCmd.split(' ')],
-                                  },
-                            },
-                          },
-                          null,
-                          2
-                        ),
-                        mcp.slug,
-                        e
-                      )
-                    }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition"
-                    title={isRawMode ? 'Copy raw MCP config' : 'Copy 380-token Splice Code Mode config'}
-                  >
-                    {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{isCopied ? 'Copied' : isRawMode ? 'Copy Raw' : 'Copy Code Mode'}</span>
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setSelectedItem({ type: 'community', data: mcp })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
-                    >
-                      <Info className="h-3.5 w-3.5" />
-                      <span>Inspect</span>
-                    </button>
-
-                    {mcp.githubUrl && (
-                      <a
-                        href={mcp.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-1.5 border border-achromatic-border text-achromatic-muted hover:text-achromatic-ink transition"
-                        title="GitHub Source"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+                id={`comm-${mcp.slug}`}
+                title={mcp.title}
+                slug={`@${mcp.slug}`}
+                savings={isRawMode ? undefined : '97.6% saved'}
+                description={mcp.description || 'Community Model Context Protocol server.'}
+                endpoints={mcp.category || 'Ecosystem'}
+                tokens={isRawMode ? '~16,000 tokens' : '380 tokens'}
+                cli={displayedCmd}
+                githubUrl={mcp.githubUrl}
+                category={mcp.category}
+                isCommunity={true}
+                isRawMode={isRawMode}
+                onToggleMode={(e) => toggleRawMode(mcp.slug, e)}
+                onInspect={() => setSelectedItem({ type: 'community', data: mcp })}
+                onCopyCli={(e) => handleCopy(displayedCmd, mcp.slug, e)}
+              />
             );
           })}
       </div>

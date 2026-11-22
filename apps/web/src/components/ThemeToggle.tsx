@@ -10,7 +10,7 @@ export function ThemeToggle({ className = 'w-9 h-9' }: { className?: string }) {
   useEffect(() => {
     setMounted(true);
     const saved = localStorage.getItem('splice-theme');
-    if (saved === 'dark') {
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       document.documentElement.classList.add('dark');
       setIsDark(true);
     } else {

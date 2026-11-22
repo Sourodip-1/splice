@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface IconProps {
   className?: string;
@@ -417,15 +417,121 @@ export function BrowserbaseIcon({ className = 'w-5 h-5' }: IconProps) {
 }
 
 /**
- * Universal MCP Icon Resolver
- * Returns an official brand SVG icon when available,
- * or an animated high-craft server node icon. Zero emojis.
+ * Mapping of keywords to SimpleIcons CDN slugs (https://cdn.simpleicons.org/)
+ * Verified from official Simple Icons catalog matching user-provided platform list.
  */
-export function getMcpIcon(name: string, className = 'w-5 h-5'): React.ReactElement {
+export const SIMPLE_ICONS_MAP: Record<string, string> = {
+  ableton: 'abletonlive',
+  alibaba: 'alibabacloud',
+  anilist: 'anilist',
+  anki: 'anki',
+  ankiconnect: 'anki',
+  apple: 'apple',
+  aseprite: 'aseprite',
+  autodesk: 'autodesk',
+  inventor: 'autodesk',
+  bigquery: 'googlebigquery',
+  bilibili: 'bilibili',
+  blender: 'blender',
+  brave: 'brave',
+  chrome: 'googlechrome',
+  cloudflare: 'cloudflare',
+  colab: 'googlecolab',
+  davinci: 'davinciresolve',
+  discogs: 'discogs',
+  docker: 'docker',
+  duckduckgo: 'duckduckgo',
+  figma: 'figma',
+  firefox: 'firefox',
+  gcp: 'googlecloud',
+  googlecloud: 'googlecloud',
+  gemini: 'googlegemini',
+  git: 'git',
+  gitlab: 'gitlab',
+  googleads: 'googleads',
+  hackmd: 'hackmd',
+  hetzner: 'hetzner',
+  huggingface: 'huggingface',
+  hfspace: 'huggingface',
+  iterm: 'iterm2',
+  iterm2: 'iterm2',
+  kubernetes: 'kubernetes',
+  k8s: 'kubernetes',
+  kubectl: 'kubernetes',
+  leetcode: 'leetcode',
+  logseq: 'logseq',
+  ipfs: 'ipfs',
+  keycloak: 'keycloak',
+  proxmox: 'proxmox',
+  redis: 'redis',
+  ollama: 'ollama',
+  mermaid: 'mermaid',
+  miro: 'miro',
+  mysql: 'mysql',
+  nginx: 'nginx',
+  obsidian: 'obsidian',
+  odoo: 'odoo',
+  openai: 'openai',
+  perplexity: 'perplexity',
+  photopea: 'photopea',
+  portainer: 'portainer',
+  postgresql: 'postgresql',
+  postgres: 'postgresql',
+  puppeteer: 'puppeteer',
+  rancher: 'rancher',
+  reddit: 'reddit',
+  replicate: 'replicate',
+  safari: 'safari',
+  salesforce: 'salesforce',
+  selenium: 'selenium',
+  resend: 'resend',
+  sentry: 'sentry',
+  snowflake: 'snowflake',
+  spotify: 'spotify',
+  sqlite: 'sqlite',
+  terraform: 'terraform',
+  vercel: 'vercel',
+  vmware: 'vmware',
+  youtube: 'youtube',
+};
+
+/**
+ * Converts domain-style slugs (e.g. "1forge-com", "ably-io", "bbc-co-uk")
+ * into valid domains and returns a high-resolution Google Favicon URL.
+ */
+export function slugToFaviconUrl(slug: string): string {
+  let clean = slug.trim().toLowerCase().replace(/^\/|@/g, '');
+  // Replace known multi-part TLDs first
+  clean = clean.replace(/-co-uk$/, '.co.uk').replace(/-gov-uk$/, '.gov.uk').replace(/-gov-in$/, '.gov.in');
+  // Replace standard TLD suffixes (-com, -io, -net, -org, -dev, -app, etc.)
+  let domain = clean.replace(/-([a-z]{2,4})$/, '.$1');
+  // If dot still not in domain, default to .com
+  if (!domain.includes('.')) {
+    domain += '.com';
+  }
+  return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+}
+
+/**
+ * Extracts GitHub avatar URL from a repository URL
+ */
+export function githubUrlToAvatar(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/github\.com\/([^/]+)/);
+  if (match && match[1]) {
+    return `https://github.com/${match[1]}.png?size=128`;
+  }
+  return null;
+}
+
+/**
+ * Match built-in inline vector SVGs for instantaneous rendering
+ */
+export function getInlineBrandIcon(name: string, className = 'w-5 h-5'): React.ReactElement | null {
   const clean = name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
   if (clean.includes('stripe')) return <StripeIcon className={className} />;
-  if (clean.includes('github') || clean.includes('gh')) return <GitHubIcon className={className} />;
+  if (clean.includes('github') || clean === 'gh') return <GitHubIcon className={className} />;
   if (clean.includes('slack')) return <SlackIcon className={className} />;
   if (clean.includes('cloudflare')) return <CloudflareIcon className={className} />;
   if (clean.includes('linear')) return <LinearIcon className={className} />;
@@ -433,13 +539,13 @@ export function getMcpIcon(name: string, className = 'w-5 h-5'): React.ReactElem
   if (clean.includes('supabase')) return <SupabaseIcon className={className} />;
   if (clean.includes('resend')) return <ResendIcon className={className} />;
   if (clean.includes('docker')) return <DockerIcon className={className} />;
-  if (clean.includes('postgres') || clean.includes('pg') || clean.includes('psql')) return <PostgresIcon className={className} />;
-  if (clean.includes('mysql') || clean.includes('sql') || clean.includes('db')) return <MysqlIcon className={className} />;
+  if (clean.includes('postgres') || clean === 'pg' || clean.includes('psql')) return <PostgresIcon className={className} />;
+  if (clean.includes('mysql')) return <MysqlIcon className={className} />;
   if (clean.includes('k8s') || clean.includes('kubernetes')) return <KubernetesIcon className={className} />;
-  if (clean.includes('1password') || clean.includes('password') || clean.includes('auth') || clean.includes('key')) return <OnePasswordIcon className={className} />;
+  if (clean.includes('1password')) return <OnePasswordIcon className={className} />;
   if (clean.includes('neon')) return <NeonIcon className={className} />;
   if (clean.includes('snowflake')) return <SnowflakeIcon className={className} />;
-  if (clean.includes('firecrawl') || clean.includes('crawl')) return <FirecrawlIcon className={className} />;
+  if (clean.includes('firecrawl')) return <FirecrawlIcon className={className} />;
   if (clean.includes('vercel')) return <VercelIcon className={className} />;
   if (clean.includes('postman')) return <PostmanIcon className={className} />;
   if (clean.includes('figma')) return <FigmaIcon className={className} />;
@@ -448,11 +554,118 @@ export function getMcpIcon(name: string, className = 'w-5 h-5'): React.ReactElem
   if (clean.includes('gitlab')) return <GitLabIcon className={className} />;
   if (clean.includes('netlify')) return <NetlifyIcon className={className} />;
   if (clean.includes('obsidian')) return <ObsidianIcon className={className} />;
-  if (clean.includes('google')) return <GoogleIcon className={className} />;
-  if (clean.includes('browser') || clean.includes('browserbase') || clean.includes('web')) return <BrowserbaseIcon className={className} />;
+  if (clean.includes('google') && !clean.includes('bigquery') && !clean.includes('ads') && !clean.includes('gemini')) {
+    return <GoogleIcon className={className} />;
+  }
+  if (clean.includes('browserbase')) return <BrowserbaseIcon className={className} />;
 
-  // Default: Animated high-craft MCP Server Node (No Emojis)
+  return null;
+}
+
+/**
+ * Universal MCP Icon Component with Multi-Tier Fallback:
+ * 1. High-craft inline SVG vectors for core ecosystem brands.
+ * 2. Official SimpleIcons CDN SVG vectors for verified platform list.
+ * 3. High-res Google Favicon API for domain-style slugs (1forge-com, ably-io, etc.).
+ * 4. GitHub repository avatar for community-built MCPs.
+ * 5. Animated high-craft MCP Server Node (No Emojis).
+ */
+export function McpIcon({
+  name = '',
+  slug = '',
+  title = '',
+  githubUrl,
+  className = 'w-5 h-5',
+}: {
+  name?: string;
+  slug?: string;
+  title?: string;
+  githubUrl?: string;
+  className?: string;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  const identifier = (slug || name || title || '').toLowerCase().trim();
+  const cleanId = identifier.replace(/^\/|@/g, '');
+
+  // 1. Instant local inline SVG
+  const inline = getInlineBrandIcon(cleanId, className);
+  if (inline) return inline;
+
+  // If external image errored, fallback to animated server node icon
+  if (imgError) {
+    return <AnimatedMcpNodeIcon className={className} />;
+  }
+
+  // 2. SimpleIcons CDN match
+  for (const [key, iconSlug] of Object.entries(SIMPLE_ICONS_MAP)) {
+    if (cleanId.includes(key) || title.toLowerCase().includes(key)) {
+      return (
+        <img
+          src={`https://cdn.simpleicons.org/${iconSlug}`}
+          alt=""
+          loading="lazy"
+          className={`${className} object-contain`}
+          onError={() => setImgError(true)}
+        />
+      );
+    }
+  }
+
+  // 3. Domain-style slug check (contains -com, -io, -net, -org, etc. or dots)
+  if (
+    /-(com|io|net|org|app|dev|space|media|info|ai|de|fr|ca|au|in|hu|lu|cz|ms)$/.test(cleanId) ||
+    cleanId.includes('-co-uk') ||
+    cleanId.includes('.')
+  ) {
+    return (
+      <img
+        src={slugToFaviconUrl(cleanId)}
+        alt=""
+        loading="lazy"
+        className={`${className} object-contain rounded-sm`}
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+
+  // 4. GitHub avatar
+  const ghAvatar = githubUrlToAvatar(githubUrl);
+  if (ghAvatar) {
+    return (
+      <img
+        src={ghAvatar}
+        alt=""
+        loading="lazy"
+        className={`${className} object-contain rounded-sm`}
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+
+  // 5. Try domain favicon for other alphanumeric slugs (> 2 chars)
+  if (cleanId.length > 2 && !cleanId.includes(' ')) {
+    return (
+      <img
+        src={slugToFaviconUrl(cleanId)}
+        alt=""
+        loading="lazy"
+        className={`${className} object-contain rounded-sm`}
+        onError={() => setImgError(true)}
+      />
+    );
+  }
+
+  // 6. Default to Animated Server Node (Zero emojis)
   return <AnimatedMcpNodeIcon className={className} />;
 }
 
-export default getMcpIcon;
+/**
+ * Universal MCP Icon Resolver (Returns React Component)
+ */
+export function getMcpIcon(name: string, className = 'w-5 h-5'): React.ReactElement {
+  return <McpIcon name={name} className={className} />;
+}
+
+export default McpIcon;
+
