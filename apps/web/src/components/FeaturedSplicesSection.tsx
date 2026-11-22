@@ -77,12 +77,6 @@ export function FeaturedSplicesSection() {
       <div className="mx-auto max-w-7xl px-6 mb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06] dark:border-white/[0.06]">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-saffron" />
-              <span className="text-[11px] font-mono uppercase tracking-widest text-saffron font-bold">
-                Featured Catalog · 1,028+ Production Servers
-              </span>
-            </div>
             <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink tracking-tight">
               Pre-Compiled Thin Splices
             </h2>
