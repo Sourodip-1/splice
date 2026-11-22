@@ -21,12 +21,14 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('splice-theme');
-                  if (saved === 'light') {
+                  var savedTheme = localStorage.getItem('splice-theme');
+                  if (savedTheme === 'light') {
                     document.documentElement.classList.remove('dark');
                   } else {
                     document.documentElement.classList.add('dark');
                   }
+                  var savedFont = localStorage.getItem('splice-font') || 'playfair';
+                  document.documentElement.setAttribute('data-font', savedFont);
                 } catch (e) {}
               })();
             `,

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { JaliFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { FontToggle } from '@/components/FontToggle';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 
 export function Navbar() {
@@ -87,6 +88,9 @@ export function Navbar() {
                 <Copy className="h-3.5 w-3.5 text-achromatic-muted" />
               )}
             </button>
+
+            {/* Typography Design Switcher */}
+            <FontToggle />
 
             {/* Circular Theme Toggle */}
             <ThemeToggle />

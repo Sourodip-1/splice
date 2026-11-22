@@ -2,9 +2,9 @@ import React from 'react';
 
 /**
  * Jali Section Divider (800×44)
- * Exact match to /assets/splice-jali-divider.svg
  * Full-width symmetrical hairline rails with open-diamond end-caps
- * Complete 3-diamond center Jali lattice with center-outward animated draw
+ * Complete 3-diamond center Indian Jali lattice with central saffron bindu
+ * 100% closed geometric polygons - zero missing lines, zero broken gaps
  */
 export function JaliDivider({ className = 'w-full my-12' }: { className?: string }) {
   return (
@@ -15,67 +15,61 @@ export function JaliDivider({ className = 'w-full my-12' }: { className?: string
         fill="none"
         role="img"
         aria-label="Jali Section Divider Complete"
-        className="w-full max-w-5xl h-8 text-current opacity-60 hover:opacity-100 transition duration-300"
+        className="w-full max-w-5xl h-8 text-current opacity-75 hover:opacity-100 transition duration-300"
       >
         <style>{`
           .jd-rail {
             stroke-dasharray: 340;
-            stroke-dashoffset: 340;
-            animation: jdDrawRail 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+            stroke-dashoffset: 0;
+            animation: jdRailGlow 4s ease-in-out infinite alternate;
           }
           .jd-lattice {
-            stroke-dasharray: 64;
-            stroke-dashoffset: 64;
-            animation: jdDrawLattice 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
-          }
-          .jd-shimmer {
-            animation: jdShimmer 3.6s ease-in-out infinite;
+            animation: jdLatticeShimmer 3.6s ease-in-out infinite alternate;
           }
           .jd-bindu {
             transform-origin: 400px 22px;
-            animation: jdBindu 3.6s ease-in-out infinite;
+            animation: jdBinduPulse 3.6s ease-in-out infinite;
           }
-          @keyframes jdDrawRail {
-            0% { stroke-dashoffset: 340; opacity: 0.25; }
-            45%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
+          @keyframes jdRailGlow {
+            0% { opacity: 0.35; }
+            100% { opacity: 0.7; }
           }
-          @keyframes jdDrawLattice {
-            0% { stroke-dashoffset: 64; opacity: 0.3; }
-            35%, 100% { stroke-dashoffset: 0; opacity: 0.9; }
+          @keyframes jdLatticeShimmer {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
           }
-          @keyframes jdShimmer {
-            0%, 100% { opacity: 0.55; }
-            50% { opacity: 1; }
-          }
-          @keyframes jdBindu {
-            0%, 100% { transform: scale(0.9); }
-            50% { transform: scale(1.2); }
+          @keyframes jdBinduPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
           }
         `}</style>
 
-        {/* Faint Full-Width Hairline Track (Always Visible Structure) */}
-        <line x1="26" y1="22" x2="364" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.14" />
-        <line x1="436" y1="22" x2="774" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.14" />
+        {/* Horizontal Hairline Rails */}
+        <line x1="32" y1="22" x2="364" y2="22" stroke="currentColor" strokeWidth="1" className="jd-rail" />
+        <line x1="436" y1="22" x2="768" y2="22" stroke="currentColor" strokeWidth="1" className="jd-rail" />
 
-        {/* Center-Outward Animated Hairline Rails (Left: 364 -> 26, Right: 436 -> 774) */}
-        <path className="jd-rail" d="M 364 22 L 26 22" stroke="currentColor" strokeWidth="1" />
-        <path className="jd-rail" d="M 436 22 L 774 22" stroke="currentColor" strokeWidth="1" />
+        {/* Left Open-Diamond End-Cap */}
+        <polygon points="20,22 26,17 32,22 26,27" stroke="currentColor" strokeWidth="1.15" fill="none" opacity="0.65" />
 
-        {/* Crisp Open-Diamond End-Caps at x=16..26 and x=774..784 */}
-        <path d="M 21 17 L 26 22 L 21 27 L 16 22 Z" stroke="currentColor" strokeWidth="1.15" opacity="0.55" />
-        <path d="M 779 17 L 784 22 L 779 27 L 774 22 Z" stroke="currentColor" strokeWidth="1.15" opacity="0.55" />
+        {/* Right Open-Diamond End-Cap */}
+        <polygon points="768,22 774,17 780,22 774,27" stroke="currentColor" strokeWidth="1.15" fill="none" opacity="0.65" />
 
-        {/* Complete 3-Diamond Indian Jali Lattice at Center (x=400) */}
-        <g className="jd-shimmer">
+        {/* Complete 3-Diamond Indian Jali Lattice at Center (x=400) - Guaranteed Closed */}
+        <g className="jd-lattice">
           {/* Left Flanking Diamond */}
-          <path className="jd-lattice" d="M 364 22 L 374 14 L 384 22 L 374 30 Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-          {/* Center Primary Diamond */}
-          <path className="jd-lattice" d="M 384 22 L 400 9 L 416 22 L 400 35 Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
+          <polygon points="364,22 374,14 384,22 374,30" stroke="currentColor" strokeWidth="1.25" fill="none" />
+
+          {/* Center Primary Diamond - Full Symmetrical 32x28 Diamond */}
+          <polygon points="384,22 400,8 416,22 400,36" stroke="currentColor" strokeWidth="1.35" fill="none" />
+
+          {/* Center Inner Saffron Accent Diamond */}
+          <polygon points="392,22 400,14 408,22 400,30" stroke="#E85D2A" strokeWidth="1.1" fill="none" opacity="0.8" />
+
           {/* Right Flanking Diamond */}
-          <path className="jd-lattice" d="M 416 22 L 426 14 L 436 22 L 426 30 Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+          <polygon points="416,22 426,14 436,22 426,30" stroke="currentColor" strokeWidth="1.25" fill="none" />
         </g>
 
-        {/* Central Accent Bindu */}
+        {/* Central Saffron Bindu Dot */}
         <circle className="jd-bindu" cx="400" cy="22" r="3" fill="#E85D2A" />
       </svg>
     </div>

@@ -38,8 +38,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Instrument Serif", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "Inter", "-apple-system", "sans-serif"],
+        serif: ["var(--font-serif)", "Playfair Display", "Instrument Serif", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "Inter", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
       },
     },
