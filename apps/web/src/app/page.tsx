@@ -36,7 +36,7 @@ export default function HomePage() {
       <section className="relative mx-auto max-w-7xl px-6 pt-8 pb-20 text-center overflow-hidden">
         {/* Background Spirograph Lotus Dome */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
-          <HeroLotusDome className="w-full max-w-4xl mx-auto h-auto text-achromatic-ink opacity-30 dark:opacity-45" />
+          <HeroLotusDome className="w-full max-w-4xl mx-auto h-auto text-achromatic-ink opacity-80 dark:opacity-85" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">
