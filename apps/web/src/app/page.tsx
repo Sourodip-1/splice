@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
 import TokenCalculator from '@/components/TokenCalculator';
-import { GrainyHorizonShader } from '@/components/ui/grainy-horizon-shader';
+import GradientASCII from '@/components/ui/GradientASCII';
 import { HeroLotusDome } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
@@ -40,21 +40,17 @@ export default function HomePage() {
           <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
         </div>
 
-        {/* Grainy Horizon Shader (kilo/ui) on top of the SVG to cleanly dissolve the bottom edge */}
-        <div className="absolute inset-x-0 bottom-0 h-64 sm:h-72 md:h-80 pointer-events-none z-[1] overflow-hidden">
-          <GrainyHorizonShader
-            color="#ea580c"
-            secondaryColor="#f59e0b"
-            glowIntensity={1.1}
-            glowSpread={1}
-            grain={0.16}
-            liquidCursor={true}
-            cursorIntensity={1.05}
-            bgColor="transparent"
-            className="w-full h-full bg-transparent"
+        {/* React Bits: GradientASCII Horizon Shader Background */}
+        <div className="absolute inset-x-0 bottom-0 h-[480px] sm:h-[540px] md:h-[600px] pointer-events-none z-0 overflow-hidden">
+          <GradientASCII
+            colors={["#d86c1e", "#fffaf6", "#ffc6a5", "#f87a38"]}
+            shape="horizon"
+            characters=" =+xX0S8#@"
+            cellSize={18}
+            density={0.8}
+            mouseInteraction={true}
+            className="w-full h-full"
           />
-          {/* Feathering gradient so bottom edge seamlessly transitions into page background */}
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-achromatic-bg to-transparent pointer-events-none opacity-90" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto">
