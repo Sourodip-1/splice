@@ -16,7 +16,17 @@ export function HeroLotusStar({ className = 'w-12 h-12' }: { className?: string 
         aria-label="Indian Lotus Star"
         className="w-full h-full text-current"
       >
-        <g>
+        <style>{`
+          .star-spin-slow {
+            transform-origin: 32px 32px;
+            animation: starSpinSlow 38s linear infinite;
+          }
+          @keyframes starSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+        `}</style>
+        <g className="star-spin-slow">
           {/* 4 Cardinal Long Petals */}
           <path d="M 32 8 C 35.8 20, 35.8 24, 32 32 C 28.2 24, 28.2 20, 32 8 Z" fill="currentColor" opacity="0.9" />
           <path d="M 32 56 C 35.8 44, 35.8 40, 32 32 C 28.2 40, 28.2 44, 32 56 Z" fill="currentColor" opacity="0.9" />
