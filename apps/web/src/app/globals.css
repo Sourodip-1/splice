@@ -1,48 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #090a0f;
-  --foreground: #f3f4f6;
-  --card: #11131a;
-  --card-border: #1f2433;
-  --accent: #6366f1;
-  --accent-glow: rgba(99, 102, 241, 0.15);
-  --border: #242938;
+  --background: #FAF9F6;
+  --foreground: #111111;
+  --card: #FFFFFF;
+  --card-subtle: #F3F1EC;
+  --card-border: #E7E5E0;
+  --muted: #666560;
+  --border: #E7E5E0;
+  --accent: #E85D2A;
+  --accent-subtle: rgba(232, 93, 42, 0.08);
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #FAFAFA;
+  --card: #0A0A0A;
+  --card-subtle: #121212;
+  --card-border: #262626;
+  --muted: #8A8A8A;
+  --border: #262626;
+  --accent: #E85D2A;
+  --accent-subtle: rgba(232, 93, 42, 0.14);
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
+  letter-spacing: -0.01em;
 }
 
-/* Custom Scrollbars */
+/* Strict Flat 2D Rules - Zero Drop Shadows, Zero Neon Glows, Zero Glassmorphism */
+* {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Hairline borders and sharp 2D cards */
+.flat-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease;
+}
+
+.flat-card:hover {
+  border-color: var(--foreground);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Hairline scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0f17;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #23283b;
-  border-radius: 4px;
+  background: var(--border);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #343c58;
+  background: var(--muted);
 }
-
-.glow-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%), #11131a;
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-}
-
-.glow-card:hover {
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
-}
-

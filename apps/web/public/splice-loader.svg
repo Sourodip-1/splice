@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Splice Loading">
+  <style>
+    .jali-trace-a {
+      stroke-dasharray: 36 75;
+      stroke-linecap: round;
+      animation: jali-orbit-a 1.6s linear infinite;
+    }
+    .jali-trace-b {
+      stroke-dasharray: 36 75;
+      stroke-linecap: round;
+      animation: jali-orbit-b 1.6s linear infinite;
+    }
+    .jali-bindu {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: jali-bindu-step 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes jali-orbit-a {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -111; }
+    }
+    @keyframes jali-orbit-b {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: 111; }
+    }
+    @keyframes jali-bindu-step {
+      0%   { transform: rotate(0deg) scale(1); }
+      25%  { transform: rotate(0deg) scale(1.16); }
+      50%  { transform: rotate(90deg) scale(1); }
+      75%  { transform: rotate(90deg) scale(1.16); }
+      100% { transform: rotate(180deg) scale(1); }
+    }
+  </style>
+  <defs>
+    <!-- Loop 1 (+45deg): OVER at top/bottom, UNDER at left/right -->
+    <mask id="jali-load-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="white" />
+      <circle cx="17.86" cy="32" r="4.4" fill="black" />
+      <circle cx="46.14" cy="32" r="4.4" fill="black" />
+    </mask>
+    <!-- Loop 2 (-45deg): OVER at left/right, UNDER at top/bottom -->
+    <mask id="jali-load-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="white" />
+      <circle cx="32" cy="17.86" r="4.4" fill="black" />
+      <circle cx="32" cy="46.14" r="4.4" fill="black" />
+    </mask>
+  </defs>
+
+  <!-- Base Structural Wireframe (opacity 0.16) -->
+  <g mask="url(#jali-load-m1)" opacity="0.16">
+    <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  </g>
+  <g mask="url(#jali-load-m2)" opacity="0.16">
+    <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  </g>
+
+  <!-- Active Counter-Rotating Weave Traces -->
+  <g mask="url(#jali-load-m1)">
+    <rect class="jali-trace-a" x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  </g>
+  <g mask="url(#jali-load-m2)">
+    <rect class="jali-trace-b" x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  </g>
+
+  <!-- Central Accent Bindu Diamond -->
+  <path class="jali-bindu" d="M 32 26.5 L 37.5 32 L 32 37.5 L 26.5 32 Z" fill="#E85D2A" />
+</svg>

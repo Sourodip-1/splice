@@ -1,0 +1,86 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { JaliFullLogo } from '@/components/svg/JaliLogo';
+import { RangoliStars } from '@/components/svg/IndianIcons';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { Terminal, ArrowUpRight } from 'lucide-react';
+
+export function Navbar() {
+  const pathname = usePathname();
+
+  return (
+    <>
+      {/* Top Announcement Bar */}
+      <div className="border-b border-achromatic-border bg-achromatic-bg py-1.5 px-4 text-center text-[11px] font-mono text-achromatic-muted flex items-center justify-center gap-3">
+        <RangoliStars className="hidden sm:inline-flex text-saffron" />
+        <span>
+          Autonomous MCP Registry: <strong className="text-white">1,028+ Servers</strong> compiled & wrapped in{' '}
+          <span className="text-saffron font-bold">380-token Code Mode</span>.
+        </span>
+        <RangoliStars className="hidden sm:inline-flex text-saffron transform scale-x-[-1]" />
+      </div>
+
+      {/* Sticky Main Navigation */}
+      <header className="sticky top-0 z-40 border-b border-achromatic-border bg-achromatic-bg/95 backdrop-blur-none">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2 transition hover:opacity-85">
+            <JaliFullLogo />
+          </Link>
+
+          {/* Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-tight text-achromatic-muted">
+            <Link
+              href="/store"
+              className={`transition hover:text-white ${pathname === '/store' ? 'text-white font-bold' : ''}`}
+            >
+              Registry
+            </Link>
+            <Link
+              href="/#calculator"
+              className="transition hover:text-white"
+            >
+              Calculator
+            </Link>
+            <Link
+              href="/#protocol"
+              className="transition hover:text-white"
+            >
+              3-Tool Protocol
+            </Link>
+            <Link
+              href="/playground"
+              className={`inline-flex items-center gap-1.5 transition hover:text-white ${
+                pathname === '/playground' ? 'text-saffron font-bold' : ''
+              }`}
+            >
+              <Terminal className="h-3.5 w-3.5 text-saffron" />
+              <span>Playground</span>
+            </Link>
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-3">
+            <div className="hidden lg:inline-flex items-center gap-2 border border-achromatic-border bg-achromatic-surface px-3 py-1 font-mono text-xs text-achromatic-muted">
+              <span>CLI:</span>
+              <code className="text-white">npx @postpipe/splice</code>
+            </div>
+
+            <ThemeToggle />
+
+            <Link
+              href="/store"
+              className="px-3.5 py-1.5 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition flex items-center gap-1"
+            >
+              <span>Explore</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}

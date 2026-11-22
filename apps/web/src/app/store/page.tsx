@@ -1,6 +1,8 @@
 import { listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
-import { Layers } from 'lucide-react';
 import StoreCatalog from './StoreCatalog';
+import { RangoliStars } from '@/components/svg/IndianIcons';
+import { JaliMark } from '@/components/svg/JaliLogo';
+import { JaliDivider } from '@/components/svg/JaliDivider';
 
 export default async function StorePage() {
   const [bundles, communityMcps] = await Promise.all([
@@ -10,32 +12,43 @@ export default async function StorePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-8 border-b border-slate-800">
+      {/* Top Section Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pb-8 border-b border-achromatic-border">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-400">
-            <Layers className="h-4 w-4" />
-            <span>Unified MCP Registry & Engine</span>
+          <div className="flex items-center gap-2 mb-2">
+            <RangoliStars className="h-3 text-saffron" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-saffron font-bold">
+              Autonomous MCP Registry & Engine
+            </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white mt-1">MCP Store & Registry</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Browse {bundles.length + communityMcps.length}+ Model Context Protocol servers — featuring ultra-thin 380-token Splice Code Mode engines alongside the open community ecosystem.
+
+          <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-white tracking-tight">
+            MCP Store & Registry
+          </h1>
+
+          <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-2 max-w-2xl leading-relaxed">
+            Browse <strong className="text-white font-mono">{bundles.length + communityMcps.length}+</strong> Model Context Protocol servers. Every server is compiled into or wrapped by Splice’s 3-tool Code Mode runtime, keeping context window consumption strictly under 1,500 tokens.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-300 font-mono">
-            <span>⚡ Thin Splices:</span> <strong className="text-indigo-400">{bundles.length}</strong>
+        {/* Live Counters */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-white">
+            <span className="text-achromatic-muted mr-1.5">⚡ Thin Splices:</span>
+            <strong className="text-saffron font-bold">{bundles.length}</strong>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-xs text-slate-300 font-mono">
-            <span>🌐 Community:</span> <strong className="text-emerald-400">{communityMcps.length}</strong>
+          <div className="border border-achromatic-border bg-achromatic-surface px-3 py-1.5 font-mono text-xs text-white">
+            <span className="text-achromatic-muted mr-1.5">🌐 Community:</span>
+            <strong className="text-emerald-400 font-bold">{communityMcps.length}</strong>
           </div>
         </div>
       </div>
 
-      {/* Interactive Catalog */}
+      {/* Interactive Catalog with Drawer & Code Mode toggle */}
       <StoreCatalog bundles={bundles} communityMcps={communityMcps} />
+
+      {/* Jali Divider */}
+      <JaliDivider className="mt-20" />
     </div>
   );
 }
-

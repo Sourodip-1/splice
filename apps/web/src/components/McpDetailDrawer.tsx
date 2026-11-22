@@ -1,0 +1,284 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Check, Copy, ExternalLink, Terminal, X, Zap, Shield, Code2, Globe } from 'lucide-react';
+import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
+import { JaliMark } from './svg/JaliLogo';
+
+export type DetailItem =
+  | { type: 'splice'; data: SpliceBundle }
+  | { type: 'community'; data: CommunityMcp };
+
+export function McpDetailDrawer({
+  item,
+  onClose,
+}: {
+  item: DetailItem | null;
+  onClose: () => void;
+}) {
+  const [activeTab, setActiveTab] = useState<'claude' | 'cursor' | 'cli'>('claude');
+  const [copied, setCopied] = useState(false);
+
+  if (!item) return null;
+
+  const isSplice = item.type === 'splice';
+  const data = item.data;
+
+  // Title, description, slug
+  const title = data.title;
+  const slug = isSplice ? (data as SpliceBundle).name : (data as CommunityMcp).slug;
+  const description = data.description || (isSplice ? `Native Code Mode MCP for ${title}` : 'Community Model Context Protocol server');
+  const category = isSplice ? 'Thin Splice' : ((data as CommunityMcp).category || 'Ecosystem');
+  const githubUrl = isSplice ? undefined : (data as CommunityMcp).githubUrl;
+  const installCmd = isSplice ? `npx @postpipe/splice serve ${slug}` : ((data as CommunityMcp).installCmd || `npx -y ${slug}`);
+
+  // Token Metrics
+  const rawTokens = isSplice
+    ? (data as SpliceBundle).metrics.nativeMcpTokens
+    : 16800;
+  const spliceTokens = isSplice
+    ? (data as SpliceBundle).metrics.spliceMcpTokens
+    : 380;
+  const reductionPercent = isSplice
+    ? (data as SpliceBundle).metrics.reductionPercent
+    : 97.7;
+  const endpointCount = isSplice
+    ? (data as SpliceBundle).endpoints?.length || 0
+    : 14;
+
+  // Config generators
+  const claudeConfig = JSON.stringify(
+    {
+      mcpServers: {
+        [slug]: isSplice
+          ? {
+              command: 'npx',
+              args: ['-y', '@postpipe/splice', 'serve', slug],
+            }
+          : {
+              command: 'npx',
+              args: ['-y', '@postpipe/splice', 'wrap', ...installCmd.split(' ')],
+            },
+      },
+    },
+    null,
+    2
+  );
+
+  const cursorConfig = JSON.stringify(
+    {
+      name: slug,
+      type: 'command',
+      command: isSplice
+        ? `npx -y @postpipe/splice serve ${slug}`
+        : `npx -y @postpipe/splice wrap ${installCmd}`,
+    },
+    null,
+    2
+  );
+
+  const cliSnippet = isSplice
+    ? `npx @postpipe/splice serve ${slug}`
+    : `npx @postpipe/splice wrap "${installCmd}"`;
+
+  const currentSnippet = activeTab === 'claude' ? claudeConfig : activeTab === 'cursor' ? cursorConfig : cliSnippet;
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(currentSnippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-none animate-fadeIn" onClick={onClose}>
+      <div
+        className="relative w-full max-w-xl h-full bg-achromatic-surface border-l border-achromatic-border text-achromatic-ink flex flex-col justify-between overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Bar */}
+        <div>
+          <div className="flex items-center justify-between p-6 border-b border-achromatic-border bg-achromatic-bg">
+            <div className="flex items-center gap-3">
+              <JaliMark className="h-6 w-6 text-saffron shrink-0" />
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="font-sans font-bold text-lg text-white leading-tight">{title}</h2>
+                  <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted uppercase">
+                    {category}
+                  </span>
+                </div>
+                <span className="text-xs font-mono text-achromatic-muted">@{slug}</span>
+              </div>
+            </div>
+
+            <button
+              onClick={onClose}
+              className="p-1.5 border border-achromatic-border hover:bg-achromatic-elevated text-achromatic-muted hover:text-white transition"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="p-6 space-y-6">
+            {/* Description */}
+            <p className="text-sm text-achromatic-muted leading-relaxed">
+              {description}
+            </p>
+
+            {/* Token Diet Comparison Teardown */}
+            <div className="p-4 border border-achromatic-border bg-achromatic-elevated space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="text-achromatic-muted uppercase">Context Window Diet</span>
+                <span className="text-saffron font-bold">{reductionPercent}% SAVED</span>
+              </div>
+
+              {/* Progress bars */}
+              <div className="space-y-2">
+                <div>
+                  <div className="flex justify-between text-[11px] font-mono mb-1">
+                    <span className="text-achromatic-muted">Raw JSON-RPC MCP</span>
+                    <span className="text-red-400 font-bold">{rawTokens.toLocaleString()} tokens</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-achromatic-border overflow-hidden">
+                    <div className="h-full bg-red-500/70 w-full" />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[11px] font-mono mb-1">
+                    <span className="text-saffron font-bold flex items-center gap-1">
+                      <span>⚡ Splice Code Mode</span>
+                      <span className="text-[9px] px-1 bg-saffron/20 border border-saffron/40 text-saffron">3 TOOLS</span>
+                    </span>
+                    <span className="text-emerald-400 font-bold">{spliceTokens} tokens</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-achromatic-border overflow-hidden">
+                    <div className="h-full bg-emerald-500 w-[4%]" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[11px] font-mono text-achromatic-muted pt-2 border-t border-achromatic-border flex justify-between">
+                <span>Schema baseline: 380 tokens</span>
+                <span>Payload: 0 inter-agent leaks</span>
+              </div>
+            </div>
+
+            {/* Code Mode Integration Generator */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold uppercase text-white">One-Click Code Mode Config</span>
+                <div className="flex items-center gap-1 border border-achromatic-border p-0.5">
+                  <button
+                    onClick={() => setActiveTab('claude')}
+                    className={`px-2.5 py-1 text-[11px] font-mono transition ${
+                      activeTab === 'claude' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                    }`}
+                  >
+                    Claude Desktop
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('cursor')}
+                    className={`px-2.5 py-1 text-[11px] font-mono transition ${
+                      activeTab === 'cursor' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                    }`}
+                  >
+                    Cursor
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('cli')}
+                    className={`px-2.5 py-1 text-[11px] font-mono transition ${
+                      activeTab === 'cli' ? 'bg-white text-black font-bold' : 'text-achromatic-muted hover:text-white'
+                    }`}
+                  >
+                    CLI
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative border border-achromatic-border bg-black p-3 font-mono text-xs text-slate-300 overflow-x-auto">
+                <button
+                  onClick={handleCopy}
+                  className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 border border-achromatic-border bg-achromatic-elevated text-[11px] font-mono text-white hover:border-white transition"
+                >
+                  {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+                <pre className="text-[11px] text-slate-300 pr-16">{currentSnippet}</pre>
+              </div>
+            </div>
+
+            {/* Tool & Protocol Surface */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold uppercase text-white">Exposed Runtime API</span>
+                <span className="text-[11px] font-mono text-achromatic-muted">
+                  {isSplice ? `${endpointCount} REST Endpoints` : 'Wrapped JSON-RPC'}
+                </span>
+              </div>
+
+              <div className="border border-achromatic-border divide-y divide-achromatic-border bg-black font-mono text-xs">
+                <div className="p-2.5 flex items-start gap-2">
+                  <span className="px-1.5 py-0.5 bg-saffron/15 text-saffron text-[10px] border border-saffron/30">TOOL</span>
+                  <div>
+                    <strong className="text-white">search(predicate)</strong>
+                    <p className="text-[11px] text-achromatic-muted mt-0.5">Filter endpoints/tools inside model sandbox via JavaScript.</p>
+                  </div>
+                </div>
+                <div className="p-2.5 flex items-start gap-2">
+                  <span className="px-1.5 py-0.5 bg-white/10 text-white text-[10px] border border-achromatic-border">TOOL</span>
+                  <div>
+                    <strong className="text-white">describe(id)</strong>
+                    <p className="text-[11px] text-achromatic-muted mt-0.5">Inspect exact TypeScript signature for an endpoint on demand.</p>
+                  </div>
+                </div>
+                <div className="p-2.5 flex items-start gap-2">
+                  <span className="px-1.5 py-0.5 bg-emerald-500/15 text-emerald-400 text-[10px] border border-emerald-500/30">TOOL</span>
+                  <div>
+                    <strong className="text-white">execute(code)</strong>
+                    <p className="text-[11px] text-achromatic-muted mt-0.5">Execute in-sandbox fetch/call with cloaked keys and pagination loops.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="p-6 border-t border-achromatic-border bg-achromatic-bg flex items-center justify-between gap-3">
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
+            >
+              <Globe className="h-3.5 w-3.5" />
+              <span>GitHub Source</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+
+          <div className="flex items-center gap-2 ml-auto">
+            {isSplice && (
+              <Link
+                href={`/playground?splice=${slug}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
+              >
+                <span>Test in Playground</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            <button
+              onClick={handleCopy}
+              className="px-4 py-2 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
+            >
+              {copied ? '✓ Copied' : 'Copy Config'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

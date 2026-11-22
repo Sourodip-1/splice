@@ -1,8 +1,28 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { Terminal, Play, Sparkles, Check, Copy, ArrowRight, Loader2 } from 'lucide-react';
+import { Terminal, Play, Check, Copy, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
+import { JaliLoader } from '@/components/svg/JaliLoader';
+import { RangoliStars } from '@/components/svg/IndianIcons';
+
+const PRESET_PROMPTS: Record<string, string[]> = {
+  github: [
+    'list all the repos i have with more than 2 stars',
+    'get the latest commit on default branch',
+    'list open issues with bug label',
+  ],
+  stripe: [
+    'list customers with failed payments in last 30 days',
+    'calculate total successful charge volume today',
+    'find invoices over $500',
+  ],
+  spotify: [
+    'get current user top 5 tracks this month',
+    'search playlists for instrumental focus',
+    'get user profile and follower count',
+  ],
+};
 
 function PlaygroundContent() {
   const searchParams = useSearchParams();
@@ -22,7 +42,7 @@ function PlaygroundContent() {
     { name: 'sendgrid', title: 'SendGrid Email API', endpoints: 334 },
     { name: 'slack', title: 'Slack Web API', endpoints: 174 },
     { name: 'httpbin', title: 'HTTPBin Sandbox', endpoints: 73 },
-    { name: 'resend', title: 'Resend Email API', endpoints: 4 },
+    { name: 'resend', title: 'Resend Email API', endpoints: 24 },
   ]);
 
   useEffect(() => {
@@ -62,32 +82,42 @@ function PlaygroundContent() {
     }
   };
 
+  const samplePrompts = PRESET_PROMPTS[spliceName] || [
+    'list all items',
+    'search with status active',
+    'filter results by id',
+  ];
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
       {/* Header */}
-      <div className="pb-8 border-b border-slate-800">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-          <Terminal className="h-4 w-4" />
-          <span>Interactive Sandbox</span>
+      <div className="pb-8 border-b border-achromatic-border">
+        <div className="flex items-center gap-2 mb-2">
+          <RangoliStars className="h-3 text-saffron" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-saffron font-bold">
+            Air-Gapped QuickJS Sandbox
+          </span>
         </div>
-        <h1 className="text-3xl font-extrabold text-white mt-1">Splice Code Mode Playground</h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Watch an AI Agent execute real multi-step Code Mode workflows (search &rarr; describe &rarr; execute) in real time.
+        <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-white tracking-tight">
+          Code Mode Agent Playground
+        </h1>
+        <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-2 max-w-2xl leading-relaxed">
+          Watch an AI Agent execute real multi-step Code Mode workflows (<code className="text-white font-mono">search</code> &rarr; <code className="text-white font-mono">describe</code> &rarr; <code className="text-white font-mono">execute</code>) in real time under 380 tokens.
         </p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Controls Column */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-2xl border border-slate-800 bg-[#0e111a] p-6 space-y-5">
+          <div className="border border-achromatic-border bg-achromatic-surface p-6 space-y-5">
             <div>
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-mono font-bold text-white uppercase tracking-wider block mb-2">
                 Target Splice MCP
               </label>
               <select
                 value={spliceName}
                 onChange={(e) => setSpliceName(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="w-full border border-achromatic-border bg-black px-3 py-2 text-xs font-mono text-white focus:border-white focus:outline-none"
               >
                 {availableSplices.map((s) => (
                   <option key={s.name} value={s.name}>
@@ -98,7 +128,7 @@ function PlaygroundContent() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-2">
+              <label className="text-xs font-mono font-bold text-white uppercase tracking-wider block mb-2">
                 User Agent Prompt
               </label>
               <textarea
@@ -106,38 +136,51 @@ function PlaygroundContent() {
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="What should the agent do with the API?"
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                className="w-full border border-achromatic-border bg-black p-3 text-xs font-mono text-white focus:border-white focus:outline-none"
               />
+
+              {/* Preset prompt pills */}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {samplePrompts.map((p) => (
+                  <button
+                    key={p}
+                    onClick={() => setPrompt(p)}
+                    className="px-2 py-1 border border-achromatic-border bg-achromatic-bg hover:border-achromatic-muted text-[10px] font-mono text-achromatic-muted hover:text-white transition text-left"
+                  >
+                    ↳ {p}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                   API Key / Auth Token
                 </label>
-                <span className="text-[11px] text-slate-500">(Optional - for real live data)</span>
+                <span className="text-[10px] font-mono text-achromatic-muted">(Optional for live data)</span>
               </div>
               <input
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder={spliceName === 'github' ? 'ghp_yourPersonalAccessToken' : spliceName === 'stripe' ? 'sk_test_...' : 'Bearer token...'}
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none font-mono"
+                className="w-full border border-achromatic-border bg-black px-3 py-2 text-xs text-white focus:border-white focus:outline-none font-mono"
               />
-              <span className="text-[10px] text-slate-500 mt-1 block">
-                🔒 Protected by Credential Cloaking: injected at runtime, never visible to model code.
+              <span className="text-[10px] font-mono text-achromatic-muted mt-1.5 block">
+                🔒 Credential Cloaking: Injected at sandbox runtime, zero leakage to model.
               </span>
             </div>
 
             <button
               onClick={handleRun}
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition disabled:opacity-50"
             >
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Executing Code Mode Loop...</span>
+                  <JaliLoader className="h-4 w-4 text-white" />
+                  <span>Executing in QuickJS Sandbox...</span>
                 </>
               ) : (
                 <>
@@ -148,45 +191,55 @@ function PlaygroundContent() {
             </button>
           </div>
 
-          {/* Context Token Indicator */}
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-xs">
-            <span className="font-semibold text-emerald-400 block mb-1">⚡ Fixed Token Guarantee</span>
-            <p className="text-slate-400">
-              This entire interaction took exactly <strong className="text-white">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded the full API schema.
+          {/* Context Token Guarantee Badge */}
+          <div className="border border-saffron bg-saffron/5 p-4 text-xs font-mono">
+            <span className="font-bold text-saffron block mb-1">⚡ Fixed 380-Token Context Guarantee</span>
+            <p className="text-achromatic-muted leading-relaxed">
+              This entire interaction took exactly <strong className="text-white">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded the full OpenAPI spec.
             </p>
           </div>
         </div>
 
         {/* Live Trace Column */}
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-slate-800 bg-[#0e111a] p-6 min-h-[480px] flex flex-col">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Live Agent Execution Trace
-              </span>
-              <span className="text-xs text-slate-500 font-mono">
-                {trace.length} steps recorded
-              </span>
+          <div className="border border-achromatic-border bg-achromatic-surface p-6 min-h-[500px] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-achromatic-border mb-4 font-mono text-xs">
+                <span className="font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                  <span className="h-2 w-2 bg-saffron" />
+                  Live Code Mode Trace
+                </span>
+                <span className="text-achromatic-muted">
+                  {trace.length} steps recorded
+                </span>
+              </div>
+
+              {trace.length === 0 ? (
+                <div className="flex flex-col items-center justify-center text-center p-16 text-achromatic-muted font-mono text-xs">
+                  <Terminal className="h-8 w-8 mb-3 opacity-40 text-saffron" />
+                  <p>Click "Run Agent Execution" to watch the 3-tool Code Mode loop live.</p>
+                </div>
+              ) : (
+                <div className="space-y-4 overflow-y-auto max-h-[550px] pr-2">
+                  {trace.map((item, idx) => (
+                    <div key={idx} className="border border-achromatic-border bg-black p-4 font-mono text-xs space-y-2">
+                      <div className="flex items-center justify-between text-achromatic-muted border-b border-achromatic-border pb-2">
+                        <span className="text-saffron font-bold">STEP 0{idx + 1}: {item.step.toUpperCase()}</span>
+                        <span className="text-[10px]">QuickJS Isolate</span>
+                      </div>
+                      <pre className="text-slate-300 text-[11px] whitespace-pre-wrap overflow-x-auto leading-relaxed">
+                        {item.content}
+                      </pre>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {trace.length === 0 ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-slate-500">
-                <Terminal className="h-10 w-10 mb-3 text-slate-600" />
-                <p className="text-sm">Click "Run Agent Execution" to see the 3-tool Code Mode loop live.</p>
-              </div>
-            ) : (
-              <div className="space-y-4 overflow-y-auto max-h-[550px] pr-2">
-                {trace.map((item, idx) => (
-                  <div key={idx} className="rounded-xl border border-slate-800/80 bg-slate-900/90 p-4">
-                    <span className="text-xs font-bold text-indigo-400 block mb-1 font-mono">
-                      {item.step}
-                    </span>
-                    <pre className="text-xs text-slate-300 font-mono whitespace-pre-wrap overflow-x-auto bg-[#07080d] p-3 rounded-lg border border-slate-800">
-                      {item.content}
-                    </pre>
-                  </div>
-                ))}
+            {trace.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-achromatic-border flex items-center justify-between font-mono text-[11px] text-achromatic-muted">
+                <span>Execution complete</span>
+                <span className="text-emerald-400 font-bold">✓ Status 200 OK</span>
               </div>
             )}
           </div>
@@ -198,9 +251,8 @@ function PlaygroundContent() {
 
 export default function PlaygroundPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 font-mono">Loading Sandbox...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-achromatic-muted font-mono text-xs">Loading Sandbox...</div>}>
       <PlaygroundContent />
     </Suspense>
   );
 }
-

@@ -2,8 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, Search, Zap, ExternalLink, Globe, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Globe, Zap, Info, SlidersHorizontal } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
+import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
+import { YantraSearchReticle, RangoliStars } from '@/components/svg/IndianIcons';
+import { JaliMark } from '@/components/svg/JaliLogo';
 
 const LOGO_MAP: Record<string, string> = {
   stripe: '💳',
@@ -62,6 +65,10 @@ export default function StoreCatalog({
   const [search, setSearch] = useState('');
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
   const [displayLimit, setDisplayLimit] = useState<number>(48);
+  const [selectedItem, setSelectedItem] = useState<DetailItem | null>(null);
+
+  // Track Code Mode vs Raw mode toggle per community card (default true: Code Mode)
+  const [rawModeCards, setRawModeCards] = useState<Record<string, boolean>>({});
 
   // Dynamic top categories based on real data
   const categories = React.useMemo(() => {
@@ -78,7 +85,6 @@ export default function StoreCatalog({
     return ['All', ...top];
   }, [communityMcps]);
 
-  // Reset display limit when filters change
   const handleTabChange = (tab: 'all' | 'splices' | 'community') => {
     setActiveTab(tab);
     setDisplayLimit(48);
@@ -94,8 +100,13 @@ export default function StoreCatalog({
     setDisplayLimit(48);
   };
 
-  // Map thin splice names for easy matching with community MCPs
-  const thinSpliceNames = new Set(bundles.map(b => b.name.toLowerCase()));
+  const toggleRawMode = (slug: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setRawModeCards((prev) => ({
+      ...prev,
+      [slug]: !prev[slug],
+    }));
+  };
 
   // Filter thin splices
   const filteredSplices = bundles.filter((b) => {
@@ -118,7 +129,8 @@ export default function StoreCatalog({
     return matchesSearch && matchesCategory;
   });
 
-  const handleCopy = (text: string, slug: string) => {
+  const handleCopy = (text: string, slug: string, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
     navigator.clipboard.writeText(text);
     setCopiedSlug(slug);
     setTimeout(() => setCopiedSlug(null), 2000);
@@ -138,69 +150,71 @@ export default function StoreCatalog({
     : [];
 
   return (
-    <div>
+    <div className="space-y-8">
       {/* Search Bar & Type Tabs */}
-      <div className="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-4">
         {/* Tabs */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 self-start">
+        <div className="flex items-center gap-1 border border-achromatic-border p-1 bg-achromatic-surface self-start">
           <button
             onClick={() => handleTabChange('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+            className={`px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'all'
-                ? 'bg-indigo-600 text-white shadow'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-white text-black font-bold'
+                : 'text-achromatic-muted hover:text-white'
             }`}
           >
-            All MCPs ({bundles.length + communityMcps.length})
+            All Servers ({bundles.length + communityMcps.length})
           </button>
           <button
             onClick={() => handleTabChange('splices')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'splices'
-                ? 'bg-indigo-600 text-white shadow'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-saffron text-white font-bold'
+                : 'text-achromatic-muted hover:text-white'
             }`}
           >
-            <Zap className="h-3.5 w-3.5 text-amber-400" />
+            <Zap className="h-3 w-3" />
             <span>⚡ Thin Splices ({bundles.length})</span>
           </button>
           <button
             onClick={() => handleTabChange('community')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono transition ${
               activeTab === 'community'
-                ? 'bg-indigo-600 text-white shadow'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                ? 'bg-white text-black font-bold'
+                : 'text-achromatic-muted hover:text-white'
             }`}
           >
-            <Globe className="h-3.5 w-3.5 text-emerald-400" />
-            <span>🌐 Community ({communityMcps.length})</span>
+            <Globe className="h-3 w-3" />
+            <span>🌐 Community Wrapped ({communityMcps.length})</span>
           </button>
         </div>
 
         {/* Search */}
-        <div className="relative w-full md:w-80">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+        <div className="relative w-full md:w-96">
+          <div className="absolute left-3.5 top-3 text-achromatic-muted">
+            <YantraSearchReticle className="h-4 w-4 text-achromatic-muted" />
+          </div>
           <input
             type="text"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
-            className="w-full rounded-xl border border-slate-700 bg-slate-900/90 pl-10 pr-4 py-2.5 text-xs text-white focus:border-indigo-500 focus:outline-none placeholder:text-slate-500 font-sans"
+            className="w-full border border-achromatic-border bg-achromatic-surface pl-10 pr-4 py-2 text-xs font-mono text-white placeholder:text-achromatic-muted focus:border-white focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Category Chips (Shown when viewing community or all) */}
+      {/* Category Chips */}
       {activeTab !== 'splices' && (
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}
-              className={`px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition border ${
+              className={`px-3 py-1 text-[11px] font-mono whitespace-nowrap transition border ${
                 activeCategory === cat
-                  ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300'
-                  : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'border-saffron bg-saffron/10 text-saffron font-bold'
+                  : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:text-white hover:border-achromatic-muted'
               }`}
             >
               {cat}
@@ -210,8 +224,8 @@ export default function StoreCatalog({
       )}
 
       {/* Grid of Results */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* 1. Thin Splices */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* 1. Thin Splices (Native Code Mode) */}
         {(activeTab === 'all' || activeTab === 'splices') &&
           displayedSplices.map((bundle) => {
             const logo = getLogo(bundle.name);
@@ -220,163 +234,229 @@ export default function StoreCatalog({
             return (
               <div
                 key={`splice-${bundle.name}`}
-                className="glow-card rounded-2xl p-6 flex flex-col justify-between transition hover:border-slate-700 relative overflow-hidden"
+                onClick={() => setSelectedItem({ type: 'splice', data: bundle })}
+                className="flat-card p-5 flex flex-col justify-between cursor-pointer group"
               >
-                <div className="absolute top-0 right-0 bg-gradient-to-l from-indigo-500/10 to-transparent w-24 h-24 pointer-events-none" />
-
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl p-2 rounded-xl bg-slate-900 border border-slate-800">{logo}</span>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
                       <div>
-                        <div className="flex items-center gap-1.5">
-                          <h2 className="font-bold text-white text-base leading-tight">{bundle.title}</h2>
-                        </div>
-                        <span className="text-xs text-slate-400 font-mono">/{bundle.name}</span>
+                        <h2 className="font-sans font-bold text-white text-base leading-tight group-hover:text-saffron transition">
+                          {bundle.title}
+                        </h2>
+                        <span className="text-[11px] text-achromatic-muted font-mono">/{bundle.name}</span>
                       </div>
                     </div>
-                    <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 border border-saffron/40 bg-saffron/10 text-saffron">
                       {bundle.metrics.reductionPercent}% saved
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed min-h-[32px]">
+                  <p className="text-xs text-achromatic-muted line-clamp-2 leading-relaxed min-h-[32px]">
                     {bundle.description || `Autonomously compiled Splice Code Mode MCP for ${bundle.title}.`}
                   </p>
 
                   {/* Metrics Badges */}
-                  <div className="mt-4 grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs">
+                  <div className="mt-4 grid grid-cols-2 gap-2 p-2.5 border border-achromatic-border bg-achromatic-bg text-xs font-mono">
                     <div>
-                      <span className="text-slate-500 text-[10px] block uppercase font-mono">Endpoints</span>
-                      <strong className="text-white font-mono">{bundle.endpoints.length}</strong>
+                      <span className="text-achromatic-muted text-[10px] block uppercase">Endpoints</span>
+                      <strong className="text-white">{bundle.endpoints.length}</strong>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[10px] block uppercase font-mono">Schema Context</span>
-                      <strong className="text-emerald-400 font-mono">{bundle.metrics.spliceMcpTokens} tokens</strong>
+                      <span className="text-achromatic-muted text-[10px] block uppercase">Schema Context</span>
+                      <strong className="text-emerald-400 font-bold">{bundle.metrics.spliceMcpTokens} tokens</strong>
                     </div>
+                  </div>
+
+                  {/* Command preview */}
+                  <div className="mt-3 p-2 border border-achromatic-border bg-black text-[11px] font-mono text-slate-300 truncate">
+                    <code>npx @postpipe/splice serve {bundle.name}</code>
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
                   <button
-                    onClick={() => handleCopy(`npx @postpipe/splice serve ${bundle.name}`, bundle.name)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-mono transition"
+                    onClick={(e) => handleCopy(`npx @postpipe/splice serve ${bundle.name}`, bundle.name, e)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
                     title="Copy CLI command"
                   >
                     {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{isCopied ? 'Copied CLI' : 'Run CLI'}</span>
+                    <span>{isCopied ? 'Copied' : 'Run CLI'}</span>
                   </button>
 
-                  <Link
-                    href={`/playground?splice=${bundle.name}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition shadow-md shadow-indigo-600/20"
-                  >
-                    <span>Test Sandbox</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setSelectedItem({ type: 'splice', data: bundle })}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
+                    >
+                      <Info className="h-3.5 w-3.5" />
+                      <span>Inspect</span>
+                    </button>
+                    <Link
+                      href={`/playground?splice=${bundle.name}`}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
+                    >
+                      <span>Sandbox</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             );
           })}
 
-        {/* 2. Community MCPs */}
+        {/* 2. Community MCPs (Universal Code Mode Wrapped) */}
         {(activeTab === 'all' || activeTab === 'community') &&
           displayedCommunity.map((mcp) => {
             const logo = getLogo(mcp.slug);
             const isCopied = copiedSlug === mcp.slug;
-            const hasThinAlternative = thinSpliceNames.has(mcp.slug.toLowerCase().replace(/[^a-z0-9]/g, ''));
+            const isRawMode = !!rawModeCards[mcp.slug];
+
+            // Code Mode command vs raw command
+            const rawCmd = mcp.installCmd || `npx -y ${mcp.slug}`;
+            const codeModeCmd = `npx @postpipe/splice wrap ${rawCmd}`;
+            const displayedCmd = isRawMode ? rawCmd : codeModeCmd;
 
             return (
               <div
                 key={`comm-${mcp.slug}`}
-                className="rounded-2xl border border-slate-800 bg-[#0d1017] p-6 flex flex-col justify-between transition hover:border-slate-700"
+                onClick={() => setSelectedItem({ type: 'community', data: mcp })}
+                className="flat-card p-5 flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl p-2 rounded-xl bg-slate-900 border border-slate-800">{logo}</span>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xl p-1.5 border border-achromatic-border bg-achromatic-elevated">{logo}</span>
                       <div>
-                        <h2 className="font-bold text-white text-base leading-tight">{mcp.title}</h2>
-                        <span className="text-[11px] text-slate-500 font-mono">@{mcp.slug}</span>
+                        <h2 className="font-sans font-bold text-white text-base leading-tight group-hover:text-saffron transition">
+                          {mcp.title}
+                        </h2>
+                        <span className="text-[11px] text-achromatic-muted font-mono">@{mcp.slug}</span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted uppercase">
                       {mcp.category || 'Ecosystem'}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed min-h-[32px]">
+                  <p className="text-xs text-achromatic-muted line-clamp-2 leading-relaxed min-h-[32px]">
                     {mcp.description || 'Community Model Context Protocol server.'}
                   </p>
 
-                  {/* Config snippet display */}
-                  <div className="mt-4 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-[11px] font-mono text-slate-400 truncate">
-                    <code>{mcp.installCmd || `npx -y ${mcp.slug}`}</code>
+                  {/* Mode Selector Toggle: Splice Code Mode (380 tok) vs Raw MCP (~15k tok) */}
+                  <div className="mt-4 flex items-center justify-between border border-achromatic-border p-1 bg-achromatic-bg" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isRawMode) toggleRawMode(mcp.slug, e);
+                      }}
+                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
+                        !isRawMode ? 'bg-saffron text-white font-bold' : 'text-achromatic-muted hover:text-white'
+                      }`}
+                    >
+                      ⚡ Code Mode (380 tok)
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (!isRawMode) toggleRawMode(mcp.slug, e);
+                      }}
+                      className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center ${
+                        isRawMode ? 'bg-achromatic-border text-white font-bold' : 'text-achromatic-muted hover:text-white'
+                      }`}
+                    >
+                      🐢 Raw MCP (~16k tok)
+                    </button>
+                  </div>
+
+                  {/* Command snippet display */}
+                  <div className="mt-2 p-2 border border-achromatic-border bg-black text-[11px] font-mono text-slate-300 truncate">
+                    <code>{displayedCmd}</code>
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div className="mt-5 pt-3 border-t border-achromatic-border flex items-center justify-between gap-2" onClick={(e) => e.stopPropagation()}>
                   <button
-                    onClick={() =>
+                    onClick={(e) =>
                       handleCopy(
                         JSON.stringify(
                           {
                             mcpServers: {
-                              [mcp.slug]: {
-                                command: mcp.installCmd?.split(' ')[0] || 'npx',
-                                args: mcp.installCmd ? mcp.installCmd.split(' ').slice(1) : ['-y', mcp.slug],
-                              },
+                              [mcp.slug]: isRawMode
+                                ? {
+                                    command: mcp.installCmd?.split(' ')[0] || 'npx',
+                                    args: mcp.installCmd ? mcp.installCmd.split(' ').slice(1) : ['-y', mcp.slug],
+                                  }
+                                : {
+                                    command: 'npx',
+                                    args: ['-y', '@postpipe/splice', 'wrap', ...rawCmd.split(' ')],
+                                  },
                             },
                           },
                           null,
                           2
                         ),
-                        mcp.slug
+                        mcp.slug,
+                        e
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-mono transition"
-                    title="Copy Claude Desktop config JSON"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-white text-white text-xs font-mono transition"
+                    title={isRawMode ? 'Copy raw MCP config' : 'Copy 380-token Splice Code Mode config'}
                   >
                     {isCopied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                    <span>{isCopied ? 'Copied Config' : 'Copy Config'}</span>
+                    <span>{isCopied ? 'Copied' : isRawMode ? 'Copy Raw' : 'Copy Code Mode'}</span>
                   </button>
 
-                  {mcp.githubUrl && (
-                    <a
-                      href={mcp.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white transition"
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setSelectedItem({ type: 'community', data: mcp })}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-white transition"
                     >
-                      <span>GitHub</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
+                      <Info className="h-3.5 w-3.5" />
+                      <span>Inspect</span>
+                    </button>
+
+                    {mcp.githubUrl && (
+                      <a
+                        href={mcp.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 border border-achromatic-border text-achromatic-muted hover:text-white transition"
+                        title="GitHub Source"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             );
           })}
       </div>
 
-      {/* Pagination / Load More Controls */}
+      {/* Pagination Controls */}
       {totalVisible > displayLimit && (
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={() => setDisplayLimit((prev) => prev + 48)}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/20 transition"
+            className="w-full sm:w-auto px-6 py-2.5 border border-saffron bg-saffron hover:bg-saffron-hover text-white text-xs font-mono font-bold transition"
           >
             Load More (+48)
           </button>
           <button
             onClick={() => setDisplayLimit(99999)}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-300 text-xs font-medium transition"
+            className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-white text-achromatic-muted hover:text-white text-xs font-mono transition"
           >
             Show All ({totalVisible})
           </button>
         </div>
       )}
+
+      {/* Detail Slide-Over Drawer */}
+      <McpDetailDrawer item={selectedItem} onClose={() => setSelectedItem(null)} />
     </div>
   );
 }
