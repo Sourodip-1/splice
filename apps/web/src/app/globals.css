@@ -132,16 +132,29 @@ html, body {
   color: var(--accent);
   font-weight: 600;
   font-size: 13.5px;
+  line-height: 1.2;
   cursor: pointer;
   overflow: hidden;
   text-decoration: none;
-  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s ease, border-color 0.3s ease;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              font-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              gap 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
   user-select: none;
 }
 .dark .btn-lotus {
   background: #0E0C0A;
   color: #E85D2A;
   border-color: #E85D2A;
+}
+.btn-lotus.btn-lotus-compact {
+  padding: 6.5px 16px;
+  font-size: 12px;
+  gap: 7px;
 }
 .btn-lotus .lotus-fill {
   position: absolute;

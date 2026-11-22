@@ -46,10 +46,10 @@ export function Navbar() {
     <>
       {/* Fixed Navigation Bar - Dynamic Frosted Glass with Safe Darker State Over Marquee */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 border-b ${headerAppearanceClass}`}
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-out border-b ${headerAppearanceClass}`}
       >
         <div
-          className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300 text-achromatic-ink ${
+          className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300 ease-out text-achromatic-ink ${
             isScrolled
               ? 'py-2.5 sm:py-3'
               : 'py-4.5 sm:py-5'
@@ -63,12 +63,12 @@ export function Navbar() {
               className="flex items-center gap-3.5"
             >
               <SpliceFullLogo
-                className={`w-auto text-current transition-all duration-300 ${
+                className={`w-auto text-current transition-all duration-300 ease-out ${
                   isScrolled ? 'h-8 sm:h-9' : 'h-10 sm:h-11'
                 }`}
               />
               <div
-                className={`w-[1px] ml-1 hidden sm:block bg-black/10 dark:bg-white/[0.08] transition-all duration-300 ${
+                className={`w-[1px] ml-1 hidden sm:block bg-black/10 dark:bg-white/[0.08] transition-all duration-300 ease-out ${
                   isScrolled ? 'h-5 sm:h-6' : 'h-7 sm:h-8'
                 }`}
               />
@@ -77,7 +77,7 @@ export function Navbar() {
 
           {/* Centered Navigation Links */}
           <nav
-            className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center font-sans font-medium transition-all duration-300 text-achromatic-muted ${
+            className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center font-sans font-medium transition-all duration-300 ease-out text-achromatic-muted ${
               isScrolled
                 ? 'gap-7 lg:gap-8 text-xs sm:text-sm'
                 : 'gap-9 lg:gap-10 text-[15px] sm:text-base'
@@ -116,16 +116,20 @@ export function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {/* Circular Theme Toggle */}
-            <motion.div whileHover={{ rotate: 20, transition: rubberySpring }} whileTap={{ scale: 0.92 }}>
-              <ThemeToggle className={isScrolled ? 'w-8 h-8' : 'w-9 h-9'} />
+            <motion.div
+              whileHover={{ rotate: 20, transition: rubberySpring }}
+              whileTap={{ scale: 0.92 }}
+              className="inline-flex items-center justify-center"
+            >
+              <ThemeToggle isScrolled={isScrolled} />
             </motion.div>
 
             {/* Lotus Bloom Fill Signup Button */}
             <LotusButton
               href="/signup"
-              className={isScrolled ? '!py-1.5 !px-4 !text-xs !gap-2 shadow-sm' : ''}
+              className={isScrolled ? 'btn-lotus-compact shadow-xs' : ''}
             >
               Signup
             </LotusButton>

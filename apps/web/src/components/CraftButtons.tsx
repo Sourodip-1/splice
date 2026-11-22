@@ -52,12 +52,12 @@ export function LotusButton({
           <rect width="200" height="60" fill="url(#lotus-grad)" filter="url(#lotus-grain)" />
         </svg>
       </span>
-      <svg className="lotus-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <svg className="lotus-svg transition-all duration-300 ease-out" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <path className="p-l" d="M12 18C8.5 16.5 6 13.5 5.5 9.5C8.5 10.5 10.5 13.5 12 18Z" />
         <path className="p-r" d="M12 18C15.5 16.5 18 13.5 18.5 9.5C15.5 10.5 13.5 13.5 12 18Z" />
         <path className="p-m" d="M12 5C13.8 8.5 14.2 13 12 18C9.8 13 10.2 8.5 12 5Z" />
       </svg>
-      <span className="label">{children}</span>
+      <span className="label transition-all duration-300 ease-out">{children}</span>
     </>
   );
 

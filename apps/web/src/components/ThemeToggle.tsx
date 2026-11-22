@@ -3,7 +3,13 @@
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export function ThemeToggle({ className = 'w-9 h-9' }: { className?: string }) {
+export function ThemeToggle({
+  className = '',
+  isScrolled = false,
+}: {
+  className?: string;
+  isScrolled?: boolean;
+}) {
   const [isDark, setIsDark] = useState<boolean>(false);
   const [mounted, setMounted] = useState<boolean>(false);
 
@@ -32,23 +38,28 @@ export function ThemeToggle({ className = 'w-9 h-9' }: { className?: string }) {
     }
   };
 
+  const sizeClasses = isScrolled ? 'w-8 h-8' : 'w-9 sm:w-9.5 h-9 sm:h-9.5';
+  const iconSizeClasses = isScrolled ? 'h-3.5 w-3.5' : 'h-4 w-4';
+
   if (!mounted) {
     return (
-      <div className={`${className} rounded-full border border-achromatic-border bg-achromatic-surface`} />
+      <div
+        className={`${sizeClasses} ${className} rounded-full border border-achromatic-border bg-achromatic-surface transition-all duration-300 ease-out`}
+      />
     );
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className={`${className} rounded-full border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition flex items-center justify-center cursor-pointer`}
+      className={`${sizeClasses} ${className} rounded-full border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink transition-all duration-300 ease-out flex items-center justify-center cursor-pointer`}
       title={isDark ? 'Switch to Light (Warm Alabaster)' : 'Switch to Dark (Strictly Achromatic)'}
       aria-label="Toggle Theme"
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-saffron" />
+        <Sun className={`${iconSizeClasses} text-saffron transition-all duration-300 ease-out`} />
       ) : (
-        <Moon className="h-4 w-4 text-achromatic-ink" />
+        <Moon className={`${iconSizeClasses} text-achromatic-ink transition-all duration-300 ease-out`} />
       )}
     </button>
   );
