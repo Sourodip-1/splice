@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { ArrowUpRight } from 'lucide-react';
+import { LotusButton } from '@/components/CraftButtons';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export function Navbar() {
               href="/store"
               className={`transition hover:text-achromatic-ink ${pathname === '/store' ? 'text-achromatic-ink font-bold' : ''}`}
             >
-              Registry
+              MCP Store
             </Link>
             <Link
               href="/#calculator"
@@ -37,9 +37,8 @@ export function Navbar() {
             </Link>
             <Link
               href="/playground"
-              className={`transition hover:text-achromatic-ink ${
-                pathname === '/playground' ? 'text-saffron font-bold' : ''
-              }`}
+              className={`transition hover:text-achromatic-ink ${pathname === '/playground' ? 'text-saffron font-bold' : ''
+                }`}
             >
               Playground
             </Link>
@@ -50,14 +49,10 @@ export function Navbar() {
             {/* Circular Theme Toggle */}
             <ThemeToggle className="w-9 h-9" />
 
-            {/* Explore Pill Button */}
-            <Link
-              href="/store"
-              className="rounded-full bg-black dark:bg-white text-white dark:text-black text-xs sm:text-sm font-semibold px-6 py-2.5 transition hover:opacity-90 flex items-center gap-2"
-            >
-              <span>Explore</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            {/* Lotus Bloom Fill Signup Button */}
+            <LotusButton href="/signup">
+              Signup
+            </LotusButton>
           </div>
         </div>
       </header>

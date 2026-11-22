@@ -6,6 +6,7 @@ import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-rea
 import TokenCalculator from '@/components/TokenCalculator';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
+import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
 import { ProtocolMandalaDiagram, QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
 import { YantraSearchReticle, AgniExecuteCore, SutraSchemaScroll, RangoliStars } from '@/components/svg/IndianIcons';
 
@@ -58,41 +59,22 @@ export default function HomePage() {
             <span className="text-saffron font-medium">under 380 tokens.</span>
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs">
-            <Link
-              href="/store"
-              className="px-6 py-2.5 bg-saffron hover:bg-saffron-hover text-white font-semibold rounded-sm transition flex items-center gap-2 shadow-none"
-            >
-              <span>Browse 1,028+ Store</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/playground"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink font-mono rounded-sm transition flex items-center gap-2"
-            >
-              <span className="text-achromatic-muted">&gt;_</span>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <ZariButton href="/store">
+              Browse 1,028+ Store
+            </ZariButton>
+            <KolamButton href="/playground" className="font-mono">
+              <span className="text-saffron font-bold">&gt;_</span>
               <span>Agent Playground</span>
-            </Link>
-            <a
-              href="#calculator"
-              className="px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-ink rounded-sm transition"
-            >
+            </KolamButton>
+            <KolamButton href="#calculator">
               <span>Test Token Diet</span>
-            </a>
+            </KolamButton>
           </div>
 
-          {/* Local CLI Banner */}
-          <div
-            onClick={handleCopyCli}
-            className="mt-8 inline-flex items-center gap-3 border border-achromatic-border bg-achromatic-surface px-4 py-2 font-mono text-xs rounded-sm cursor-pointer hover:border-achromatic-ink transition"
-            title="Click to copy CLI command"
-          >
-            <span className="text-saffron font-bold">$</span>
-            <code className="text-achromatic-ink">npx @postpipe/splice serve ./openapi.json</code>
-            <span className="px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-[10px] tracking-wider uppercase text-achromatic-muted font-mono rounded-xs">
-              AIR-GAPPED QUICKJS
-            </span>
-            {copiedCli && <Check className="h-3.5 w-3.5 text-emerald-500 ml-1" />}
+          {/* Local CLI Command Banner (Kolam Artisanal Treatment) */}
+          <div className="mt-8 flex items-center justify-center">
+            <KolamCliButton command="npx @postpipe/splice serve ./openapi.json" />
           </div>
         </div>
       </section>

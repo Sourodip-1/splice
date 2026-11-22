@@ -3,6 +3,7 @@ import StoreCatalog from './StoreCatalog';
 import { RangoliStars } from '@/components/svg/IndianIcons';
 import { JaliMark } from '@/components/svg/JaliLogo';
 import { JaliDivider } from '@/components/svg/JaliDivider';
+import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 
 export default async function StorePage() {
   const [bundles, communityMcps] = await Promise.all([
@@ -11,7 +12,11 @@ export default async function StorePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
+    <>
+      {/* Animated Splash Screen for /store */}
+      <SpliceSplashScreen />
+
+      <div className="mx-auto max-w-7xl px-6 py-12">
       {/* Top Section Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pb-8 border-b border-achromatic-border">
         <div>
@@ -50,5 +55,6 @@ export default async function StorePage() {
       {/* Jali Divider */}
       <JaliDivider className="mt-20" />
     </div>
+    </>
   );
 }

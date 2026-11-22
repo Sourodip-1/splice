@@ -251,7 +251,7 @@ function PlaygroundContent() {
 
 export default function PlaygroundPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-achromatic-muted font-mono text-xs">Loading Sandbox...</div>}>
+    <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><JaliLoader className="h-10 w-10" /></div>}>
       <PlaygroundContent />
     </Suspense>
   );

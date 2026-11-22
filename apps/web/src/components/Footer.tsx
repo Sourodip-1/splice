@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { JaliMark } from '@/components/svg/JaliLogo';
-import { JaliSplashModal } from '@/components/svg/JaliSplash';
+import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 
 export function Footer() {
   const [isSplashOpen, setIsSplashOpen] = useState(false);
@@ -24,6 +24,9 @@ export function Footer() {
             <Link href="/store" className="hover:text-achromatic-ink transition">
               Registry
             </Link>
+            <Link href="/signup" className="hover:text-achromatic-ink transition">
+              Sign Up
+            </Link>
             <Link href="/playground" className="hover:text-achromatic-ink transition">
               Agent Playground
             </Link>
@@ -37,7 +40,7 @@ export function Footer() {
             </a>
             <button
               onClick={() => setIsSplashOpen(true)}
-              className="px-2 py-1 border border-achromatic-border hover:border-achromatic-ink text-saffron transition text-[11px]"
+              className="px-2 py-1 border border-achromatic-border hover:border-achromatic-ink text-saffron transition text-[11px] cursor-pointer"
             >
               ↺ Replay Splash
             </button>
@@ -49,8 +52,10 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Entry Splash Modal */}
-      <JaliSplashModal isOpen={isSplashOpen} onClose={() => setIsSplashOpen(false)} />
+      {/* Entry Splash Modal / Replay */}
+      {isSplashOpen && (
+        <SpliceSplashScreen onComplete={() => setIsSplashOpen(false)} />
+      )}
     </>
   );
 }

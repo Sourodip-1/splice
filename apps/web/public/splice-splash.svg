@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" fill="none" role="img" aria-label="Splice by Postpipe">
   <style>
+    :root {
+      color: #111111;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color: #FAFAFA;
+      }
+    }
     .sp-bindu {
       transform-box: fill-box;
       transform-origin: center;
@@ -64,7 +72,7 @@
     </mask>
     <!-- Wordmark Rise Clipping Window -->
     <clipPath id="splice-word-clip">
-      <rect x="94" y="12" width="180" height="38" />
+      <rect x="94" y="6" width="180" height="48" />
     </clipPath>
   </defs>
 
