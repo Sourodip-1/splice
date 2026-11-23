@@ -22,7 +22,7 @@ interface OrchidDuskArchCardProps {
  * - Outer card container frame remains rock solid
  */
 export function OrchidDuskArchCard({
-  className = 'w-full aspect-[4/3.5] max-h-[440px] rounded-[20px] sm:rounded-[28px]',
+  className = 'w-full aspect-[4/3.75] max-h-[520px] rounded-[24px] sm:rounded-[32px]',
   showMandala = true,
   children,
 }: OrchidDuskArchCardProps) {
