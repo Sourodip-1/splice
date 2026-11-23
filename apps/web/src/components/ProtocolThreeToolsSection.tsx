@@ -34,7 +34,7 @@ export default function ProtocolThreeToolsSection() {
         </p>
       </motion.div>
 
-      {/* 3 Grainy SVG Studio Feature Cards with Staggered Motion */}
+      {/* 3 Grainy SVG Studio Feature Cards with Staggered Motion & Ambient Glow Spread */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
         {/* Card 1: RoyalIndigoCard — search() In-Sandbox Filter */}
         <motion.article
@@ -43,8 +43,18 @@ export default function ProtocolThreeToolsSection() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ ...smoothSpring, delay: 0.05 }}
           whileHover={{ y: -6 }}
-          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+          className="group relative isolate rounded-2xl border border-zinc-200/90 bg-white p-3 dark:border-zinc-800/90 dark:bg-zinc-950 transition-all duration-300 shadow-[0_20px_64px_-12px_rgba(123,136,232,0.38)] dark:shadow-[0_20px_64px_-12px_rgba(123,136,232,0.24)] hover:shadow-[0_28px_80px_-10px_rgba(123,136,232,0.6)] hover:border-[#7B88E8]/50 dark:hover:border-[#7B88E8]/40"
         >
+          {/* Ambient Soft Glow Spread */}
+          <div
+            className="pointer-events-none absolute -inset-3 sm:-inset-4 -z-10 rounded-3xl blur-2xl sm:blur-3xl opacity-50 dark:opacity-35 group-hover:opacity-85 group-hover:blur-[36px] transition-all duration-500"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 28%, rgba(123,136,232,0.65) 0%, rgba(158,168,245,0.32) 48%, rgba(123,136,232,0) 75%)',
+            }}
+            aria-hidden="true"
+          />
+
           <div className="relative overflow-hidden rounded-2xl isolate aspect-[16/6.5]">
             <RoyalIndigoCard className="w-full h-full block transition-transform duration-700 group-hover:scale-105" />
           </div>
@@ -75,8 +85,18 @@ export default function ProtocolThreeToolsSection() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ ...smoothSpring, delay: 0.14 }}
           whileHover={{ y: -6 }}
-          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+          className="group relative isolate rounded-2xl border border-zinc-200/90 bg-white p-3 dark:border-zinc-800/90 dark:bg-zinc-950 transition-all duration-300 shadow-[0_20px_64px_-12px_rgba(236,122,145,0.38)] dark:shadow-[0_20px_64px_-12px_rgba(236,122,145,0.24)] hover:shadow-[0_28px_80px_-10px_rgba(236,122,145,0.6)] hover:border-[#EC7A91]/50 dark:hover:border-[#EC7A91]/40"
         >
+          {/* Ambient Soft Glow Spread */}
+          <div
+            className="pointer-events-none absolute -inset-3 sm:-inset-4 -z-10 rounded-3xl blur-2xl sm:blur-3xl opacity-50 dark:opacity-35 group-hover:opacity-85 group-hover:blur-[36px] transition-all duration-500"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 28%, rgba(236,122,145,0.65) 0%, rgba(246,185,122,0.32) 48%, rgba(236,122,145,0) 75%)',
+            }}
+            aria-hidden="true"
+          />
+
           <div className="relative overflow-hidden rounded-2xl isolate aspect-[16/6.5]">
             <MarigoldRoseCard className="w-full h-full block transition-transform duration-700 group-hover:scale-105" />
           </div>
@@ -107,8 +127,18 @@ export default function ProtocolThreeToolsSection() {
           viewport={{ once: true, margin: '-40px' }}
           transition={{ ...smoothSpring, delay: 0.22 }}
           whileHover={{ y: -6 }}
-          className="group rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 hover:shadow-2xl hover:border-zinc-400 dark:hover:border-zinc-700"
+          className="group relative isolate rounded-2xl border border-zinc-200/90 bg-white p-3 dark:border-zinc-800/90 dark:bg-zinc-950 transition-all duration-300 shadow-[0_20px_64px_-12px_rgba(236,142,66,0.38)] dark:shadow-[0_20px_64px_-12px_rgba(236,142,66,0.24)] hover:shadow-[0_28px_80px_-10px_rgba(236,142,66,0.6)] hover:border-[#EC8E42]/50 dark:hover:border-[#EC8E42]/40"
         >
+          {/* Ambient Soft Glow Spread */}
+          <div
+            className="pointer-events-none absolute -inset-3 sm:-inset-4 -z-10 rounded-3xl blur-2xl sm:blur-3xl opacity-50 dark:opacity-35 group-hover:opacity-85 group-hover:blur-[36px] transition-all duration-500"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 28%, rgba(236,142,66,0.65) 0%, rgba(224,107,56,0.32) 48%, rgba(236,142,66,0) 75%)',
+            }}
+            aria-hidden="true"
+          />
+
           <div className="relative overflow-hidden rounded-2xl isolate aspect-[16/6.5]">
             <SaffronTerracottaCard className="w-full h-full block transition-transform duration-700 group-hover:scale-105" />
           </div>
