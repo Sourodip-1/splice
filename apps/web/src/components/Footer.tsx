@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Copy, Check, Terminal, RefreshCw } from 'lucide-react';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
+import { TerracottaStepwellCardSvg } from '@/components/svg/TerracottaStepwellCard';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 import { rubberySpring } from '@/lib/animate-ui';
 
@@ -12,12 +13,7 @@ interface LanguageScript {
   code: string;
   language: string;
   text: string;
-  tagline: string;
   isEditorialSerif?: boolean;
-  palette: {
-    gradient: string;
-    glow: string;
-  };
 }
 
 const LANGUAGES: LanguageScript[] = [
@@ -26,78 +22,36 @@ const LANGUAGES: LanguageScript[] = [
     language: 'English',
     text: 'Splice',
     isEditorialSerif: true,
-    tagline: 'The Ultra-Lean Code Mode Protocol for Autonomous AI Agents',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #D4EFF1 0%, rgba(212,239,241,0) 68%), radial-gradient(58% 72% at 14% 18%, #3BA39C 0%, rgba(59,163,156,0) 70%), radial-gradient(58% 72% at 88% 82%, #8FC2D9 0%, rgba(143,194,217,0) 70%), linear-gradient(135deg, #2D8680 0%, #3BA39C 50%, #76B4D0 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(59,163,156,0.65) 0%, rgba(143,194,217,0.3) 50%, rgba(59,163,156,0) 75%)',
-    },
   },
   {
     code: 'HI',
     language: 'Hindi',
     text: 'स्प्लाइस',
-    tagline: 'स्वायत्त एजेंट्स के लिए 99.9% कॉम्पैक्ट कोड मोड प्रोटोकॉल',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #F8BA88 0%, rgba(248,186,136,0) 68%), radial-gradient(58% 72% at 14% 18%, #EC8E42 0%, rgba(236,142,66,0) 70%), radial-gradient(58% 72% at 88% 82%, #D9723F 0%, rgba(217,114,63,0) 70%), linear-gradient(135deg, #EC8E42 0%, #E06B38 50%, #C85626 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(236,142,66,0.65) 0%, rgba(224,107,56,0.3) 50%, rgba(236,142,66,0) 75%)',
-    },
   },
   {
     code: 'BN',
     language: 'Bengali',
     text: 'স্প্লাইস',
-    tagline: 'সাব-১৫০০ টোকেন এয়ার-গ্যাপড কোড মোড রানটাইম',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #FDE8D4 0%, rgba(253,232,212,0) 68%), radial-gradient(58% 72% at 14% 18%, #EC7A91 0%, rgba(236,122,145,0) 70%), radial-gradient(58% 72% at 88% 82%, #F6B97A 0%, rgba(246,185,122,0) 70%), linear-gradient(135deg, #E66680 0%, #EC7A91 50%, #F6B97A 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(236,122,145,0.65) 0%, rgba(246,185,122,0.3) 50%, rgba(236,122,145,0) 75%)',
-    },
   },
   {
     code: 'SA',
     language: 'Sanskrit',
     text: 'सन्धानम्',
-    tagline: 'संयोगसूत्रम् · सूक्ष्मप्रोटोकॉलः QuickJS संवृतचक्रे',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #FEF3C7 0%, rgba(254,243,199,0) 68%), radial-gradient(58% 72% at 14% 18%, #D97706 0%, rgba(217,119,6,0) 70%), radial-gradient(58% 72% at 88% 82%, #B45309 0%, rgba(180,83,9,0) 70%), linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #92400E 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(217,119,6,0.65) 0%, rgba(245,158,11,0.3) 50%, rgba(217,119,6,0) 75%)',
-    },
   },
   {
     code: 'TA',
     language: 'Tamil',
     text: 'ஸ்ப்ளைஸ்',
-    tagline: 'அதிவேக தனிமைப்படுத்தப்பட்ட வெப்அசெம்பிளி இயங்குதளம்',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #E8ECFF 0%, rgba(232,236,255,0) 68%), radial-gradient(58% 72% at 14% 18%, #7682E6 0%, rgba(118,130,230,0) 70%), radial-gradient(58% 72% at 88% 82%, #C5CCFA 0%, rgba(197,204,250,0) 70%), linear-gradient(135deg, #6370E0 0%, #7B88E8 50%, #A9B3F7 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(123,136,232,0.65) 0%, rgba(158,168,245,0.3) 50%, rgba(123,136,232,0) 75%)',
-    },
   },
   {
     code: 'JA',
     language: 'Japanese',
     text: 'スプライス',
-    tagline: 'コンテキスト消費を99.9%削減する超軽量MCPプロトコル',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #F3E8FF 0%, rgba(243,232,255,0) 68%), radial-gradient(58% 72% at 14% 18%, #9333EA 0%, rgba(147,51,234,0) 70%), radial-gradient(58% 72% at 88% 82%, #C084FC 0%, rgba(192,132,252,0) 70%), linear-gradient(135deg, #7E22CE 0%, #9333EA 50%, #C084FC 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(147,51,234,0.65) 0%, rgba(192,132,252,0.3) 50%, rgba(147,51,234,0) 75%)',
-    },
   },
   {
     code: 'TE',
     language: 'Telugu',
     text: 'సంధానము',
-    tagline: 'ఏజెంట్ల కోసం వేగవంతమైన వాతావరణం మరియు సమర్థవంతమైన రన్‌టైమ్',
-    palette: {
-      gradient:
-        'radial-gradient(58% 84% at 50% 48%, #D7E7D2 0%, rgba(215,231,210,0) 66%), radial-gradient(65% 65% at 50% 0%, #86BE5E 0%, rgba(134,190,94,0) 72%), radial-gradient(65% 65% at 50% 108%, #B5CCD4 0%, rgba(181,204,212,0) 74%), linear-gradient(180deg, #6EA846 0%, #86BE5E 48%, #A3C5B8 100%)',
-      glow: 'radial-gradient(circle at 50% 40%, rgba(134,190,94,0.65) 0%, rgba(181,204,212,0.3) 50%, rgba(134,190,94,0) 75%)',
-    },
   },
 ];
 
@@ -107,12 +61,12 @@ export function Footer() {
   const [copiedCli, setCopiedCli] = useState(false);
   const [isSplashOpen, setIsSplashOpen] = useState(false);
 
-  // Automatic Smooth Language Cycling every 3.8s (pauses while hovering)
+  // Automatic Smooth Language Cycling every 3.5s (pauses while hovering)
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
       setActiveLangIndex((prev) => (prev + 1) % LANGUAGES.length);
-    }, 3800);
+    }, 3500);
     return () => clearInterval(interval);
   }, [isPaused]);
 
@@ -328,154 +282,62 @@ export function Footer() {
           </div>
 
           {/* ========================================================= */}
-          {/* MONUMENTAL MULTI-LINGUAL GRAINY CANVAS (Seamless Crossfade) */}
+          {/* TERRACOTTA STEPWELL CARD (No HUD, ONLY Rotating SPLICE)    */}
           {/* ========================================================= */}
           <div
             className="group relative isolate w-full"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {/* Seamless Ambient Soft Glow Behind Canvas (Crossfaded Opacity Layers) */}
-            {LANGUAGES.map((item, idx) => (
-              <div
-                key={`glow-${item.code}`}
-                className="pointer-events-none absolute -inset-6 sm:-inset-10 -z-10 rounded-[36px] sm:rounded-[48px] blur-3xl sm:blur-[64px] transition-opacity duration-1000 ease-in-out"
-                style={{
-                  background: item.palette.glow,
-                  opacity: idx === activeLangIndex ? 0.65 : 0,
-                }}
-                aria-hidden="true"
-              />
-            ))}
+            {/* Ambient Soft Terracotta Glow Spread Behind Card */}
+            <div
+              className="pointer-events-none absolute -inset-4 sm:-inset-8 -z-10 rounded-[32px] sm:rounded-[44px] blur-2xl sm:blur-3xl opacity-60 dark:opacity-40 group-hover:opacity-85 group-hover:blur-[48px] transition-all duration-700"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 40%, rgba(222,149,114,0.75) 0%, rgba(194,100,61,0.35) 45%, rgba(176,82,45,0) 75%)',
+              }}
+              aria-hidden="true"
+            />
 
-            {/* The Monumental Architectural Canvas */}
-            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[36px] border border-black/15 dark:border-white/15 p-8 sm:p-14 lg:p-18 transition-all duration-500 shadow-2xl">
-              {/* Stacked Seamless Color Gradient Layers (Crossfaded via Opacity) */}
-              {LANGUAGES.map((item, idx) => (
-                <div
-                  key={`bg-${item.code}`}
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-1000 ease-in-out"
-                  style={{
-                    background: item.palette.gradient,
-                    opacity: idx === activeLangIndex ? 1 : 0,
-                  }}
-                  aria-hidden="true"
-                />
-              ))}
-
-              {/* 50% Contrast-Boosted SVG Grain Texture Overlay */}
-              <svg
-                className="pointer-events-none absolute inset-0 w-full h-full mix-blend-overlay opacity-50"
-                viewBox="0 0 100 100"
+            {/* Monumental Terracotta Stepwell Architectural Card */}
+            <div className="relative overflow-hidden rounded-[20px] sm:rounded-[28px] border border-[#DE9572]/40 dark:border-[#DE9572]/25 shadow-2xl transition-all duration-500 aspect-[16/7] min-h-[260px] sm:min-h-[320px] md:min-h-[380px] lg:min-h-[420px] w-full">
+              {/* Terracotta Stepwell SVG Background */}
+              <TerracottaStepwellCardSvg
+                className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
                 preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <filter id="footer-grain-mesh" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="noise" />
-                    <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
-                    <feComponentTransfer in="grayNoise" result="softNoise">
-                      <feFuncR type="linear" slope="1.6" intercept="-0.3" />
-                      <feFuncG type="linear" slope="1.6" intercept="-0.3" />
-                      <feFuncB type="linear" slope="1.6" intercept="-0.3" />
-                      <feFuncA type="linear" slope="0.14" intercept="0" />
-                    </feComponentTransfer>
-                  </filter>
-                </defs>
-                <rect width="100%" height="100%" filter="url(#footer-grain-mesh)" />
-              </svg>
-
-              {/* Jharokha Cusped Architectural Outline & Meridian Watermark */}
-              <svg
-                className="pointer-events-none absolute inset-0 h-full w-full transition-transform duration-1000 group-hover:scale-105"
-                viewBox="0 0 800 360"
-                preserveAspectRatio="xMidYMid slice"
-                fill="none"
-                aria-hidden="true"
-              >
-                {/* Cusped Jharokha Arch Backdrop Lines */}
-                <path
-                  d="M100 360 V220 C100 130 200 40 400 40 C600 40 700 130 700 220 V360"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.16"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M160 360 V240 C160 160 250 80 400 80 C550 80 640 160 640 240 V360"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.12"
-                  strokeWidth="1.2"
-                />
-                {/* Rotating 12-Axis Watermark Petals */}
-                <g stroke="#FFFFFF" strokeOpacity="0.15" strokeWidth="1.6" transform="translate(400, 180)">
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(0)" />
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(30)" />
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(60)" />
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(90)" />
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(120)" />
-                  <path d="M0 0 C50 -80 140 -85 200 0 C140 85 50 80 0 0 Z" transform="rotate(150)" />
-                  <circle cx="0" cy="0" r="75" strokeOpacity="0.10" />
-                  <circle cx="0" cy="0" r="160" strokeOpacity="0.08" />
-                </g>
-              </svg>
-
-              {/* Atmospheric Center Glow */}
-              <div
-                className="pointer-events-none absolute inset-0 transition-transform duration-1000 group-hover:scale-110"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 65%)',
-                }}
               />
 
-              {/* Architectural Coordinate Framing Accents */}
-              <div className="pointer-events-none absolute top-4 left-6 right-6 flex items-center justify-between font-mono text-[10px] text-white/50 tracking-wider">
-                <span>+ SPLICE PROTOCOL ARCHITECTURE +</span>
-                <span className="hidden sm:inline">ISOLATED QUICKJS WEB-ASSEMBLY</span>
-                <span>AIR-GAPPED</span>
-              </div>
-
-              {/* Seamless Morphing Typography Stage (Absolute Overlap = Zero Blank Gap) */}
-              <div className="relative z-10 flex items-center justify-center min-h-[180px] sm:min-h-[220px] md:min-h-[260px] lg:min-h-[300px] w-full text-center">
+              {/* ONLY SPLICE Rotating Between Languages — No HUD, Zero Clutter */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none px-4 pb-[8%] sm:pb-[6%]">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={currentLang.code}
-                    initial={{ opacity: 0, y: 22, filter: 'blur(10px)', scale: 0.98 }}
+                    initial={{ opacity: 0, y: 16, filter: 'blur(8px)', scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
-                    exit={{ opacity: 0, y: -22, filter: 'blur(10px)', scale: 1.02 }}
+                    exit={{ opacity: 0, y: -16, filter: 'blur(8px)', scale: 1.02 }}
                     transition={{
-                      duration: 0.75,
+                      duration: 0.65,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4"
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none"
                   >
                     <h2
-                      className={`leading-none select-none text-white drop-shadow-[0_12px_40px_rgba(0,0,0,0.25)] ${
+                      className={`leading-none select-none text-white drop-shadow-[0_8px_32px_rgba(154,66,33,0.45)] ${
                         currentLang.isEditorialSerif
                           ? 'font-editorial font-normal tracking-tight'
                           : 'font-sans font-bold tracking-normal'
                       }`}
                       style={{
                         fontSize: currentLang.isEditorialSerif
-                          ? 'clamp(4.2rem, 13vw, 13.5rem)'
-                          : 'clamp(3.6rem, 11vw, 11rem)',
-                        textShadow: '0 4px 28px rgba(0,0,0,0.22)',
+                          ? 'clamp(3.8rem, 12vw, 11rem)'
+                          : 'clamp(3.2rem, 10vw, 9.5rem)',
+                        textShadow: '0 4px 28px rgba(138,50,18,0.5), 0 1px 3px rgba(138,50,18,0.7)',
                       }}
                     >
                       {currentLang.text}
                     </h2>
-                    <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base font-sans font-medium text-white/90 tracking-wide max-w-xl drop-shadow-sm">
-                      {currentLang.tagline}
-                    </p>
                   </motion.div>
                 </AnimatePresence>
-              </div>
-
-              {/* Bottom Subtle Baseline Indicator */}
-              <div className="pointer-events-none absolute bottom-4 left-6 right-6 flex items-center justify-between font-mono text-[10px] text-white/50 tracking-wider">
-                <span>SUB-1,500 TOKENS</span>
-                <span className="hidden sm:inline">1-TURN SANDBOX EXECUTION</span>
-                <span>ZERO PROMPT BLOAT</span>
               </div>
             </div>
           </div>
