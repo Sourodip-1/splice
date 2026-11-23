@@ -36,7 +36,7 @@ export default function TokenComparisonSection() {
       {/* 
         Spacious, Airy 2-Column Comparison:
         - Left: Benchmark Kicker, Headline, Subtitle, Numbered Pillars (01, 02, 03) with generous line gaps, Comparison Stats Box, and Pill CTA
-        - Right: Expansive OrchidDuskArchCard bottom-aligned with the Explore button
+        - Right: Expansive OrchidDuskArchCard bottom-aligned with the Explore button and soft ambient glow behind it
       */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-end">
         {/* Left Column */}
@@ -153,9 +153,20 @@ export default function TokenComparisonSection() {
           </motion.div>
         </div>
 
-        {/* Right Column: Direct, Large OrchidDuskArchCard (Bottom-aligned with button, spacious proportions) */}
+        {/* Right Column: Direct, Large OrchidDuskArchCard with Ambient Soft Glow Spread Behind */}
         <div className="lg:col-span-6 xl:col-span-6 flex items-end justify-center w-full">
-          <OrchidDuskArchCard className="w-full aspect-[4/3.75] max-h-[520px] rounded-[24px] sm:rounded-[32px]" />
+          <div className="group relative w-full flex items-end justify-center isolate">
+            {/* Ambient Soft Glow Spread — Strictly BEHIND Orchid Card */}
+            <div
+              className="pointer-events-none absolute -inset-4 sm:-inset-8 rounded-[36px] sm:rounded-[44px] blur-3xl sm:blur-[52px] opacity-65 dark:opacity-45 group-hover:opacity-95 group-hover:blur-[60px] transition-all duration-700 -z-10"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 40%, rgba(192,148,232,0.8) 0%, rgba(220,185,245,0.45) 45%, rgba(192,148,232,0) 74%)',
+              }}
+              aria-hidden="true"
+            />
+            <OrchidDuskArchCard className="w-full aspect-[4/3.75] max-h-[520px] rounded-[24px] sm:rounded-[32px] relative z-10" />
+          </div>
         </div>
       </div>
     </div>
