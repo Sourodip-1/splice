@@ -8,6 +8,8 @@ import TokenCalculator from '@/components/TokenCalculator';
 import ProtocolThreeToolsSection from '@/components/ProtocolThreeToolsSection';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JaliDivider } from '@/components/svg/JaliDivider';
+import { JharokhaMeridianDivider } from '@/components/svg/JharokhaMeridianDivider';
+import { KolamKnotDivider } from '@/components/svg/KolamKnotDivider';
 import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
 import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
@@ -93,6 +95,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Jharokha Meridian Divider: Hero → Marquee */}
+      <div className="mx-auto max-w-7xl px-6 my-4 sm:my-6">
+        <JharokhaMeridianDivider />
+      </div>
+
       {/* Featured Catalog & Pre-Compiled Thin Splices Showcase */}
       <FeaturedSplicesSection />
 
@@ -102,9 +109,9 @@ export default function HomePage() {
         <TokenCalculator />
       </section>
 
-      {/* Editorial Hairline Divider */}
-      <div className="mx-auto max-w-7xl px-6 my-4">
-        <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
+      {/* Kolam Knot Divider — Editorial Chapter Break: Comparison → Protocol */}
+      <div className="mx-auto max-w-7xl px-6 my-4 sm:my-6">
+        <KolamKnotDivider />
       </div>
 
       {/* 3-Tool Protocol Explorer (Modeled after Image 1) */}
