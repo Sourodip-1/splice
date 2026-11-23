@@ -66,12 +66,6 @@ html, body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Strict Flat 2D Rules - Zero Drop Shadows, Zero Neon Glows, Zero Glassmorphism */
-* {
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-
 /* Hairline borders and sharp 2D cards */
 .flat-card {
   background-color: var(--card);
