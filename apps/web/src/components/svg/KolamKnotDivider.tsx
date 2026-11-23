@@ -76,3 +76,4 @@ export function KolamKnotDivider({ className = '' }: { className?: string }) {
     </svg>
   );
 }
+
