@@ -29,10 +29,10 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Solid, high-opacity frosted glass on GPU layer to eliminate all scroll flicker
+  // Solid, 100% opaque background to completely eliminate all scroll flicker
   const headerAppearanceClass = isScrolled
-    ? 'border-black/[0.08] dark:border-white/[0.08] bg-[#FAF9F6]/92 dark:bg-[#000000]/92 backdrop-blur-md shadow-xs'
-    : 'border-transparent bg-[#FAF9F6]/85 dark:bg-[#000000]/85 backdrop-blur-md';
+    ? 'border-black/[0.08] dark:border-white/[0.08] bg-[#FAF9F6] dark:bg-[#000000] shadow-xs'
+    : 'border-transparent bg-[#FAF9F6] dark:bg-[#000000]';
 
   return (
     <>

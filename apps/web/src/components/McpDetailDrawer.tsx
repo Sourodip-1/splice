@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
@@ -126,10 +126,43 @@ export function McpDetailDrawer({
     setTimeout(() => setCopiedPrompt(false), 1800);
   };
 
+  // Lock background scroll (standard DOM & Lenis) while modal is open
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow;
+    const originalPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const lenis = (window as any).__lenis;
+    if (lenis) {
+      lenis.stop();
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      document.body.style.paddingRight = originalPaddingRight;
+      if (lenis) {
+        lenis.start();
+      }
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md select-none"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/90 select-none"
         onClick={onClose}
       >
         <motion.div

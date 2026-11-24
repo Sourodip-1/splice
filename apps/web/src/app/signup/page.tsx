@@ -57,7 +57,7 @@ export default function SignupPage() {
           </div>
 
           {/* Form Card */}
-          <div className="border border-achromatic-border bg-achromatic-surface/80 backdrop-blur-xs p-6 sm:p-8 shadow-xs rounded-xs">
+          <div className="border border-achromatic-border bg-achromatic-surface p-6 sm:p-8 shadow-xs rounded-xs">
             {isSubmitted ? (
               <div className="text-center py-6">
                 <div className="w-12 h-12 rounded-full bg-saffron/10 border border-saffron/30 text-saffron flex items-center justify-center mx-auto mb-4">
