@@ -8,10 +8,13 @@ import { SpliceFullLogo } from '@/components/svg/JaliLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LotusButton } from '@/components/CraftButtons';
 import { rubberySpring, smoothSpring } from '@/lib/animate-ui';
+import { useAuth } from '@/context/AuthContext';
+import { LogOut } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     let ticking = false;
@@ -71,8 +74,8 @@ export function Navbar() {
           <nav
             className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center font-sans font-medium transition-all duration-300 ease-out text-achromatic-muted ${
               isScrolled
-                ? 'gap-7 lg:gap-8 text-xs sm:text-sm'
-                : 'gap-9 lg:gap-10 text-[15px] sm:text-base'
+                ? 'gap-6 lg:gap-7 text-xs sm:text-sm'
+                : 'gap-7 lg:gap-8 text-[15px] sm:text-base'
             }`}
           >
             <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
@@ -83,6 +86,17 @@ export function Navbar() {
                 }`}
               >
                 MCP Store
+              </Link>
+            </motion.div>
+
+            <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
+              <Link
+                href="/cowork"
+                className={`transition-colors hover:text-achromatic-ink ${
+                  pathname === '/cowork' ? 'text-saffron font-bold' : ''
+                }`}
+              >
+                CoWork
               </Link>
             </motion.div>
 
@@ -118,13 +132,33 @@ export function Navbar() {
               <ThemeToggle isScrolled={isScrolled} />
             </motion.div>
 
-            {/* Lotus Bloom Fill Signup Button */}
-            <LotusButton
-              href="/signup"
-              className={isScrolled ? 'btn-lotus-compact shadow-xs' : ''}
-            >
-              Signup
-            </LotusButton>
+            {/* Authenticated User Status or Signup LotusButton */}
+            {isAuthenticated && user ? (
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/cowork"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-achromatic-surface text-xs font-mono text-achromatic-ink hover:border-saffron/40 transition"
+                  title={`Signed in as ${user.name}`}
+                >
+                  <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
+                  <span className="max-w-[100px] truncate sm:max-w-[140px] font-medium">{user.name}</span>
+                </Link>
+                <button
+                  onClick={() => logout()}
+                  className="p-2 text-achromatic-muted hover:text-achromatic-ink hover:bg-black/5 dark:hover:bg-white/5 rounded-full transition cursor-pointer"
+                  title="Sign out"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <LotusButton
+                href="/signup?redirect=/cowork"
+                className={isScrolled ? 'btn-lotus-compact shadow-xs' : ''}
+              >
+                Signup
+              </LotusButton>
+            )}
           </div>
         </div>
       </header>

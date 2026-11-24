@@ -128,7 +128,7 @@ export default function HomePage() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Enterprise & Multi-Agent</span>
           <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink mt-2">
-            CoWork Loom & Air-Gapped CLI
+            Splice CoWork & Air-Gapped CLI
           </h2>
           <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
             Zero cloud egress. Zero credential leaks. Multi-API sandboxes.
@@ -136,7 +136,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1: CoWork Loom */}
+          {/* Card 1: CoWork Multi-MCP Cluster */}
           <div className="flat-card p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -145,9 +145,9 @@ export default function HomePage() {
                   Cross-API Sandbox
                 </span>
               </div>
-              <h3 className="font-sans font-bold text-achromatic-ink text-lg">CoWork Multi-Splicing Loom</h3>
+              <h3 className="font-sans font-bold text-achromatic-ink text-lg">CoWork Multi-MCP Clusters</h3>
               <p className="text-xs text-achromatic-muted mt-2 leading-relaxed font-mono">
-                Combine Stripe + Slack + GitHub into one unified QuickJS sandbox. Cross-API pipelines execute in 1 turn without inter-agent context roundtrips.
+                Combine Stripe + Slack + GitHub into one unified QuickJS sandbox. Cross-API processes execute in 1 turn without inter-agent context roundtrips.
               </p>
               <div className="mt-4 p-3 border border-achromatic-border bg-achromatic-bg">
                 <CoWorkLoomDiagram className="w-full h-auto text-achromatic-muted" />

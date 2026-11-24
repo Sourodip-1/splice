@@ -172,10 +172,18 @@ html, body {
 .btn-lotus:active {
   transform: scale(0.96);
 }
-.btn-lotus .lotus-svg,
+.btn-lotus .lotus-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
 .btn-lotus .label {
   position: relative;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 .btn-lotus .lotus-svg path {
   transform-origin: 12px 18px;

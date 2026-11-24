@@ -61,7 +61,7 @@ export function LotusButton({
         <path className="p-r" d="M12 18C15.5 16.5 18 13.5 18.5 9.5C15.5 10.5 13.5 13.5 12 18Z" />
         <path className="p-m" d="M12 5C13.8 8.5 14.2 13 12 18C9.8 13 10.2 8.5 12 5Z" />
       </svg>
-      <span className="label transition-all duration-300 ease-out">{children}</span>
+      <span className="label inline-flex items-center gap-1.5 whitespace-nowrap transition-all duration-300 ease-out">{children}</span>
     </>
   );
 
@@ -428,7 +428,8 @@ export function BinduMorphButton({
   const content = (
     <>
       <span
-        className="h-1.5 w-1.5 rotate-45 bg-[#EA580C] shrink-0 transition-transform duration-200 group-hover/bindu:scale-110"
+        className="inline-block w-1.5 h-1.5 shrink-0 rotate-45 bg-[#EA580C] transition-transform duration-200 group-hover/bindu:scale-110"
+        aria-hidden="true"
       />
       <span className="whitespace-nowrap">{children}</span>
     </>

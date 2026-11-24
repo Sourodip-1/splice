@@ -27,11 +27,13 @@ export function McpDetailDrawer({
   useEffect(() => {
     if (!item) return;
 
-    const originalOverflow = document.body.style.overflow;
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalDocOverflow = document.documentElement.style.overflow;
     const originalPaddingRight = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
 
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
@@ -49,7 +51,8 @@ export function McpDetailDrawer({
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = originalBodyOverflow;
+      document.documentElement.style.overflow = originalDocOverflow;
       document.body.style.paddingRight = originalPaddingRight;
       if (lenis) {
         lenis.start();
@@ -164,15 +167,17 @@ export function McpDetailDrawer({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/90 select-none"
+        data-lenis-prevent
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/75 dark:bg-black/85 select-none overscroll-contain"
         onClick={onClose}
+        onWheel={(e) => e.stopPropagation()}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-2xl rounded-2xl border border-[#E5DFD5] dark:border-[#262626] bg-[#FFFFFF] dark:bg-[#121212] text-[#141413] dark:text-[#F5F5F4] shadow-2xl p-5 sm:p-6 space-y-3.5 overflow-hidden"
+          className="relative w-full max-w-3xl rounded-2xl border border-[#E5DFD5] dark:border-[#262626] bg-[#FFFFFF] dark:bg-[#121212] text-[#141413] dark:text-[#F5F5F4] shadow-2xl p-5 sm:p-6 space-y-3 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -213,13 +218,13 @@ export function McpDetailDrawer({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#57554F] dark:text-[#A1A1AA]">IDE Configuration</span>
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#1A1A1A]">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#1A1A1A] shrink-0">
                 {(['cursor', 'claude', 'antigravity', 'vscode'] as const).map((ide) => (
                   <button
                     key={ide}
                     type="button"
                     onClick={() => setActiveIde(ide)}
-                    className={`px-2.5 py-1 text-[11px] font-mono rounded-md capitalize transition cursor-pointer ${
+                    className={`px-2.5 py-1 text-[11px] font-mono rounded-md capitalize whitespace-nowrap shrink-0 transition cursor-pointer ${
                       activeIde === ide
                         ? 'bg-[#141413] dark:bg-[#F5F5F4] text-white dark:text-[#141413] font-semibold shadow-xs'
                         : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4]'
@@ -231,7 +236,7 @@ export function McpDetailDrawer({
               </div>
             </div>
 
-            {/* Code Block with One-Click Copy & Compact Max Height */}
+            {/* Code Block with One-Click Copy & Compact Max Height (Wider & Lower in height) */}
             <div className="relative rounded-xl border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#161616] p-3 font-mono text-[11px] leading-relaxed">
               <button
                 type="button"
@@ -241,7 +246,7 @@ export function McpDetailDrawer({
                 {copiedCode ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                 <span>{copiedCode ? 'Copied' : 'Copy'}</span>
               </button>
-              <pre className="text-[#141413] dark:text-[#E4E4E7] max-h-44 sm:max-h-52 overflow-y-auto overflow-x-auto pr-16 scrollbar-thin">
+              <pre className="text-[#141413] dark:text-[#E4E4E7] max-h-36 sm:max-h-40 overflow-y-auto overflow-x-auto pr-16 scrollbar-thin">
                 <code>{currentCode}</code>
               </pre>
             </div>
