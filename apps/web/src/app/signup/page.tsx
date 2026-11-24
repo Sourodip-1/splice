@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { JaliMark } from '@/components/svg/JaliLogo';
-import { JaliDivider } from '@/components/svg/JaliDivider';
 import { HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { ArrowRight, Check, Github, Shield, Zap } from 'lucide-react';
 
@@ -192,7 +191,6 @@ export default function SignupPage() {
           </div>
         </div>
 
-        <JaliDivider className="mt-16" />
       </div>
     </>
   );

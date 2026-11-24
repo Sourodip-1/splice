@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import TokenCalculator from '@/components/TokenCalculator';
 import ProtocolThreeToolsSection from '@/components/ProtocolThreeToolsSection';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
-import { JaliDivider } from '@/components/svg/JaliDivider';
 import { JharokhaMeridianDivider } from '@/components/svg/JharokhaMeridianDivider';
 import { KolamKnotDivider } from '@/components/svg/KolamKnotDivider';
 import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
@@ -190,8 +189,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Jali Divider */}
-      <JaliDivider className="mb-0" />
     </div>
   );
 }

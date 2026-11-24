@@ -2,7 +2,6 @@ import { listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
 import StoreCatalog from './StoreCatalog';
 import { RangoliStars } from '@/components/svg/IndianIcons';
 import { JaliMark } from '@/components/svg/JaliLogo';
-import { JaliDivider } from '@/components/svg/JaliDivider';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 import { Zap, Globe } from 'lucide-react';
 
@@ -55,8 +54,6 @@ export default async function StorePage() {
       {/* Interactive Catalog with Drawer & Code Mode toggle */}
       <StoreCatalog bundles={bundles} communityMcps={communityMcps} />
 
-      {/* Jali Divider */}
-      <JaliDivider className="mt-20" />
     </div>
     </>
   );
