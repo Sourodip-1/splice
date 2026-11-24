@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Copy, ExternalLink, X, Globe, Zap } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { JaliMark } from './svg/JaliLogo';
@@ -168,7 +168,6 @@ export function McpDetailDrawer({
                 <div>
                   <div className="flex justify-between text-[11px] font-mono mb-1">
                     <span className="text-saffron font-bold flex items-center gap-1.5">
-                      <Zap className="h-3 w-3 text-saffron" />
                       <span>Splice Code Mode</span>
                       <span className="text-[9px] px-1 bg-saffron/20 border border-saffron/40 text-saffron">3 TOOLS</span>
                     </span>
@@ -275,9 +274,7 @@ export function McpDetailDrawer({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-2 border border-achromatic-border text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
             >
-              <Globe className="h-3.5 w-3.5" />
-              <span>GitHub Source</span>
-              <ExternalLink className="h-3 w-3" />
+              <span>GitHub Source &rarr;</span>
             </a>
           )}
 

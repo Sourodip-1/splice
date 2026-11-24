@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Zap, FileText } from 'lucide-react';
 import { motion } from 'motion/react';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
 import { plinthCardVariants, rubberySpring, bouncySpring } from '@/lib/animate-ui';
@@ -51,8 +50,6 @@ export function MandapaPlinthCard({
   onCopyCli,
 }: MandapaPlinthCardProps) {
   const [copied, setCopied] = useState(false);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const gradId = `kala-mandapa-${reactId}`;
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -70,31 +67,8 @@ export function MandapaPlinthCard({
       animate="animate"
       whileHover="hover"
       whileTap="tap"
-      className="group relative flex flex-col justify-between overflow-hidden border cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] hover:border-[#F05A28]/40 dark:hover:border-[#F05A28]/40 shadow-sm"
+      className="group relative flex flex-col justify-between overflow-hidden border cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] hover:border-[#F05A28]/40 dark:hover:border-[#F05A28]/40 shadow-xs"
     >
-      {/* Clipped Grainy SVG Motif (Grain OFF) */}
-      <svg
-        className="pointer-events-none absolute top-2 right-2 h-20 w-20 opacity-20 dark:opacity-25 transition-opacity group-hover:opacity-45"
-        viewBox="0 0 100 100"
-        fill="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="15%" stopColor="#FFFFFF" />
-            <stop offset="38%" stopColor="#F6916E" />
-            <stop offset="70%" stopColor="#F05A28" />
-            <stop offset="100%" stopColor="#A6330E" />
-          </linearGradient>
-        </defs>
-        <g fill={`url(#${gradId})`}>
-          <path d="M50 8 C58 24 61 42 50 62 C39 42 42 24 50 8 Z" />
-          <path d="M43 58 C31 51 22 39 20 24 C32 28 40 40 43 58 Z" />
-          <path d="M57 58 C69 51 78 39 80 24 C68 28 60 40 57 58 Z" />
-        </g>
-      </svg>
-
       <div className="relative z-10 flex flex-col gap-4 p-5 h-full justify-between">
         <div className="space-y-3.5">
           {/* Header Row: MCP Logo, Title, Slug, Savings Badge */}
@@ -150,26 +124,24 @@ export function MandapaPlinthCard({
                 type="button"
                 whileTap={{ scale: 0.95 }}
                 onClick={onToggleMode}
-                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
+                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center ${
                   !isRawMode
                     ? 'bg-[#F05A28] text-white font-bold'
                     : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
                 }`}
               >
-                <Zap className="h-3 w-3" />
                 <span>Code Mode (380 tok)</span>
               </motion.button>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.95 }}
                 onClick={onToggleMode}
-                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center gap-1 ${
+                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center ${
                   isRawMode
                     ? 'bg-[#E5DFD5] dark:bg-[#222222] text-[#1A1816] dark:text-[#F4F4F5] font-bold'
                     : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
                 }`}
               >
-                <FileText className="h-3 w-3" />
                 <span>Raw MCP (~16k tok)</span>
               </motion.button>
             </div>
@@ -263,11 +235,10 @@ export function MandapaPlinthCard({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-sm"
+                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-xs"
                 style={{ backgroundColor: '#F05A28' }}
               >
-                <span>GitHub</span>
-                <ExternalLink className="h-3 w-3" />
+                <span>GitHub &rarr;</span>
               </motion.a>
             ) : (
               <motion.button
