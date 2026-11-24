@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
+import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { plinthCardVariants, rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 export interface MandapaPlinthCardProps {
@@ -188,69 +189,32 @@ export function MandapaPlinthCard({
           </motion.button>
         </div>
 
-        {/* Action Buttons Row */}
+        {/* Action Buttons Row: BinduMorphButton for Secondary, LotusButton for Primary */}
         <div
           className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5DFD5] dark:border-[#222222]"
           onClick={(e) => e.stopPropagation()}
         >
-          <motion.button
-            type="button"
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.97 }}
-            onClick={handleCopy}
-            className="border px-2.5 py-1.5 text-xs font-mono transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B] border-[#E5DFD5] dark:border-[#222222] text-[#55524E] dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-white hover:border-[#F05A28]/40"
-          >
-            {copied ? 'Copied CLI' : 'Run CLI'}
-          </motion.button>
+          <BinduMorphButton onClick={handleCopy}>
+            {copied ? 'Copied' : 'Run CLI'}
+          </BinduMorphButton>
 
           <div className="flex items-center gap-2">
-            <motion.button
-              type="button"
-              whileHover={{ y: -1, transition: rubberySpring }}
-              whileTap={{ scale: 0.97 }}
-              onClick={onInspect}
-              className="border px-2.5 py-1.5 text-xs font-mono transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B] border-[#E5DFD5] dark:border-[#222222] text-[#55524E] dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-white"
-            >
+            <BinduMorphButton onClick={onInspect}>
               Inspect
-            </motion.button>
+            </BinduMorphButton>
 
             {sandboxHref ? (
-              <motion.div
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <Link
-                  href={sandboxHref}
-                  className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-sm"
-                  style={{ backgroundColor: '#F05A28' }}
-                >
-                  <span>Sandbox</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </motion.div>
+              <LotusButton href={sandboxHref} className="btn-lotus-compact text-xs">
+                Sandbox
+              </LotusButton>
             ) : githubUrl ? (
-              <motion.a
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 inline-flex items-center gap-1 shadow-xs"
-                style={{ backgroundColor: '#F05A28' }}
-              >
-                <span>GitHub &rarr;</span>
-              </motion.a>
+              <LotusButton href={githubUrl} target="_blank" rel="noopener noreferrer" className="btn-lotus-compact text-xs">
+                GitHub
+              </LotusButton>
             ) : (
-              <motion.button
-                type="button"
-                whileHover={{ y: -1, transition: rubberySpring }}
-                whileTap={{ scale: 0.97 }}
-                onClick={onSandbox}
-                className="px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 shadow-sm"
-                style={{ backgroundColor: '#F05A28' }}
-              >
-                Sandbox &rarr;
-              </motion.button>
+              <LotusButton onClick={onSandbox} className="btn-lotus-compact text-xs">
+                Sandbox
+              </LotusButton>
             )}
           </div>
         </div>

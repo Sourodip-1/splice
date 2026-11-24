@@ -18,6 +18,8 @@ interface LotusButtonProps {
   className?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  target?: string;
+  rel?: string;
 }
 
 export function LotusButton({
@@ -27,6 +29,8 @@ export function LotusButton({
   className = '',
   type = 'button',
   disabled = false,
+  target,
+  rel,
 }: LotusButtonProps) {
   const content = (
     <>
@@ -68,7 +72,7 @@ export function LotusButton({
         whileTap={{ scale: 0.98, transition: bouncySpring }}
         className="inline-flex"
       >
-        <Link href={href} className={`btn-lotus ${className}`}>
+        <Link href={href} target={target} rel={rel} className={`btn-lotus ${className}`}>
           {content}
         </Link>
       </motion.div>
@@ -392,6 +396,62 @@ export function KolamCliButton({
         </span>
       </button>
     </motion.div>
+  );
+}
+
+/* =========================================================================
+   6. Bindu Morph Button (Kala UI Secondary Button)
+   Features rotating diamond bindu that morphs into an elongated pill on hover.
+   Synced to Crisp Ivory (#FFFFFF/#E5E3DC) & Obsidian Dark (#121212/#222222) with Saffron #EA580C.
+   ========================================================================= */
+export interface BinduMorphButtonProps {
+  children?: React.ReactNode;
+  onClick?: (e: React.MouseEvent) => void;
+  className?: string;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  active?: boolean;
+  target?: string;
+  rel?: string;
+}
+
+export function BinduMorphButton({
+  children = 'View Architecture',
+  onClick,
+  className = '',
+  href,
+  type = 'button',
+  active = false,
+  target,
+  rel,
+}: BinduMorphButtonProps) {
+  const content = (
+    <>
+      <span
+        className={`h-1.5 w-1.5 rotate-45 bg-[#EA580C] transition-all duration-300 group-hover:w-3.5 group-hover:rotate-0 group-hover:rounded-full shrink-0 ${
+          active ? 'w-3.5 rotate-0 rounded-full' : ''
+        }`}
+      />
+      <span>{children}</span>
+    </>
+  );
+
+  const baseClasses = `group inline-flex items-center gap-2 rounded-full border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#121212] px-3.5 py-1.5 text-xs font-medium text-[#141413] dark:text-[#F5F5F4] transition-colors hover:border-[rgba(234,88,12,0.4)] hover:bg-[rgba(234,88,12,0.10)] hover:text-[#EA580C] dark:hover:text-[#EA580C] cursor-pointer shadow-xs ${
+    active ? 'border-[rgba(234,88,12,0.5)] bg-[rgba(234,88,12,0.12)] text-[#EA580C] dark:text-[#EA580C] font-semibold' : ''
+  } ${className}`;
+
+  if (href) {
+    return (
+      <Link href={href} className={baseClasses} onClick={onClick} target={target} rel={rel}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button type={type} onClick={onClick} className={baseClasses}>
+      {content}
+    </button>
   );
 }
 

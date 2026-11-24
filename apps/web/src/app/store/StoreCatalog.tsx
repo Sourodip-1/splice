@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { MandapaPlinthCard } from '@/components/MandapaPlinthCard';
+import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { rubberySpring, bouncySpring, filterChipVariants, staggerContainerVariants } from '@/lib/animate-ui';
 
 export default function StoreCatalog({
@@ -107,110 +108,110 @@ export default function StoreCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Minimal Clean Tab Switcher & Search Bar */}
+      {/* Kala UI Tab Switcher & Search Spotlight */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-2">
-        {/* Clean Typographic Tabs (No Icons) */}
-        <div className="relative inline-flex items-center gap-1 p-1 rounded-sm border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] shadow-xs self-start">
+        {/* Tab Switcher — Synced to Crisp Ivory (#FFFFFF/#E5E3DC) & Obsidian Dark (#121212/#222222) */}
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E3DC] dark:border-[#222222] bg-[#FFFFFF] dark:bg-[#121212] p-1.5 shadow-xs self-start">
           {/* All Servers Tab */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('all')}
-            className={`px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 flex items-center gap-1.5 rounded-sm ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-xs'
-                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-black/5 dark:hover:bg-white/5'
+                ? 'bg-[#F5F5F4] dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F5F5F4] font-semibold border border-[#E5E3DC] dark:border-[#2A2A2A] shadow-xs'
+                : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] border border-transparent'
             }`}
           >
+            <span
+              className={`h-1.5 w-1.5 rotate-45 shrink-0 transition-opacity ${
+                activeTab === 'all' ? 'bg-[#EA580C] opacity-100' : 'bg-transparent opacity-0'
+              }`}
+            />
             <span>All Servers</span>
             <span className="text-[10px] opacity-75 font-mono">({bundles.length + communityMcps.length})</span>
-          </motion.button>
+          </button>
 
           {/* Thin Splices Tab */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('splices')}
-            className={`px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 flex items-center gap-1.5 rounded-sm ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'splices'
-                ? 'bg-[#D9531E] text-white font-bold shadow-xs'
-                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#D9531E] hover:bg-black/5 dark:hover:bg-white/5'
+                ? 'bg-[#F5F5F4] dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F5F5F4] font-semibold border border-[#E5E3DC] dark:border-[#2A2A2A] shadow-xs'
+                : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] border border-transparent'
             }`}
           >
+            <span
+              className={`h-1.5 w-1.5 rotate-45 shrink-0 transition-opacity ${
+                activeTab === 'splices' ? 'bg-[#EA580C] opacity-100' : 'bg-transparent opacity-0'
+              }`}
+            />
             <span>Thin Splices</span>
             <span className="text-[10px] opacity-80 font-mono">({bundles.length})</span>
-          </motion.button>
+          </button>
 
           {/* Community Wrapped Tab */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.98 }}
             onClick={() => handleTabChange('community')}
-            className={`px-3.5 py-1.5 text-xs font-mono transition-colors duration-200 flex items-center gap-1.5 rounded-sm ${
+            className={`px-3 py-1.5 text-xs font-medium rounded-md flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'community'
-                ? 'bg-[#1A1816] dark:bg-[#1E1E1E] text-white dark:text-[#FAF9F6] font-bold shadow-xs'
-                : 'text-zinc-600 dark:text-[#A1A1AA] hover:text-[#1A1816] dark:hover:text-[#FAF9F6] hover:bg-black/5 dark:hover:bg-white/5'
+                ? 'bg-[#F5F5F4] dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F5F5F4] font-semibold border border-[#E5E3DC] dark:border-[#2A2A2A] shadow-xs'
+                : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] border border-transparent'
             }`}
           >
+            <span
+              className={`h-1.5 w-1.5 rotate-45 shrink-0 transition-opacity ${
+                activeTab === 'community' ? 'bg-[#EA580C] opacity-100' : 'bg-transparent opacity-0'
+              }`}
+            />
             <span>Community</span>
             <span className="text-[10px] opacity-75 font-mono">({communityMcps.length})</span>
-          </motion.button>
+          </button>
         </div>
 
-        {/* Minimal Clean Search Bar */}
-        <div className="relative w-full md:w-80">
-          <div className="relative flex items-center border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] focus-within:border-saffron focus-within:ring-1 focus-within:ring-saffron/20 transition-all shadow-xs">
+        {/* Search Spotlight — Synced to Crisp Ivory / Obsidian Dark (#EA580C) */}
+        <div className="relative w-full md:w-96">
+          <div className="relative flex items-center rounded-lg border border-[#E5E3DC] dark:border-[#222222] bg-[#FFFFFF] dark:bg-[#121212] px-3.5 py-2 text-[#141413] dark:text-[#F5F5F4] shadow-xs focus-within:border-[#EA580C] focus-within:ring-1 focus-within:ring-[#EA580C]/20 transition-all">
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#EA580C] shrink-0 mr-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder={`Search ${bundles.length + communityMcps.length}+ servers...`}
-              className="w-full bg-transparent px-3 py-2 text-xs font-mono text-zinc-900 dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-[#71717A] focus:outline-none"
+              placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
+              className="w-full bg-transparent text-xs font-mono text-[#141413] dark:text-[#F5F5F4] placeholder:text-[#57554F] dark:placeholder:text-[#A1A1AA] focus:outline-none"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => handleSearchChange('')}
-                className="px-2.5 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+                className="px-1 text-xs text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition-colors"
                 title="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <div className="pr-3 flex items-center font-mono text-[10px] text-zinc-400 dark:text-[#71717A]">
-                <span className="border border-[#E5DFD5] dark:border-[#222222] px-1.5 py-0.5 rounded-xs bg-white dark:bg-[#161616]">/</span>
+              <div className="flex items-center font-mono text-[10px] text-[#57554F] dark:text-[#A1A1AA]">
+                <span className="border border-[#E5E3DC] dark:border-[#222222] px-1.5 py-0.5 rounded-xs bg-[#FAF9F6] dark:bg-[#1A1A1A]">/</span>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* Clean Category Filter Matrix (No decorative diamonds or dots) */}
+      {/* Category Filter Matrix using BinduMorphButton */}
       {activeTab !== 'splices' && (
         <div className="relative">
-          <div className="flex items-center gap-1.5 overflow-x-auto py-1 scrollbar-none">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <motion.button
-                  key={cat}
-                  variants={filterChipVariants}
-                  whileHover="hover"
-                  whileTap="tap"
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`px-3 py-1 text-[11px] font-mono whitespace-nowrap transition-colors duration-150 border rounded-xs ${
-                    isActive
-                      ? 'border-saffron bg-saffron/10 text-saffron font-bold shadow-xs'
-                      : 'border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#0B0B0B] text-zinc-600 dark:text-[#A1A1AA] hover:text-saffron hover:border-saffron/40'
-                  }`}
-                >
-                  {cat}
-                </motion.button>
-              );
-            })}
+          <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
+            {categories.map((cat) => (
+              <BinduMorphButton
+                key={cat}
+                active={activeCategory === cat}
+                onClick={() => handleCategoryChange(cat)}
+              >
+                {cat}
+              </BinduMorphButton>
+            ))}
           </div>
         </div>
       )}
@@ -275,22 +276,15 @@ export default function StoreCatalog({
       {/* Pagination Controls */}
       {totalVisible > displayLimit && (
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <motion.button
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.97 }}
+          <LotusButton
             onClick={() => setDisplayLimit((prev) => prev + 48)}
-            className="w-full sm:w-auto px-6 py-2.5 border border-[#F05A28] bg-[#F05A28] hover:bg-[#D9531E] text-white text-xs font-mono font-bold transition shadow-sm"
+            className="btn-lotus-compact text-xs font-mono font-bold"
           >
             Load More (+48)
-          </motion.button>
-          <motion.button
-            whileHover={{ y: -1, transition: rubberySpring }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => setDisplayLimit(99999)}
-            className="w-full sm:w-auto px-5 py-2.5 border border-achromatic-border bg-achromatic-surface hover:border-achromatic-ink text-achromatic-muted hover:text-achromatic-ink text-xs font-mono transition"
-          >
+          </LotusButton>
+          <BinduMorphButton onClick={() => setDisplayLimit(99999)}>
             Show All ({totalVisible})
-          </motion.button>
+          </BinduMorphButton>
         </div>
       )}
 
