@@ -23,6 +23,41 @@ export function McpDetailDrawer({
   const [copiedCli, setCopiedCli] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
+  // Lock background scroll (standard DOM & Lenis) while modal is open
+  useEffect(() => {
+    if (!item) return;
+
+    const originalOverflow = document.body.style.overflow;
+    const originalPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const lenis = (window as any).__lenis;
+    if (lenis) {
+      lenis.stop();
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      document.body.style.paddingRight = originalPaddingRight;
+      if (lenis) {
+        lenis.start();
+      }
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [item, onClose]);
+
   if (!item) return null;
 
   const isSplice = item.type === 'splice';
@@ -125,39 +160,6 @@ export function McpDetailDrawer({
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1800);
   };
-
-  // Lock background scroll (standard DOM & Lenis) while modal is open
-  useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    const originalPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
-    const lenis = (window as any).__lenis;
-    if (lenis) {
-      lenis.stop();
-    }
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      document.body.style.paddingRight = originalPaddingRight;
-      if (lenis) {
-        lenis.start();
-      }
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
 
   return (
     <AnimatePresence>
