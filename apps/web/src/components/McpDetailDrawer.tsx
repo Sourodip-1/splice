@@ -129,7 +129,7 @@ export function McpDetailDrawer({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md select-none"
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md select-none"
         onClick={onClose}
       >
         <motion.div
@@ -137,7 +137,7 @@ export function McpDetailDrawer({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-lg rounded-2xl border border-[#E5DFD5] dark:border-[#262626] bg-[#FFFFFF] dark:bg-[#121212] text-[#141413] dark:text-[#F5F5F4] shadow-2xl p-6 sm:p-7 space-y-5 overflow-hidden"
+          className="relative w-full max-w-2xl rounded-2xl border border-[#E5DFD5] dark:border-[#262626] bg-[#FFFFFF] dark:bg-[#121212] text-[#141413] dark:text-[#F5F5F4] shadow-2xl p-5 sm:p-6 space-y-3.5 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -170,7 +170,7 @@ export function McpDetailDrawer({
           </div>
 
           {/* Description */}
-          <p className="text-xs text-[#57554F] dark:text-[#A1A1AA] leading-relaxed line-clamp-3">
+          <p className="text-xs text-[#57554F] dark:text-[#A1A1AA] leading-relaxed line-clamp-2">
             {description}
           </p>
 
@@ -196,24 +196,24 @@ export function McpDetailDrawer({
               </div>
             </div>
 
-            {/* Code Block with One-Click Copy */}
-            <div className="relative rounded-xl border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#161616] p-3 font-mono text-[11px] leading-relaxed overflow-x-auto">
+            {/* Code Block with One-Click Copy & Compact Max Height */}
+            <div className="relative rounded-xl border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#161616] p-3 font-mono text-[11px] leading-relaxed">
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-1 rounded border border-[#E5DFD5] dark:border-[#262626] bg-white dark:bg-[#202020] text-[10px] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer shadow-xs"
+                className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded border border-[#E5DFD5] dark:border-[#262626] bg-white dark:bg-[#202020] text-[10px] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer shadow-xs"
               >
                 {copiedCode ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
                 <span>{copiedCode ? 'Copied' : 'Copy'}</span>
               </button>
-              <pre className="text-[#141413] dark:text-[#E4E4E7] overflow-x-auto pr-16">
+              <pre className="text-[#141413] dark:text-[#E4E4E7] max-h-44 sm:max-h-52 overflow-y-auto overflow-x-auto pr-16 scrollbar-thin">
                 <code>{currentCode}</code>
               </pre>
             </div>
           </div>
 
           {/* Bottom Actions */}
-          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#E5DFD5] dark:border-[#222222]">
+          <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#E5DFD5] dark:border-[#222222]">
             <BinduMorphButton onClick={handleCopyCliInjection}>
               {copiedCli ? 'Copied CLI Injection' : 'Copy CLI Injection'}
             </BinduMorphButton>

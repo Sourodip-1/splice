@@ -12,47 +12,39 @@ import { rubberySpring, smoothSpring } from '@/lib/animate-ui';
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isOverMarquee, setIsOverMarquee] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
-
-      const marqueeEl = document.getElementById('featured-catalog');
-      if (marqueeEl) {
-        const rect = marqueeEl.getBoundingClientRect();
-        // The navbar is fixed top-0 with ~70-84px height.
-        // It stays fully opaque while any part of the marquee is under the navbar:
-        setIsOverMarquee(rect.top <= 85 && rect.bottom >= 0);
-      } else {
-        setIsOverMarquee(false);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 12);
+          ticking = false;
+        });
+        ticking = true;
       }
     };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Dynamic header appearance:
-  // Over marquee section: 100% solid opaque background with zero transparency & zero blur to prevent flicker
-  // Everywhere else: light, crisp glassmorphism with high transparency and subtle blur
-  const headerAppearanceClass = isOverMarquee
-    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6] dark:bg-[#000000] backdrop-blur-none shadow-sm'
-    : isScrolled
-    ? 'border-black/[0.06] dark:border-white/[0.06] bg-[#FAF9F6]/25 dark:bg-black/25 backdrop-blur-md shadow-xs'
-    : 'border-transparent bg-[#FAF9F6]/10 dark:bg-black/10 backdrop-blur-sm';
+  // Solid, high-opacity frosted glass on GPU layer to eliminate all scroll flicker
+  const headerAppearanceClass = isScrolled
+    ? 'border-black/[0.08] dark:border-white/[0.08] bg-[#FAF9F6]/92 dark:bg-[#000000]/92 backdrop-blur-md shadow-xs'
+    : 'border-transparent bg-[#FAF9F6]/85 dark:bg-[#000000]/85 backdrop-blur-md';
 
   return (
     <>
-      {/* Fixed Navigation Bar - Dynamic Frosted Glass with Safe Darker State Over Marquee */}
+      {/* Fixed Navigation Bar - Isolated GPU compositing layer (z-40) */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-out border-b ${headerAppearanceClass}`}
+        className={`fixed top-0 left-0 right-0 z-40 w-full transform-gpu will-change-[background-color,border-color] transition-[background-color,border-color,box-shadow] duration-200 ease-out border-b ${headerAppearanceClass}`}
       >
         <div
-          className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 transition-all duration-300 ease-out text-achromatic-ink ${
+          className={`relative mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 text-achromatic-ink transition-[padding] duration-200 ease-out ${
             isScrolled
               ? 'py-2.5 sm:py-3'
-              : 'py-4.5 sm:py-5'
+              : 'py-4 sm:py-4.5'
           }`}
         >
           {/* Brand Logo with Divider */}
