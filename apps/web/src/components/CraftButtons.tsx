@@ -13,7 +13,7 @@ import { rubberySpring, bouncySpring, smoothSpring } from '@/lib/animate-ui';
    ========================================================================= */
 interface LotusButtonProps {
   href?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<any>) => void;
   children?: React.ReactNode;
   className?: string;
   type?: 'button' | 'submit' | 'reset';
@@ -428,15 +428,15 @@ export function BinduMorphButton({
   const content = (
     <>
       <span
-        className={`h-1.5 w-1.5 rotate-45 bg-[#EA580C] transition-all duration-300 group-hover:w-3.5 group-hover:rotate-0 group-hover:rounded-full shrink-0 ${
+        className={`h-1.5 w-1.5 rotate-45 bg-[#EA580C] transition-all duration-300 group-hover/bindu:w-3.5 group-hover/bindu:rotate-0 group-hover/bindu:rounded-full shrink-0 ${
           active ? 'w-3.5 rotate-0 rounded-full' : ''
         }`}
       />
-      <span>{children}</span>
+      <span className="whitespace-nowrap">{children}</span>
     </>
   );
 
-  const baseClasses = `group inline-flex items-center gap-2 rounded-full border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#121212] px-3.5 py-1.5 text-xs font-medium text-[#141413] dark:text-[#F5F5F4] transition-colors hover:border-[rgba(234,88,12,0.4)] hover:bg-[rgba(234,88,12,0.10)] hover:text-[#EA580C] dark:hover:text-[#EA580C] cursor-pointer shadow-xs ${
+  const baseClasses = `group/bindu inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-full border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#121212] px-3.5 py-1.5 text-xs font-medium text-[#141413] dark:text-[#F5F5F4] transition-colors hover:border-[rgba(234,88,12,0.4)] hover:bg-[rgba(234,88,12,0.10)] hover:text-[#EA580C] dark:hover:text-[#EA580C] cursor-pointer shadow-xs select-none ${
     active ? 'border-[rgba(234,88,12,0.5)] bg-[rgba(234,88,12,0.12)] text-[#EA580C] dark:text-[#EA580C] font-semibold' : ''
   } ${className}`;
 

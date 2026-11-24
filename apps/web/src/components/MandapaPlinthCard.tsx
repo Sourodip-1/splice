@@ -1,11 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { motion } from 'motion/react';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
-import { plinthCardVariants, rubberySpring, bouncySpring } from '@/lib/animate-ui';
 
 export interface MandapaPlinthCardProps {
   id?: string;
@@ -13,8 +10,6 @@ export interface MandapaPlinthCardProps {
   slug?: string;
   savings?: string;
   description?: string;
-  endpoints?: number | string;
-  tokens?: string;
   cli?: string;
   githubUrl?: string;
   category?: string;
@@ -22,23 +17,13 @@ export interface MandapaPlinthCardProps {
   isRawMode?: boolean;
   onToggleMode?: (e: React.MouseEvent) => void;
   onInspect?: () => void;
-  onSandbox?: () => void;
-  sandboxHref?: string;
-  onCopyCli?: (e: React.MouseEvent) => void;
 }
 
-/**
- * MandapaPlinthCard — Mandapa Plinth (Splice Terracotta · Obsidian Dark / Ivory Light)
- * Designed with Indian architectural geometry, clipped kala-mandapa motif,
- * high-craft SVG icon integration, and theme-adaptive Obsidian Dark / Ivory styling.
- */
 export function MandapaPlinthCard({
   title = '1Forge Finance APIs',
   slug = '/1forge-com',
   savings = '29.6% saved',
   description = 'Stock and Forex Data and Realtime Quotes',
-  endpoints = 2,
-  tokens = '380 tokens',
   cli = 'npx @postpipe/splice serve 1forge-com',
   githubUrl,
   category,
@@ -46,180 +31,125 @@ export function MandapaPlinthCard({
   isRawMode = false,
   onToggleMode,
   onInspect,
-  onSandbox,
-  sandboxHref,
-  onCopyCli,
 }: MandapaPlinthCardProps) {
-  const [copied, setCopied] = useState(false);
+  const [copiedCli, setCopiedCli] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  const handleCopy = (e: React.MouseEvent) => {
+  const cleanName = slug.replace(/^[@/]/, '');
+  const cliInjectionCmd = `npx @postpipe/splice add ${cleanName}`;
+  const aiPromptText = `Add and configure the @postpipe/splice MCP server for "${title}" (${cleanName}).\nServe command: ${cli}\nThis compiles the OpenAPI schema into 3 lean Code Mode tools (search, describe, execute) strictly under 1,500 tokens for autonomous agentic workflows.`;
+
+  const handleCopyCliInjection = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard?.writeText(cli);
-    setCopied(true);
-    if (onCopyCli) onCopyCli(e);
-    setTimeout(() => setCopied(false), 1600);
+    navigator.clipboard?.writeText(cliInjectionCmd);
+    setCopiedCli(true);
+    setTimeout(() => setCopiedCli(false), 1800);
+  };
+
+  const handleCopyAiPrompt = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigator.clipboard?.writeText(aiPromptText);
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 1800);
   };
 
   return (
-    <motion.article
+    <article
       onClick={onInspect}
-      variants={plinthCardVariants}
-      initial="initial"
-      animate="animate"
-      whileHover="hover"
-      whileTap="tap"
-      className="group relative flex flex-col justify-between overflow-hidden border cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] hover:border-[#F05A28]/40 dark:hover:border-[#F05A28]/40 shadow-xs"
+      className="relative flex flex-col justify-between rounded-2xl border cursor-pointer bg-[#FAF9F6] dark:bg-[#0F0F0F] border-[#E5DFD5] dark:border-[#222222] text-[#1A1816] dark:text-[#F4F4F5] p-5 transition-all duration-200 hover:border-black/25 dark:hover:border-white/25 hover:shadow-md select-none"
     >
-      <div className="relative z-10 flex flex-col gap-4 p-5 h-full justify-between">
-        <div className="space-y-3.5">
-          {/* Header Row: MCP Logo, Title, Slug, Savings Badge */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <motion.div
-                whileHover={{ rotate: 6, transition: rubberySpring }}
-                className="w-8 h-8 rounded-sm p-1.5 border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#0B0B0B] flex items-center justify-center shrink-0 shadow-sm"
-              >
-                <McpIcon
-                  slug={slug}
-                  title={title}
-                  githubUrl={githubUrl}
-                  className="w-5 h-5"
-                />
-              </motion.div>
-              <div className="min-w-0">
-                <h3 className="truncate text-sm font-semibold text-[#1A1816] dark:text-[#F4F4F5] group-hover:text-[#F05A28] transition-colors">
-                  {title}
-                </h3>
-                <p className="mt-0.5 truncate font-mono text-xs text-[#71717A]">
-                  {slug}
-                </p>
-              </div>
+      <div className="space-y-3.5">
+        {/* Header Row: MCP Logo, Title, Slug, Savings Badge */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl p-1.5 border border-[#E5DFD5] dark:border-[#222222] bg-white dark:bg-[#0B0B0B] flex items-center justify-center shrink-0 shadow-xs">
+              <McpIcon
+                slug={slug}
+                title={title}
+                githubUrl={githubUrl}
+                className="w-5 h-5"
+              />
             </div>
-
-            {savings && (
-              <span
-                className="shrink-0 border px-2 py-1 font-mono text-[11px]"
-                style={{
-                  color: '#F05A28',
-                  backgroundColor: 'rgba(240, 90, 40, 0.10)',
-                  borderColor: 'rgba(240, 90, 40, 0.36)',
-                }}
-              >
-                {savings}
-              </span>
-            )}
+            <div className="min-w-0">
+              <h3 className="truncate text-sm font-semibold text-[#1A1816] dark:text-[#F4F4F5]">
+                {title}
+              </h3>
+              <p className="mt-0.5 truncate font-mono text-xs text-[#71717A]">
+                {slug}
+              </p>
+            </div>
           </div>
 
-          {/* Description */}
-          <p className="line-clamp-2 text-xs text-[#55524E] dark:text-[#A1A1AA] leading-relaxed min-h-[32px]">
-            {description}
-          </p>
-
-          {/* Mode Selector (Community) OR Metrics Grid (Thin Splices) */}
-          {isCommunity && onToggleMode ? (
-            <div
-              className="flex items-center justify-between border border-[#E5DFD5] dark:border-[#222222] p-1 bg-[#F5F2EB] dark:bg-[#0B0B0B]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={onToggleMode}
-                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center ${
-                  !isRawMode
-                    ? 'bg-[#F05A28] text-white font-bold'
-                    : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
-                }`}
-              >
-                <span>Code Mode (380 tok)</span>
-              </motion.button>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                onClick={onToggleMode}
-                className={`flex-1 text-[10px] font-mono py-1 px-1.5 transition text-center inline-flex items-center justify-center ${
-                  isRawMode
-                    ? 'bg-[#E5DFD5] dark:bg-[#222222] text-[#1A1816] dark:text-[#F4F4F5] font-bold'
-                    : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
-                }`}
-              >
-                <span>Raw MCP (~16k tok)</span>
-              </motion.button>
-            </div>
-          ) : (
-            <div
-              className="grid grid-cols-2 gap-4 border px-3.5 py-2.5 bg-[#F5F2EB] dark:bg-[#0B0B0B] border-[#E5DFD5] dark:border-[#222222]"
-            >
-              <div>
-                <div className="font-mono text-[10px] uppercase text-[#71717A]">
-                  Endpoints
-                </div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-[#1A1816] dark:text-[#F4F4F5]">
-                  {endpoints}
-                </div>
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase text-[#71717A]">
-                  Schema Context
-                </div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-emerald-600 dark:text-[#10B981]">
-                  {tokens}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Copy CLI Bar with spring click feedback */}
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.99, transition: bouncySpring }}
-            onClick={handleCopy}
-            className="flex w-full items-center justify-between border px-3 py-2 text-left font-mono text-[11.5px] transition-colors bg-[#F5F2EB] dark:bg-[#0B0B0B]"
-            style={{
-              borderColor: copied ? '#10B981' : undefined,
-            }}
-          >
-            <span className="truncate text-[#1A1816] dark:text-[#F4F4F5]">{cli}</span>
+          {savings && (
             <span
-              className="ml-2 text-[10px] shrink-0 font-medium"
-              style={{ color: copied ? '#10B981' : '#71717A' }}
+              className="shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10.5px]"
+              style={{
+                color: '#EA580C',
+                backgroundColor: 'rgba(234, 88, 12, 0.08)',
+                borderColor: 'rgba(234, 88, 12, 0.28)',
+              }}
             >
-              {copied ? 'Copied' : 'Copy'}
+              {savings}
             </span>
-          </motion.button>
+          )}
         </div>
 
-        {/* Action Buttons Row: BinduMorphButton for Secondary, LotusButton for Primary */}
-        <div
-          className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5DFD5] dark:border-[#222222]"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <BinduMorphButton onClick={handleCopy}>
-            {copied ? 'Copied' : 'Run CLI'}
-          </BinduMorphButton>
+        {/* Concise Description */}
+        <p className="line-clamp-2 text-xs text-[#55524E] dark:text-[#A1A1AA] leading-relaxed min-h-[32px]">
+          {description}
+        </p>
 
-          <div className="flex items-center gap-2">
-            <BinduMorphButton onClick={onInspect}>
-              Inspect
-            </BinduMorphButton>
-
-            {sandboxHref ? (
-              <LotusButton href={sandboxHref} className="btn-lotus-compact text-xs">
-                Sandbox
-              </LotusButton>
-            ) : githubUrl ? (
-              <LotusButton href={githubUrl} target="_blank" rel="noopener noreferrer" className="btn-lotus-compact text-xs">
-                GitHub
-              </LotusButton>
-            ) : (
-              <LotusButton onClick={onSandbox} className="btn-lotus-compact text-xs">
-                Sandbox
-              </LotusButton>
-            )}
+        {/* Community Mode Switcher (if applicable) */}
+        {isCommunity && onToggleMode && (
+          <div
+            className="flex items-center justify-between border border-[#E5DFD5] dark:border-[#222222] p-1 rounded-lg bg-[#F5F2EB] dark:bg-[#141414]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={onToggleMode}
+              className={`flex-1 text-[10px] font-mono py-1 px-1.5 rounded-md transition text-center cursor-pointer ${
+                !isRawMode
+                  ? 'bg-[#EA580C] text-white font-bold shadow-xs'
+                  : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
+              }`}
+            >
+              Code Mode (380 tok)
+            </button>
+            <button
+              type="button"
+              onClick={onToggleMode}
+              className={`flex-1 text-[10px] font-mono py-1 px-1.5 rounded-md transition text-center cursor-pointer ${
+                isRawMode
+                  ? 'bg-[#E5DFD5] dark:bg-[#222222] text-[#1A1816] dark:text-[#F4F4F5] font-bold shadow-xs'
+                  : 'text-[#71717A] hover:text-[#1A1816] dark:hover:text-[#F4F4F5]'
+              }`}
+            >
+              Raw MCP (~16k tok)
+            </button>
           </div>
+        )}
+
+        {/* Command Display Bar */}
+        <div className="flex w-full items-center justify-between border border-[#E5DFD5] dark:border-[#222222] rounded-lg px-3 py-2 text-left font-mono text-[11px] bg-[#F5F2EB] dark:bg-[#141414]">
+          <span className="truncate text-[#1A1816] dark:text-[#F4F4F5] select-all">{cli}</span>
         </div>
       </div>
-    </motion.article>
+
+      {/* Action Buttons Row: CLI Injection (Secondary) + Copy Prompt for AI (Primary) */}
+      <div
+        className="flex items-center justify-between gap-2 pt-3 mt-4 border-t border-[#E5DFD5] dark:border-[#222222]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <BinduMorphButton onClick={handleCopyCliInjection}>
+          {copiedCli ? 'Copied Injection' : 'CLI Injection'}
+        </BinduMorphButton>
+
+        <LotusButton onClick={handleCopyAiPrompt} className="btn-lotus-compact text-xs">
+          {copiedPrompt ? 'Copied Prompt' : 'Copy Prompt for AI'}
+        </LotusButton>
+      </div>
+    </article>
   );
 }
 
