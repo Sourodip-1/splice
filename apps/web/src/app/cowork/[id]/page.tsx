@@ -10,10 +10,9 @@ import {
   Check,
   Copy,
   Terminal,
-  Sparkles,
+  Code2,
   Key,
   ShieldCheck,
-  Zap,
   ArrowLeft,
   Share2
 } from 'lucide-react';
@@ -181,7 +180,6 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-achromatic-border">
           <div>
             <div className="flex items-center gap-2 mb-2 font-mono text-xs text-saffron">
-              <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
               <span>Splice CoWork Bundle</span>
               <span className="text-[10px] text-achromatic-muted">({bundle.id})</span>
             </div>
@@ -220,10 +218,10 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
         <div className="py-5 border-b border-achromatic-border">
           <div className="flex items-center justify-between mb-3">
             <span className="font-mono text-xs font-medium text-achromatic-ink">
-              Braided Services ({mcps.length})
+              Included MCPs ({mcps.length})
             </span>
-            <span className="font-sans text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-              ~{mcps.length * 380} tokens (98.9% Context Diet)
+            <span className="font-mono text-[11px] text-achromatic-muted">
+              ~{mcps.length * 380} tokens
             </span>
           </div>
 
@@ -335,10 +333,7 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
                     <span>Copied CLI Command</span>
                   </>
                 ) : (
-                  <>
-                    <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
-                    <span>Copy CLI Injection</span>
-                  </>
+                  <span>Copy CLI Injection</span>
                 )}
               </button>
 
@@ -353,7 +348,7 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <Code2 className="w-3.5 h-3.5" />
                     <span>Copy Prompt for AI</span>
                   </>
                 )}

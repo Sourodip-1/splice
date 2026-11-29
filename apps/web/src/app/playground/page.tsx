@@ -94,9 +94,8 @@ function PlaygroundContent() {
     <div className="mx-auto max-w-7xl px-6 py-8 sm:py-10 select-none">
       {/* Clean Editorial Header */}
       <div className="pb-6 border-b border-[#E5DFD5] dark:border-[#222222]">
-        <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[#EA580C] font-semibold tracking-wider uppercase">
-          <span className="h-1.5 w-1.5 rotate-45 bg-[#EA580C] shrink-0" />
-          <span>Air-Gapped QuickJS Sandbox</span>
+        <div className="mb-2 font-mono text-xs text-[#EA580C] font-semibold tracking-wider uppercase">
+          Air-Gapped QuickJS Sandbox
         </div>
         <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink tracking-tight">
           Code Mode Agent Playground
@@ -212,9 +211,8 @@ function PlaygroundContent() {
 
           {/* Context Token Guarantee Badge */}
           <div className="rounded-2xl border border-[#EA580C]/30 bg-[#EA580C]/5 p-5 text-xs font-mono shadow-xs space-y-1.5">
-            <div className="font-bold text-[#EA580C] flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#EA580C] shrink-0" />
-              <span>Fixed 380-Token Context Guarantee</span>
+            <div className="font-bold text-[#EA580C]">
+              Fixed 380-Token Context Guarantee
             </div>
             <p className="text-[#57554F] dark:text-[#A1A1AA] leading-relaxed">
               This entire interaction consumes strictly under <strong className="text-achromatic-ink font-semibold">380 tokens</strong> of schema context, compared to 360,000+ tokens if the model had loaded raw JSON-RPC OpenAPI schemas.

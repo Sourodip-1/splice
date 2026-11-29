@@ -11,6 +11,8 @@ interface AuthContextType {
   loginWithGithub: (customUsername?: string) => Promise<AuthSessionUser | null>;
   loginWithEmail: (email: string) => Promise<AuthSessionUser | null>;
   logout: () => Promise<void>;
+  updateUser: (updatedFields: Partial<AuthSessionUser>) => void;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,16 +21,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthSessionUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Read initial user from client cookie or localStorage for immediate zero-latency render
-  useEffect(() => {
+  // Sync user state from cookies, localStorage, or backend
+  const syncUserFromStorage = useCallback(() => {
     try {
       const match = document.cookie.match(new RegExp('(^| )' + SESSION_COOKIE_NAME + '=([^;]+)'));
       if (match && match[2]) {
         const parsed = JSON.parse(decodeURIComponent(match[2]));
         if (parsed?.id) {
           setUser(parsed);
-          setLoading(false);
-          return;
+          return parsed;
         }
       }
 
@@ -37,27 +38,80 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const parsed = JSON.parse(stored);
         if (parsed?.id) {
           setUser(parsed);
+          return parsed;
         }
       }
     } catch {
       // ignore parsing errors
-    } finally {
-      // Verify with backend
-      fetch('/api/auth/session')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data?.user) {
-            setUser(data.user);
-            localStorage.setItem('splice_user_session', JSON.stringify(data.user));
-          } else {
-            setUser(null);
-            localStorage.removeItem('splice_user_session');
-          }
-        })
-        .catch(() => {})
-        .finally(() => setLoading(false));
+    }
+    return null;
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await fetch('/api/auth/session');
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user) {
+          setUser(data.user);
+          localStorage.setItem('splice_user_session', JSON.stringify(data.user));
+          const sessionPayload = encodeURIComponent(JSON.stringify(data.user));
+          document.cookie = `${SESSION_COOKIE_NAME}=${sessionPayload}; Path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+        } else {
+          setUser(null);
+          localStorage.removeItem('splice_user_session');
+        }
+      }
+    } catch {
+      // ignore
     }
   }, []);
+
+  const updateUser = useCallback((updatedFields: Partial<AuthSessionUser>) => {
+    setUser((prev) => {
+      if (!prev) return null;
+      const next = { ...prev, ...updatedFields };
+      localStorage.setItem('splice_user_session', JSON.stringify(next));
+      const sessionPayload = encodeURIComponent(JSON.stringify(next));
+      document.cookie = `${SESSION_COOKIE_NAME}=${sessionPayload}; Path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+      window.dispatchEvent(new Event('splice_user_updated'));
+      return next;
+    });
+  }, []);
+
+  // Initial user read on mount
+  useEffect(() => {
+    syncUserFromStorage();
+
+    // Verify with backend
+    fetch('/api/auth/session')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.user) {
+          setUser(data.user);
+          localStorage.setItem('splice_user_session', JSON.stringify(data.user));
+          const sessionPayload = encodeURIComponent(JSON.stringify(data.user));
+          document.cookie = `${SESSION_COOKIE_NAME}=${sessionPayload}; Path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+        } else {
+          setUser(null);
+          localStorage.removeItem('splice_user_session');
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
+
+    // Listen for custom user update events across tabs / windows
+    const handleUserUpdate = () => {
+      syncUserFromStorage();
+    };
+    window.addEventListener('splice_user_updated', handleUserUpdate);
+    window.addEventListener('storage', handleUserUpdate);
+
+    return () => {
+      window.removeEventListener('splice_user_updated', handleUserUpdate);
+      window.removeEventListener('storage', handleUserUpdate);
+    };
+  }, [syncUserFromStorage]);
 
   const loginWithGoogle = useCallback(
     async (customEmail?: string, customName?: string) => {
@@ -77,6 +131,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (data.user) {
           setUser(data.user);
           localStorage.setItem('splice_user_session', JSON.stringify(data.user));
+          window.dispatchEvent(new Event('splice_user_updated'));
           return data.user as AuthSessionUser;
         }
         return null;
@@ -109,6 +164,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.user) {
         setUser(data.user);
         localStorage.setItem('splice_user_session', JSON.stringify(data.user));
+        window.dispatchEvent(new Event('splice_user_updated'));
         return data.user as AuthSessionUser;
       }
       return null;
@@ -136,6 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.user) {
         setUser(data.user);
         localStorage.setItem('splice_user_session', JSON.stringify(data.user));
+        window.dispatchEvent(new Event('splice_user_updated'));
         return data.user as AuthSessionUser;
       }
       return null;
@@ -154,6 +211,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       localStorage.removeItem('splice_user_session');
       document.cookie = `${SESSION_COOKIE_NAME}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;`;
+      window.dispatchEvent(new Event('splice_user_updated'));
     } finally {
       setLoading(false);
     }
@@ -169,6 +227,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loginWithGithub,
         loginWithEmail,
         logout,
+        updateUser,
+        refreshUser,
       }}
     >
       {children}

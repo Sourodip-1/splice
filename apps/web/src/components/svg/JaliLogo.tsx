@@ -136,3 +136,4 @@ export function SpliceFullLogo({ className = 'h-8 w-auto' }: { className?: strin
 
 // Backward-compatible alias
 export const JaliFullLogo = SpliceFullLogo;
+export const SpliceMinimalMark = JaliMark;

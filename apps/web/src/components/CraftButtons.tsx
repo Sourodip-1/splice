@@ -426,17 +426,11 @@ export function BinduMorphButton({
   rel,
 }: BinduMorphButtonProps) {
   const content = (
-    <>
-      <span
-        className="inline-block w-1.5 h-1.5 shrink-0 rotate-45 bg-[#EA580C] transition-transform duration-200 group-hover/bindu:scale-110"
-        aria-hidden="true"
-      />
-      <span className="whitespace-nowrap">{children}</span>
-    </>
+    <span className="whitespace-nowrap">{children}</span>
   );
 
-  const baseClasses = `group/bindu inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-full border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#121212] px-3.5 py-1.5 text-xs font-medium text-[#141413] dark:text-[#F5F5F4] transition-all duration-200 hover:border-[rgba(234,88,12,0.4)] hover:bg-[rgba(234,88,12,0.08)] hover:text-[#EA580C] dark:hover:text-[#EA580C] cursor-pointer shadow-xs select-none ${
-    active ? 'border-[rgba(234,88,12,0.5)] bg-[rgba(234,88,12,0.12)] text-[#EA580C] dark:text-[#EA580C] font-semibold' : ''
+  const baseClasses = `group/bindu inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-full border border-[#D4CFC4] dark:border-[#262626] bg-white dark:bg-[#121212] px-3.5 py-1.5 font-sans text-xs font-medium text-[#111110] dark:text-[#F5F5F4] transition-all duration-200 hover:border-[rgba(234,88,12,0.5)] hover:bg-[rgba(234,88,12,0.08)] hover:text-[#EA580C] dark:hover:text-[#EA580C] cursor-pointer shadow-xs select-none ${
+    active ? 'border-[rgba(234,88,12,0.6)] bg-[rgba(234,88,12,0.12)] text-[#EA580C] dark:text-[#EA580C] font-semibold' : ''
   } ${className}`;
 
   if (href) {
@@ -451,6 +445,153 @@ export function BinduMorphButton({
     <button type={type} onClick={onClick} className={baseClasses}>
       {content}
     </button>
+  );
+}
+
+/* =========================================================================
+   6. Chakra Weave Button (For Create Bundle)
+   Center-outward grainy terracotta curtain fill + interlocking loom SVG.
+   ========================================================================= */
+interface CraftActionProps {
+  href?: string;
+  onClick?: () => void;
+  children?: React.ReactNode;
+  className?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+}
+
+export function ChakraWeaveButton({
+  href,
+  onClick,
+  children = 'Create Bundle',
+  className = '',
+  type = 'button',
+  disabled = false,
+}: CraftActionProps) {
+  const content = (
+    <>
+      <span className="chakra-fill" aria-hidden="true">
+        <svg className="grain-bg" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="chakra-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F07B4B" />
+              <stop offset="45%" stopColor="#D9531E" />
+              <stop offset="100%" stopColor="#96320B" />
+            </linearGradient>
+            <filter id="chakra-grain" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n" />
+              <feColorMatrix type="saturate" values="0" in="n" result="g" />
+              <feComponentTransfer in="g" result="a">
+                <feFuncA type="linear" slope="0.32" intercept="0.04" />
+              </feComponentTransfer>
+              <feBlend in="SourceGraphic" in2="a" mode="overlay" />
+            </filter>
+          </defs>
+          <rect width="200" height="60" fill="url(#chakra-grad)" filter="url(#chakra-grain)" />
+        </svg>
+      </span>
+      <svg className="chakra-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="7" y="7" width="10" height="10" rx="2" transform="rotate(45 12 12)" />
+        <path d="M12 8.5V15.5M8.5 12H15.5" />
+      </svg>
+      <span className="label">{children}</span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.div
+        whileHover={{ y: -1, transition: rubberySpring }}
+        whileTap={{ scale: 0.98, transition: bouncySpring }}
+        className="inline-flex"
+      >
+        <Link href={href} className={`btn-chakra ${className}`}>
+          {content}
+        </Link>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.98, transition: bouncySpring }}
+      className="inline-flex"
+    >
+      <button type={type} onClick={onClick} disabled={disabled} className={`btn-chakra ${className}`}>
+        {content}
+      </button>
+    </motion.div>
+  );
+}
+
+/* =========================================================================
+   7. Mandala Node Button (For Submit MCP)
+   Corner-sweep grainy fill + rotating geometric yantra frame around plus.
+   ========================================================================= */
+export function MandalaPlusButton({
+  href,
+  onClick,
+  children = 'Submit MCP',
+  className = '',
+  type = 'button',
+  disabled = false,
+}: CraftActionProps) {
+  const content = (
+    <>
+      <span className="mandala-fill" aria-hidden="true">
+        <svg className="grain-bg" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mandala-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#96320B" />
+              <stop offset="48%" stopColor="#D9531E" />
+              <stop offset="100%" stopColor="#F07B4B" />
+            </linearGradient>
+            <filter id="mandala-grain" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="n" />
+              <feColorMatrix type="saturate" values="0" in="n" result="g" />
+              <feComponentTransfer in="g" result="a">
+                <feFuncA type="linear" slope="0.32" intercept="0.04" />
+              </feComponentTransfer>
+              <feBlend in="SourceGraphic" in2="a" mode="overlay" />
+            </filter>
+          </defs>
+          <rect width="200" height="60" fill="url(#mandala-grad)" filter="url(#mandala-grain)" />
+        </svg>
+      </span>
+      <svg className="mandala-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect className="mandala-frame" x="4.5" y="4.5" width="15" height="15" rx="3.5" />
+        <path className="mandala-cross" d="M12 8.5V15.5M8.5 12H15.5" />
+      </svg>
+      <span className="label">{children}</span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.div
+        whileHover={{ y: -1, transition: rubberySpring }}
+        whileTap={{ scale: 0.98, transition: bouncySpring }}
+        className="inline-flex"
+      >
+        <Link href={href} className={`btn-mandala ${className}`}>
+          {content}
+        </Link>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -1, transition: rubberySpring }}
+      whileTap={{ scale: 0.98, transition: bouncySpring }}
+      className="inline-flex"
+    >
+      <button type={type} onClick={onClick} disabled={disabled} className={`btn-mandala ${className}`}>
+        {content}
+      </button>
+    </motion.div>
   );
 }
 

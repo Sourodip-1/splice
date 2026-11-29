@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, Copy, Check, Terminal, RefreshCw } from 'lucide-react';
 import { SpliceFullLogo } from '@/components/svg/JaliLogo';
@@ -92,6 +93,7 @@ const LANGUAGES: LanguageScript[] = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
   const [activeLangIndex, setActiveLangIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
@@ -105,6 +107,11 @@ export function Footer() {
     }, 2100);
     return () => clearInterval(interval);
   }, [isPaused]);
+
+  // Do not render public monumental footer inside dashboard pages
+  if (pathname?.startsWith('/dashboard')) {
+    return null;
+  }
 
   const currentLang = LANGUAGES[activeLangIndex];
 
@@ -190,12 +197,12 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/#comparison" className="hover:text-saffron transition-colors">
+                    <Link href="/docs#comparison" className="hover:text-saffron transition-colors">
                       Token Diet Benchmark
                     </Link>
                   </li>
                   <li>
-                    <Link href="/playground" className="hover:text-saffron transition-colors">
+                    <Link href="/docs" className="hover:text-saffron transition-colors">
                       Spec v1.0 Whitepaper
                     </Link>
                   </li>
@@ -247,7 +254,7 @@ export function Footer() {
                 </span>
                 <ul className="space-y-2 text-[11px] text-achromatic-muted">
                   <li>
-                    <Link href="/playground" className="hover:text-saffron transition-colors">
+                    <Link href="/docs" className="hover:text-saffron transition-colors">
                       Agent Sandbox
                     </Link>
                   </li>
@@ -274,7 +281,7 @@ export function Footer() {
                     </a>
                   </li>
                   <li>
-                    <Link href="/playground" className="hover:text-saffron transition-colors">
+                    <Link href="/docs" className="hover:text-saffron transition-colors">
                       QuickJS Wasm Core
                     </Link>
                   </li>

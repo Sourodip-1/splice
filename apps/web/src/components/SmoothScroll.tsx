@@ -1,11 +1,20 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
 export function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    // Initialize Lenis smooth scroll
+    // If inside authenticated dashboard, DO NOT initialize Lenis
+    // This gives native 100% scrolling control to the sidebar and dashboard content
+    if (pathname?.startsWith('/dashboard')) {
+      return;
+    }
+
+    // Initialize Lenis smooth scroll for marketing & discovery pages
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -14,6 +23,14 @@ export function SmoothScroll() {
       smoothWheel: true,
       wheelMultiplier: 1.05,
       touchMultiplier: 1.8,
+      prevent: (node) => {
+        return (
+          node?.hasAttribute?.('data-lenis-prevent') ||
+          Boolean(node?.closest?.('[data-lenis-prevent]')) ||
+          Boolean(node?.closest?.('aside')) ||
+          Boolean(node?.closest?.('.no-scrollbar'))
+        );
+      },
     });
 
     let rafId: number;
@@ -48,8 +65,9 @@ export function SmoothScroll() {
       lenis.destroy();
       delete (window as any).__lenis;
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
+
 

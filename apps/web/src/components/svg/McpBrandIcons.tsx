@@ -466,6 +466,83 @@ export function BrowserbaseIcon({ className = 'w-5 h-5' }: IconProps) {
   );
 }
 
+/** Official ElevenLabs Voice AI Icon */
+export function ElevenLabsIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="ElevenLabs">
+      <rect width="24" height="24" rx="4.5" fill="#000000" />
+      <rect x="9.5" y="4.5" width="2" height="15" rx="1" fill="#FFFFFF" />
+      <rect x="13.5" y="4.5" width="2" height="15" rx="1" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/** Official Canva Icon */
+export function CanvaIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="Canva">
+      <rect width="24" height="24" rx="4.5" fill="#00C4CC" />
+      <path
+        d="M14.5 7.5C13.2 7.5 12.1 8.2 11.4 9.1C10.8 7.9 9.5 7.5 8.2 7.5C5.8 7.5 4 9.5 4 12C4 14.5 5.8 16.5 8.2 16.5C9.5 16.5 10.8 16.1 11.4 14.9C12.1 15.8 13.2 16.5 14.5 16.5C17 16.5 19 14.5 19 12C19 9.5 17 7.5 14.5 7.5ZM8.2 14.5C6.9 14.5 5.8 13.4 5.8 12C5.8 10.6 6.9 9.5 8.2 9.5C9.5 9.5 10.6 10.6 10.6 12C10.6 13.4 9.5 14.5 8.2 14.5ZM14.5 14.5C13.2 14.5 12.1 13.4 12.1 12C12.1 10.6 13.2 9.5 14.5 9.5C15.8 9.5 16.9 10.6 16.9 12C16.9 13.4 15.8 14.5 14.5 14.5Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+/** Official Google Stitch UI Icon */
+export function StitchIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="Stitch">
+      <rect width="24" height="24" rx="4.5" fill="#1A1A1A" stroke="#333333" strokeWidth="1" />
+      <path d="M6 8h12M6 12h12M6 16h12" stroke="#4285F4" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M8 6v12M12 6v12M16 6v12" stroke="#34A853" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="2.2" fill="#EA4335" />
+    </svg>
+  );
+}
+
+/** Official AWS Icon */
+export function AwsIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="AWS">
+      <rect width="24" height="24" rx="4.5" fill="#232F3E" />
+      <path
+        d="M6.2 14.8c3.2 1.8 7.3 1.8 10.6 0 .3-.2.7.1.5.4-2.1 2.2-6.5 2.8-9.8 1.1-.3-.2-.1-.6.2-.7zm11.2-.5c-.3-.4-1.8-.2-2.5-.1-.2 0-.2-.2 0-.3.8-.6 2.2-.4 2.6.1.4.5.1 1.9-.7 2.5-.2.1-.3 0-.2-.2.3-.7.7-1.7.8-2z"
+        fill="#FF9900"
+      />
+      <path
+        d="M6.5 10.5h1.2v3H6.5v-3zm3 0h1.2l1.3 2.5 1.3-2.5h1.2v3h-1v-2l-1.1 2h-.8l-1.1-2v2h-1v-3z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+/** Official Databricks Icon */
+export function DatabricksIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="Databricks">
+      <rect width="24" height="24" rx="4.5" fill="#1B1F23" />
+      <path
+        d="M12 4.5l6.5 3.75v3.75L12 8.25 5.5 12V8.25L12 4.5zm0 5.25l6.5 3.75v3.75L12 13.5 5.5 17.25V13.5L12 9.75zm0 5.25l6.5 3.75v3.75L12 18.75 5.5 22.5V18.75L12 15z"
+        fill="#FF3621"
+      />
+    </svg>
+  );
+}
+
+/** Official Pinecone Icon */
+export function PineconeIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="Pinecone">
+      <rect width="24" height="24" rx="4.5" fill="#000000" />
+      <path d="M12 4l4 4-4 4-4-4 4-4zm0 6l4 4-4 4-4-4 4-4zm0 6l4 4-4 4-4-4 4-4z" fill="#000000" />
+      <path d="M12 5l3 3-3 3-3-3 3-3zm0 5.5l3 3-3 3-3-3 3-3zm0 5.5l3 3-3 3-3-3 3-3z" fill="#10B981" />
+    </svg>
+  );
+}
+
 /**
  * Mapping of keywords to SimpleIcons CDN slugs (https://cdn.simpleicons.org/)
  */
@@ -606,7 +683,13 @@ export function getInlineBrandIcon(name: string, className = 'w-5 h-5'): React.R
   if (clean.includes('gitlab')) return <GitLabIcon className={className} />;
   if (clean.includes('netlify')) return <NetlifyIcon className={className} />;
   if (clean.includes('obsidian')) return <ObsidianIcon className={className} />;
-  if (clean.includes('google') && !clean.includes('bigquery') && !clean.includes('ads') && !clean.includes('gemini')) {
+  if (clean.includes('elevenlabs') || clean.includes('eleven')) return <ElevenLabsIcon className={className} />;
+  if (clean.includes('canva')) return <CanvaIcon className={className} />;
+  if (clean.includes('stitch')) return <StitchIcon className={className} />;
+  if (clean.includes('aws') || clean === 'amazon') return <AwsIcon className={className} />;
+  if (clean.includes('databricks')) return <DatabricksIcon className={className} />;
+  if (clean.includes('pinecone')) return <PineconeIcon className={className} />;
+  if (clean.includes('google') || clean.includes('gemini') || clean.includes('gcp') || clean.includes('antigravity')) {
     return <GoogleIcon className={className} />;
   }
   if (clean.includes('browserbase')) return <BrowserbaseIcon className={className} />;

@@ -1,25 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --background: #FAF9F6;
-  --foreground: #111111;
+  --foreground: #111110;
   --card: #FFFFFF;
-  --card-subtle: #F3F1EC;
-  --card-border: #E7E5E0;
-  --muted: #666560;
-  --border: #E7E5E0;
+  --card-subtle: #F1EEE6;
+  --card-border: #D4CFC4;
+  --muted: #3F3E39;
+  --border: #D4CFC4;
   --accent: #E85D2A;
-  --accent-subtle: rgba(232, 93, 42, 0.08);
+  --accent-subtle: rgba(232, 93, 42, 0.10);
   --banner-wash: #FAF9F6;
-  --banner-wash-soft: rgba(250, 249, 246, 0.7);
+  --banner-wash-soft: rgba(250, 249, 246, 0.85);
 
-  /* Default Typography: Playfair Editorial Luxury + Plus Jakarta Sans */
-  --font-serif: 'Playfair Display', 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Default Typography: 1. Sharp & Modern (Linear / Vercel Vibe) */
+  --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Animate UI Rubbery & Spring Curves */
@@ -28,22 +29,50 @@
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-font="playfair"] {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
-}
-
-[data-font="instrument"] {
-  --font-serif: 'Instrument Serif', Georgia, serif;
+/* 1. Sharp & Modern (Linear / Vercel Vibe) */
+[data-font="sharp"] {
+  --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-[data-font="modern"] {
-  --font-serif: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+/* 2. High-Craft Technical (Hardware / Systems Vibe) */
+[data-font="technical"] {
+  --font-serif: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* 3. Ultra-Utilitarian (Minimalist CLI Vibe) */
+[data-font="utilitarian"] {
+  --font-serif: 'Geist', 'Inter', -apple-system, sans-serif;
+  --font-sans: 'Geist', 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+/* 4. Editorial Serif (High-Contrast Print) */
+[data-font="editorial"] {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* 5. Swiss Grotesque (Architectural Display) */
+[data-font="swiss"] {
+  --font-serif: 'Syne', 'DM Sans', sans-serif;
+  --font-sans: 'DM Sans', 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* 6. Terminal Mono (Pure Protocol) */
+[data-font="mono"] {
+  --font-serif: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 .dark {
+  color-scheme: dark;
   --background: #000000;
   --foreground: #FAFAFA;
   --card: #0A0A0A;
@@ -63,7 +92,21 @@ html, body {
   font-family: var(--font-sans);
   overflow-x: clip;
   letter-spacing: -0.01em;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.25s var(--ease-spring), color 0.25s var(--ease-spring);
+}
+
+/* Smooth spring easing defaults for interactive elements */
+a, button, input, select, textarea {
+  transition-timing-function: var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Hairline borders and sharp 2D cards */
@@ -79,6 +122,8 @@ html, body {
 
 .font-editorial {
   font-family: var(--font-serif);
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 /* Code block container */
@@ -118,6 +163,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   gap: 9px;
   padding: 10px 22px;
   border-radius: 9999px;
@@ -263,6 +309,152 @@ html, body {
 }
 .btn-zari:active {
   transform: scale(0.97);
+}
+
+/* 2b. Chakra Weave Button (Center-outward curtain fill + rotating loom SVG) */
+.btn-chakra {
+  --accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  background: #FAF9F6;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease;
+}
+.dark .btn-chakra {
+  background: #0E0C0A;
+  color: #E85D2A;
+  border-color: #E85D2A;
+}
+.btn-chakra .chakra-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 50% round 9999px);
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-chakra:hover .chakra-fill {
+  clip-path: inset(0 0% 0 0% round 9999px);
+}
+.btn-chakra:hover {
+  color: #FFFFFF !important;
+}
+.btn-chakra:active {
+  transform: scale(0.96);
+}
+.btn-chakra .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn-chakra .chakra-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-chakra:hover .chakra-svg {
+  transform: rotate(90deg) scale(1.06);
+}
+.btn-chakra .label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* 2c. Mandala Node Button (Diagonal corner-sweep fill + rotating diamond frame around +) */
+.btn-mandala {
+  --accent: #D9531E;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: #FAF9F6;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.18s ease,
+              border-color 0.3s ease;
+}
+.dark .btn-mandala {
+  background: #0E0C0A;
+  color: #E85D2A;
+  border-color: #E85D2A;
+}
+.btn-mandala .mandala-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 0% 100%);
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-mandala:hover .mandala-fill {
+  clip-path: circle(150% at 0% 100%);
+}
+.btn-mandala:hover {
+  color: #FFFFFF !important;
+}
+.btn-mandala:active {
+  transform: scale(0.96);
+}
+.btn-mandala .grain-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn-mandala .mandala-svg {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.btn-mandala .mandala-frame {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-mandala:hover .mandala-frame {
+  transform: rotate(45deg);
+}
+.btn-mandala .mandala-cross {
+  transform-origin: 12px 12px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-mandala:hover .mandala-cross {
+  transform: scale(1.1);
+}
+.btn-mandala .label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
 }
 
 /* 3. Kolam Corner Draw Button */

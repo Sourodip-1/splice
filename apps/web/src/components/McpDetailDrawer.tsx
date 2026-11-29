@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { Check, Copy, X, Flag, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
+import type { DbReview } from '@postpipe/splice-store';
 import { getMcpIcon } from './svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
+import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
+import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 
 export type DetailItem =
   | { type: 'splice'; data: SpliceBundle }
@@ -19,9 +22,42 @@ export function McpDetailDrawer({
   onClose: () => void;
 }) {
   const [activeIde, setActiveIde] = useState<'cursor' | 'claude' | 'antigravity' | 'vscode'>('cursor');
+  const [drawerTab, setDrawerTab] = useState<'config' | 'reviews'>('config');
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [reviews, setReviews] = useState<DbReview[]>([]);
+  const [resolvedId, setResolvedId] = useState<string>('');
+  const [ratingAvg, setRatingAvg] = useState<number>(5.0);
+  const [ratingCount, setRatingCount] = useState<number>(0);
+
+  // Fetch live ratings & reviews for the selected MCP
+  useEffect(() => {
+    if (!item) return;
+    const isSpliceItem = item.type === 'splice';
+    const raw = isSpliceItem ? (item.data as SpliceBundle).name : (item.data as CommunityMcp).slug;
+    const cleanSlug = raw.replace(/^[@/]/, '');
+    setDrawerTab('config');
+    setResolvedId(`mcp_${cleanSlug}`);
+    setReviews([]);
+    setRatingAvg(5.0);
+    setRatingCount(0);
+
+    fetch(`/api/marketplace/mcps/${encodeURIComponent(cleanSlug)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload?.mcp?.id) {
+          setResolvedId(payload.mcp.id);
+          setRatingAvg(Number(payload.mcp.ratingAvg || 5.0));
+          setRatingCount(Number(payload.mcp.ratingCount || 0));
+        }
+        if (Array.isArray(payload?.reviews)) {
+          setReviews(payload.reviews);
+        }
+      })
+      .catch(() => {});
+  }, [item]);
 
   // Lock background scroll (standard DOM & Lenis) while modal is open
   useEffect(() => {
@@ -199,14 +235,26 @@ export function McpDetailDrawer({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 rounded-lg border border-[#E5DFD5] dark:border-[#262626] bg-[#FAF9F6] dark:bg-[#1A1A1A] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer"
-              title="Close"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsReportOpen(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E5DFD5] dark:border-[#262626] bg-[#FAF9F6] dark:bg-[#1A1A1A] text-[11px] font-mono text-[#57554F] dark:text-[#A1A1AA] hover:text-red-500 hover:border-red-500/40 transition cursor-pointer"
+                title="Report this MCP"
+              >
+                <Flag className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Report</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-1.5 rounded-lg border border-[#E5DFD5] dark:border-[#262626] bg-[#FAF9F6] dark:bg-[#1A1A1A] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer"
+                title="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Description */}
@@ -214,56 +262,111 @@ export function McpDetailDrawer({
             {description}
           </p>
 
-          {/* IDE Selector Tabs */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#57554F] dark:text-[#A1A1AA]">IDE Configuration</span>
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#1A1A1A] shrink-0">
-                {(['cursor', 'claude', 'antigravity', 'vscode'] as const).map((ide) => (
-                  <button
-                    key={ide}
-                    type="button"
-                    onClick={() => setActiveIde(ide)}
-                    className={`px-2.5 py-1 text-[11px] font-mono rounded-md capitalize whitespace-nowrap shrink-0 transition cursor-pointer ${
-                      activeIde === ide
-                        ? 'bg-[#141413] dark:bg-[#F5F5F4] text-white dark:text-[#141413] font-semibold shadow-xs'
-                        : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4]'
-                    }`}
-                  >
-                    {ide === 'vscode' ? 'VS Code' : ide}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Code Block with One-Click Copy & Compact Max Height (Wider & Lower in height) */}
-            <div className="relative rounded-xl border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#161616] p-3 font-mono text-[11px] leading-relaxed">
+          {/* Drawer Section Switcher: Setup & Config vs. Reviews & Rating */}
+          <div className="flex items-center justify-between gap-2 border-b border-[#E5DFD5] dark:border-[#222222] pb-2">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#1A1A1A]">
               <button
                 type="button"
-                onClick={handleCopyCode}
-                className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded border border-[#E5DFD5] dark:border-[#262626] bg-white dark:bg-[#202020] text-[10px] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer shadow-xs"
+                onClick={() => setDrawerTab('config')}
+                className={`px-3 py-1 text-[11px] font-mono rounded-md transition cursor-pointer ${
+                  drawerTab === 'config'
+                    ? 'bg-[#141413] dark:bg-[#F5F5F4] text-white dark:text-[#141413] font-semibold'
+                    : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4]'
+                }`}
               >
-                {copiedCode ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                Setup &amp; Config
               </button>
-              <pre className="text-[#141413] dark:text-[#E4E4E7] max-h-36 sm:max-h-40 overflow-y-auto overflow-x-auto pr-16 scrollbar-thin">
-                <code>{currentCode}</code>
-              </pre>
+              <button
+                type="button"
+                onClick={() => setDrawerTab('reviews')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-mono rounded-md transition cursor-pointer ${
+                  drawerTab === 'reviews'
+                    ? 'bg-[#141413] dark:bg-[#F5F5F4] text-white dark:text-[#141413] font-semibold'
+                    : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4]'
+                }`}
+              >
+                <MessageSquare className="w-3 h-3" />
+                <span>Reviews ({reviews.length || ratingCount})</span>
+              </button>
+            </div>
+
+            <div className="text-[11px] font-mono text-[#57554F] dark:text-[#A1A1AA]">
+              Score: <strong className="text-saffron">{ratingAvg.toFixed(1)}</strong> / 5.0
             </div>
           </div>
 
-          {/* Bottom Actions */}
-          <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#E5DFD5] dark:border-[#222222]">
-            <BinduMorphButton onClick={handleCopyCliInjection}>
-              {copiedCli ? 'Copied CLI Injection' : 'Copy CLI Injection'}
-            </BinduMorphButton>
+          {drawerTab === 'config' ? (
+            <>
+              {/* IDE Selector Tabs */}
+              <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+                  <span className="text-[#57554F] dark:text-[#A1A1AA] text-xs font-semibold shrink-0">IDE Configuration</span>
+                  <div className="inline-flex items-center gap-1 p-1 rounded-lg border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#1A1A1A] shrink-0 overflow-x-auto no-scrollbar">
+                    {(['cursor', 'claude', 'antigravity', 'vscode'] as const).map((ide) => (
+                      <button
+                        key={ide}
+                        type="button"
+                        onClick={() => setActiveIde(ide)}
+                        className={`px-2.5 py-1 text-[11px] font-mono rounded-md whitespace-nowrap shrink-0 transition cursor-pointer select-none ${
+                          activeIde === ide
+                            ? 'bg-[#141413] dark:bg-[#F5F5F4] text-white dark:text-[#141413] font-semibold shadow-xs'
+                            : 'text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4]'
+                        }`}
+                      >
+                        {ide === 'vscode' ? 'VS\u00A0Code' : ide === 'claude' ? 'Claude' : ide === 'antigravity' ? 'Antigravity' : 'Cursor'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            <LotusButton onClick={handleCopyAiPrompt} className="btn-lotus-compact text-xs">
-              {copiedPrompt ? 'Copied Prompt' : 'Copy Prompt for AI'}
-            </LotusButton>
-          </div>
+                {/* Code Block with One-Click Copy & Compact Max Height */}
+                <div className="relative rounded-xl border border-[#E5DFD5] dark:border-[#222222] bg-[#FAF9F6] dark:bg-[#161616] p-3 font-mono text-[11px] leading-relaxed">
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded border border-[#E5DFD5] dark:border-[#262626] bg-white dark:bg-[#202020] text-[10px] text-[#57554F] dark:text-[#A1A1AA] hover:text-[#141413] dark:hover:text-[#F5F5F4] transition cursor-pointer shadow-xs"
+                  >
+                    {copiedCode ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                    <span>{copiedCode ? 'Copied' : 'Copy'}</span>
+                  </button>
+                  <pre className="text-[#141413] dark:text-[#E4E4E7] max-h-36 sm:max-h-40 overflow-y-auto overflow-x-auto pr-16 scrollbar-thin">
+                    <code>{currentCode}</code>
+                  </pre>
+                </div>
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-[#E5DFD5] dark:border-[#222222]">
+                <BinduMorphButton onClick={handleCopyCliInjection}>
+                  {copiedCli ? 'Copied CLI Injection' : 'Copy CLI Injection'}
+                </BinduMorphButton>
+
+                <LotusButton onClick={handleCopyAiPrompt} className="btn-lotus-compact text-xs">
+                  {copiedPrompt ? 'Copied Prompt' : 'Copy Prompt for AI'}
+                </LotusButton>
+              </div>
+            </>
+          ) : (
+            <div className="max-h-[55vh] overflow-y-auto pr-1">
+              <ItemReviewsSection
+                itemType="mcp"
+                itemId={resolvedId || `mcp_${slug}`}
+                initialReviews={reviews}
+                averageRating={ratingAvg}
+                totalRatings={ratingCount}
+              />
+            </div>
+          )}
         </motion.div>
       </div>
+
+      <ReportAbuseModal
+        isOpen={isReportOpen}
+        onClose={() => setIsReportOpen(false)}
+        itemType="mcp"
+        itemId={resolvedId || `mcp_${slug}`}
+        itemTitle={title}
+      />
     </AnimatePresence>
   );
 }

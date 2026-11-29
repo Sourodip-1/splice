@@ -140,12 +140,9 @@ export function McpPickerModal({
         >
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-achromatic-border">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
-              <h3 className="font-editorial text-lg text-achromatic-ink font-normal">
-                Add MCP from Store
-              </h3>
-            </div>
+            <h3 className="font-editorial text-lg text-achromatic-ink font-normal">
+              Add MCP from Store
+            </h3>
             <button
               type="button"
               onClick={onClose}

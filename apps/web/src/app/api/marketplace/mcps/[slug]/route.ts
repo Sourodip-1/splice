@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   getMarketplaceMcpByIdOrSlug,
+  upsertMarketplaceMcp,
   deleteMarketplaceMcp,
   getItemReviews,
   isItemSaved,
@@ -75,6 +76,61 @@ export async function DELETE(
   } catch (err: any) {
     console.error('Error deleting marketplace mcp:', err);
     return NextResponse.json({ error: 'Failed to delete MCP' }, { status: 500 });
+  }
+}
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: Promise<{ slug: string }> }
+) {
+  try {
+    const session = await getServerSession();
+    if (!session || !session.id) {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    }
+
+    const { slug } = await params;
+    const existing = await getMarketplaceMcpByIdOrSlug(slug);
+    if (!existing) {
+      return NextResponse.json({ error: 'MCP not found' }, { status: 404 });
+    }
+
+    if (existing.userId !== session.id) {
+      return NextResponse.json({ error: 'Unauthorized to edit this MCP' }, { status: 403 });
+    }
+
+    const body = await req.json();
+    const updated = await upsertMarketplaceMcp({
+      ...existing,
+      name: typeof body.name === 'string' && body.name.trim() ? body.name.trim() : existing.name,
+      shortDescription:
+        typeof body.shortDescription === 'string' ? body.shortDescription : existing.shortDescription,
+      description: typeof body.description === 'string' ? body.description : existing.description,
+      category: typeof body.category === 'string' && body.category ? body.category : existing.category,
+      version: typeof body.version === 'string' && body.version ? body.version : existing.version,
+      websiteUrl: typeof body.websiteUrl === 'string' ? body.websiteUrl : existing.websiteUrl,
+      githubUrl: typeof body.githubUrl === 'string' ? body.githubUrl : existing.githubUrl,
+      docsUrl: typeof body.docsUrl === 'string' ? body.docsUrl : existing.docsUrl,
+      tags: Array.isArray(body.tags) ? body.tags : existing.tags,
+      transports: Array.isArray(body.transports) ? body.transports : existing.transports,
+      manifest: body.manifest && typeof body.manifest === 'object' ? body.manifest : existing.manifest,
+      isPublic: typeof body.isPublic === 'boolean' ? body.isPublic : existing.isPublic,
+      isDraft: typeof body.isDraft === 'boolean' ? body.isDraft : existing.isDraft,
+      id: existing.id,
+      userId: session.id,
+      slug: existing.slug,
+    });
+
+    if (!updated) {
+      return NextResponse.json({ error: 'Failed to update MCP' }, { status: 500 });
+    }
+
+    await logUserActivity(session.id, 'updated_mcp', 'mcp', updated.id, updated.name);
+
+    return NextResponse.json({ success: true, mcp: updated });
+  } catch (err: any) {
+    console.error('Error updating marketplace mcp:', err);
+    return NextResponse.json({ error: 'Failed to update MCP' }, { status: 500 });
   }
 }
 

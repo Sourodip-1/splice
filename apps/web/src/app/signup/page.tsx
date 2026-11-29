@@ -7,14 +7,14 @@ import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { JaliMark } from '@/components/svg/JaliLogo';
 import { GoogleIcon } from '@/components/svg/GoogleIcon';
-import { ArrowRight, Check, Github, Shield, Zap } from 'lucide-react';
+import { ArrowRight, Check, Github, Shield } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { LotusButton } from '@/components/CraftButtons';
 
 function SignupContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTarget = searchParams.get('redirect') || '/cowork';
+  const redirectTarget = searchParams.get('redirect') || '/dashboard';
 
   const { user, isAuthenticated, loginWithGoogle, loginWithGithub, loginWithEmail, logout } = useAuth();
 
@@ -85,18 +85,11 @@ function SignupContent() {
               <JaliMark className="h-10 w-10 text-current" />
             </Link>
 
-            <div className="flex items-center justify-center gap-2 mt-4">
-              <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-saffron font-semibold">
-                Autonomous MCP Registry
-              </span>
-            </div>
-
-            <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink mt-2 tracking-tight">
-              Join the Registry
+            <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-achromatic-ink mt-4 tracking-[-0.03em]">
+              Join Splice
             </h1>
             <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-2 leading-relaxed">
-              Publish, test, and run thin Model Context Protocol servers consuming{' '}
+              Publish, test, and run thin MCP servers in{' '}
               <strong className="text-achromatic-ink font-medium">under 380 tokens</strong>.
             </p>
           </div>
@@ -246,7 +239,7 @@ function SignupContent() {
           {/* Trust Guarantees */}
           <div className="mt-8 flex items-center justify-center gap-6 text-[11px] font-mono text-achromatic-muted">
             <span className="flex items-center gap-1.5">
-              <Zap className="h-3 w-3 text-saffron" />
+              <Check className="h-3 w-3 text-saffron" />
               <span>Under 380 tokens</span>
             </span>
             <span className="flex items-center gap-1.5">

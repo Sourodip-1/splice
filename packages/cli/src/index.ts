@@ -11,6 +11,12 @@ import {
   SpliceWrapperRuntime,
 } from '@postpipe/splice-core';
 import { getSpliceBundle, listSpliceBundles } from '@postpipe/splice-store';
+import {
+  loadLocalDotEnv,
+  resolveMarketplaceTarget,
+  checkRequiredEnv,
+  createMarketplaceCodeModeHandler,
+} from './marketplace.js';
 
 const program = new Command();
 
@@ -304,6 +310,139 @@ program
   });
 
 program
+  .command('run')
+  .description('Pull and run any Splice Marketplace MCP or CoWork Bundle in Code Mode (stdio or HTTP)')
+  .argument('<target>', 'Marketplace MCP slug, Bundle slug, or Bundle ID (e.g. google-stitch, fullstack-nextjs-postgres)')
+  .option('-p, --port <number>', 'Serve over HTTP on this port instead of stdio')
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .action(async (target: string, options: { port?: string; api: string }) => {
+    await loadLocalDotEnv();
+    const artifact = await resolveMarketplaceTarget(target, options.api);
+
+    if (!artifact) {
+      console.error(`❌ Could not find Marketplace MCP or Bundle '${target}'.`);
+      process.exit(1);
+    }
+
+    const { missing } = checkRequiredEnv(artifact.requiredEnv);
+    if (missing.length > 0) {
+      console.error(`⚠️  [${artifact.slug}] Missing env vars: ${missing.join(', ')} (set in .env or IDE mcp.json)`);
+    }
+
+    const { codeModeTools, handleRpc } = createMarketplaceCodeModeHandler(artifact);
+    const isStdio = !options.port;
+
+    if (isStdio) {
+      console.error(`✨ Splice Code Mode (${artifact.kind}) active: ${artifact.title} [${artifact.tools.length} tools indexed]`);
+      const rl = readline.createInterface({
+        input: process.stdin,
+        crlfDelay: Infinity,
+      });
+
+      rl.on('line', async (line) => {
+        const trimmed = line.trim();
+        if (!trimmed || !trimmed.startsWith('{')) return;
+        try {
+          const rpc = JSON.parse(trimmed);
+          if (rpc.method === 'notifications/initialized') return;
+          const response = await handleRpc(rpc);
+          process.stdout.write(
+            JSON.stringify({ jsonrpc: '2.0', id: rpc.id ?? null, ...response }) + '\n'
+          );
+        } catch (err: any) {
+          process.stdout.write(
+            JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: err.message } }) + '\n'
+          );
+        }
+      });
+      return;
+    }
+
+    const port = parseInt(options.port || '8080', 10);
+    const server = http.createServer(async (req, res) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+      if (req.url === '/health') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ status: 'ok', kind: artifact.kind, slug: artifact.slug, tools: artifact.tools.length }));
+        return;
+      }
+      if (req.method === 'POST') {
+        let body = '';
+        req.on('data', (chunk) => { body += chunk; });
+        req.on('end', async () => {
+          try {
+            const rpc = JSON.parse(body);
+            const response = await handleRpc(rpc);
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ jsonrpc: '2.0', id: rpc.id ?? null, ...response }));
+          } catch (err: any) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ jsonrpc: '2.0', error: { code: -32700, message: err.message } }));
+          }
+        });
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ tools: codeModeTools }, null, 2));
+    });
+
+    server.listen(port, () => {
+      console.log(`✨ Splice ${artifact.kind} '${artifact.title}' running at http://localhost:${port}/mcp`);
+    });
+  });
+
+program
+  .command('add')
+  .description('Pull a Marketplace MCP or Bundle manifest and print ready-to-use IDE configuration')
+  .argument('<target>', 'Marketplace MCP slug or Bundle slug/ID')
+  .option('-c, --client <ide>', 'Target IDE (cursor, claude, antigravity, vscode)', 'cursor')
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .action(async (target: string, options: { client: string; api: string }) => {
+    await loadLocalDotEnv();
+    const artifact = await resolveMarketplaceTarget(target, options.api);
+    if (!artifact) {
+      console.error(`❌ Could not find '${target}' in Splice Marketplace.`);
+      process.exit(1);
+    }
+
+    const envBlock = Object.fromEntries(artifact.requiredEnv.map((k) => [k, `\${${k}}`]));
+    const serverEntry = {
+      command: 'npx',
+      args: ['-y', '@postpipe/splice', 'run', artifact.slug],
+      ...(artifact.requiredEnv.length > 0 ? { env: envBlock } : {}),
+    };
+
+    const client = options.client.toLowerCase();
+    const config =
+      client === 'antigravity'
+        ? { mcp: { servers: { [artifact.slug]: serverEntry } } }
+        : client === 'vscode'
+          ? { 'mcp.servers': { [artifact.slug]: { type: 'stdio', ...serverEntry } } }
+          : { mcpServers: { [artifact.slug]: serverEntry } };
+
+    console.log(`\n✨ ${artifact.title} (${artifact.kind})`);
+    console.log(`📦 Tools Indexed: ${artifact.tools.length}`);
+    if (artifact.requiredEnv.length > 0) {
+      const { present, missing } = checkRequiredEnv(artifact.requiredEnv);
+      console.log(`🔑 Required Env: ${artifact.requiredEnv.join(', ')}`);
+      if (present.length > 0) console.log(`   ✅ Present in env: ${present.join(', ')}`);
+      if (missing.length > 0) console.log(`   ⚠️  Missing in env: ${missing.join(', ')}`);
+    } else {
+      console.log('🔓 Auth: None required');
+    }
+    console.log(`\nPaste into your ${options.client} MCP config:\n`);
+    console.log(JSON.stringify(config, null, 2));
+    console.log('');
+  });
+
+program
   .command('cowork')
   .description('Run a Splice CoWork Multi-Tool MCP server (stdio or HTTP) for Cursor, Claude Desktop, Antigravity')
   .argument('<target>', 'Bundle ID (e.g. bundle_1576) or comma-separated list of MCP slugs (e.g. docker,slack)')
@@ -332,6 +471,22 @@ program
       }
 
       if (slugs.length === 0) {
+        try {
+          const apiUrl = process.env.SPLICE_API_URL || 'http://localhost:3000';
+          const res = await fetch(`${apiUrl}/api/marketplace/bundles/${encodeURIComponent(target)}`, { signal: AbortSignal.timeout(3000) });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.bundle && data.bundle.mcps) {
+              slugs = data.bundle.mcps;
+              bundleTitle = data.bundle.title || bundleTitle;
+            }
+          }
+        } catch {
+          // Fallback to single slug
+        }
+      }
+
+      if (slugs.length === 0) {
         slugs = [target.trim().toLowerCase()];
       }
     }
@@ -340,7 +495,37 @@ program
     const loadedBundles: SpliceBundle[] = [];
     for (const slug of slugs) {
       const b = await getSpliceBundle(slug);
-      if (b) loadedBundles.push(b);
+      if (b) {
+        loadedBundles.push(b);
+      } else {
+        const resolved = await resolveMarketplaceTarget(slug);
+        if (resolved) {
+          loadedBundles.push({
+            name: resolved.slug,
+            title: resolved.title,
+            description: resolved.description,
+            version: '1.0.0',
+            baseUrl: '',
+            typeDefinitions: {},
+            createdAt: new Date().toISOString(),
+            endpoints: resolved.tools.map((t) => ({
+              id: t.name,
+              method: 'post',
+              path: `/${t.name}`,
+              summary: t.description,
+              tags: [resolved.slug],
+              parameters: [],
+            })),
+            metrics: {
+              endpointCount: resolved.tools.length,
+              nativeMcpTokens: Math.max(1200, resolved.tools.length * 420),
+              spliceMcpTokens: 380,
+              savedTokens: Math.max(820, resolved.tools.length * 420 - 380),
+              reductionPercent: 95,
+            },
+          });
+        }
+      }
     }
 
     if (loadedBundles.length === 0) {
@@ -597,8 +782,35 @@ program
 
 program
   .command('list')
-  .description('List available pre-compiled Splice bundles')
-  .action(async () => {
+  .description('List available pre-compiled Splice bundles or Marketplace items')
+  .option('-m, --marketplace', 'Fetch live Bundles & MCPs from the Splice Marketplace API', false)
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .action(async (options: { marketplace: boolean; api: string }) => {
+    if (options.marketplace) {
+      try {
+        const [bRes, mRes] = await Promise.all([
+          fetch(`${options.api}/api/marketplace/bundles?limit=15`),
+          fetch(`${options.api}/api/marketplace/mcps?limit=15`),
+        ]);
+        const bData = bRes.ok ? await bRes.json() : { bundles: [] };
+        const mData = mRes.ok ? await mRes.json() : { mcps: [], total: 0 };
+
+        console.log(`\n🧵 Marketplace CoWork Bundles (${bData.bundles?.length || 0} shown):`);
+        for (const b of bData.bundles || []) {
+          console.log(` • ${(b.slug || b.id).padEnd(30)} ${b.title}`);
+        }
+
+        console.log(`\n📦 Marketplace MCPs (${mData.total || mData.mcps?.length || 0} total, top 15):`);
+        for (const m of mData.mcps || []) {
+          console.log(` • ${m.slug.padEnd(30)} ${m.name}`);
+        }
+        console.log('\nRun any item: npx @postpipe/splice run <slug>\n');
+        return;
+      } catch (err: any) {
+        console.error(`⚠️  Failed to reach ${options.api}: ${err.message}`);
+      }
+    }
+
     const bundles = await listSpliceBundles();
     console.log(`\nFound ${bundles.length} pre-compiled Splice bundles:`);
     for (const b of bundles) {

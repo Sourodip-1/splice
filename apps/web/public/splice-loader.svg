@@ -1,22 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Splice Loading">
   <style>
-    :root {
-      color: #111111;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color: #FAFAFA;
-      }
-    }
     .jali-trace-a {
+      stroke: #E85D2A;
       stroke-dasharray: 36 75;
       stroke-linecap: round;
       animation: jali-orbit-a 1.6s linear infinite;
     }
     .jali-trace-b {
+      stroke: #E85D2A;
       stroke-dasharray: 36 75;
       stroke-linecap: round;
       animation: jali-orbit-b 1.6s linear infinite;
+    }
+    .jali-base {
+      stroke: #737373;
     }
     .jali-bindu {
       transform-box: fill-box;
@@ -54,20 +51,20 @@
     </mask>
   </defs>
 
-  <!-- Base Structural Wireframe (opacity 0.16) -->
-  <g mask="url(#jali-load-m1)" opacity="0.16">
-    <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  <!-- Base Structural Wireframe (neutral gray visible on both light and dark backgrounds) -->
+  <g mask="url(#jali-load-m1)" opacity="0.32">
+    <rect class="jali-base" x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke-width="2.6" />
   </g>
-  <g mask="url(#jali-load-m2)" opacity="0.16">
-    <rect x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.6" />
+  <g mask="url(#jali-load-m2)" opacity="0.32">
+    <rect class="jali-base" x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke-width="2.6" />
   </g>
 
-  <!-- Active Counter-Rotating Weave Traces -->
+  <!-- Active Counter-Rotating Brand Saffron Weave Traces -->
   <g mask="url(#jali-load-m1)">
-    <rect class="jali-trace-a" x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.6" />
+    <rect class="jali-trace-a" x="10" y="22" width="44" height="20" rx="10" transform="rotate(45 32 32)" stroke-width="3" />
   </g>
   <g mask="url(#jali-load-m2)">
-    <rect class="jali-trace-b" x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.6" />
+    <rect class="jali-trace-b" x="10" y="22" width="44" height="20" rx="10" transform="rotate(-45 32 32)" stroke-width="3" />
   </g>
 
   <!-- Central Accent Bindu Diamond -->

@@ -1,11 +1,35 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { OrchidDuskArchCard } from '@/components/svg/OrchidDuskArchCard';
 import { smoothSpring } from '@/lib/animate-ui';
+
+interface ApiBenchmark {
+  name: string;
+  endpoints: number;
+  nativeTokens: number;
+  spliceTokens: number;
+  savedPercent: string;
+}
+
+const API_BENCHMARKS: ApiBenchmark[] = [
+  { name: 'GitHub v3 REST', endpoints: 642, nativeTokens: 507000, spliceTokens: 380, savedPercent: '99.9%' },
+  { name: 'Stripe Payments', endpoints: 486, nativeTokens: 367000, spliceTokens: 380, savedPercent: '99.9%' },
+  { name: 'Kubernetes API', endpoints: 410, nativeTokens: 312000, spliceTokens: 380, savedPercent: '99.9%' },
+  { name: 'Google Workspace', endpoints: 265, nativeTokens: 194000, spliceTokens: 380, savedPercent: '99.8%' },
+  { name: 'Slack Web API', endpoints: 158, nativeTokens: 104000, spliceTokens: 380, savedPercent: '99.6%' },
+];
+
+const STACK_SCALING = [
+  { servers: '1 MCP', native: 104000, splice: 380 },
+  { servers: '3 MCPs', native: 412000, splice: 640 },
+  { servers: '5 MCPs', native: 780000, splice: 890 },
+  { servers: '10 MCPs', native: 1480000, splice: 1180 },
+  { servers: '20 MCPs', native: 2840000, splice: 1460 },
+];
 
 interface ValuePillar {
   title: string;
@@ -31,8 +55,13 @@ const VALUE_PILLARS: ValuePillar[] = [
 ];
 
 export default function TokenComparisonSection() {
+  const [chartView, setChartView] = useState<'apis' | 'scaling'>('apis');
+  const [hoveredRow, setHoveredRow] = useState<number | null>(null);
+
+  const maxNative = Math.max(...API_BENCHMARKS.map((b) => b.nativeTokens));
+
   return (
-    <div className="w-full">
+    <div className="w-full space-y-14 sm:space-y-16">
       {/* 
         Spacious, Airy 2-Column Comparison:
         - Left: Benchmark Kicker, Headline, Subtitle, Numbered Pillars (01, 02, 03) with generous line gaps, Comparison Stats Box, and Pill CTA
@@ -49,11 +78,7 @@ export default function TokenComparisonSection() {
             transition={smoothSpring}
             className="space-y-2.5"
           >
-            <div className="flex items-center gap-2 font-mono text-xs font-bold text-saffron uppercase tracking-widest">
-              <span>✦</span>
-              <span>Benchmark Comparison</span>
-            </div>
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[46px] font-normal text-achromatic-ink tracking-tight leading-[1.18]">
+            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[46px] font-semibold text-achromatic-ink tracking-[-0.03em] leading-[1.14]">
               The Token Diet Difference
             </h2>
             <p className="text-sm text-achromatic-muted font-mono leading-relaxed max-w-xl">
@@ -169,6 +194,255 @@ export default function TokenComparisonSection() {
           </div>
         </div>
       </div>
+
+      {/* Extended Themed Comparison Chart */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={smoothSpring}
+        className="rounded-3xl border border-achromatic-border bg-achromatic-surface p-6 sm:p-8 shadow-sm space-y-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-achromatic-border">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-saffron font-semibold block">
+              Context Footprint
+            </span>
+            <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-achromatic-ink mt-1">
+              Traditional JSON Dumps vs. Splice Code Mode
+            </h3>
+          </div>
+
+          {/* Clean View Toggle */}
+          <div className="inline-flex items-center gap-1 rounded-xl border border-achromatic-border bg-achromatic-bg p-1 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setChartView('apis')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                chartView === 'apis'
+                  ? 'bg-achromatic-surface text-achromatic-ink font-semibold border border-achromatic-border shadow-2xs'
+                  : 'text-achromatic-muted hover:text-achromatic-ink'
+              }`}
+            >
+              By API
+            </button>
+            <button
+              type="button"
+              onClick={() => setChartView('scaling')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                chartView === 'scaling'
+                  ? 'bg-achromatic-surface text-achromatic-ink font-semibold border border-achromatic-border shadow-2xs'
+                  : 'text-achromatic-muted hover:text-achromatic-ink'
+              }`}
+            >
+              Multi-MCP Scaling
+            </button>
+          </div>
+        </div>
+
+        {/* Legend */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-achromatic-muted">
+          <div className="flex items-center gap-5">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3 h-3 rounded-sm bg-zinc-900/20 dark:bg-white/25 border border-black/10 dark:border-white/15" />
+              <span>Traditional MCP (Raw Schema Dump)</span>
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-3 h-3 rounded-sm bg-saffron" />
+              <span className="text-achromatic-ink font-medium">Splice Code Mode (380–1,460 tokens)</span>
+            </span>
+          </div>
+          <span className="text-[11px]">Tokens injected per prompt turn</span>
+        </div>
+
+        {chartView === 'apis' ? (
+          <div className="space-y-4 pt-1">
+            {API_BENCHMARKS.map((item, idx) => {
+              const nativeWidthPct = Math.max(8, Math.round((item.nativeTokens / maxNative) * 100));
+              const isHovered = hoveredRow === idx;
+
+              return (
+                <div
+                  key={item.name}
+                  onMouseEnter={() => setHoveredRow(idx)}
+                  onMouseLeave={() => setHoveredRow(null)}
+                  className={`p-3.5 rounded-2xl border transition-colors ${
+                    isHovered
+                      ? 'border-saffron/40 bg-black/[0.04] dark:bg-white/[0.06]'
+                      : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-xs font-mono">
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-semibold text-achromatic-ink">{item.name}</span>
+                      <span className="text-[11px] text-achromatic-muted">
+                        {item.endpoints} endpoints
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-achromatic-muted">
+                        {(item.nativeTokens / 1000).toFixed(0)}k
+                      </span>
+                      <span className="text-zinc-400 dark:text-zinc-500">&rarr;</span>
+                      <span className="text-saffron font-bold">{item.spliceTokens} tokens</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                        -{item.savedPercent}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Dual Proportional Bars */}
+                  <div className="space-y-1.5">
+                    <div className="h-2.5 w-full rounded-full bg-black/[0.07] dark:bg-white/[0.08] overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${nativeWidthPct}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full rounded-full bg-zinc-900/25 dark:bg-white/25"
+                      />
+                    </div>
+                    <div className="h-2.5 w-full rounded-full bg-black/[0.07] dark:bg-white/[0.08] overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: '1.2%' }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.15 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full min-w-[10px] rounded-full bg-saffron"
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="pt-2 space-y-5">
+            {/* Themed SVG Scaling Comparison Chart */}
+            <div className="w-full overflow-x-auto">
+              <svg
+                viewBox="0 0 760 260"
+                className="w-full h-auto min-w-[540px] text-zinc-900 dark:text-zinc-100"
+                role="img"
+                aria-label="Multi-MCP Token Scaling Comparison Chart"
+              >
+                <defs>
+                  <linearGradient id="splice-native-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.16" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.01" />
+                  </linearGradient>
+                </defs>
+
+                {/* Horizontal Grid Hairlines */}
+                {[0, 1, 2, 3, 4].map((step) => {
+                  const y = 30 + step * 45;
+                  const labelVal = ['2.8M', '2.1M', '1.4M', '700k', '0'][step];
+                  return (
+                    <g key={step}>
+                      <line
+                        x1="64"
+                        y1={y}
+                        x2="720"
+                        y2={y}
+                        stroke="currentColor"
+                        strokeOpacity="0.12"
+                        strokeDasharray={step === 4 ? undefined : '4 4'}
+                        strokeWidth="1"
+                      />
+                      <text
+                        x="54"
+                        y={y + 4}
+                        textAnchor="end"
+                        fill="currentColor"
+                        fillOpacity="0.55"
+                        className="font-mono text-[10px]"
+                      >
+                        {labelVal}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Traditional Linear Context Explosion Area + Line */}
+                <g>
+                  <path
+                    d="M 90 203 L 245 184 L 400 160 L 555 116 L 710 30 L 710 210 L 90 210 Z"
+                    fill="url(#splice-native-area)"
+                  />
+                  <motion.path
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    d="M 90 203 L 245 184 L 400 160 L 555 116 L 710 30"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.45"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                {/* Splice Flat Sub-1.5k Code Mode Line */}
+                <motion.path
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  d="M 90 209 L 245 208.5 L 400 208 L 555 207.5 L 710 207"
+                  fill="none"
+                  stroke="#E85D2A"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+
+                {/* Data Points & X-Axis Labels */}
+                {STACK_SCALING.map((pt, i) => {
+                  const x = 90 + i * 155;
+                  const nativeY = [203, 184, 160, 116, 30][i];
+                  const spliceY = [209, 208.5, 208, 207.5, 207][i];
+                  return (
+                    <g key={pt.servers}>
+                      <circle cx={x} cy={nativeY} r="4" fill="currentColor" fillOpacity="0.55" />
+                      <circle cx={x} cy={spliceY} r="4.5" fill="#E85D2A" />
+                      <text
+                        x={x}
+                        y={nativeY - 10}
+                        textAnchor="middle"
+                        fill="currentColor"
+                        fillOpacity="0.6"
+                        className="font-mono text-[10px]"
+                      >
+                        {pt.native >= 1000000
+                          ? `${(pt.native / 1000000).toFixed(1)}M`
+                          : `${Math.round(pt.native / 1000)}k`}
+                      </text>
+                      <text
+                        x={x}
+                        y={236}
+                        textAnchor="middle"
+                        fill="currentColor"
+                        className="font-mono text-[11px] font-semibold"
+                      >
+                        {pt.servers}
+                      </text>
+                      <text
+                        x={x}
+                        y={251}
+                        textAnchor="middle"
+                        fill="#E85D2A"
+                        className="font-mono text-[10px] font-medium"
+                      >
+                        {pt.splice} tok
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          </div>
+        )}
+      </motion.div>
     </div>
   );
 }

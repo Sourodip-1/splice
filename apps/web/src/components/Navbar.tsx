@@ -9,7 +9,8 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { LotusButton } from '@/components/CraftButtons';
 import { rubberySpring, smoothSpring } from '@/lib/animate-ui';
 import { useAuth } from '@/context/AuthContext';
-import { LogOut } from 'lucide-react';
+import { LogOut, LayoutDashboard } from 'lucide-react';
+import { ZariGrainySilkPill } from '@/components/ZariGrainySilkPill';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -31,6 +32,11 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Do not render public navbar inside authenticated dashboard pages
+  if (pathname?.startsWith('/dashboard')) {
+    return null;
+  }
 
   // Solid, 100% opaque background to completely eliminate all scroll flicker
   const headerAppearanceClass = isScrolled
@@ -102,7 +108,7 @@ export function Navbar() {
 
             <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
-                href="/#comparison"
+                href="/docs#comparison"
                 className="transition-colors hover:text-achromatic-ink"
               >
                 Comparison
@@ -111,12 +117,12 @@ export function Navbar() {
 
             <motion.div whileHover={{ y: -1, transition: rubberySpring }} whileTap={{ scale: 0.97 }}>
               <Link
-                href="/playground"
+                href="/docs"
                 className={`transition-colors hover:text-achromatic-ink ${
-                  pathname === '/playground' ? 'text-saffron font-bold' : ''
+                  pathname?.startsWith('/docs') ? 'text-saffron font-bold' : ''
                 }`}
               >
-                Playground
+                Docs
               </Link>
             </motion.div>
           </nav>
@@ -132,17 +138,14 @@ export function Navbar() {
               <ThemeToggle isScrolled={isScrolled} />
             </motion.div>
 
-            {/* Authenticated User Status or Signup LotusButton */}
+            {/* Authenticated User Status -> Dashboard Button */}
             {isAuthenticated && user ? (
               <div className="flex items-center gap-2">
-                <Link
-                  href="/cowork"
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-achromatic-surface text-xs font-mono text-achromatic-ink hover:border-saffron/40 transition"
-                  title={`Signed in as ${user.name}`}
-                >
-                  <span className="h-1.5 w-1.5 rotate-45 bg-saffron shrink-0" />
-                  <span className="max-w-[100px] truncate sm:max-w-[140px] font-medium">{user.name}</span>
-                </Link>
+                <ZariGrainySilkPill
+                  label="Dashboard"
+                  avatarUrl={user.avatarUrl || '/splice-tab.png'}
+                  href="/dashboard"
+                />
                 <button
                   onClick={() => logout()}
                   className="p-2 text-achromatic-muted hover:text-achromatic-ink hover:bg-black/5 dark:hover:bg-white/5 rounded-full transition cursor-pointer"
@@ -153,7 +156,7 @@ export function Navbar() {
               </div>
             ) : (
               <LotusButton
-                href="/signup?redirect=/cowork"
+                href="/signup?redirect=/dashboard"
                 className={isScrolled ? 'btn-lotus-compact shadow-xs' : ''}
               >
                 Signup

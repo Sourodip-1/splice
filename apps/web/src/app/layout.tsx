@@ -5,6 +5,9 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { AuthProvider } from '@/context/AuthContext';
+import { CookieConsent } from '@/components/CookieConsent';
+import { MotionProvider, PageTransition } from '@/components/MotionProvider';
+import { CommandPalette } from '@/components/CommandPalette';
 
 export const metadata: Metadata = {
   title: 'Splice by Postpipe — Ultra-Lean Model Context Protocol (MCP) Registry',
@@ -25,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-font="playfair" suppressHydrationWarning>
+    <html lang="en" data-font="sharp" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/png" href="/splice-tab.png" />
         <link rel="shortcut icon" href="/splice-tab.png" />
@@ -42,7 +45,7 @@ export default function RootLayout({
                   } else {
                     document.documentElement.classList.remove('dark');
                   }
-                  document.documentElement.setAttribute('data-font', 'playfair');
+                  document.documentElement.setAttribute('data-font', 'sharp');
                 } catch (e) {}
               })();
             `,
@@ -51,10 +54,16 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-achromatic-bg text-achromatic-ink antialiased selection:bg-saffron selection:text-white">
         <AuthProvider>
-          <SmoothScroll />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <MotionProvider>
+            <SmoothScroll />
+            <CommandPalette />
+            <Navbar />
+            <main className="flex-1 flex flex-col">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <Footer />
+            <CookieConsent />
+          </MotionProvider>
         </AuthProvider>
       </body>
     </html>

@@ -1,22 +1,35 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Terminal, Zap, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { ArrowRight, Terminal, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import TokenCalculator from '@/components/TokenCalculator';
 import ProtocolThreeToolsSection from '@/components/ProtocolThreeToolsSection';
 import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
 import { JharokhaMeridianDivider } from '@/components/svg/JharokhaMeridianDivider';
 import { KolamKnotDivider } from '@/components/svg/KolamKnotDivider';
 import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
-import { ZariButton, KolamButton, KolamCliButton } from '@/components/CraftButtons';
+import { ZariButton, KolamButton } from '@/components/CraftButtons';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
-import { QuickJSYantraFortressDiagram, CoWorkLoomDiagram } from '@/components/svg/TeardownDiagrams';
+import { ToranPavilionCard } from '@/components/svg/ToranPavilionCard';
+import { EtherealSmokeShader } from '@/components/ui/ethereal-smoke-shader';
+import { useAuth } from '@/context/AuthContext';
 import { rubberySpring, bouncySpring, smoothSpring, staggerContainerVariants } from '@/lib/animate-ui';
 
 export default function HomePage() {
+  const { isAuthenticated } = useAuth();
   const [copiedCli, setCopiedCli] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
+
+  useEffect(() => {
+    const checkTheme = () => {
+      setIsDarkTheme(document.documentElement.classList.contains('dark'));
+    };
+    checkTheme();
+    const observer = new MutationObserver(checkTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   const handleCopyCli = () => {
     navigator.clipboard.writeText('npx @postpipe/splice serve ./internal-api.json --port 8080 --safe-only');
@@ -48,7 +61,7 @@ export default function HomePage() {
               </div>
               <span className="text-left whitespace-nowrap">Engine for</span>
             </div>
-            <span className="block italic text-saffron font-editorial mt-1 text-center">
+            <span className="block text-saffron font-editorial font-semibold tracking-[-0.03em] mt-1 text-center">
               Thin MCPs
             </span>
           </motion.h1>
@@ -73,23 +86,13 @@ export default function HomePage() {
             <ZariButton href="/store">
               Browse 1,028+ Store
             </ZariButton>
-            <KolamButton href="/playground" className="font-mono">
+            <KolamButton href="/cowork">
+              <span>Open CoWork</span>
+            </KolamButton>
+            <KolamButton href="/docs" className="font-mono">
               <span className="text-saffron font-bold">&gt;_</span>
-              <span>Agent Playground</span>
+              <span>Documentation</span>
             </KolamButton>
-            <KolamButton href="#comparison">
-              <span>View Comparison</span>
-            </KolamButton>
-          </motion.div>
-
-          {/* Local CLI Command Banner (Kolam Artisanal Treatment) */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...smoothSpring, delay: 0.24 }}
-            className="mt-8 flex items-center justify-center"
-          >
-            <KolamCliButton command="npx @postpipe/splice serve ./openapi.json" />
           </motion.div>
         </div>
       </section>
@@ -102,13 +105,7 @@ export default function HomePage() {
       {/* Featured Catalog & Pre-Compiled Thin Splices Showcase */}
       <FeaturedSplicesSection />
 
-      {/* Token Diet Comparison & Multi-Splicing Loom Section */}
-      <section id="comparison" className="scroll-mt-24 mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:py-28">
-        <div id="calculator" className="sr-only" />
-        <TokenCalculator />
-      </section>
-
-      {/* Kolam Knot Divider — Editorial Chapter Break: Comparison → Protocol */}
+      {/* Kolam Knot Divider — Editorial Chapter Break: Catalog → Protocol */}
       <div className="mx-auto max-w-7xl px-6 my-4 sm:my-6">
         <KolamKnotDivider />
       </div>
@@ -123,67 +120,160 @@ export default function HomePage() {
         <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
       </div>
 
-      {/* CoWork & Enterprise CLI Section */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-mono uppercase tracking-wider text-saffron font-bold">Enterprise & Multi-Agent</span>
-          <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-achromatic-ink mt-2">
-            Splice CoWork & Air-Gapped CLI
-          </h2>
-          <p className="text-xs sm:text-sm text-achromatic-muted mt-2 font-mono">
-            Zero cloud egress. Zero credential leaks. Multi-API sandboxes.
-          </p>
-        </div>
+      {/* CoWork & Air-Gapped CLI Section — Toran Pavilion Architectural Showcase */}
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Direct Engineering Typography */}
+          <div className="lg:col-span-6 space-y-6">
+            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-achromatic-ink leading-[1.12]">
+              Local sandboxes for{' '}
+              <span className="text-saffron font-editorial">multi-API agents.</span>
+            </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1: CoWork Multi-MCP Cluster */}
-          <div className="flat-card p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono font-bold text-saffron uppercase">Multi-Splicing Engine</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted">
-                  Cross-API Sandbox
-                </span>
+            <p className="text-sm sm:text-base text-achromatic-muted font-sans leading-relaxed max-w-lg">
+              Run Stripe, Slack, and GitHub inside one QuickJS isolate. API keys stay in your local{' '}
+              <code className="font-mono text-xs text-achromatic-ink">.env</code> while agents call tools in under 1,500 tokens.
+            </p>
+
+            {/* Clean Hairline Spec Strip (Zero generic stat boxes) */}
+            <div className="pt-5 border-t border-achromatic-border grid grid-cols-2 gap-6 font-mono text-xs">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-achromatic-muted block">Runtime</span>
+                <strong className="text-sm text-achromatic-ink font-semibold mt-1 block">QuickJS Isolate</strong>
+                <span className="text-[11px] text-achromatic-muted">150ms ceiling · 16MB heap</span>
               </div>
-              <h3 className="font-sans font-bold text-achromatic-ink text-lg">CoWork Multi-MCP Clusters</h3>
-              <p className="text-xs text-achromatic-muted mt-2 leading-relaxed font-mono">
-                Combine Stripe + Slack + GitHub into one unified QuickJS sandbox. Cross-API processes execute in 1 turn without inter-agent context roundtrips.
-              </p>
-              <div className="mt-4 p-3 border border-achromatic-border bg-achromatic-bg">
-                <CoWorkLoomDiagram className="w-full h-auto text-achromatic-muted" />
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-achromatic-muted block">Credentials</span>
+                <strong className="text-sm text-achromatic-ink font-semibold mt-1 block">Proxy-Injected</strong>
+                <span className="text-[11px] text-achromatic-muted">Keys never enter LLM context</span>
+              </div>
+            </div>
+
+            {/* Actions: Direct CoWork Explore + Clean CLI Snippet */}
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/cowork"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-saffron bg-saffron text-white text-xs font-mono font-medium hover:bg-saffron/90 transition shadow-xs cursor-pointer"
+              >
+                <span>Explore CoWork</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-achromatic-border bg-achromatic-surface text-xs font-mono text-achromatic-ink">
+                <span className="text-saffron font-bold">&gt;</span>
+                <code className="text-achromatic-muted truncate max-w-[200px] sm:max-w-none">
+                  npx @postpipe/splice run fullstack-nextjs-postgres
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyCli}
+                  className="p-1 hover:text-saffron text-achromatic-muted transition cursor-pointer"
+                  title="Copy command"
+                >
+                  {copiedCli ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Card 2: QuickJS Yantra Fortress */}
-          <div className="flat-card p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono font-bold text-emerald-500 uppercase">Edge Security</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 border border-achromatic-border bg-achromatic-elevated text-achromatic-muted">
-                  Zero VPC Leak
-                </span>
-              </div>
-              <h3 className="font-sans font-bold text-achromatic-ink text-lg">QuickJS Yantra Fortress</h3>
-              <p className="text-xs text-achromatic-muted mt-2 leading-relaxed font-mono">
-                Hardened isolate with 150ms CPU ceiling, 16MB heap cap, and strict edge credential cloaking. Tokens and keys are injected at edge proxy—never exposed to the LLM.
-              </p>
-              <div className="mt-4 p-3 border border-achromatic-border bg-achromatic-bg">
-                <QuickJSYantraFortressDiagram className="w-full h-auto text-achromatic-muted" />
-              </div>
+          {/* Right Column: Majestic Toran Pavilion Artwork Card */}
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="relative w-full max-w-[560px] rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl bg-[#E29BA8]/10 group transition-all duration-300 hover:shadow-saffron/5">
+              <ToranPavilionCard className="w-full h-auto object-cover transform transition-transform duration-500 ease-out group-hover:scale-[1.01]" />
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* CLI Snippet */}
-            <div className="mt-6 pt-4 border-t border-achromatic-border flex items-center justify-between gap-2">
-              <code className="text-[11px] font-mono text-achromatic-ink truncate">
-                npx @postpipe/splice serve ./internal-api.json --safe-only
-              </code>
-              <button
-                onClick={handleCopyCli}
-                className="px-2.5 py-1.5 border border-achromatic-border bg-achromatic-elevated hover:border-achromatic-ink text-achromatic-ink text-xs font-mono transition shrink-0"
+      {/* Wide Bottom CTA Banner with Ethereal Smoke Shader (Bottom-Center Origin) */}
+      <section className="mx-auto max-w-7xl px-6 pb-20 sm:pb-24">
+        <div
+          className={`relative w-full min-h-[340px] sm:min-h-[380px] rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center text-center px-6 py-16 transition-colors duration-300 border ${
+            isDarkTheme
+              ? 'border-white/10 bg-[#090705]'
+              : 'border-[#E7DFD3] bg-[#FFF7ED]'
+          }`}
+        >
+          <div className="absolute inset-0 z-0">
+            <EtherealSmokeShader
+              key={isDarkTheme ? 'smoke-dark' : 'smoke-light'}
+              preset="solar-flare"
+              origin="bottom"
+              originX={0.5}
+              originY={1.0}
+              coreColor={isDarkTheme ? '#fffbeb' : '#ffffff'}
+              smokeColor={isDarkTheme ? '#f59e0b' : '#ea580c'}
+              atmoColor={isDarkTheme ? '#451a03' : '#fed7aa'}
+              bgColor={isDarkTheme ? '#090705' : '#fff7ed'}
+              intensity={1.15}
+              spread={1.5}
+              turbulence={1.1}
+              speed={0.85}
+              mouseSpread={0.95}
+              trailWidth={24}
+              trailLinger={1.6}
+              grain={0.03}
+              vignette={isDarkTheme ? 0.45 : 0.08}
+              interactive={true}
+              className="w-full h-full"
+            />
+          </div>
+
+          {/* Subtle center radial scrim so text stays crisp in both light & dark themes */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background: isDarkTheme
+                ? 'radial-gradient(ellipse 62% 58% at 50% 48%, rgba(9,7,5,0.42) 0%, rgba(9,7,5,0.18) 55%, rgba(9,7,5,0) 100%)'
+                : 'radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,247,237,0.68) 0%, rgba(255,247,237,0.28) 58%, rgba(255,247,237,0) 100%)',
+            }}
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 max-w-2xl mx-auto space-y-5 pointer-events-none">
+            <h2
+              className={`font-editorial text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.12] ${
+                isDarkTheme
+                  ? 'text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]'
+                  : 'text-[#141413]'
+              }`}
+            >
+              Copy any MCP.{' '}
+              <span className={isDarkTheme ? 'text-amber-300' : 'text-saffron'}>
+                Ship in seconds.
+              </span>
+            </h2>
+
+            <p
+              className={`text-sm sm:text-base font-sans max-w-lg mx-auto ${
+                isDarkTheme
+                  ? 'text-zinc-100/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.9)]'
+                  : 'text-[#3F3D38]'
+              }`}
+            >
+              No signup required to browse or copy CLI configs. Sign in to publish servers and compose CoWork bundles.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+              <Link
+                href={isAuthenticated ? '/dashboard' : '/signup?redirect=/dashboard'}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-saffron bg-saffron text-white text-xs font-mono font-semibold hover:bg-saffron/90 transition shadow-lg cursor-pointer"
               >
-                {copiedCli ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-              </button>
+                <span>{isAuthenticated ? 'Open Dashboard' : 'Join Splice'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+
+              <Link
+                href="/store"
+                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full border backdrop-blur-md text-xs font-mono font-medium transition cursor-pointer shadow-lg ${
+                  isDarkTheme
+                    ? 'border-white/25 bg-black/50 text-white hover:bg-black/70'
+                    : 'border-black/15 bg-white/80 text-[#141413] hover:bg-white'
+                }`}
+              >
+                <span>Explore MCP Store</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>

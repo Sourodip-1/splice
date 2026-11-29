@@ -161,10 +161,10 @@ export default function ProtocolThreeToolsSection() {
                 Runs multi-step API loops, mappings, and transformations in a single LLM turn inside isolated WebAssembly.
               </p>
               <Link
-                href="/playground"
+                href="/docs#code-mode"
                 className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:text-saffron transition-colors"
               >
-                <span>Run QuickJS</span>
+                <span>Read Runtime Docs</span>
                 <span>&rarr;</span>
               </Link>
             </div>
