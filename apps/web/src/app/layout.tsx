@@ -9,16 +9,33 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { MotionProvider, PageTransition } from '@/components/MotionProvider';
 import { CommandPalette } from '@/components/CommandPalette';
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://splice.postpipe.in';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
   title: 'Splice by Postpipe — Ultra-Lean Model Context Protocol (MCP) Registry',
   description: 'Your whole API in under 1,500 tokens. 99% less context window bloat for Cursor, Claude Desktop, and Windsurf.',
   icons: {
     icon: [
-      { url: '/splice-tab.png', type: 'image/png' },
-      { url: '/favicon.ico' },
+      { url: '/splice-tab.png', type: 'image/png', sizes: '271x276' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
     shortcut: '/splice-tab.png',
     apple: '/splice-tab.png',
+  },
+  openGraph: {
+    title: 'Splice by Postpipe — Ultra-Lean MCP Registry',
+    description: 'Your whole API in under 1,500 tokens. 99% less context window bloat for Cursor, Claude Desktop, and Windsurf.',
+    url: APP_URL,
+    siteName: 'Splice by Postpipe',
+    images: [{ url: '/splice-tab.png', width: 271, height: 276, alt: 'Splice by Postpipe Logo' }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Splice by Postpipe — Ultra-Lean MCP Registry',
+    description: 'Your whole API in under 1,500 tokens for Cursor, Claude Desktop, and Windsurf.',
+    images: ['/splice-tab.png'],
   },
 };
 
@@ -33,6 +50,18 @@ export default function RootLayout({
         <link rel="icon" type="image/png" href="/splice-tab.png" />
         <link rel="shortcut icon" href="/splice-tab.png" />
         <link rel="apple-touch-icon" href="/splice-tab.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'Splice by Postpipe',
+              url: APP_URL,
+              logo: `${APP_URL.replace(/\/$/, '')}/splice-tab.png`,
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
