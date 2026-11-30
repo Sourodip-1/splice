@@ -9,13 +9,38 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { MotionProvider, PageTransition } from '@/components/MotionProvider';
 import { CommandPalette } from '@/components/CommandPalette';
 import { EnvSetupGuideModal } from '@/components/EnvSetupGuideModal';
+import { SPLICE_APP_URL, SPLICE_CORE_KEYWORDS } from '@/lib/seo';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://splice.postpipe.in';
+const APP_URL = SPLICE_APP_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: 'Splice by Postpipe — Ultra-Lean Model Context Protocol (MCP) Registry',
-  description: 'Your whole API in under 1,500 tokens. 99% less context window bloat for Cursor, Claude Desktop, and Windsurf.',
+  applicationName: 'Splice by Postpipe',
+  title: {
+    default: 'Splice by Postpipe — Ultra-Lean MCP Store, MCP Market & Code Mode Registry',
+    template: '%s | Splice by Postpipe',
+  },
+  description:
+    'Splice by Postpipe is the ultra-lean MCP Store and MCP Market. Compile 1,600+ Model Context Protocol servers and REST APIs into sub-1,500 token Code Mode tools for Cursor, Claude Desktop, Windsurf, and Google Antigravity.',
+  keywords: SPLICE_CORE_KEYWORDS,
+  authors: [{ name: 'Postpipe', url: 'https://postpipe.in' }],
+  creator: 'Postpipe',
+  publisher: 'Postpipe',
+  category: 'Developer Tools',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [
       { url: '/splice-tab.png', type: 'image/png', sizes: '271x276' },
@@ -25,17 +50,20 @@ export const metadata: Metadata = {
     apple: '/splice-tab.png',
   },
   openGraph: {
-    title: 'Splice by Postpipe — Ultra-Lean MCP Registry',
-    description: 'Your whole API in under 1,500 tokens. 99% less context window bloat for Cursor, Claude Desktop, and Windsurf.',
+    title: 'Splice by Postpipe — MCP Store, MCP Market & Code Mode Registry',
+    description:
+      'Your whole API in under 1,500 tokens. Browse 1,600+ MCP servers and CoWork bundles for Cursor, Claude Desktop, Windsurf, and Antigravity.',
     url: APP_URL,
     siteName: 'Splice by Postpipe',
+    locale: 'en_US',
     images: [{ url: '/splice-tab.png', width: 271, height: 276, alt: 'Splice by Postpipe Logo' }],
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'Splice by Postpipe — Ultra-Lean MCP Registry',
-    description: 'Your whole API in under 1,500 tokens for Cursor, Claude Desktop, and Windsurf.',
+    title: 'Splice by Postpipe — MCP Store & Code Mode Registry',
+    description:
+      'Your whole API in under 1,500 tokens. Browse 1,600+ MCP servers & CoWork bundles for Cursor, Claude Desktop, and Windsurf.',
     images: ['/splice-tab.png'],
   },
 };
@@ -56,10 +84,53 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Splice by Postpipe',
-              url: APP_URL,
-              logo: `${APP_URL.replace(/\/$/, '')}/splice-tab.png`,
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${APP_URL}/#organization`,
+                  name: 'Splice by Postpipe',
+                  alternateName: ['Splice', 'Postpipe', 'Postpipe Splice', 'MCPstore', 'MCPmarket'],
+                  url: APP_URL,
+                  logo: `${APP_URL}/splice-tab.png`,
+                  sameAs: [
+                    'https://postpipe.in',
+                    'https://github.com/postpipe',
+                    'https://www.npmjs.com/package/@splice-mcp/splice',
+                  ],
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${APP_URL}/#website`,
+                  url: APP_URL,
+                  name: 'Splice by Postpipe',
+                  alternateName: ['Splice MCP Store', 'Postpipe Splice', 'MCP Store', 'MCP Market'],
+                  publisher: { '@id': `${APP_URL}/#organization` },
+                  potentialAction: {
+                    '@type': 'SearchAction',
+                    target: {
+                      '@type': 'EntryPoint',
+                      urlTemplate: `${APP_URL}/store?q={search_term_string}`,
+                    },
+                    'query-input': 'required name=search_term_string',
+                  },
+                },
+                {
+                  '@type': 'SoftwareApplication',
+                  name: 'Splice by Postpipe',
+                  alternateName: ['Splice CLI', 'Code Mode MCP', '@splice-mcp/splice'],
+                  applicationCategory: 'DeveloperApplication',
+                  operatingSystem: 'macOS, Linux, Windows',
+                  url: APP_URL,
+                  description:
+                    'Ultra-lean Code Mode MCP compiler, CLI, and MCP Store that compresses thousands of API endpoints into 3 sandboxed tools under 1,500 tokens.',
+                  offers: {
+                    '@type': 'Offer',
+                    price: '0',
+                    priceCurrency: 'USD',
+                  },
+                  creator: { '@id': `${APP_URL}/#organization` },
+                },
+              ],
             }),
           }}
         />

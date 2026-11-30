@@ -3,6 +3,24 @@ import { MandalaPlusButton } from '@/components/CraftButtons';
 import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
 import StoreCatalog from './StoreCatalog';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
+import { buildRouteMetadata } from '@/lib/seo';
+
+export const metadata = buildRouteMetadata({
+  title: 'MCP Store — 1,600+ Model Context Protocol Servers',
+  description:
+    'Browse Splice MCP Store & MCP Market by Postpipe: 1,600+ pre-compiled and community Model Context Protocol servers compressed to sub-1,500 tokens for Cursor, Claude Desktop, Windsurf, and Antigravity.',
+  path: '/store',
+  keywords: [
+    'MCP Store',
+    'MCPstore',
+    'MCP Market',
+    'MCPmarket',
+    'browse MCP servers',
+    'install MCP servers',
+    'OpenAPI MCP catalog',
+    'community MCP directory',
+  ],
+});
 
 export default async function StorePage() {
   const [bundles, communityMcps] = await Promise.all([
