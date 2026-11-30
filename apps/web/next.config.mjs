@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ['@postpipe/splice-core', '@postpipe/splice-store'],
+  transpilePackages: ['@splice-mcp/core', '@splice-mcp/store'],
   serverExternalPackages: ['yaml', '@neondatabase/serverless'],
 };
 
