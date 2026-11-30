@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { Check, Copy, X, Flag, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
-import type { DbReview } from '@postpipe/splice-store';
+import { SpliceBundle, CommunityMcp } from '@splice-mcp/core';
+import type { DbReview } from '@splice-mcp/store';
 import { getMcpIcon } from './svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
@@ -107,15 +107,15 @@ export function McpDetailDrawer({
   const slug = rawSlug.replace(/^[@/]/, '');
   const description = data.description || (isSplice ? `Splice Code Mode MCP for ${title}` : 'Community Model Context Protocol server');
   const category = isSplice ? 'Thin Splice' : ((data as CommunityMcp).category || 'Ecosystem');
-  const installCmd = isSplice ? `npx @postpipe/splice serve ${slug}` : ((data as CommunityMcp).installCmd || `npx -y ${slug}`);
-  const cliInjectionCmd = `npx @postpipe/splice add ${slug}`;
+  const installCmd = isSplice ? `npx @splice-mcp/splice serve ${slug}` : ((data as CommunityMcp).installCmd || `npx -y ${slug}`);
+  const cliInjectionCmd = `npx @splice-mcp/splice add ${slug}`;
 
   // JSON Config by IDE
   const getIdeConfig = () => {
     const isCommunityWrapped = !isSplice;
     const args = isCommunityWrapped
-      ? ['-y', '@postpipe/splice', 'wrap', ...installCmd.split(' ')]
-      : ['-y', '@postpipe/splice', 'serve', slug];
+      ? ['-y', '@splice-mcp/splice', 'wrap', ...installCmd.split(' ')]
+      : ['-y', '@splice-mcp/splice', 'serve', slug];
 
     if (activeIde === 'cursor') {
       return JSON.stringify(
@@ -194,7 +194,7 @@ export function McpDetailDrawer({
   };
 
   const handleCopyAiPrompt = () => {
-    const prompt = `Add and configure the @postpipe/splice MCP server for "${title}" (${slug}).\nCommand: ${installCmd}\nThis compiles the API into 3 lean Code Mode tools (search, describe, execute) strictly under 1,500 tokens.`;
+    const prompt = `Add and configure the @splice-mcp/splice MCP server for "${title}" (${slug}).\nCommand: ${installCmd}\nThis compiles the API into 3 lean Code Mode tools (search, describe, execute) strictly under 1,500 tokens.`;
     navigator.clipboard.writeText(prompt);
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1800);

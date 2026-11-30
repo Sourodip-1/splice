@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { toggleSaveItem, logUserActivity } from '@postpipe/splice-store';
+import { toggleSaveItem, logUserActivity } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {

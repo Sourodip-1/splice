@@ -32,7 +32,7 @@ export default function HomePage() {
   }, []);
 
   const handleCopyCli = () => {
-    navigator.clipboard.writeText('npx @postpipe/splice serve ./internal-api.json --port 8080 --safe-only');
+    navigator.clipboard.writeText('npx @splice-mcp/splice serve ./internal-api.json --port 8080 --safe-only');
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
   };
@@ -162,7 +162,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-achromatic-border bg-achromatic-surface text-xs font-mono text-achromatic-ink">
                 <span className="text-saffron font-bold">&gt;</span>
                 <code className="text-achromatic-muted truncate max-w-[200px] sm:max-w-none">
-                  npx @postpipe/splice run fullstack-nextjs-postgres
+                  npx @splice-mcp/splice run fullstack-nextjs-postgres
                 </code>
                 <button
                   type="button"

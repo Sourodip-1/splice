@@ -11,8 +11,8 @@
   "dependencies": {
     "@animate-ui/react": "^2.4.6",
     "@neondatabase/serverless": "^0.10.4",
-    "@postpipe/splice-core": "*",
-    "@postpipe/splice-store": "*",
+    "@splice-mcp/core": "*",
+    "@splice-mcp/store": "*",
     "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "lenis": "^1.3.27",

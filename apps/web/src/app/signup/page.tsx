@@ -15,55 +15,51 @@ function SignupContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTarget = searchParams.get('redirect') || '/dashboard';
+  const urlError = searchParams.get('error') || '';
 
-  const { user, isAuthenticated, loginWithGoogle, loginWithGithub, loginWithEmail, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
 
   const [email, setEmail] = useState('');
   const [authProviderLoading, setAuthProviderLoading] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState(urlError);
+  const [verificationSentTo, setVerificationSentTo] = useState<string | null>(null);
+  const [devVerifyUrl, setDevVerifyUrl] = useState<string | null>(null);
 
-  const handleGoogleLogin = async () => {
-    try {
-      setAuthProviderLoading('google');
-      setErrorMsg('');
-      const loggedUser = await loginWithGoogle();
-      if (loggedUser) {
-        router.push(redirectTarget);
-      }
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Google authentication failed');
-    } finally {
-      setAuthProviderLoading(null);
-    }
+  const handleGoogleLogin = () => {
+    setAuthProviderLoading('google');
+    setErrorMsg('');
+    window.location.href = `/api/auth/oauth/google?redirect=${encodeURIComponent(redirectTarget)}`;
   };
 
-  const handleGithubLogin = async () => {
-    try {
-      setAuthProviderLoading('github');
-      setErrorMsg('');
-      const loggedUser = await loginWithGithub();
-      if (loggedUser) {
-        router.push(redirectTarget);
-      }
-    } catch (err: any) {
-      setErrorMsg(err.message || 'GitHub authentication failed');
-    } finally {
-      setAuthProviderLoading(null);
-    }
+  const handleGithubLogin = () => {
+    setAuthProviderLoading('github');
+    setErrorMsg('');
+    window.location.href = `/api/auth/oauth/github?redirect=${encodeURIComponent(redirectTarget)}`;
   };
 
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleEmailSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (!email) return;
     try {
       setAuthProviderLoading('email');
       setErrorMsg('');
-      const loggedUser = await loginWithEmail(email);
-      if (loggedUser) {
-        router.push(redirectTarget);
+      setDevVerifyUrl(null);
+      const res = await fetch('/api/auth/send-verification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), redirect: redirectTarget }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Failed to send verification email.');
+        return;
+      }
+      setVerificationSentTo(email.trim().toLowerCase());
+      if (data.devVerifyUrl) {
+        setDevVerifyUrl(data.devVerifyUrl);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Email authentication failed');
+      setErrorMsg(err.message || 'Email verification request failed.');
     } finally {
       setAuthProviderLoading(null);
     }
@@ -118,6 +114,57 @@ function SignupContent() {
                     className="w-full py-2 text-xs font-mono text-achromatic-muted hover:text-achromatic-ink transition"
                   >
                     Sign out
+                  </button>
+                </div>
+              </div>
+            ) : verificationSentTo ? (
+              <div className="text-center py-4 space-y-4">
+                <div className="w-12 h-12 rounded-full bg-saffron/10 border border-saffron/30 text-saffron flex items-center justify-center mx-auto">
+                  <Check className="h-6 w-6 text-saffron" />
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="font-editorial text-xl text-achromatic-ink font-semibold">
+                    Verify your email
+                  </h3>
+                  <p className="font-sans text-xs text-achromatic-muted leading-relaxed">
+                    We sent a verification link from{' '}
+                    <span className="font-mono text-achromatic-ink">Splice-Welcome@postpipe.in</span> to{' '}
+                    <strong className="text-achromatic-ink">{verificationSentTo}</strong>.
+                  </p>
+                </div>
+
+                {devVerifyUrl && (
+                  <div className="p-3 rounded-xl border border-saffron/30 bg-saffron/5 text-left space-y-1.5">
+                    <p className="font-sans text-[11px] font-medium text-saffron">
+                      Local dev mode (RESEND_API_KEY not set in .env):
+                    </p>
+                    <a
+                      href={devVerifyUrl}
+                      className="block font-mono text-[11px] text-achromatic-ink underline break-all"
+                    >
+                      Click here to verify locally
+                    </a>
+                  </div>
+                )}
+
+                <div className="pt-2 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleEmailSubmit()}
+                    disabled={authProviderLoading === 'email'}
+                    className="w-full py-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg hover:border-achromatic-ink font-sans text-xs font-medium text-achromatic-ink transition cursor-pointer disabled:opacity-50"
+                  >
+                    {authProviderLoading === 'email' ? 'Sending...' : 'Resend verification email'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVerificationSentTo(null);
+                      setDevVerifyUrl(null);
+                    }}
+                    className="w-full py-2 font-sans text-xs text-achromatic-muted hover:text-achromatic-ink transition cursor-pointer"
+                  >
+                    Use a different email
                   </button>
                 </div>
               </div>
@@ -229,7 +276,7 @@ function SignupContent() {
                     Prefer terminal authentication?
                   </p>
                   <code className="inline-block mt-1.5 px-3 py-1 bg-achromatic-bg border border-achromatic-border rounded-lg text-[11px] font-mono text-achromatic-ink">
-                    <span className="text-saffron">$</span> npx @postpipe/splice login
+                    <span className="text-saffron">$</span> npx @splice-mcp/splice login
                   </code>
                 </div>
               </>

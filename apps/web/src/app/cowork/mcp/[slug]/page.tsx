@@ -26,7 +26,7 @@ import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection'
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { useAuth } from '@/context/AuthContext';
-import type { DbMarketplaceMcp, DbReview } from '@postpipe/splice-store';
+import type { DbMarketplaceMcp, DbReview } from '@splice-mcp/store';
 
 interface McpDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -155,7 +155,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
         mcpServers: {
           [mcp.slug]: {
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', mcp.slug],
+            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
             env: envPlaceholderMap,
           },
         },
@@ -168,7 +168,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
         mcpServers: {
           [mcp.slug]: {
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', mcp.slug],
+            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
             env: envPlaceholderMap,
           },
         },
@@ -182,7 +182,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
           servers: {
             [mcp.slug]: {
               command: 'npx',
-              args: ['-y', `@postpipe/splice`, 'run', mcp.slug],
+              args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
               ...(requiredEnv.length > 0 ? { env: envPlaceholderMap } : {}),
             },
           },
@@ -197,7 +197,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
           [mcp.slug]: {
             type: transports[0] || 'stdio',
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', mcp.slug],
+            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
             ...(requiredEnv.length > 0 ? { env: envPlaceholderMap } : {}),
           },
         },
@@ -214,7 +214,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
   };
 
   const copyCliCommand = () => {
-    navigator.clipboard.writeText(`npx @postpipe/splice add ${mcp.slug}`);
+    navigator.clipboard.writeText(`npx @splice-mcp/splice add ${mcp.slug}`);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
   };
@@ -627,7 +627,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
                 <div>
                   <span className="text-[11px] font-mono text-achromatic-muted block">Or via CLI</span>
                   <code className="text-xs font-mono text-achromatic-ink">
-                    npx @postpipe/splice add {mcp.slug}
+                    npx @splice-mcp/splice add {mcp.slug}
                   </code>
                 </div>
                 <button

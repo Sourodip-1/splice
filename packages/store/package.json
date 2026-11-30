@@ -1,17 +1,25 @@
 {
-  "name": "@postpipe/splice-store",
+  "name": "@splice-mcp/store",
   "version": "0.1.0",
   "description": "Pre-compiled Splice bundles and autonomous API catalog seeder",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "Apache-2.0",
   "scripts": {
     "build": "tsc",
     "seed": "node dist/seed.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",
-    "@postpipe/splice-core": "*",
+    "@splice-mcp/core": "^0.1.0",
     "yaml": "^2.7.0"
   },
   "devDependencies": {

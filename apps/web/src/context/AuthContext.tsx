@@ -81,7 +81,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Initial user read on mount
   useEffect(() => {
-    syncUserFromStorage();
+    const localUser = syncUserFromStorage();
+    if (localUser) {
+      setLoading(false);
+    }
 
     // Verify with backend
     fetch('/api/auth/session')

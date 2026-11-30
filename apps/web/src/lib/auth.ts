@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getUserByEmail, getUserById, upsertUser, DbUser } from '@postpipe/splice-store';
+import { getUserByEmail, getUserById, upsertUser, DbUser } from '@splice-mcp/store';
 import { SESSION_COOKIE_NAME, AuthSessionUser } from './auth-types';
 
 export * from './auth-types';

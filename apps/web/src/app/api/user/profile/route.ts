@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserProfile, updateUserProfile } from '@postpipe/splice-store';
+import { getUserProfile, updateUserProfile } from '@splice-mcp/store';
 import { getServerSession, SESSION_COOKIE_NAME, AuthSessionUser } from '@/lib/auth';
 
 function isImageUrl(url?: string): boolean {

@@ -322,7 +322,7 @@ export default function DashboardOverviewPage() {
                 ) : (
                   <div className="divide-y divide-achromatic-border">
                     {filteredBundles.map((b) => {
-                      const cliCmd = `npx @postpipe/splice run ${b.slug || b.id}`;
+                      const cliCmd = `npx @splice-mcp/splice run ${b.slug || b.id}`;
                       const isCopied = copiedId === `bundle-${b.id}`;
                       return (
                         <Link
@@ -396,7 +396,7 @@ export default function DashboardOverviewPage() {
                 ) : (
                   <div className="divide-y divide-achromatic-border">
                     {filteredMcps.map((m) => {
-                      const cliCmd = `npx @postpipe/splice add ${m.slug}`;
+                      const cliCmd = `npx @splice-mcp/splice add ${m.slug}`;
                       const isCopied = copiedId === `mcp-${m.id}`;
                       return (
                         <Link

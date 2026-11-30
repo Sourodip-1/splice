@@ -130,12 +130,12 @@ export function CommandPalette() {
       },
       {
         id: 'act-copy-cli',
-        label: 'Copy CLI Quickstart (npx @postpipe/splice add stripe)',
+        label: 'Copy CLI Quickstart (npx @splice-mcp/splice add stripe)',
         section: 'Actions',
         hint: 'Copy',
         icon: Terminal,
         run: () => {
-          navigator.clipboard?.writeText('npx @postpipe/splice add stripe');
+          navigator.clipboard?.writeText('npx @splice-mcp/splice add stripe');
         },
       },
       {

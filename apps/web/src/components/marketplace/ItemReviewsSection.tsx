@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { MessageSquare, Trash2, Send } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import type { DbReview } from '@postpipe/splice-store';
+import type { DbReview } from '@splice-mcp/store';
 
 interface ItemReviewsSectionProps {
   itemType: 'mcp' | 'bundle';

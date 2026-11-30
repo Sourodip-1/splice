@@ -49,10 +49,10 @@ export default function DocumentationPage() {
             </p>
 
             <div className="p-4 rounded-2xl border border-achromatic-border bg-black/90 font-mono text-xs text-emerald-300 flex items-center justify-between">
-              <code>npx @postpipe/splice run docker-slack-ops</code>
+              <code>npx @splice-mcp/splice run docker-slack-ops</code>
               <button
                 type="button"
-                onClick={() => copy('npx @postpipe/splice run docker-slack-ops', 'cli')}
+                onClick={() => copy('npx @splice-mcp/splice run docker-slack-ops', 'cli')}
                 className="text-white/60 hover:text-white transition cursor-pointer p-1"
               >
                 {copied === 'cli' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -74,7 +74,7 @@ export default function DocumentationPage() {
               <div className="p-4 rounded-xl border border-achromatic-border bg-achromatic-surface space-y-2">
                 <strong className="font-mono text-xs text-achromatic-ink block font-bold">Cursor</strong>
                 <p className="text-[11px] text-achromatic-muted">
-                  Open Cursor Settings &rarr; Features &rarr; MCP &rarr; Add New MCP Server. Command: <code className="font-mono text-achromatic-ink">npx</code>, Args: <code className="font-mono text-achromatic-ink">-y @postpipe/splice run &lt;slug&gt;</code>.
+                  Open Cursor Settings &rarr; Features &rarr; MCP &rarr; Add New MCP Server. Command: <code className="font-mono text-achromatic-ink">npx</code>, Args: <code className="font-mono text-achromatic-ink">-y @splice-mcp/splice run &lt;slug&gt;</code>.
                 </p>
               </div>
 

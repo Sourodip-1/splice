@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSpliceBundle } from '@postpipe/splice-store';
-import { SpliceRuntime } from '@postpipe/splice-core';
+import { getSpliceBundle } from '@splice-mcp/store';
+import { SpliceRuntime } from '@splice-mcp/core';
 
 export async function GET(
   req: NextRequest,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserMarketplaceBundles } from '@postpipe/splice-store';
+import { getUserMarketplaceBundles } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
 export async function GET(req: NextRequest) {

@@ -176,12 +176,12 @@ export default function DocsPage() {
                 CLI Reference
               </h2>
               <p className="font-sans text-sm text-achromatic-muted leading-relaxed">
-                The <code className="font-mono text-xs text-achromatic-ink">@postpipe/splice</code> CLI pulls Marketplace MCPs, CoWork Bundles, and local OpenAPI specs with zero manual setup.
+                The <code className="font-mono text-xs text-achromatic-ink">@splice-mcp/splice</code> CLI pulls Marketplace MCPs, CoWork Bundles, and local OpenAPI specs with zero manual setup.
               </p>
 
               <CodeBlock
                 label="Pull and run any Marketplace MCP or Bundle"
-                code={`npx @postpipe/splice run google-stitch\nnpx @postpipe/splice run fullstack-nextjs-postgres`}
+                code={`npx @splice-mcp/splice run google-stitch\nnpx @splice-mcp/splice run fullstack-nextjs-postgres`}
               />
 
               <div id="cli-commands" className="scroll-mt-24 overflow-x-auto rounded-xl border border-achromatic-border">
@@ -237,12 +237,12 @@ export default function DocsPage() {
 
               <CodeBlock
                 label=".cursor/mcp.json or claude_desktop_config.json"
-                code={`{\n  "mcpServers": {\n    "fullstack-nextjs-postgres": {\n      "command": "npx",\n      "args": ["-y", "@postpipe/splice", "run", "fullstack-nextjs-postgres"],\n      "env": {\n        "GITHUB_TOKEN": "\${GITHUB_TOKEN}",\n        "DATABASE_URL": "\${DATABASE_URL}"\n      }\n    }\n  }\n}`}
+                code={`{\n  "mcpServers": {\n    "fullstack-nextjs-postgres": {\n      "command": "npx",\n      "args": ["-y", "@splice-mcp/splice", "run", "fullstack-nextjs-postgres"],\n      "env": {\n        "GITHUB_TOKEN": "\${GITHUB_TOKEN}",\n        "DATABASE_URL": "\${DATABASE_URL}"\n      }\n    }\n  }\n}`}
               />
 
               <CodeBlock
                 label="Generate config from terminal"
-                code={`npx @postpipe/splice add fullstack-nextjs-postgres --client antigravity`}
+                code={`npx @splice-mcp/splice add fullstack-nextjs-postgres --client antigravity`}
               />
             </section>
 

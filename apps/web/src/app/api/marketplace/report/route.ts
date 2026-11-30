@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createMarketplaceReport } from '@postpipe/splice-store';
+import { createMarketplaceReport } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {

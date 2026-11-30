@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { MessageSquare, Trash2, ExternalLink } from 'lucide-react';
 import { SpliceLoader } from '@/components/SpliceLoader';
-import type { DbReview } from '@postpipe/splice-store';
+import type { DbReview } from '@splice-mcp/store';
 
 export default function MyReviewsPage() {
   const [reviews, setReviews] = useState<DbReview[]>([]);

@@ -3,7 +3,7 @@ import {
   getUserProfile,
   getUserMarketplaceMcps,
   getUserMarketplaceBundles,
-} from '@postpipe/splice-store';
+} from '@splice-mcp/store';
 
 export async function GET(
   req: NextRequest,

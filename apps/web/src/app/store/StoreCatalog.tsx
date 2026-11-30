@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { X, Compass, TrendingUp, Clock, Layers, Cpu, Search } from 'lucide-react';
 import { motion } from 'motion/react';
-import { SpliceBundle, CommunityMcp } from '@postpipe/splice-core';
+import { SpliceBundle, CommunityMcp } from '@splice-mcp/core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { MandapaPlinthCard } from '@/components/MandapaPlinthCard';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
@@ -376,7 +376,7 @@ export default function StoreCatalog({
                     bundle.description ||
                     `Autonomously compiled Splice Code Mode MCP for ${bundle.title}.`
                   }
-                  cli={`npx @postpipe/splice add ${bundle.name}`}
+                  cli={`npx @splice-mcp/splice add ${bundle.name}`}
                   category={getBundleCategory(bundle)}
                   variant={variant}
                   endpointsCount={endpointsCount}
@@ -389,7 +389,7 @@ export default function StoreCatalog({
             const mcp = entry.data;
             const isRawMode = !!rawModeCards[mcp.slug];
             const rawCmd = mcp.installCmd || `npx -y ${mcp.slug}`;
-            const codeModeCmd = `npx @postpipe/splice wrap ${rawCmd}`;
+            const codeModeCmd = `npx @splice-mcp/splice wrap ${rawCmd}`;
             const displayedCmd = isRawMode ? rawCmd : codeModeCmd;
 
             return (

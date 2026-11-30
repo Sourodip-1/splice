@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { upsertUser } from '@postpipe/splice-store';
+import { upsertUser } from '@splice-mcp/store';
 import { SESSION_COOKIE_NAME, AuthSessionUser } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {

@@ -116,7 +116,7 @@ export function Footer() {
   const currentLang = LANGUAGES[activeLangIndex];
 
   const handleCopyCli = () => {
-    navigator.clipboard.writeText('npx @postpipe/splice serve ./openapi.json --port 8080');
+    navigator.clipboard.writeText('npx @splice-mcp/splice serve ./openapi.json --port 8080');
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
   };
@@ -154,7 +154,7 @@ export function Footer() {
                   <div className="flex items-center gap-2 text-achromatic-ink truncate">
                     <Terminal className="w-3.5 h-3.5 text-saffron shrink-0" />
                     <span className="select-all truncate text-[11px] sm:text-xs">
-                      npx @postpipe/splice serve ./openapi.json
+                      npx @splice-mcp/splice serve ./openapi.json
                     </span>
                   </div>
                   <button
@@ -271,7 +271,7 @@ export function Footer() {
                   </li>
                   <li>
                     <a
-                      href="https://www.npmjs.com/package/@postpipe/splice"
+                      href="https://www.npmjs.com/package/@splice-mcp/splice"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-saffron transition-colors inline-flex items-center gap-1"

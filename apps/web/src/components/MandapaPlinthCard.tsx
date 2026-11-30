@@ -37,7 +37,7 @@ export function MandapaPlinthCard({
   title = '1Forge Finance APIs',
   slug = '/1forge-com',
   description = 'Stock and Forex Data and Realtime Quotes',
-  cli = 'npx @postpipe/splice add 1forge-com',
+  cli = 'npx @splice-mcp/splice add 1forge-com',
   githubUrl,
   category,
   isCommunity = false,
@@ -53,10 +53,10 @@ export function MandapaPlinthCard({
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
   const cleanName = slug.replace(/^[@/]/, '');
-  const cliInjectionCmd = `npx @postpipe/splice add ${cleanName}`;
+  const cliInjectionCmd = `npx @splice-mcp/splice add ${cleanName}`;
   const cleanDesc = cleanDescriptionText(description);
   const validTools = (sampleTools || []).map((t) => t.trim()).filter(Boolean);
-  const aiPromptText = `Add and configure the @postpipe/splice MCP server for "${title}" (${cleanName}).\nServe command: ${cli}\nThis compiles the OpenAPI schema into 3 lean Code Mode tools (search, describe, execute) strictly under 1,500 tokens for autonomous agentic workflows.`;
+  const aiPromptText = `Add and configure the @splice-mcp/splice MCP server for "${title}" (${cleanName}).\nServe command: ${cli}\nThis compiles the OpenAPI schema into 3 lean Code Mode tools (search, describe, execute) strictly under 1,500 tokens for autonomous agentic workflows.`;
 
   const handleCopyCliInjection = (e: React.MouseEvent) => {
     e.stopPropagation();

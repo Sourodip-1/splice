@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getDb, listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
+import { getDb, listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
 
 export async function GET() {
   const startTime = Date.now();

@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { SpliceBundle } from '@postpipe/splice-core';
+import { SpliceBundle } from '@splice-mcp/core';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

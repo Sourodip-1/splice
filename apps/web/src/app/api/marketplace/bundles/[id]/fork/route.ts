@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { forkMarketplaceBundle, logUserActivity } from '@postpipe/splice-store';
+import { forkMarketplaceBundle, logUserActivity } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
 export async function POST(

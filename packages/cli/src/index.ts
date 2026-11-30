@@ -1,6 +1,7 @@
 import http from 'node:http';
 import readline from 'node:readline';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { Command } from 'commander';
 import {
@@ -9,21 +10,22 @@ import {
   SpliceBundle,
   McpProcessClient,
   SpliceWrapperRuntime,
-} from '@postpipe/splice-core';
-import { getSpliceBundle, listSpliceBundles } from '@postpipe/splice-store';
+} from '@splice-mcp/core';
+import { getSpliceBundle, listSpliceBundles } from '@splice-mcp/store';
 import {
   loadLocalDotEnv,
   resolveMarketplaceTarget,
   checkRequiredEnv,
   createMarketplaceCodeModeHandler,
 } from './marketplace.js';
+import { installArtifactInteractive } from './ide-installer.js';
 
 const program = new Command();
 
 program
   .name('splice')
   .description('Splice by Postpipe - The ultra-lean Code Mode MCP engine')
-  .version('0.1.0');
+  .version('0.1.2');
 
 program
   .command('serve')
@@ -32,29 +34,61 @@ program
   .option('-p, --port <number>', 'Port to listen on', '8080')
   .option('-k, --api-key <key>', 'Upstream API Key to automatically inject into requests')
   .option('-u, --base-url <url>', 'Override upstream API base URL')
-  .action(async (target: string, options: { port: string; apiKey?: string; baseUrl?: string }) => {
+  .option('--safe-only', 'Only expose read-only endpoints (GET, HEAD, OPTIONS)', false)
+  .action(async (target: string, options: { port: string; apiKey?: string; baseUrl?: string; safeOnly?: boolean }) => {
     const port = parseInt(options.port, 10);
     let bundle: SpliceBundle | null = null;
 
-    // Check if target matches pre-compiled bundle in store
-    const storeBundle = await getSpliceBundle(target);
-    if (storeBundle) {
-      bundle = storeBundle;
-    } else if (target.startsWith('http://') || target.startsWith('https://')) {
-      console.log(`📡 Fetching remote OpenAPI spec from ${target}...`);
-      const res = await fetch(target);
-      const text = await res.text();
-      bundle = compileToSplice(text);
-    } else {
-      const absPath = path.resolve(process.cwd(), target);
-      console.log(`📂 Loading local spec from ${absPath}...`);
-      const text = await fs.readFile(absPath, 'utf-8');
-      bundle = compileToSplice(text);
+    try {
+      // Check if target matches pre-compiled bundle in store
+      const storeBundle = await getSpliceBundle(target);
+      if (storeBundle) {
+        bundle = storeBundle;
+      } else if (target.startsWith('http://') || target.startsWith('https://')) {
+        console.log(`📡 Fetching remote OpenAPI spec from ${target}...`);
+        const res = await fetch(target);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} fetching ${target}`);
+        }
+        const text = await res.text();
+        bundle = compileToSplice(text);
+      } else {
+        const absPath = path.resolve(process.cwd(), target);
+        console.log(`📂 Loading local spec from ${absPath}...`);
+        const text = await fs.readFile(absPath, 'utf-8');
+        bundle = compileToSplice(text);
+      }
+    } catch (err: any) {
+      if (err?.code === 'ENOENT') {
+        console.error(`❌ Spec file not found: ${path.resolve(process.cwd(), target)}`);
+        console.error(`   Pass a valid OpenAPI JSON/YAML path, URL, or bundle slug (e.g. stripe, github, slack).`);
+      } else {
+        console.error(`❌ Failed to load spec "${target}": ${err?.message || err}`);
+      }
+      process.exit(1);
     }
 
     if (!bundle) {
       console.error(`❌ Could not load or compile spec: ${target}`);
       process.exit(1);
+    }
+
+    if (options.baseUrl) {
+      bundle = { ...bundle, baseUrl: options.baseUrl };
+    }
+    if (options.safeOnly) {
+      const readOnly = bundle.endpoints.filter((ep) =>
+        ['get', 'head', 'options'].includes(ep.method.toLowerCase())
+      );
+      bundle = {
+        ...bundle,
+        endpoints: readOnly,
+        metrics: {
+          ...bundle.metrics,
+          endpointCount: readOnly.length,
+        },
+      };
+      console.log(`🛡️  Safe-Only Mode active: filtered to ${readOnly.length} read-only endpoints.`);
     }
 
     const runtime = new SpliceRuntime(bundle);
@@ -314,8 +348,9 @@ program
   .description('Pull and run any Splice Marketplace MCP or CoWork Bundle in Code Mode (stdio or HTTP)')
   .argument('<target>', 'Marketplace MCP slug, Bundle slug, or Bundle ID (e.g. google-stitch, fullstack-nextjs-postgres)')
   .option('-p, --port <number>', 'Serve over HTTP on this port instead of stdio')
+  .option('--stdio', 'Force stdio JSON-RPC mode even in an interactive terminal', false)
   .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
-  .action(async (target: string, options: { port?: string; api: string }) => {
+  .action(async (target: string, options: { port?: string; stdio?: boolean; api: string }) => {
     await loadLocalDotEnv();
     const artifact = await resolveMarketplaceTarget(target, options.api);
 
@@ -327,6 +362,14 @@ program
     const { missing } = checkRequiredEnv(artifact.requiredEnv);
     if (missing.length > 0) {
       console.error(`⚠️  [${artifact.slug}] Missing env vars: ${missing.join(', ')} (set in .env or IDE mcp.json)`);
+    }
+
+    // When a human pastes `npx @splice-mcp/splice run <target>` into an interactive terminal,
+    // guide them to install into their IDE's mcp.json instead of hanging on stdin JSON-RPC.
+    if (!options.port && !options.stdio && process.stdin.isTTY) {
+      console.log(`\n✨ ${artifact.title} (${artifact.kind}) — ${artifact.tools.length} tools indexed`);
+      await installArtifactInteractive(artifact);
+      return;
     }
 
     const { codeModeTools, handleRpc } = createMarketplaceCodeModeHandler(artifact);
@@ -400,32 +443,18 @@ program
 
 program
   .command('add')
-  .description('Pull a Marketplace MCP or Bundle manifest and print ready-to-use IDE configuration')
+  .description('Install a Marketplace MCP or Bundle into your IDE mcp.json (smart merge or overwrite)')
   .argument('<target>', 'Marketplace MCP slug or Bundle slug/ID')
-  .option('-c, --client <ide>', 'Target IDE (cursor, claude, antigravity, vscode)', 'cursor')
+  .option('-c, --client <ide>', 'Target IDE (cursor, claude, antigravity, windsurf, vscode, claude-code)')
+  .option('--print', 'Only print the JSON config without modifying files', false)
   .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
-  .action(async (target: string, options: { client: string; api: string }) => {
+  .action(async (target: string, options: { client?: string; print?: boolean; api: string }) => {
     await loadLocalDotEnv();
     const artifact = await resolveMarketplaceTarget(target, options.api);
     if (!artifact) {
       console.error(`❌ Could not find '${target}' in Splice Marketplace.`);
       process.exit(1);
     }
-
-    const envBlock = Object.fromEntries(artifact.requiredEnv.map((k) => [k, `\${${k}}`]));
-    const serverEntry = {
-      command: 'npx',
-      args: ['-y', '@postpipe/splice', 'run', artifact.slug],
-      ...(artifact.requiredEnv.length > 0 ? { env: envBlock } : {}),
-    };
-
-    const client = options.client.toLowerCase();
-    const config =
-      client === 'antigravity'
-        ? { mcp: { servers: { [artifact.slug]: serverEntry } } }
-        : client === 'vscode'
-          ? { 'mcp.servers': { [artifact.slug]: { type: 'stdio', ...serverEntry } } }
-          : { mcpServers: { [artifact.slug]: serverEntry } };
 
     console.log(`\n✨ ${artifact.title} (${artifact.kind})`);
     console.log(`📦 Tools Indexed: ${artifact.tools.length}`);
@@ -437,9 +466,21 @@ program
     } else {
       console.log('🔓 Auth: None required');
     }
-    console.log(`\nPaste into your ${options.client} MCP config:\n`);
-    console.log(JSON.stringify(config, null, 2));
-    console.log('');
+
+    if (options.print) {
+      const envBlock = Object.fromEntries(artifact.requiredEnv.map((k) => [k, `\${${k}}`]));
+      const serverEntry = {
+        command: 'npx',
+        args: ['-y', '@splice-mcp/splice', 'run', artifact.slug],
+        ...(artifact.requiredEnv.length > 0 ? { env: envBlock } : {}),
+      };
+      console.log(`\nPaste into your MCP config:\n`);
+      console.log(JSON.stringify({ mcpServers: { [artifact.slug]: serverEntry } }, null, 2));
+      console.log('');
+      return;
+    }
+
+    await installArtifactInteractive(artifact, options.client);
   });
 
 program
@@ -804,7 +845,7 @@ program
         for (const m of mData.mcps || []) {
           console.log(` • ${m.slug.padEnd(30)} ${m.name}`);
         }
-        console.log('\nRun any item: npx @postpipe/splice run <slug>\n');
+        console.log('\nRun any item: npx @splice-mcp/splice run <slug>\n');
         return;
       } catch (err: any) {
         console.error(`⚠️  Failed to reach ${options.api}: ${err.message}`);
@@ -815,6 +856,85 @@ program
     console.log(`\nFound ${bundles.length} pre-compiled Splice bundles:`);
     for (const b of bundles) {
       console.log(` • ${b.name.padEnd(12)} - ${b.title.padEnd(24)} (${b.endpoints.length} endpoints, ${b.metrics.reductionPercent}% savings)`);
+    }
+  });
+
+const AUTH_FILE_PATH = path.join(os.homedir(), '.splice', 'auth.json');
+
+program
+  .command('login')
+  .description('Authenticate your local Splice CLI session')
+  .option('--api <url>', 'Splice Hub API URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .option('-e, --email <email>', 'Developer email address')
+  .action(async (options: { api: string; email?: string }) => {
+    const apiBase = options.api.replace(/\/$/, '');
+    let email = (options.email || '').trim().toLowerCase();
+
+    if (!email) {
+      const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+      email = await new Promise<string>((resolve) => {
+        rl.question('Developer email: ', (ans) => {
+          rl.close();
+          resolve(ans.trim().toLowerCase());
+        });
+      });
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      console.error('❌ Please enter a valid email address.');
+      process.exit(1);
+    }
+
+    try {
+      const res = await fetch(`${apiBase}/api/auth/send-verification`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, redirect: '/dashboard' }),
+        signal: AbortSignal.timeout(5000),
+      });
+      const data: any = await res.json().catch(() => ({}));
+      if (data?.sent) {
+        console.log(`\n✉️  Verification link sent from Splice-Welcome@postpipe.in to ${email}.`);
+      } else if (data?.devVerifyUrl) {
+        console.log(`\n🔗 Open this link to verify locally:\n   ${data.devVerifyUrl}`);
+      } else {
+        console.log(`\n🌐 Complete sign-in in your browser: ${apiBase}/login`);
+      }
+    } catch {
+      console.log(`\n🌐 Open ${apiBase}/login in your browser to sign in with Google, GitHub, or Email.`);
+    }
+
+    await fs.mkdir(path.dirname(AUTH_FILE_PATH), { recursive: true });
+    await fs.writeFile(
+      AUTH_FILE_PATH,
+      JSON.stringify({ email, apiUrl: apiBase, updatedAt: new Date().toISOString() }, null, 2),
+      'utf-8'
+    );
+    console.log(`✅ CLI profile saved for ${email} at ${AUTH_FILE_PATH}\n`);
+  });
+
+program
+  .command('logout')
+  .description('Clear your local Splice CLI authentication')
+  .action(async () => {
+    try {
+      await fs.unlink(AUTH_FILE_PATH);
+      console.log('✅ Logged out of Splice CLI.');
+    } catch {
+      console.log('ℹ️  No active Splice CLI session found.');
+    }
+  });
+
+program
+  .command('whoami')
+  .description('Display the currently configured Splice CLI account')
+  .action(async () => {
+    try {
+      const raw = await fs.readFile(AUTH_FILE_PATH, 'utf-8');
+      const data = JSON.parse(raw);
+      console.log(`Signed in as ${data.email} (${data.apiUrl})`);
+    } catch {
+      console.log('Not signed in. Run: npx @splice-mcp/splice login');
     }
   });
 

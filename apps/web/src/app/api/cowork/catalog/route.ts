@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
+import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
 
 export async function GET() {
   try {

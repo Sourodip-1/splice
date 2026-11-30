@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCoworkBundleById } from '@postpipe/splice-store';
+import { getCoworkBundleById } from '@splice-mcp/store';
 
 const CURATED_BUNDLES: Record<string, any> = {
   bundle_docker_slack: {

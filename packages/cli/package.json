@@ -1,19 +1,29 @@
 {
-  "name": "@postpipe/splice",
-  "version": "0.1.0",
+  "name": "@splice-mcp/splice",
+  "version": "0.1.2",
   "description": "Local-first CLI for Splice Code Mode MCP servers",
   "type": "module",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
     "splice": "bin/splice.js"
   },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "Apache-2.0",
   "scripts": {
     "build": "tsc && chmod +x bin/splice.js",
     "start": "node bin/splice.js"
   },
   "dependencies": {
-    "@postpipe/splice-core": "*",
-    "@postpipe/splice-store": "*",
+    "@splice-mcp/core": "^0.1.0",
+    "@splice-mcp/store": "^0.1.0",
     "commander": "^13.1.0"
   },
   "devDependencies": {
@@ -21,4 +31,3 @@
     "typescript": "^5.7.3"
   }
 }
-

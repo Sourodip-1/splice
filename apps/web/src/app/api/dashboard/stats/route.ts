@@ -4,7 +4,7 @@ import {
   getUserMarketplaceMcps,
   getUserMarketplaceBundles,
   getUserProfile,
-} from '@postpipe/splice-store';
+} from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
 export async function GET(req: NextRequest) {

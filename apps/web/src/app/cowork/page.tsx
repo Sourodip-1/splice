@@ -13,7 +13,7 @@ import { MarketplaceSkeleton } from '@/components/marketplace/MarketplaceSkeleto
 import { MarketplaceEmptyState } from '@/components/marketplace/MarketplaceEmptyState';
 import { DynamicBentoGrid, type BentoSignal } from '@/components/bento/DynamicBentoGrid';
 import { Layers, Grid, ArrowRight, TrendingUp, Clock } from 'lucide-react';
-import type { DbMarketplaceBundle } from '@postpipe/splice-store';
+import type { DbMarketplaceBundle } from '@splice-mcp/store';
 
 function CoworkMarketplaceContent() {
   const router = useRouter();

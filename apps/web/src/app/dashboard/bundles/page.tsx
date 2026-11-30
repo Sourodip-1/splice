@@ -6,7 +6,7 @@ import { Layers, Plus, Trash2, ExternalLink, Bookmark, Search, Terminal, Check, 
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { ChakraWeaveButton } from '@/components/CraftButtons';
-import type { DbMarketplaceBundle } from '@postpipe/splice-store';
+import type { DbMarketplaceBundle } from '@splice-mcp/store';
 
 export default function MyBundlesPage() {
   const [bundles, setBundles] = useState<DbMarketplaceBundle[]>([]);
@@ -57,7 +57,7 @@ export default function MyBundlesPage() {
   };
 
   const copyCli = (b: DbMarketplaceBundle) => {
-    navigator.clipboard.writeText(`npx @postpipe/splice run ${b.slug || b.id}`);
+    navigator.clipboard.writeText(`npx @splice-mcp/splice run ${b.slug || b.id}`);
     setCopiedId(b.id);
     setTimeout(() => setCopiedId(null), 2000);
   };

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MandalaPlusButton } from '@/components/CraftButtons';
-import { listSpliceBundles, listCommunityMcps } from '@postpipe/splice-store';
+import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
 import StoreCatalog from './StoreCatalog';
 import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 

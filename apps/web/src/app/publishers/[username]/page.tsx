@@ -16,7 +16,7 @@ import {
 import { MarketplaceMcpCard } from '@/components/marketplace/MarketplaceMcpCard';
 import { MarketplaceBundleCard } from '@/components/marketplace/MarketplaceBundleCard';
 import { SpliceLoader } from '@/components/SpliceLoader';
-import type { DbMarketplaceMcp, DbMarketplaceBundle } from '@postpipe/splice-store';
+import type { DbMarketplaceMcp, DbMarketplaceBundle } from '@splice-mcp/store';
 
 interface PublisherPageProps {
   params: Promise<{ username: string }>;

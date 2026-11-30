@@ -316,7 +316,7 @@ interface KolamCliButtonProps {
 }
 
 export function KolamCliButton({
-  command = 'npx @postpipe/splice serve ./openapi.json',
+  command = 'npx @splice-mcp/splice serve ./openapi.json',
   className = '',
 }: KolamCliButtonProps) {
   const [copied, setCopied] = useState(false);

@@ -4,7 +4,7 @@ import {
   getSpliceBundle,
   getMarketplaceBundleByIdOrSlug,
   getMarketplaceMcpByIdOrSlug,
-} from '@postpipe/splice-store';
+} from '@splice-mcp/store';
 
 export interface MarketplaceToolEntry {
   id: string;
@@ -54,6 +54,54 @@ export async function loadLocalDotEnv(cwd = process.cwd()): Promise<void> {
   }
 }
 
+const KNOWN_SERVICE_AUTH_ENV: Record<string, string[]> = {
+  stripe: ['STRIPE_SECRET_KEY'],
+  github: ['GITHUB_TOKEN'],
+  slack: ['SLACK_BOT_TOKEN'],
+  linear: ['LINEAR_API_KEY'],
+  notion: ['NOTION_API_KEY'],
+  twilio: ['TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN'],
+  resend: ['RESEND_API_KEY'],
+  openai: ['OPENAI_API_KEY'],
+  anthropic: ['ANTHROPIC_API_KEY'],
+  sentry: ['SENTRY_AUTH_TOKEN'],
+  supabase: ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY'],
+  neon: ['NEON_API_KEY'],
+  postgres: ['DATABASE_URL'],
+  postgresql: ['DATABASE_URL'],
+  cloudflare: ['CLOUDFLARE_API_TOKEN'],
+  digitalocean: ['DIGITALOCEAN_TOKEN'],
+  vercel: ['VERCEL_TOKEN'],
+  netlify: ['NETLIFY_AUTH_TOKEN'],
+  zoom: ['ZOOM_OAUTH_TOKEN'],
+  asana: ['ASANA_ACCESS_TOKEN'],
+  postman: ['POSTMAN_API_KEY'],
+  gitlab: ['GITLAB_TOKEN'],
+  bitbucket: ['BITBUCKET_TOKEN'],
+  atlassian: ['ATLASSIAN_API_TOKEN'],
+  jira: ['JIRA_API_TOKEN'],
+  sendgrid: ['SENDGRID_API_KEY'],
+  spotify: ['SPOTIFY_ACCESS_TOKEN'],
+  'brave-search': ['BRAVE_API_KEY'],
+  brave: ['BRAVE_API_KEY'],
+};
+
+function inferRequiredEnv(slug: string, explicitEnv?: string[]): string[] {
+  if (Array.isArray(explicitEnv) && explicitEnv.length > 0) {
+    return explicitEnv;
+  }
+  const clean = slug.toLowerCase().replace(/^[@/]/, '');
+  if (KNOWN_SERVICE_AUTH_ENV[clean]) {
+    return KNOWN_SERVICE_AUTH_ENV[clean];
+  }
+  for (const [key, vars] of Object.entries(KNOWN_SERVICE_AUTH_ENV)) {
+    if (clean === key || clean.startsWith(`${key}-`) || clean.endsWith(`-${key}`)) {
+      return vars;
+    }
+  }
+  return [];
+}
+
 function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
   const manifest = mcp.manifest || {};
   const rawTools: any[] = Array.isArray(manifest.tools)
@@ -71,9 +119,11 @@ function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
     inputSchema: t.inputSchema || { type: 'object', properties: {} },
   }));
 
-  const requiredEnv: string[] = Array.isArray(manifest.auth?.requiredEnv)
+  const explicitEnv: string[] = Array.isArray(manifest.auth?.requiredEnv)
     ? manifest.auth.requiredEnv
-    : [];
+    : Array.isArray(manifest.requiredEnv)
+      ? manifest.requiredEnv
+      : [];
 
   return {
     kind: 'mcp',
@@ -82,7 +132,7 @@ function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
     description: mcp.shortDescription || mcp.short_description || mcp.description || '',
     mcps: [serviceName],
     tools,
-    requiredEnv,
+    requiredEnv: inferRequiredEnv(serviceName, explicitEnv),
   };
 }
 
@@ -161,7 +211,7 @@ export async function resolveMarketplaceTarget(
     // Continue to next resolver
   }
 
-  // 2. Try Marketplace MCP API
+  // 2. Try Marketplace MCP API (enrich with compiled SpliceBundle endpoints if fuller)
   try {
     const res = await fetch(`${apiUrl}/api/marketplace/mcps/${encodeURIComponent(cleanTarget)}`, {
       signal: AbortSignal.timeout(4000),
@@ -169,7 +219,19 @@ export async function resolveMarketplaceTarget(
     if (res.ok) {
       const data = await res.json();
       if (data?.mcp) {
-        return normalizeMcpToArtifact(data.mcp);
+        const artifact = normalizeMcpToArtifact(data.mcp);
+        const compiled = await getSpliceBundle(cleanTarget);
+        if (compiled && compiled.endpoints.length > artifact.tools.length) {
+          artifact.title = compiled.title || artifact.title;
+          artifact.tools = compiled.endpoints.map((ep) => ({
+            id: `${compiled.name}.${ep.id}`,
+            service: compiled.name,
+            name: ep.id,
+            description: ep.summary || `${ep.method.toUpperCase()} ${ep.path}`,
+            inputSchema: { type: 'object', properties: {} },
+          }));
+        }
+        return artifact;
       }
     }
   } catch {
@@ -191,7 +253,7 @@ export async function resolveMarketplaceTarget(
     // Continue to direct store fallback
   }
 
-  // 4. Direct @postpipe/splice-store DB fallback (when DATABASE_URL is set locally)
+  // 4. Direct @splice-mcp/store DB fallback (when DATABASE_URL is set locally)
   if (process.env.DATABASE_URL) {
     try {
       const dbBundle = await getMarketplaceBundleByIdOrSlug(cleanTarget);
@@ -206,7 +268,19 @@ export async function resolveMarketplaceTarget(
 
       const dbMcp = await getMarketplaceMcpByIdOrSlug(cleanTarget);
       if (dbMcp) {
-        return normalizeMcpToArtifact(dbMcp);
+        const artifact = normalizeMcpToArtifact(dbMcp);
+        const compiled = await getSpliceBundle(cleanTarget);
+        if (compiled && compiled.endpoints.length > artifact.tools.length) {
+          artifact.title = compiled.title || artifact.title;
+          artifact.tools = compiled.endpoints.map((ep) => ({
+            id: `${compiled.name}.${ep.id}`,
+            service: compiled.name,
+            name: ep.id,
+            description: ep.summary || `${ep.method.toUpperCase()} ${ep.path}`,
+            inputSchema: { type: 'object', properties: {} },
+          }));
+        }
+        return artifact;
       }
     } catch {
       // Ignore DB fallback errors
@@ -229,7 +303,7 @@ export async function resolveMarketplaceTarget(
         description: ep.summary || `${ep.method.toUpperCase()} ${ep.path}`,
         inputSchema: { type: 'object', properties: {} },
       })),
-      requiredEnv: [],
+      requiredEnv: inferRequiredEnv(localBundle.name),
     };
   }
 

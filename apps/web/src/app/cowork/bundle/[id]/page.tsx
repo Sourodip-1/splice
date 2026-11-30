@@ -24,7 +24,7 @@ import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection'
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { useAuth } from '@/context/AuthContext';
-import type { DbMarketplaceBundle, DbReview } from '@postpipe/splice-store';
+import type { DbMarketplaceBundle, DbReview } from '@splice-mcp/store';
 
 interface BundleDetailPageProps {
   params: Promise<{ id: string }>;
@@ -134,7 +134,7 @@ export default function BundleDetailPage({ params }: BundleDetailPageProps) {
   };
 
   const copyCliCommand = () => {
-    navigator.clipboard.writeText(`npx @postpipe/splice run ${bundle?.slug || id}`);
+    navigator.clipboard.writeText(`npx @splice-mcp/splice run ${bundle?.slug || id}`);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
   };
@@ -153,7 +153,7 @@ Required Environment Variables: ${(Array.isArray(bundle.requiredEnv) ? bundle.re
 Add this server to my MCP configuration:
 - Name: splice-${bundle.slug || bundle.id}
 - Command: npx
-- Args: ["-y", "@postpipe/splice", "run", "${bundle.slug || bundle.id}"]
+- Args: ["-y", "@splice-mcp/splice", "run", "${bundle.slug || bundle.id}"]
 
 Instructions:
 1. Locate or create my project's MCP configuration file (e.g. .cursor/mcp.json, claude_desktop_config.json, or antigravity.json).
@@ -206,7 +206,7 @@ Instructions:
         mcpServers: {
           [`splice-${bundle.slug || bundle.id}`]: {
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', bundle.slug || bundle.id],
+            args: ['-y', `@splice-mcp/splice`, 'run', bundle.slug || bundle.id],
             env: Object.fromEntries(envList.map((e) => [e, `YOUR_${e}`])),
           },
         },
@@ -219,7 +219,7 @@ Instructions:
         mcpServers: {
           [`splice-${bundle.slug || bundle.id}`]: {
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', bundle.slug || bundle.id],
+            args: ['-y', `@splice-mcp/splice`, 'run', bundle.slug || bundle.id],
             env: Object.fromEntries(envList.map((e) => [e, `YOUR_${e}`])),
           },
         },
@@ -233,7 +233,7 @@ Instructions:
           servers: {
             [`splice-${bundle.slug || bundle.id}`]: {
               command: 'npx',
-              args: ['-y', `@postpipe/splice`, 'run', bundle.slug || bundle.id],
+              args: ['-y', `@splice-mcp/splice`, 'run', bundle.slug || bundle.id],
             },
           },
         },
@@ -247,7 +247,7 @@ Instructions:
           [`splice-${bundle.slug || bundle.id}`]: {
             type: 'stdio',
             command: 'npx',
-            args: ['-y', `@postpipe/splice`, 'run', bundle.slug || bundle.id],
+            args: ['-y', `@splice-mcp/splice`, 'run', bundle.slug || bundle.id],
           },
         },
       },

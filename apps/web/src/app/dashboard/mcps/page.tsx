@@ -6,7 +6,7 @@ import { Cpu, Plus, Trash2, ExternalLink, Bookmark, Search, AlertCircle, Pencil 
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { MandalaPlusButton } from '@/components/CraftButtons';
-import type { DbMarketplaceMcp } from '@postpipe/splice-store';
+import type { DbMarketplaceMcp } from '@splice-mcp/store';
 
 export default function MyMcpsPage() {
   const [mcps, setMcps] = useState<DbMarketplaceMcp[]>([]);

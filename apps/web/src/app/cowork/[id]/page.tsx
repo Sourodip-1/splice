@@ -82,7 +82,7 @@ export default function BundleSharePage() {
   const bundleReference = bundle.id;
 
   const getIdeConfig = () => {
-    const args = ['-y', '@postpipe/splice', 'cowork', bundleReference];
+    const args = ['-y', '@splice-mcp/splice', 'cowork', bundleReference];
 
     if (activeIde === 'cursor' || activeIde === 'claude') {
       return JSON.stringify(
@@ -131,9 +131,9 @@ export default function BundleSharePage() {
   };
 
   const currentCode = getIdeConfig();
-  const cliInjectionCmd = `npx @postpipe/splice cowork ${bundleReference}`;
-  const aiPrompt = `Configure the @postpipe/splice CoWork MCP server for "${bundle.title}" weaving [${mcps.join(', ')}].
-Command: npx -y @postpipe/splice cowork ${bundleReference}
+  const cliInjectionCmd = `npx @splice-mcp/splice cowork ${bundleReference}`;
+  const aiPrompt = `Configure the @splice-mcp/splice CoWork MCP server for "${bundle.title}" weaving [${mcps.join(', ')}].
+Command: npx -y @splice-mcp/splice cowork ${bundleReference}
 This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,500 tokens.`;
 
   const handleCopyCode = () => {
@@ -356,7 +356,7 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
             </div>
 
             <span className="font-mono text-[11px] text-achromatic-muted">
-              <code>npx @postpipe/splice cowork {bundleReference}</code>
+              <code>npx @splice-mcp/splice cowork {bundleReference}</code>
             </span>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSpliceBundle } from '@postpipe/splice-store';
+import { getSpliceBundle } from '@splice-mcp/store';
 
 export async function POST(req: NextRequest) {
   const startTime = performance.now();

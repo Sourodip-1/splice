@@ -6,7 +6,7 @@ import { Bookmark, Check, Copy, Layers } from 'lucide-react';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
-import type { DbMarketplaceBundle } from '@postpipe/splice-store';
+import type { DbMarketplaceBundle } from '@splice-mcp/store';
 import type { BentoVariant } from '@/components/bento/DynamicBentoGrid';
 
 interface MarketplaceBundleCardProps {
@@ -63,7 +63,7 @@ export function MarketplaceBundleCard({
     }
   };
 
-  const cliCmd = `npx @postpipe/splice run ${bundle.slug || bundle.id}`;
+  const cliCmd = `npx @splice-mcp/splice run ${bundle.slug || bundle.id}`;
 
   const copyCliCommand = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -88,7 +88,7 @@ export function MarketplaceBundleCard({
     e.preventDefault();
     e.stopPropagation();
     const bundleSlug = bundle.slug || bundle.id;
-    const promptText = `Add and configure the @postpipe/splice CoWork bundle "${bundle.title}" (${bundleSlug}).\nRun command: npx @postpipe/splice run ${bundleSlug}\nIncluded MCPs: ${mcpsList.join(', ')}.`;
+    const promptText = `Add and configure the @splice-mcp/splice CoWork bundle "${bundle.title}" (${bundleSlug}).\nRun command: npx @splice-mcp/splice run ${bundleSlug}\nIncluded MCPs: ${mcpsList.join(', ')}.`;
     navigator.clipboard?.writeText(promptText);
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1800);

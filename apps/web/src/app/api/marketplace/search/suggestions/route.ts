@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@postpipe/splice-store';
+import { getDb } from '@splice-mcp/store';
 
 export async function GET(req: NextRequest) {
   try {

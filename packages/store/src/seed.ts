@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CURATED_APIS, ingestSpec } from './crawler.js';
-import { compileToSplice, SpliceBundle } from '@postpipe/splice-core';
+import { compileToSplice, SpliceBundle } from '@splice-mcp/core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

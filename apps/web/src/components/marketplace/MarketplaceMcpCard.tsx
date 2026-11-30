@@ -6,7 +6,7 @@ import { Bookmark } from 'lucide-react';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
-import type { DbMarketplaceMcp } from '@postpipe/splice-store';
+import type { DbMarketplaceMcp } from '@splice-mcp/store';
 
 interface MarketplaceMcpCardProps {
   mcp: DbMarketplaceMcp;
@@ -65,7 +65,7 @@ export function MarketplaceMcpCard({
   const handleCopyCli = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText(`npx @postpipe/splice add ${mcp.slug}`);
+    navigator.clipboard.writeText(`npx @splice-mcp/splice add ${mcp.slug}`);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
   };
@@ -73,7 +73,7 @@ export function MarketplaceMcpCard({
   const handleCopyPrompt = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const promptText = `Add and configure the @postpipe/splice MCP server for "${mcp.name}" (${mcp.slug}).\nInstall command: npx @postpipe/splice add ${mcp.slug}`;
+    const promptText = `Add and configure the @splice-mcp/splice MCP server for "${mcp.name}" (${mcp.slug}).\nInstall command: npx @splice-mcp/splice add ${mcp.slug}`;
     navigator.clipboard.writeText(promptText);
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1800);

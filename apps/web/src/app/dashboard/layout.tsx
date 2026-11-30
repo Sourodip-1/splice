@@ -12,7 +12,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router = useRouter();
   const { user, isAuthenticated, loading } = useAuth();
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [checkingOnboarding, setCheckingOnboarding] = useState(true);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
@@ -38,14 +37,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
   }, [loading, isAuthenticated, router]);
 
-  // Check if first-time user needs onboarding
+  // Check if first-time user needs onboarding (non-blocking)
   useEffect(() => {
     async function checkUserOnboarding() {
-      if (!isAuthenticated || !user) {
-        setCheckingOnboarding(false);
-        return;
-      }
-
+      if (!isAuthenticated || !user) return;
       try {
         const res = await fetch('/api/user/profile');
         if (res.ok) {
@@ -56,8 +51,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         }
       } catch (err) {
         console.error('Failed to check onboarding state:', err);
-      } finally {
-        setCheckingOnboarding(false);
       }
     }
 
@@ -66,19 +59,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
   }, [isAuthenticated, user]);
 
-  if (loading || (isAuthenticated && checkingOnboarding)) {
+  if (loading || !isAuthenticated) {
     return (
       <div className="min-h-screen bg-achromatic-bg text-achromatic-ink flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <SpliceLoader className="w-12 h-12" />
-          <p className="font-mono text-xs text-achromatic-muted">Loading your workspace...</p>
+          <SpliceLoader className="w-10 h-10" />
+          <p className="font-sans text-xs text-achromatic-muted">
+            {loading ? 'Loading your workspace...' : 'Redirecting to sign in...'}
+          </p>
         </div>
       </div>
     );
-  }
-
-  if (!isAuthenticated) {
-    return null;
   }
 
   return (

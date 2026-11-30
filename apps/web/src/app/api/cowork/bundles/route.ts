@@ -5,7 +5,7 @@ import {
   upsertCoworkBundle,
   deleteCoworkBundle,
   DbCoworkBundle,
-} from '@postpipe/splice-store';
+} from '@splice-mcp/store';
 
 const CURATED_BUNDLES: Array<Omit<DbCoworkBundle, 'userId' | 'createdAt' | 'updatedAt'>> = [
   {

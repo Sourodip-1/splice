@@ -11,7 +11,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "seed": "npm run seed --workspace=@postpipe/splice-store",
+    "seed": "npm run seed --workspace=@splice-mcp/store",
     "dev:web": "npm run dev --workspace=@postpipe/splice-web",
     "flood": "node --env-file=.env scripts/flood-all.js"
   },
