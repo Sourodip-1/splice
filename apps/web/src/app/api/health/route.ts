@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getDb, listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
+import { getDb } from '@splice-mcp/store';
 
 export async function GET() {
   const startTime = Date.now();
@@ -7,18 +7,20 @@ export async function GET() {
     const sql = getDb();
     let dbStatus = 'disconnected';
     let dbTime = null;
+    let totalSplices = 0;
+    let totalCommunity = 0;
 
     if (sql) {
-      const ping = await sql`SELECT NOW() as now, current_database() as db`;
+      const [ping, spliceCount, commCount] = await Promise.all([
+        sql`SELECT NOW() as now`,
+        sql`SELECT COUNT(*)::int as count FROM splices`,
+        sql`SELECT COUNT(*)::int as count FROM community_mcps`,
+      ]);
       dbStatus = 'connected';
-      dbTime = ping[0]?.now;
+      dbTime = ping[0]?.now || null;
+      totalSplices = Number(spliceCount[0]?.count || 0);
+      totalCommunity = Number(commCount[0]?.count || 0);
     }
-
-    const [bundles, community] = await Promise.all([
-      listSpliceBundles(),
-      listCommunityMcps(),
-    ]);
-    const durationMs = Date.now() - startTime;
 
     return NextResponse.json({
       status: 'ok',
@@ -30,38 +32,19 @@ export async function GET() {
         serverTime: dbTime,
       },
       catalog: {
-        totalSplices: bundles.length,
-        totalCommunity: community.length,
-        totalAll: bundles.length + community.length,
+        totalSplices,
+        totalCommunity,
+        totalAll: totalSplices + totalCommunity,
       },
-      bundles: {
-        total: bundles.length,
-        items: bundles.map(b => ({
-          name: b.name,
-          title: b.title,
-          endpoints: b.endpoints.length,
-          reductionPercent: b.metrics.reductionPercent,
-        })),
-      },
-      community: {
-        total: community.length,
-        items: community.slice(0, 10).map(c => ({
-          slug: c.slug,
-          title: c.title,
-          category: c.category,
-          githubUrl: c.githubUrl,
-        })),
-      },
-      latencyMs: durationMs,
+      latencyMs: Date.now() - startTime,
     });
   } catch (err: any) {
     return NextResponse.json(
       {
         status: 'error',
-        error: err.message,
+        error: err?.message || 'Health check failed',
       },
       { status: 500 }
     );
   }
 }
-

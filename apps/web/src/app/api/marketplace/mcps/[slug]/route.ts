@@ -22,10 +22,14 @@ export async function GET(
       return NextResponse.json({ error: 'MCP server not found' }, { status: 404 });
     }
 
+    const session = await getServerSession();
+    if ((mcp.isDraft || !mcp.isPublic) && mcp.userId !== session?.id) {
+      return NextResponse.json({ error: 'MCP server not found' }, { status: 404 });
+    }
+
     // Increment view count asynchronously
     incrementMcpViews(mcp.id);
 
-    const session = await getServerSession();
     let saved = false;
     if (session?.id) {
       saved = await isItemSaved(session.id, 'mcp', mcp.id);

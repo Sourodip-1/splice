@@ -192,7 +192,7 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
  */
 export async function resolveMarketplaceTarget(
   target: string,
-  apiUrl = process.env.SPLICE_API_URL || 'http://localhost:3000'
+  apiUrl = process.env.SPLICE_API_URL || 'https://splice.postpipe.in'
 ): Promise<ResolvedMarketplaceArtifact | null> {
   const cleanTarget = target.trim();
 

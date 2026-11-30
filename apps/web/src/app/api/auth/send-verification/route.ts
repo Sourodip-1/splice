@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const origin =
       process.env.NEXT_PUBLIC_APP_URL ||
       req.nextUrl.origin ||
-      'http://localhost:3000';
+      'https://splice.postpipe.in';
 
     const token = createEmailVerificationToken(email, redirect);
     const verifyUrl = `${origin.replace(/\/$/, '')}/api/auth/verify?token=${encodeURIComponent(token)}`;

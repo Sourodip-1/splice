@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(req: NextRequest) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
-  const origin = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin || 'http://localhost:3000';
+  const origin = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin || 'https://splice.postpipe.in';
   const baseUrl = origin.replace(/\/$/, '');
   const redirectAfter = req.nextUrl.searchParams.get('redirect') || '/dashboard';
 
@@ -32,6 +32,7 @@ export async function GET(req: NextRequest) {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       maxAge: 60 * 10,
     }
   );

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { upsertUser } from '@splice-mcp/store';
-import { SESSION_COOKIE_NAME, AuthSessionUser } from '@/lib/auth-types';
+import { attachSessionCookies, AuthSessionUser } from '@/lib/auth';
 import { verifyEmailVerificationToken } from '@/lib/email-verification';
 
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token') || '';
-  const origin = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin || 'http://localhost:3000';
+  const origin = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin || 'https://splice.postpipe.in';
   const baseUrl = origin.replace(/\/$/, '');
 
   const payload = verifyEmailVerificationToken(token);
@@ -32,14 +32,7 @@ export async function GET(req: NextRequest) {
 
     const targetPath = payload.redirect.startsWith('/') ? payload.redirect : '/dashboard';
     const response = NextResponse.redirect(`${baseUrl}${targetPath}`);
-
-    response.cookies.set(SESSION_COOKIE_NAME, encodeURIComponent(JSON.stringify(user)), {
-      path: '/',
-      maxAge: 60 * 60 * 24 * 30,
-      sameSite: 'lax',
-      httpOnly: false,
-    });
-
+    attachSessionCookies(response, user);
     return response;
   } catch (err: any) {
     console.error('[Auth Verify] Error:', err);

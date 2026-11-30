@@ -25,7 +25,7 @@ const program = new Command();
 program
   .name('splice')
   .description('Splice by Postpipe - The ultra-lean Code Mode MCP engine')
-  .version('0.1.2');
+  .version('0.1.3');
 
 program
   .command('serve')
@@ -349,7 +349,7 @@ program
   .argument('<target>', 'Marketplace MCP slug, Bundle slug, or Bundle ID (e.g. google-stitch, fullstack-nextjs-postgres)')
   .option('-p, --port <number>', 'Serve over HTTP on this port instead of stdio')
   .option('--stdio', 'Force stdio JSON-RPC mode even in an interactive terminal', false)
-  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'https://splice.postpipe.in')
   .action(async (target: string, options: { port?: string; stdio?: boolean; api: string }) => {
     await loadLocalDotEnv();
     const artifact = await resolveMarketplaceTarget(target, options.api);
@@ -447,7 +447,7 @@ program
   .argument('<target>', 'Marketplace MCP slug or Bundle slug/ID')
   .option('-c, --client <ide>', 'Target IDE (cursor, claude, antigravity, windsurf, vscode, claude-code)')
   .option('--print', 'Only print the JSON config without modifying files', false)
-  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'https://splice.postpipe.in')
   .action(async (target: string, options: { client?: string; print?: boolean; api: string }) => {
     await loadLocalDotEnv();
     const artifact = await resolveMarketplaceTarget(target, options.api);
@@ -498,7 +498,7 @@ program
     } else {
       // Try resolving as bundle ID from DB or API
       try {
-        const apiUrl = process.env.SPLICE_API_URL || 'http://localhost:3000';
+        const apiUrl = process.env.SPLICE_API_URL || 'https://splice.postpipe.in';
         const res = await fetch(`${apiUrl}/api/cowork/bundles/${target}`, { signal: AbortSignal.timeout(3000) });
         if (res.ok) {
           const data = await res.json();
@@ -513,7 +513,7 @@ program
 
       if (slugs.length === 0) {
         try {
-          const apiUrl = process.env.SPLICE_API_URL || 'http://localhost:3000';
+          const apiUrl = process.env.SPLICE_API_URL || 'https://splice.postpipe.in';
           const res = await fetch(`${apiUrl}/api/marketplace/bundles/${encodeURIComponent(target)}`, { signal: AbortSignal.timeout(3000) });
           if (res.ok) {
             const data = await res.json();
@@ -825,7 +825,7 @@ program
   .command('list')
   .description('List available pre-compiled Splice bundles or Marketplace items')
   .option('-m, --marketplace', 'Fetch live Bundles & MCPs from the Splice Marketplace API', false)
-  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .option('--api <url>', 'Splice Marketplace API base URL', process.env.SPLICE_API_URL || 'https://splice.postpipe.in')
   .action(async (options: { marketplace: boolean; api: string }) => {
     if (options.marketplace) {
       try {
@@ -864,7 +864,7 @@ const AUTH_FILE_PATH = path.join(os.homedir(), '.splice', 'auth.json');
 program
   .command('login')
   .description('Authenticate your local Splice CLI session')
-  .option('--api <url>', 'Splice Hub API URL', process.env.SPLICE_API_URL || 'http://localhost:3000')
+  .option('--api <url>', 'Splice Hub API URL', process.env.SPLICE_API_URL || 'https://splice.postpipe.in')
   .option('-e, --email <email>', 'Developer email address')
   .action(async (options: { api: string; email?: string }) => {
     const apiBase = options.api.replace(/\/$/, '');

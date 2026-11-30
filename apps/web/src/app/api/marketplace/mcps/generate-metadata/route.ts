@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getServerSession } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
   try {
+    const session = await getServerSession();
+    if (!session?.id) {
+      return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+    }
     const { name, rawInput, tools = [] } = await req.json();
 
     const nvidiaKey = (process.env.NVIDIA_MISTRAL_KEY || process.env.NVIDIA_API_KEY || '').trim();

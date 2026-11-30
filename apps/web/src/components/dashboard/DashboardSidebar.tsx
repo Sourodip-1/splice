@@ -143,11 +143,10 @@ export function DashboardSidebar({
       <aside
         data-lenis-prevent="true"
         onWheel={(e) => e.stopPropagation()}
-        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col h-screen bg-achromatic-surface border-r border-achromatic-border overscroll-contain overflow-hidden transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isMobileOpen
+        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col h-screen bg-achromatic-surface border-r border-achromatic-border overscroll-contain overflow-hidden transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isMobileOpen
             ? 'translate-x-0 w-72 shadow-2xl'
             : '-translate-x-full lg:translate-x-0'
-        } ${isCollapsed ? 'lg:w-20' : 'lg:w-64'}`}
+          } ${isCollapsed ? 'lg:w-20' : 'lg:w-64'}`}
       >
         {/* Top Header / Brand */}
         <div className="shrink-0 flex items-center justify-between px-3.5 py-4 border-b border-achromatic-border h-16">
@@ -210,78 +209,82 @@ export function DashboardSidebar({
         <div className="shrink-0 p-3">
           <Link
             href="/cowork"
-            className={`flex items-center rounded-xl border border-saffron/30 bg-saffron/5 hover:bg-saffron/10 text-saffron text-xs font-mono transition-colors overflow-hidden ${
-              isCollapsed ? 'w-10 h-10 mx-auto justify-center gap-0 px-0' : 'gap-2.5 px-3.5 py-2'
-            }`}
+            className={`flex items-center rounded-xl border border-saffron/30 bg-saffron/5 hover:bg-saffron/10 text-saffron text-xs font-mono transition-colors overflow-hidden ${isCollapsed ? 'w-10 h-10 mx-auto justify-center gap-0 px-0' : 'gap-2.5 px-3.5 py-2'
+              }`}
             title="Explore Public Marketplace"
           >
             <Compass className="w-4 h-4 shrink-0" />
             <span
-              className={`font-semibold whitespace-nowrap transition-opacity duration-200 ${
-                isCollapsed ? 'hidden' : 'opacity-100'
-              }`}
+              className={`font-semibold whitespace-nowrap transition-opacity duration-200 ${isCollapsed ? 'hidden' : 'opacity-100'
+                }`}
             >
               Explore CoWork
             </span>
           </Link>
         </div>
 
-        {/* Navigation Links Scrollable: expands to fill all available vertical height */}
-        <div
-          data-lenis-prevent="true"
-          onWheel={(e) => e.stopPropagation()}
-          className="flex-1 min-h-0 px-3 py-2 space-y-6 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar"
-          style={{ overscrollBehavior: 'contain' }}
-        >
-          {NAV_SECTIONS.map((section) => (
-            <div key={section.title}>
-              <h4
-                className={`px-3 mb-2 text-[10px] font-mono font-semibold uppercase tracking-wider text-achromatic-muted whitespace-nowrap transition-opacity duration-200 ${
-                  isCollapsed ? 'opacity-0 h-0 mb-0 overflow-hidden' : 'opacity-100'
-                }`}
-              >
-                {section.title}
-              </h4>
+        {/* Navigation Links Scrollable with sidebar-bg blur edge */}
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-achromatic-surface via-achromatic-surface/80 to-transparent"
+          />
+          <div
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
+            className="flex-1 min-h-0 px-3 py-4 space-y-6 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar"
+            style={{ overscrollBehavior: 'contain' }}
+          >
+            {NAV_SECTIONS.map((section) => (
+              <div key={section.title}>
+                <h4
+                  className={`px-3 mb-2 text-[10px] font-mono font-semibold uppercase tracking-wider text-achromatic-muted whitespace-nowrap transition-opacity duration-200 ${isCollapsed ? 'opacity-0 h-0 mb-0 overflow-hidden' : 'opacity-100'
+                    }`}
+                >
+                  {section.title}
+                </h4>
 
-              <div className="space-y-1">
-                {section.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = pathname === item.href;
+                <div className="space-y-1">
+                  {section.items.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = pathname === item.href;
 
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`flex items-center rounded-xl text-xs font-mono transition-colors overflow-hidden ${
-                        isCollapsed
-                          ? 'w-10 h-10 mx-auto justify-center gap-0 px-0'
-                          : 'gap-3 px-3.5 py-2'
-                      } ${
-                        isActive
-                          ? 'bg-saffron text-white font-semibold shadow-xs'
-                          : 'text-achromatic-muted hover:text-achromatic-ink hover:bg-achromatic-bg'
-                      }`}
-                      title={item.label}
-                    >
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : ''}`} />
-                      <span
-                        className={`truncate whitespace-nowrap transition-opacity duration-200 ${
-                          isCollapsed ? 'hidden' : 'flex-1 opacity-100'
-                        }`}
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`flex items-center rounded-xl text-xs font-mono transition-colors overflow-hidden ${isCollapsed
+                            ? 'w-10 h-10 mx-auto justify-center gap-0 px-0'
+                            : 'gap-3 px-3.5 py-2'
+                          } ${isActive
+                            ? 'bg-saffron text-white font-semibold shadow-xs'
+                            : 'text-achromatic-muted hover:text-achromatic-ink hover:bg-achromatic-bg'
+                          }`}
+                        title={item.label}
                       >
-                        {item.label}
-                      </span>
-                      {!isCollapsed && item.badge && (
-                        <span className="px-1.5 py-0.2 rounded text-[10px] bg-black/10 dark:bg-white/10">
-                          {item.badge}
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : ''}`} />
+                        <span
+                          className={`truncate whitespace-nowrap transition-opacity duration-200 ${isCollapsed ? 'hidden' : 'flex-1 opacity-100'
+                            }`}
+                        >
+                          {item.label}
                         </span>
-                      )}
-                    </Link>
-                  );
-                })}
+                        {!isCollapsed && item.badge && (
+                          <span className="px-1.5 py-0.2 rounded text-[10px] bg-black/10 dark:bg-white/10">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-achromatic-surface via-achromatic-surface/80 to-transparent"
+          />
         </div>
 
         {/* Bottom User Bar */}
