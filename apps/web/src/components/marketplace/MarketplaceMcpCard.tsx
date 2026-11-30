@@ -7,6 +7,7 @@ import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
 import type { DbMarketplaceMcp } from '@splice-mcp/store';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 
 interface MarketplaceMcpCardProps {
   mcp: DbMarketplaceMcp;
@@ -65,9 +66,19 @@ export function MarketplaceMcpCard({
   const handleCopyCli = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigator.clipboard.writeText(`npx @splice-mcp/splice add ${mcp.slug}`);
+    const cli = `npx @splice-mcp/splice add ${mcp.slug}`;
+    navigator.clipboard.writeText(cli);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
+    dispatchEnvSetupGuide({
+      slug: mcp.slug,
+      title: mcp.name,
+      cli,
+      requiredEnv: getRequiredEnvVars(
+        mcp.slug,
+        (mcp.manifest as any)?.auth?.requiredEnv || (mcp.manifest as any)?.requiredEnv
+      ),
+    });
   };
 
   const handleCopyPrompt = (e: React.MouseEvent) => {

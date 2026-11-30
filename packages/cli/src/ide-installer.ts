@@ -101,20 +101,30 @@ function askQuestion(rl: readline.Interface, prompt: string): Promise<string> {
   });
 }
 
-export function buildServerEntry(artifact: ResolvedMarketplaceArtifact, includeTypeStdio = false) {
-  const envBlock = Object.fromEntries(artifact.requiredEnv.map((k) => [k, `\${${k}}`]));
+export function buildServerEntry(
+  artifact: ResolvedMarketplaceArtifact,
+  includeTypeStdio = false,
+  customEnv?: Record<string, string>
+) {
+  const envBlock =
+    artifact.requiredEnv.length > 0
+      ? Object.fromEntries(
+          artifact.requiredEnv.map((k) => [k, customEnv?.[k] || `\${${k}}`])
+        )
+      : undefined;
   return {
     ...(includeTypeStdio ? { type: 'stdio' } : {}),
     command: process.platform === 'win32' ? 'npx.cmd' : 'npx',
     args: ['-y', '@splice-mcp/splice', 'run', artifact.slug],
-    ...(artifact.requiredEnv.length > 0 ? { env: envBlock } : {}),
+    ...(envBlock ? { env: envBlock } : {}),
   };
 }
 
 export async function mergeIntoIdeConfig(
   target: IdeTarget,
   artifact: ResolvedMarketplaceArtifact,
-  mode: 'merge' | 'overwrite' = 'merge'
+  mode: 'merge' | 'overwrite' = 'merge',
+  customEnv?: Record<string, string>
 ): Promise<{ status: 'added' | 'updated' | 'merged'; configPath: string }> {
   let existing: Record<string, any> = {};
   try {
@@ -132,15 +142,23 @@ export async function mergeIntoIdeConfig(
       ? { ...existing[target.rootKey] }
       : {};
 
-  const newEntry = buildServerEntry(artifact, target.includeTypeStdio);
+  const newEntry = buildServerEntry(artifact, target.includeTypeStdio, customEnv);
   const hadEntry = Boolean(rootObj[artifact.slug]);
 
   if (hadEntry && mode === 'merge') {
     const prevEntry = rootObj[artifact.slug];
     const mergedEnv =
       newEntry.env || prevEntry.env
-        ? { ...(newEntry.env || {}), ...(prevEntry.env || {}) }
+        ? { ...(prevEntry.env || {}), ...(newEntry.env || {}) }
         : undefined;
+    // Keep existing real values unless overridden by newly entered customEnv values
+    if (mergedEnv && prevEntry.env) {
+      for (const [k, v] of Object.entries(prevEntry.env)) {
+        if (!customEnv?.[k] && typeof v === 'string' && v && !v.startsWith('${')) {
+          mergedEnv[k] = v;
+        }
+      }
+    }
     rootObj[artifact.slug] = {
       ...prevEntry,
       ...newEntry,
@@ -244,12 +262,42 @@ export async function installArtifactInteractive(
       // File doesn't exist yet; will create & write
     }
 
-    const res = await mergeIntoIdeConfig(chosen, artifact, mode);
+    // Prompt optionally for required environment variables (with Enter to skip)
+    const customEnv: Record<string, string> = {};
+    if (artifact.requiredEnv.length > 0) {
+      console.log(
+        `\n🔑 Configure API keys for "${artifact.slug}" (paste key directly without \${}, or press Enter to skip):`
+      );
+      for (const envKey of artifact.requiredEnv) {
+        const existingFromEnv = process.env[envKey];
+        const hint = existingFromEnv ? ' [Enter to use current env or paste new]' : ' [Enter to skip]';
+        const entered = await askQuestion(rl, `  • ${envKey}${hint}: `);
+        if (entered) {
+          // Strip accidental ${...} wrapper if pasted
+          const unwrapped =
+            entered.startsWith('${') && entered.endsWith('}')
+              ? entered.slice(2, -1).trim()
+              : entered;
+          if (unwrapped) {
+            customEnv[envKey] = unwrapped;
+          }
+        } else if (existingFromEnv) {
+          customEnv[envKey] = existingFromEnv;
+        }
+      }
+    }
+
+    const res = await mergeIntoIdeConfig(chosen, artifact, mode, customEnv);
     console.log(
       `\n✅ ${res.status === 'added' ? 'Added' : res.status === 'updated' ? 'Overwrote' : 'Smart-merged'} "${artifact.slug}" in ${res.configPath}`
     );
-    if (artifact.requiredEnv.length > 0) {
-      console.log(`🔑 Required env vars: ${artifact.requiredEnv.join(', ')}`);
+    const unconfigured = artifact.requiredEnv.filter((k) => !customEnv[k]);
+    if (unconfigured.length > 0) {
+      console.log(
+        `🔑 Still skipped (using \${...} placeholder): ${unconfigured.join(', ')}\n   Replace "\${KEY}" with your literal key (without \${}) in ${res.configPath} before live calls.`
+      );
+    } else if (artifact.requiredEnv.length > 0) {
+      console.log(`🔒 Stored literal credentials for: ${artifact.requiredEnv.join(', ')}`);
     }
     console.log('');
   } finally {

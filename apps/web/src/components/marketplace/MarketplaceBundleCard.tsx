@@ -8,6 +8,7 @@ import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
 import type { DbMarketplaceBundle } from '@splice-mcp/store';
 import type { BentoVariant } from '@/components/bento/DynamicBentoGrid';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 
 interface MarketplaceBundleCardProps {
   bundle: DbMarketplaceBundle;
@@ -64,6 +65,12 @@ export function MarketplaceBundleCard({
   };
 
   const cliCmd = `npx @splice-mcp/splice run ${bundle.slug || bundle.id}`;
+  const mcpsList = Array.isArray(bundle.mcps) ? bundle.mcps : [];
+  const resolvedEnv = getRequiredEnvVars(
+    bundle.slug || bundle.id,
+    Array.isArray(bundle.requiredEnv) ? bundle.requiredEnv : undefined,
+    mcpsList
+  );
 
   const copyCliCommand = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -71,6 +78,12 @@ export function MarketplaceBundleCard({
     navigator.clipboard?.writeText(cliCmd);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
+    dispatchEnvSetupGuide({
+      slug: bundle.slug || bundle.id,
+      title: bundle.title,
+      cli: cliCmd,
+      requiredEnv: resolvedEnv,
+    });
   };
 
   const copyBarCommand = (e: React.MouseEvent) => {
@@ -79,10 +92,15 @@ export function MarketplaceBundleCard({
     navigator.clipboard?.writeText(cliCmd);
     setCopiedBar(true);
     setTimeout(() => setCopiedBar(false), 1600);
+    dispatchEnvSetupGuide({
+      slug: bundle.slug || bundle.id,
+      title: bundle.title,
+      cli: cliCmd,
+      requiredEnv: resolvedEnv,
+    });
   };
 
   const publisherDisplay = bundle.publisherUsername || bundle.publisherName || 'splice';
-  const mcpsList = Array.isArray(bundle.mcps) ? bundle.mcps : [];
 
   const copyPromptCommand = (e: React.MouseEvent) => {
     e.preventDefault();

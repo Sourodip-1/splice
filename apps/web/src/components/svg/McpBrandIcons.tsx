@@ -543,6 +543,22 @@ export function PineconeIcon({ className = 'w-5 h-5' }: IconProps) {
   );
 }
 
+/** Official SendGrid Icon */
+export function SendGridIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={`${className} shrink-0`} aria-label="SendGrid">
+      <rect width="24" height="24" rx="4.5" fill="#F0F7FF" />
+      <rect x="9.33" y="4" width="5.34" height="5.33" fill="#99E1F4" />
+      <rect x="14.67" y="4" width="5.33" height="5.33" fill="#1A82E2" />
+      <rect x="4" y="9.33" width="5.33" height="5.34" fill="#99E1F4" />
+      <rect x="9.33" y="9.33" width="5.34" height="5.34" fill="#00B3E3" />
+      <rect x="14.67" y="9.33" width="5.33" height="5.34" fill="#009DD9" />
+      <rect x="4" y="14.67" width="5.33" height="5.33" fill="#1A82E2" />
+      <rect x="9.33" y="14.67" width="5.34" height="5.33" fill="#009DD9" />
+    </svg>
+  );
+}
+
 /**
  * Mapping of keywords to SimpleIcons CDN slugs (https://cdn.simpleicons.org/)
  */
@@ -619,7 +635,26 @@ export const SIMPLE_ICONS_MAP: Record<string, string> = {
   vercel: 'vercel',
   vmware: 'vmware',
   youtube: 'youtube',
+  airtable: 'airtable',
+  atlassian: 'atlassian',
+  circleci: 'circleci',
+  confluence: 'confluence',
+  datadog: 'datadog',
+  discord: 'discord',
+  elasticsearch: 'elasticsearch',
+  fly: 'flydotio',
+  grafana: 'grafana',
+  hubspot: 'hubspot',
+  jira: 'jira',
+  mailgun: 'mailgun',
+  mongodb: 'mongodb',
+  pagerduty: 'pagerduty',
+  postmark: 'postmark',
+  prisma: 'prisma',
+  telegram: 'telegram',
 };
+
+const PLATFORM_GITHUB_OWNERS = new Set(['postpipe', 'postpipe-official', 'splice-mcp', 'splice']);
 
 /**
  * Converts domain-style slugs (e.g. "1forge-com", "ably-io", "bbc-co-uk")
@@ -636,12 +671,14 @@ export function slugToFaviconUrl(slug: string): string {
 }
 
 /**
- * Extracts GitHub avatar URL from a repository URL
+ * Extracts GitHub avatar URL from a repository URL (ignoring host platform/publisher orgs)
  */
 export function githubUrlToAvatar(url?: string): string | null {
   if (!url) return null;
-  const match = url.match(/github\.com\/([^/]+)/);
+  const match = url.match(/github\.com\/([^/]+)/i);
   if (match && match[1]) {
+    const owner = match[1].toLowerCase();
+    if (PLATFORM_GITHUB_OWNERS.has(owner)) return null;
     return `https://github.com/${match[1]}.png?size=128`;
   }
   return null;
@@ -689,11 +726,12 @@ export function getInlineBrandIcon(name: string, className = 'w-5 h-5'): React.R
   if (clean.includes('aws') || clean === 'amazon') return <AwsIcon className={className} />;
   if (clean.includes('databricks')) return <DatabricksIcon className={className} />;
   if (clean.includes('pinecone')) return <PineconeIcon className={className} />;
+  if (clean.includes('sendgrid')) return <SendGridIcon className={className} />;
   if (clean.includes('google') || clean.includes('gemini') || clean.includes('gcp') || clean.includes('antigravity')) {
     return <GoogleIcon className={className} />;
   }
   if (clean.includes('browserbase')) return <BrowserbaseIcon className={className} />;
-  if (clean.includes('mcp') || clean === 'modelcontextprotocol') return <OfficialMcpLogo className={className} />;
+  if (clean === 'mcp' || clean === 'modelcontextprotocol') return <OfficialMcpLogo className={className} />;
 
   return null;
 }

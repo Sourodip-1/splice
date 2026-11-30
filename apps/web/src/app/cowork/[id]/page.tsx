@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton } from '@/components/CraftButtons';
 import { SpliceLoader } from '@/components/SpliceLoader';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 import {
   Check,
   Copy,
@@ -146,6 +147,12 @@ This compiles all ${mcps.length} APIs into unified Code Mode meta-tools under 1,
     navigator.clipboard.writeText(cliInjectionCmd);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
+    dispatchEnvSetupGuide({
+      slug: bundleReference,
+      title: bundle.title,
+      cli: cliInjectionCmd,
+      requiredEnv: getRequiredEnvVars(bundleReference, (bundle as any).requiredEnv, mcps),
+    });
   };
 
   const handleCopyAiPrompt = () => {

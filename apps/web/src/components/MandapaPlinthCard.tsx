@@ -5,6 +5,7 @@ import { Check, Copy } from 'lucide-react';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import type { BentoVariant } from '@/components/bento/DynamicBentoGrid';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 
 export interface MandapaPlinthCardProps {
   id?: string;
@@ -63,6 +64,12 @@ export function MandapaPlinthCard({
     navigator.clipboard?.writeText(cliInjectionCmd);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
+    dispatchEnvSetupGuide({
+      slug: cleanName,
+      title,
+      cli: cliInjectionCmd,
+      requiredEnv: getRequiredEnvVars(cleanName),
+    });
   };
 
   const handleCopyCommandBar = (e: React.MouseEvent) => {
@@ -70,6 +77,12 @@ export function MandapaPlinthCard({
     navigator.clipboard?.writeText(cli);
     setCopiedBar(true);
     setTimeout(() => setCopiedBar(false), 1600);
+    dispatchEnvSetupGuide({
+      slug: cleanName,
+      title,
+      cli,
+      requiredEnv: getRequiredEnvVars(cleanName),
+    });
   };
 
   const handleCopyAiPrompt = (e: React.MouseEvent) => {

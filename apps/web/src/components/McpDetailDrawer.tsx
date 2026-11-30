@@ -9,6 +9,7 @@ import { getMcpIcon } from './svg/McpBrandIcons';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 
 export type DetailItem =
   | { type: 'splice'; data: SpliceBundle }
@@ -191,6 +192,12 @@ export function McpDetailDrawer({
     navigator.clipboard.writeText(cliInjectionCmd);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 1800);
+    dispatchEnvSetupGuide({
+      slug,
+      title,
+      cli: cliInjectionCmd,
+      requiredEnv: getRequiredEnvVars(slug),
+    });
   };
 
   const handleCopyAiPrompt = () => {

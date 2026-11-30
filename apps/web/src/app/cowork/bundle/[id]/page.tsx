@@ -23,6 +23,7 @@ import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 import { SpliceLoader } from '@/components/SpliceLoader';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 import { useAuth } from '@/context/AuthContext';
 import type { DbMarketplaceBundle, DbReview } from '@splice-mcp/store';
 
@@ -134,9 +135,20 @@ export default function BundleDetailPage({ params }: BundleDetailPageProps) {
   };
 
   const copyCliCommand = () => {
-    navigator.clipboard.writeText(`npx @splice-mcp/splice run ${bundle?.slug || id}`);
+    const cli = `npx @splice-mcp/splice run ${bundle?.slug || id}`;
+    navigator.clipboard.writeText(cli);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
+    dispatchEnvSetupGuide({
+      slug: bundle?.slug || id,
+      title: bundle?.title || id,
+      cli,
+      requiredEnv: getRequiredEnvVars(
+        bundle?.slug || id,
+        Array.isArray(bundle?.requiredEnv) ? bundle.requiredEnv : undefined,
+        Array.isArray(bundle?.mcps) ? bundle.mcps : undefined
+      ),
+    });
   };
 
   const copyAiPrompt = () => {

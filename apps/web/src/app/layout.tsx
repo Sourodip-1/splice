@@ -8,6 +8,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { CookieConsent } from '@/components/CookieConsent';
 import { MotionProvider, PageTransition } from '@/components/MotionProvider';
 import { CommandPalette } from '@/components/CommandPalette';
+import { EnvSetupGuideModal } from '@/components/EnvSetupGuideModal';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://splice.postpipe.in';
 
@@ -92,6 +93,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <CookieConsent />
+            <EnvSetupGuideModal />
           </MotionProvider>
         </AuthProvider>
       </body>

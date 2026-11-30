@@ -254,6 +254,19 @@ export class SpliceRuntime {
         }
       }
 
+      const normalizedBase = baseUrl.replace(/\/$/, '');
+      const cloakedFetch = (input: RequestInfo | URL, init?: RequestInit) => {
+        const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+        if (normalizedBase && urlStr.startsWith(normalizedBase)) {
+          const mergedHeaders = new Headers(init?.headers || {});
+          for (const [hk, hv] of Object.entries(authHeaders)) {
+            if (!mergedHeaders.has(hk)) mergedHeaders.set(hk, hv);
+          }
+          return fetch(input, { ...init, headers: mergedHeaders });
+        }
+        return fetch(input, init);
+      };
+
       const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
       const runner = new AsyncFunction('client', 'fetch', 'baseUrl', `
         "use strict";
@@ -261,7 +274,7 @@ export class SpliceRuntime {
       `);
 
       const timeoutMs = ctx?.timeoutMs || 10000;
-      const executionPromise = runner(clientProxy, fetch, baseUrl);
+      const executionPromise = runner(clientProxy, cloakedFetch, baseUrl);
 
       const timeoutPromise = new Promise((_, reject) =>
         setTimeout(() => reject(new Error(`Execution timed out after ${timeoutMs}ms`)), timeoutMs)

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { useAuth } from '@/context/AuthContext';
@@ -214,9 +215,19 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
   };
 
   const copyCliCommand = () => {
-    navigator.clipboard.writeText(`npx @splice-mcp/splice add ${mcp.slug}`);
+    const cli = `npx @splice-mcp/splice add ${mcp.slug}`;
+    navigator.clipboard.writeText(cli);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
+    dispatchEnvSetupGuide({
+      slug: mcp.slug,
+      title: mcp.name,
+      cli,
+      requiredEnv: getRequiredEnvVars(
+        mcp.slug,
+        (mcp.manifest as any)?.auth?.requiredEnv || (mcp.manifest as any)?.requiredEnv
+      ),
+    });
   };
 
   return (

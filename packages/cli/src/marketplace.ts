@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { SpliceRuntime, type SpliceBundle } from '@splice-mcp/core';
 import {
   getSpliceBundle,
   getMarketplaceBundleByIdOrSlug,
@@ -171,8 +172,13 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
         : []
   );
   for (const cm of componentMcps) {
-    const envs: string[] = cm?.manifest?.auth?.requiredEnv || [];
-    for (const e of envs) requiredEnvSet.add(e);
+    const cmSlug = cm?.slug || cm?.name || '';
+    const explicit: string[] = cm?.manifest?.auth?.requiredEnv || [];
+    const inferred = explicit.length > 0 ? explicit : inferRequiredEnv(cmSlug);
+    for (const e of inferred) requiredEnvSet.add(e);
+  }
+  for (const mSlug of mcps) {
+    for (const e of inferRequiredEnv(mSlug)) requiredEnvSet.add(e);
   }
 
   return {
@@ -317,10 +323,57 @@ export function checkRequiredEnv(requiredEnv: string[]): { present: string[]; mi
   const present: string[] = [];
   const missing: string[] = [];
   for (const key of requiredEnv) {
-    if (process.env[key]) present.push(key);
+    const val = readEnvValue(key);
+    if (val) present.push(key);
     else missing.push(key);
   }
   return { present, missing };
+}
+
+/**
+ * Read an env var from process.env, ignoring unset IDE placeholders like "${RESEND_API_KEY}"
+ * while tolerating accidentally brace-wrapped tokens like "${re_123...}".
+ */
+export function readEnvValue(key: string): string | undefined {
+  const raw = process.env[key]?.trim();
+  if (!raw) return undefined;
+  const wrapped = raw.match(/^\$\{([^}]+)\}$/);
+  if (wrapped) {
+    const inner = wrapped[1].trim();
+    if (!inner || inner === key || /^[A-Z0-9_]+$/.test(inner)) {
+      return undefined;
+    }
+    return inner;
+  }
+  return raw;
+}
+
+/**
+ * Resolve the primary API key / token from process.env for a list of env var names.
+ */
+export function resolvePrimaryApiKey(requiredEnv: string[]): string | undefined {
+  for (const key of requiredEnv) {
+    const val = readEnvValue(key);
+    if (val) return val;
+  }
+  return undefined;
+}
+
+/**
+ * Resolve a pre-compiled SpliceBundle from a slug or service name (e.g. "resend" or "sendgrid-smtp-mcp").
+ */
+export async function resolveCompiledBundle(slugOrService: string): Promise<SpliceBundle | null> {
+  const direct = await getSpliceBundle(slugOrService);
+  if (direct) return direct;
+
+  const clean = slugOrService.toLowerCase().replace(/^[@/]/, '');
+  const parts = clean.split(/[-_/]+/).filter(Boolean);
+  for (const part of parts) {
+    if (part === 'mcp' || part === 'official' || part === 'server' || part === 'api') continue;
+    const match = await getSpliceBundle(part);
+    if (match) return match;
+  }
+  return null;
 }
 
 /**
@@ -366,14 +419,17 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
         properties: {
           toolId: {
             type: 'string',
-            description: 'Target tool id to invoke.',
+            description: 'Target tool id to invoke (for structured single-tool execution).',
           },
           args: {
             type: 'object',
             description: 'JSON arguments matching the tool inputSchema.',
           },
+          code: {
+            type: 'string',
+            description: 'Optional JavaScript Code Mode snippet using client.<operationId>(args) or fetch(url, init).',
+          },
         },
-        required: ['toolId'],
       },
     },
   ];
@@ -384,7 +440,7 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: `splice-${artifact.slug}`, version: '0.1.0' },
+          serverInfo: { name: `splice-${artifact.slug}`, version: '0.1.4' },
         },
       };
     }
@@ -473,10 +529,24 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
 
       if (name === 'execute') {
         const targetId = String(args?.toolId || '').trim();
-        const found = artifact.tools.find(
-          (t) => t.id === targetId || t.name === targetId || t.id.endsWith(`.${targetId}`)
-        );
-        if (!found) {
+        const codeSnippet = typeof args?.code === 'string' ? args.code.trim() : '';
+
+        if (!targetId && !codeSnippet) {
+          return {
+            result: {
+              content: [{ type: 'text', text: 'Provide either toolId or code to execute.' }],
+              isError: true,
+            },
+          };
+        }
+
+        const found = targetId
+          ? artifact.tools.find(
+              (t) => t.id === targetId || t.name === targetId || t.id.endsWith(`.${targetId}`)
+            )
+          : undefined;
+
+        if (targetId && !found) {
           return {
             result: {
               content: [{ type: 'text', text: `Tool '${targetId}' not found in ${artifact.title}.` }],
@@ -485,7 +555,10 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           };
         }
 
-        const { missing } = checkRequiredEnv(artifact.requiredEnv);
+        const serviceCandidate = found?.service || artifact.mcps[0] || artifact.slug;
+        const serviceEnv = inferRequiredEnv(serviceCandidate);
+        const envToCheck = serviceEnv.length > 0 ? serviceEnv : artifact.requiredEnv;
+        const { missing } = checkRequiredEnv(envToCheck);
         if (missing.length > 0) {
           return {
             result: {
@@ -496,7 +569,7 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
                     {
                       ok: false,
                       error: `Missing required environment variables: ${missing.join(', ')}`,
-                      hint: 'Set these variables in your .env file or IDE mcp.json env block.',
+                      hint: 'Set these variables in your .env file or IDE mcp.json env block (raw value, without ${...} braces).',
                     },
                     null,
                     2
@@ -508,6 +581,28 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           };
         }
 
+        // Execute live via SpliceRuntime when a compiled OpenAPI bundle exists for this service or artifact
+        const compiled =
+          (await resolveCompiledBundle(serviceCandidate)) ||
+          (await resolveCompiledBundle(artifact.slug));
+
+        if (compiled) {
+          const runtime = new SpliceRuntime(compiled);
+          const apiKey = resolvePrimaryApiKey(
+            envToCheck.length > 0 ? envToCheck : inferRequiredEnv(compiled.name)
+          );
+          const execCode = codeSnippet
+            ? codeSnippet
+            : `return await client[${JSON.stringify(found!.name)}](${JSON.stringify(args?.args || {})});`;
+
+          const res = await runtime.execute(execCode, {
+            apiKey,
+            baseUrlOverride: process.env.SPLICE_BASE_URL,
+            timeoutMs: 25000,
+          });
+          return { result: res };
+        }
+
         return {
           result: {
             content: [
@@ -515,17 +610,18 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
                 type: 'text',
                 text: JSON.stringify(
                   {
-                    ok: true,
+                    ok: false,
                     artifact: artifact.slug,
-                    tool: found.id,
-                    args: args?.args || {},
-                    envReady: artifact.requiredEnv,
+                    tool: found?.id || null,
+                    error: `No compiled HTTP runtime bundle found for '${serviceCandidate}'.`,
+                    hint: `If '${serviceCandidate}' is a standalone upstream MCP process, run it with 'splice wrap <command>' to execute live tool calls.`,
                   },
                   null,
                   2
                 ),
               },
             ],
+            isError: true,
           },
         };
       }

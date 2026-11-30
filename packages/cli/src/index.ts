@@ -16,6 +16,8 @@ import {
   loadLocalDotEnv,
   resolveMarketplaceTarget,
   checkRequiredEnv,
+  resolvePrimaryApiKey,
+  resolveCompiledBundle,
   createMarketplaceCodeModeHandler,
 } from './marketplace.js';
 import { installArtifactInteractive } from './ide-installer.js';
@@ -25,7 +27,7 @@ const program = new Command();
 program
   .name('splice')
   .description('Splice by Postpipe - The ultra-lean Code Mode MCP engine')
-  .version('0.1.3');
+  .version('0.1.4');
 
 program
   .command('serve')
@@ -372,11 +374,42 @@ program
       return;
     }
 
-    const { codeModeTools, handleRpc } = createMarketplaceCodeModeHandler(artifact);
+    const compiledBundle = artifact.kind === 'mcp' ? await resolveCompiledBundle(artifact.slug) : null;
+    const runtime = compiledBundle ? new SpliceRuntime(compiledBundle) : null;
+    const fallbackHandler = runtime ? null : createMarketplaceCodeModeHandler(artifact);
+
+    const handleRpc = async (rpc: any) => {
+      if (runtime && compiledBundle) {
+        if (rpc.method === 'initialize') {
+          return {
+            result: {
+              protocolVersion: '2024-11-05',
+              capabilities: { tools: {} },
+              serverInfo: { name: `splice-${artifact.slug}`, version: '0.1.4' },
+            },
+          };
+        }
+        const prefix = compiledBundle.name.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+        const apiKey = resolvePrimaryApiKey([
+          ...artifact.requiredEnv,
+          `${prefix}_API_KEY`,
+          `${prefix}_SECRET_KEY`,
+          `${prefix}_TOKEN`,
+        ]);
+        return runtime.handleMcpRequest(rpc, {
+          apiKey,
+          baseUrlOverride: process.env.SPLICE_BASE_URL,
+          timeoutMs: 25000,
+        });
+      }
+      return fallbackHandler!.handleRpc(rpc);
+    };
+
     const isStdio = !options.port;
 
     if (isStdio) {
-      console.error(`✨ Splice Code Mode (${artifact.kind}) active: ${artifact.title} [${artifact.tools.length} tools indexed]`);
+      const modeLabel = runtime ? 'Live SpliceRuntime + Code Mode' : `Splice Code Mode (${artifact.kind})`;
+      console.error(`✨ ${modeLabel} active: ${artifact.title} [${artifact.tools.length} tools indexed]`);
       const rl = readline.createInterface({
         input: process.stdin,
         crlfDelay: Infinity,
@@ -432,8 +465,9 @@ program
         });
         return;
       }
+      const toolsInfo = await handleRpc({ method: 'tools/list' });
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ tools: codeModeTools }, null, 2));
+      res.end(JSON.stringify({ tools: toolsInfo?.result?.tools || [] }, null, 2));
     });
 
     server.listen(port, () => {
