@@ -64,17 +64,14 @@ function CoworkMarketplaceContent() {
 
       params.set('sort', currentSort);
 
-      const [mcpRes, bundleRes] = await Promise.all([
-        fetch(`/api/marketplace/mcps?${params.toString()}`),
-        fetch(`/api/marketplace/bundles?${params.toString()}`),
-      ]);
+      const bundleRes = await fetch(`/api/marketplace/bundles?${params.toString()}`);
 
-      if (!mcpRes.ok || !bundleRes.ok) {
+      if (!bundleRes.ok) {
         throw new Error('marketplace request failed');
       }
 
-      const [mcpData, bundleData] = await Promise.all([mcpRes.json(), bundleRes.json()]);
-      setMcps(Array.isArray(mcpData?.mcps) ? mcpData.mcps : []);
+      const bundleData = await bundleRes.json();
+      setMcps([]);
       setBundles(Array.isArray(bundleData?.bundles) ? bundleData.bundles : []);
     } catch (err) {
       console.error('Failed to load marketplace catalog:', err);
@@ -118,10 +115,8 @@ function CoworkMarketplaceContent() {
     (saves || 0) * 3 + (ratings || 0) * 2 + (views || 0) * 0.1;
 
   const items = useMemo<MarketplaceItem[]>(() => {
-    const mcpItems: MarketplaceItem[] = mcps.map((data) => ({ kind: 'mcp', data }));
-    const bundleItems: MarketplaceItem[] = bundles.map((data) => ({ kind: 'bundle', data }));
-    return [...mcpItems, ...bundleItems];
-  }, [mcps, bundles]);
+    return bundles.map((data) => ({ kind: 'bundle', data }));
+  }, [bundles]);
 
   // Trending items
   const trendingItems = useMemo(() => {
@@ -298,13 +293,9 @@ function CoworkMarketplaceContent() {
                     <p className="font-sans text-xs font-medium text-achromatic-muted">
                       Showing{' '}
                       <strong className="text-achromatic-ink tabular-nums">
-                        {mcps.length}
-                      </strong>{' '}
-                      MCP servers and{' '}
-                      <strong className="text-achromatic-ink tabular-nums">
                         {bundles.length}
                       </strong>{' '}
-                      bundles
+                      CoWork bundle{bundles.length === 1 ? '' : 's'}
                     </p>
                   </div>
 
@@ -346,7 +337,7 @@ function CoworkMarketplaceContent() {
                 <div className="space-y-6">
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-xs font-mono text-achromatic-muted">
-                      Latest published MCP servers and bundles
+                      Latest published CoWork bundles
                     </p>
                   </div>
 
