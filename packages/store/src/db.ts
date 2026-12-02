@@ -1,4 +1,5 @@
 import { neon } from '@neondatabase/serverless';
+import { randomBytes } from 'node:crypto';
 import { SpliceBundle } from '@splice-mcp/core';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -204,6 +205,41 @@ export async function initDb(): Promise<boolean> {
     await sql`
       CREATE INDEX IF NOT EXISTS idx_marketplace_mcps_public ON marketplace_mcps(is_public, is_draft);
     `;
+    await sql`
+      CREATE INDEX IF NOT EXISTS idx_marketplace_mcps_user_slug ON marketplace_mcps(user_id, slug);
+    `;
+
+    // 3b. Ensure every marketplace_mcps column exists (older databases predate some fields)
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS logo_url TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS website_url TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS github_url TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS docs_url TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS description TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS search_keywords JSONB NOT NULL DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS transports JSONB NOT NULL DEFAULT '["stdio"]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS manifest JSONB NOT NULL DEFAULT '{}';
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS is_public BOOLEAN NOT NULL DEFAULT true;
+    `;
+    await sql`
+      ALTER TABLE marketplace_mcps ADD COLUMN IF NOT EXISTS is_draft BOOLEAN NOT NULL DEFAULT false;
+    `;
 
     // 4. MCP Versions & Changelogs
     await sql`
@@ -262,6 +298,44 @@ export async function initDb(): Promise<boolean> {
     `;
     await sql`
       CREATE INDEX IF NOT EXISTS idx_marketplace_bundles_public ON marketplace_bundles(is_public, is_draft);
+    `;
+    await sql`
+      CREATE INDEX IF NOT EXISTS idx_marketplace_bundles_user_slug ON marketplace_bundles(user_id, slug);
+    `;
+
+    // 5b. Ensure every marketplace_bundles column exists (older databases predate some fields)
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS logo_url TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS description TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS tools JSONB NOT NULL DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS mcps JSONB NOT NULL DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS search_keywords JSONB NOT NULL DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS example_use_cases JSONB DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS required_env JSONB DEFAULT '[]';
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS changelog TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS forked_from_id TEXT;
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS is_public BOOLEAN NOT NULL DEFAULT true;
+    `;
+    await sql`
+      ALTER TABLE marketplace_bundles ADD COLUMN IF NOT EXISTS is_draft BOOLEAN NOT NULL DEFAULT false;
     `;
 
     // 6. Bundle Versions
@@ -414,10 +488,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['docker', 'containers', 'restart', 'logs', 'daemon', 'socket'],
           transports: ['stdio', 'http'],
           version: '1.2.0',
-          savesCount: 142,
-          viewsCount: 1240,
-          ratingAvg: 4.9,
-          ratingCount: 38,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -438,10 +508,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['github', 'issues', 'pull requests', 'commits', 'actions', 'diff'],
           transports: ['stdio', 'http'],
           version: '2.1.0',
-          savesCount: 310,
-          viewsCount: 3480,
-          ratingAvg: 4.95,
-          ratingCount: 84,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -461,10 +527,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['slack', 'channels', 'messages', 'threads', 'notifications'],
           transports: ['stdio', 'http'],
           version: '1.4.0',
-          savesCount: 198,
-          viewsCount: 2190,
-          ratingAvg: 4.85,
-          ratingCount: 42,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -483,10 +545,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['stripe', 'charges', 'customers', 'cards', 'invoices'],
           transports: ['stdio', 'http'],
           version: '1.1.0',
-          savesCount: 175,
-          viewsCount: 1820,
-          ratingAvg: 4.9,
-          ratingCount: 31,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -505,10 +563,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['postgres', 'sql', 'neon', 'select', 'schema', 'tables'],
           transports: ['stdio', 'http'],
           version: '1.3.0',
-          savesCount: 280,
-          viewsCount: 3100,
-          ratingAvg: 4.92,
-          ratingCount: 65,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -527,10 +581,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['linear', 'tickets', 'issues', 'sprints', 'cycles'],
           transports: ['stdio', 'http'],
           version: '1.0.5',
-          savesCount: 154,
-          viewsCount: 1470,
-          ratingAvg: 4.88,
-          ratingCount: 29,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -549,10 +599,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['1password', 'vaults', 'secrets', 'credentials', 'tokens'],
           transports: ['stdio', 'http'],
           version: '1.0.2',
-          savesCount: 160,
-          viewsCount: 1390,
-          ratingAvg: 4.95,
-          ratingCount: 34,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -571,10 +617,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           keywords: ['sentry', 'exceptions', 'stacktrace', 'crashes', 'errors'],
           transports: ['stdio', 'http'],
           version: '1.2.1',
-          savesCount: 138,
-          viewsCount: 1560,
-          ratingAvg: 4.82,
-          ratingCount: 27,
           manifest: {
             transport: 'stdio',
             tools: [
@@ -590,14 +632,12 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
         await sql`
           INSERT INTO marketplace_mcps (
             id, user_id, slug, name, short_description, description, category, tags,
-            search_keywords, transports, manifest, version, saves_count, views_count,
-            rating_avg, rating_count, is_public, is_draft, updated_at
+            search_keywords, transports, manifest, version, is_public, is_draft, updated_at
           ) VALUES (
             ${id}, 'usr_splice_core', ${m.slug}, ${m.name}, ${m.shortDescription}, ${m.description},
             ${m.category}, ${JSON.stringify(m.tags)}::jsonb, ${JSON.stringify(m.keywords)}::jsonb,
             ${JSON.stringify(m.transports)}::jsonb, ${JSON.stringify(m.manifest)}::jsonb,
-            ${m.version}, ${m.savesCount}, ${m.viewsCount}, ${m.ratingAvg}, ${m.ratingCount},
-            true, false, NOW()
+            ${m.version}, true, false, NOW()
           )
           ON CONFLICT (slug) DO NOTHING;
         `;
@@ -622,10 +662,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           systemInstructions: 'You have access to Docker and Slack tools. Use search to find container and messaging methods, and execute to query both in 1 turn.',
           exampleUseCases: ['Inspect container status and filter exited containers', 'Restart exited container and post log snippet to Slack #infra'],
           requiredEnv: ['DOCKER_HOST', 'SLACK_BOT_TOKEN'],
-          savesCount: 215,
-          viewsCount: 2480,
-          ratingAvg: 4.95,
-          ratingCount: 52,
           version: '1.0.0'
         },
         {
@@ -641,10 +677,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           systemInstructions: 'You have access to Stripe, GitHub, and Slack tools. Audit failed charges and notify engineering.',
           exampleUseCases: ['Audit recent failed charges and locate matching customer repos', 'Create high-priority GitHub issue and alert #billing on Slack'],
           requiredEnv: ['STRIPE_SECRET_KEY', 'GITHUB_TOKEN', 'SLACK_WEBHOOK_URL'],
-          savesCount: 184,
-          viewsCount: 1950,
-          ratingAvg: 4.88,
-          ratingCount: 41,
           version: '1.1.0'
         },
         {
@@ -660,10 +692,6 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           systemInstructions: 'Manage secrets securely. Never output raw passwords.',
           exampleUseCases: ['Audit credentials older than 90 days', 'Update production deployment keys and log rotation timestamp'],
           requiredEnv: ['OP_SERVICE_ACCOUNT_TOKEN', 'GITLAB_TOKEN'],
-          savesCount: 142,
-          viewsCount: 1620,
-          ratingAvg: 4.92,
-          ratingCount: 30,
           version: '1.0.0'
         }
       ];
@@ -674,15 +702,13 @@ async function seedInitialMarketplace(sql: any): Promise<void> {
           INSERT INTO marketplace_bundles (
             id, user_id, slug, title, short_description, description, category, tags,
             search_keywords, mcps, tools, system_instructions, example_use_cases,
-            required_env, version, saves_count, views_count, rating_avg, rating_count,
-            is_public, is_draft, updated_at
+            required_env, version, is_public, is_draft, updated_at
           ) VALUES (
             ${id}, 'usr_splice_core', ${b.slug}, ${b.title}, ${b.shortDescription}, ${b.description},
             ${b.category}, ${JSON.stringify(b.tags)}::jsonb, ${JSON.stringify(b.keywords)}::jsonb,
             ${JSON.stringify(b.mcps)}::jsonb, ${JSON.stringify(b.tools)}::jsonb,
             ${b.systemInstructions}, ${JSON.stringify(b.exampleUseCases)}::jsonb,
-            ${JSON.stringify(b.requiredEnv)}::jsonb, ${b.version}, ${b.savesCount}, ${b.viewsCount},
-            ${b.ratingAvg}, ${b.ratingCount}, true, false, NOW()
+            ${JSON.stringify(b.requiredEnv)}::jsonb, ${b.version}, true, false, NOW()
           )
           ON CONFLICT (slug) DO NOTHING;
         `;
@@ -1708,11 +1734,42 @@ export async function setUserOnboarded(userId: string, onboarded: boolean): Prom
    MARKETPLACE MCPS (CRUD, Search & Versioning)
    ========================================================================= */
 
+/**
+ * Resolve a slug that is safe to write for the given owner.
+ * - A slug already owned by this user is reused (idempotent updates, no duplicates).
+ * - A slug owned by somebody else is suffixed so one publisher can never
+ *   overwrite another publisher's record.
+ */
+async function claimUniqueSlug(
+  sql: any,
+  table: 'marketplace_mcps' | 'marketplace_bundles',
+  baseSlug: string,
+  userId: string
+): Promise<{ slug: string; owned: boolean; existingId?: string }> {
+  const clean = baseSlug.toLowerCase().trim();
+
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const candidate = attempt === 0 ? clean : `${clean}-${attempt + 1}`;
+
+    // The table name is a closed literal union, never user input.
+    const rows =
+      table === 'marketplace_mcps'
+        ? await sql`SELECT id, user_id FROM marketplace_mcps WHERE slug = ${candidate} LIMIT 1;`
+        : await sql`SELECT id, user_id FROM marketplace_bundles WHERE slug = ${candidate} LIMIT 1;`;
+
+    if (!rows || rows.length === 0) return { slug: candidate, owned: false };
+    if (rows[0].user_id === userId) {
+      return { slug: candidate, owned: true, existingId: rows[0].id };
+    }
+  }
+
+  return { slug: `${clean}-${Date.now().toString(36)}`, owned: false };
+}
+
 export async function upsertMarketplaceMcp(mcp: Partial<DbMarketplaceMcp>): Promise<DbMarketplaceMcp | null> {
   const sql = getDb();
   if (!sql || !mcp.userId || !mcp.name || !mcp.slug) return null;
 
-  const id = mcp.id || `mcp_${Buffer.from(mcp.slug + Date.now()).toString('hex').slice(0, 16)}`;
   const tagsJson = JSON.stringify(mcp.tags || []);
   const keywordsJson = JSON.stringify(mcp.searchKeywords || []);
   const transportsJson = JSON.stringify(mcp.transports || ['stdio']);
@@ -1722,12 +1779,21 @@ export async function upsertMarketplaceMcp(mcp: Partial<DbMarketplaceMcp>): Prom
   const version = mcp.version || '1.0.0';
 
   try {
+    const { slug: finalSlug, owned, existingId } = await claimUniqueSlug(
+      sql,
+      'marketplace_mcps',
+      mcp.slug,
+      mcp.userId
+    );
+
+    const id = owned && existingId ? existingId : `mcp_${randomBytes(8).toString('hex')}`;
+
     const rows = await sql`
       INSERT INTO marketplace_mcps (
         id, user_id, slug, name, short_description, description, logo_url, website_url, github_url, docs_url,
         category, tags, search_keywords, transports, manifest, version, is_public, is_draft, updated_at
       ) VALUES (
-        ${id}, ${mcp.userId}, ${mcp.slug.toLowerCase().trim()}, ${mcp.name}, ${mcp.shortDescription || ''},
+        ${id}, ${mcp.userId}, ${finalSlug}, ${mcp.name}, ${mcp.shortDescription || ''},
         ${mcp.description || ''}, ${mcp.logoUrl || ''}, ${mcp.websiteUrl || ''}, ${mcp.githubUrl || ''},
         ${mcp.docsUrl || ''}, ${mcp.category || 'Developer Tools'}, ${tagsJson}::jsonb, ${keywordsJson}::jsonb,
         ${transportsJson}::jsonb, ${manifestJson}::jsonb, ${version}, ${isPublic}, ${isDraft}, NOW()
@@ -1749,6 +1815,7 @@ export async function upsertMarketplaceMcp(mcp: Partial<DbMarketplaceMcp>): Prom
         is_public = EXCLUDED.is_public,
         is_draft = EXCLUDED.is_draft,
         updated_at = NOW()
+      WHERE marketplace_mcps.user_id = EXCLUDED.user_id
       RETURNING
         id, user_id as "userId", slug, name, short_description as "shortDescription",
         description, logo_url as "logoUrl", website_url as "websiteUrl", github_url as "githubUrl",
@@ -1758,27 +1825,34 @@ export async function upsertMarketplaceMcp(mcp: Partial<DbMarketplaceMcp>): Prom
         rating_count as "ratingCount", created_at as "createdAt", updated_at as "updatedAt";
     `;
 
-    // Save version record
-    const versionId = `mcpver_${Date.now().toString(36)}`;
+    if (!rows || rows.length === 0) {
+      // Another publisher claimed the slug between lookup and insert.
+      console.warn(`[Splice Neon] Slug "${finalSlug}" was claimed concurrently; retrying with a unique slug.`);
+      return upsertMarketplaceMcp({ ...mcp, id: undefined, slug: `${finalSlug}-${Date.now().toString(36).slice(-4)}` });
+    }
+
+    const stored = rows[0] as any;
+
+    // Record a version snapshot only when this version has not been stored yet.
+    const versionId = `mcpver_${stored.id}_${version}`.replace(/[^A-Za-z0-9_.-]/g, '_');
     await sql`
       INSERT INTO marketplace_mcp_versions (id, mcp_id, version, changelog, manifest)
-      VALUES (${versionId}, ${rows[0].id}, ${version}, 'Initial publish or update', ${manifestJson}::jsonb)
-      ON CONFLICT DO NOTHING;
+      VALUES (${versionId}, ${stored.id}, ${version}, ${owned ? `Updated to v${version}` : 'Initial publish'}, ${manifestJson}::jsonb)
+      ON CONFLICT (id) DO NOTHING;
     `;
 
-    const r = rows[0] as any;
     return {
-      ...r,
-      tags: Array.isArray(r.tags) ? r.tags : JSON.parse(r.tags || '[]'),
-      searchKeywords: Array.isArray(r.searchKeywords) ? r.searchKeywords : JSON.parse(r.searchKeywords || '[]'),
-      transports: Array.isArray(r.transports) ? r.transports : JSON.parse(r.transports || '[]'),
-      manifest: typeof r.manifest === 'object' ? r.manifest : JSON.parse(r.manifest || '{}'),
-      ratingAvg: Number(r.ratingAvg || 0),
-      ratingCount: Number(r.ratingCount || 0),
-      savesCount: Number(r.savesCount || 0),
-      viewsCount: Number(r.viewsCount || 0),
-      createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
-      updatedAt: r.updatedAt ? new Date(r.updatedAt).toISOString() : new Date().toISOString(),
+      ...stored,
+      tags: Array.isArray(stored.tags) ? stored.tags : JSON.parse(stored.tags || '[]'),
+      searchKeywords: Array.isArray(stored.searchKeywords) ? stored.searchKeywords : JSON.parse(stored.searchKeywords || '[]'),
+      transports: Array.isArray(stored.transports) ? stored.transports : JSON.parse(stored.transports || '[]'),
+      manifest: typeof stored.manifest === 'object' ? stored.manifest : JSON.parse(stored.manifest || '{}'),
+      ratingAvg: Number(stored.ratingAvg || 0),
+      ratingCount: Number(stored.ratingCount || 0),
+      savesCount: Number(stored.savesCount || 0),
+      viewsCount: Number(stored.viewsCount || 0),
+      createdAt: stored.createdAt ? new Date(stored.createdAt).toISOString() : new Date().toISOString(),
+      updatedAt: stored.updatedAt ? new Date(stored.updatedAt).toISOString() : new Date().toISOString(),
     } as DbMarketplaceMcp;
   } catch (err: any) {
     console.error('[Splice Neon] Failed to upsert marketplace mcp:', err.message);
@@ -1966,7 +2040,6 @@ export async function upsertMarketplaceBundle(bundle: Partial<DbMarketplaceBundl
   const sql = getDb();
   if (!sql || !bundle.userId || !bundle.title || !bundle.slug) return null;
 
-  const id = bundle.id || `bnd_${Buffer.from(bundle.slug + Date.now()).toString('hex').slice(0, 16)}`;
   const tagsJson = JSON.stringify(bundle.tags || []);
   const keywordsJson = JSON.stringify(bundle.searchKeywords || []);
   const mcpsJson = JSON.stringify(bundle.mcps || []);
@@ -1978,13 +2051,22 @@ export async function upsertMarketplaceBundle(bundle: Partial<DbMarketplaceBundl
   const version = bundle.version || '1.0.0';
 
   try {
+    const { slug: finalSlug, owned, existingId } = await claimUniqueSlug(
+      sql,
+      'marketplace_bundles',
+      bundle.slug,
+      bundle.userId
+    );
+
+    const id = owned && existingId ? existingId : `bnd_${randomBytes(8).toString('hex')}`;
+
     const rows = await sql`
       INSERT INTO marketplace_bundles (
         id, user_id, slug, title, short_description, description, logo_url, category, tags,
         search_keywords, mcps, tools, system_instructions, example_use_cases, required_env,
         version, changelog, forked_from_id, is_public, is_draft, updated_at
       ) VALUES (
-        ${id}, ${bundle.userId}, ${bundle.slug.toLowerCase().trim()}, ${bundle.title},
+        ${id}, ${bundle.userId}, ${finalSlug}, ${bundle.title},
         ${bundle.shortDescription || ''}, ${bundle.description || ''}, ${bundle.logoUrl || ''},
         ${bundle.category || 'Developer Tools'}, ${tagsJson}::jsonb, ${keywordsJson}::jsonb,
         ${mcpsJson}::jsonb, ${toolsJson}::jsonb, ${bundle.systemInstructions || ''},
@@ -2006,9 +2088,11 @@ export async function upsertMarketplaceBundle(bundle: Partial<DbMarketplaceBundl
         required_env = EXCLUDED.required_env,
         version = EXCLUDED.version,
         changelog = EXCLUDED.changelog,
+        forked_from_id = COALESCE(EXCLUDED.forked_from_id, marketplace_bundles.forked_from_id),
         is_public = EXCLUDED.is_public,
         is_draft = EXCLUDED.is_draft,
         updated_at = NOW()
+      WHERE marketplace_bundles.user_id = EXCLUDED.user_id
       RETURNING
         id, user_id as "userId", slug, title, short_description as "shortDescription",
         description, logo_url as "logoUrl", category, tags, search_keywords as "searchKeywords",
@@ -2019,29 +2103,44 @@ export async function upsertMarketplaceBundle(bundle: Partial<DbMarketplaceBundl
         created_at as "createdAt", updated_at as "updatedAt";
     `;
 
-    // Save bundle snapshot version
-    const versionId = `bndver_${Date.now().toString(36)}`;
+    if (!rows || rows.length === 0) {
+      console.warn(`[Splice Neon] Bundle slug "${finalSlug}" was claimed concurrently; retrying with a unique slug.`);
+      return upsertMarketplaceBundle({
+        ...bundle,
+        id: undefined,
+        slug: `${finalSlug}-${Date.now().toString(36).slice(-4)}`,
+      });
+    }
+
+    const stored = rows[0] as any;
+
+    const versionId = `bndver_${stored.id}_${version}`.replace(/[^A-Za-z0-9_.-]/g, '_');
     await sql`
       INSERT INTO marketplace_bundle_versions (id, bundle_id, version, changelog, bundle_snapshot)
-      VALUES (${versionId}, ${rows[0].id}, ${version}, ${bundle.changelog || 'Initial release'}, ${JSON.stringify(rows[0])}::jsonb)
-      ON CONFLICT DO NOTHING;
+      VALUES (
+        ${versionId},
+        ${stored.id},
+        ${version},
+        ${bundle.changelog || (owned ? `Updated to v${version}` : 'Initial release')},
+        ${JSON.stringify(stored)}::jsonb
+      )
+      ON CONFLICT (id) DO NOTHING;
     `;
 
-    const r = rows[0] as any;
     return {
-      ...r,
-      tags: Array.isArray(r.tags) ? r.tags : JSON.parse(r.tags || '[]'),
-      searchKeywords: Array.isArray(r.searchKeywords) ? r.searchKeywords : JSON.parse(r.searchKeywords || '[]'),
-      mcps: Array.isArray(r.mcps) ? r.mcps : JSON.parse(r.mcps || '[]'),
-      tools: Array.isArray(r.tools) ? r.tools : JSON.parse(r.tools || '[]'),
-      exampleUseCases: Array.isArray(r.exampleUseCases) ? r.exampleUseCases : JSON.parse(r.exampleUseCases || '[]'),
-      requiredEnv: Array.isArray(r.requiredEnv) ? r.requiredEnv : JSON.parse(r.requiredEnv || '[]'),
-      ratingAvg: Number(r.ratingAvg || 0),
-      ratingCount: Number(r.ratingCount || 0),
-      savesCount: Number(r.savesCount || 0),
-      viewsCount: Number(r.viewsCount || 0),
-      createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
-      updatedAt: r.updatedAt ? new Date(r.updatedAt).toISOString() : new Date().toISOString(),
+      ...stored,
+      tags: Array.isArray(stored.tags) ? stored.tags : JSON.parse(stored.tags || '[]'),
+      searchKeywords: Array.isArray(stored.searchKeywords) ? stored.searchKeywords : JSON.parse(stored.searchKeywords || '[]'),
+      mcps: Array.isArray(stored.mcps) ? stored.mcps : JSON.parse(stored.mcps || '[]'),
+      tools: Array.isArray(stored.tools) ? stored.tools : JSON.parse(stored.tools || '[]'),
+      exampleUseCases: Array.isArray(stored.exampleUseCases) ? stored.exampleUseCases : JSON.parse(stored.exampleUseCases || '[]'),
+      requiredEnv: Array.isArray(stored.requiredEnv) ? stored.requiredEnv : JSON.parse(stored.requiredEnv || '[]'),
+      ratingAvg: Number(stored.ratingAvg || 0),
+      ratingCount: Number(stored.ratingCount || 0),
+      savesCount: Number(stored.savesCount || 0),
+      viewsCount: Number(stored.viewsCount || 0),
+      createdAt: stored.createdAt ? new Date(stored.createdAt).toISOString() : new Date().toISOString(),
+      updatedAt: stored.updatedAt ? new Date(stored.updatedAt).toISOString() : new Date().toISOString(),
     } as DbMarketplaceBundle;
   } catch (err: any) {
     console.error('[Splice Neon] Failed to upsert marketplace bundle:', err.message);
@@ -2168,6 +2267,48 @@ export async function listMarketplaceBundles(options?: {
   } catch (err: any) {
     console.warn('[Splice Neon] Failed to list marketplace bundles:', err.message);
     return [];
+  }
+}
+
+export async function listMarketplaceSitemapEntries(): Promise<{
+  bundles: Array<{ id: string; slug: string; updatedAt: string }>;
+  mcps: Array<{ slug: string; updatedAt: string }>;
+}> {
+  const sql = getDb();
+  if (!sql) return { bundles: [], mcps: [] };
+
+  try {
+    const [bundleRows, mcpRows] = await Promise.all([
+      sql`
+        SELECT id, slug, updated_at as "updatedAt"
+        FROM marketplace_bundles
+        WHERE is_public = true AND is_draft = false
+        ORDER BY updated_at DESC NULLS LAST
+        LIMIT 2000;
+      `,
+      sql`
+        SELECT slug, updated_at as "updatedAt"
+        FROM marketplace_mcps
+        WHERE is_public = true AND is_draft = false AND slug IS NOT NULL AND slug <> ''
+        ORDER BY updated_at DESC NULLS LAST
+        LIMIT 5000;
+      `,
+    ]);
+
+    return {
+      bundles: (bundleRows as any[]).map((b) => ({
+        id: String(b.id),
+        slug: String(b.slug || b.id),
+        updatedAt: b.updatedAt ? new Date(b.updatedAt).toISOString() : new Date().toISOString(),
+      })),
+      mcps: (mcpRows as any[]).map((m) => ({
+        slug: String(m.slug),
+        updatedAt: m.updatedAt ? new Date(m.updatedAt).toISOString() : new Date().toISOString(),
+      })),
+    };
+  } catch (err: any) {
+    console.warn('[Splice Neon] Failed to list marketplace sitemap entries:', err.message);
+    return { bundles: [], mcps: [] };
   }
 }
 

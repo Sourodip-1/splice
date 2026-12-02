@@ -512,6 +512,15 @@ export function EtherealSmokeShader({
 }: EtherealSmokeShaderProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
+
+  React.useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handleChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const config = ETHEREAL_SMOKE_PRESETS[preset] || ETHEREAL_SMOKE_PRESETS["chai-blue"];
 
@@ -592,6 +601,8 @@ export function EtherealSmokeShader({
   };
 
   React.useEffect(() => {
+    if (prefersReducedMotion) return;
+
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -1064,17 +1075,27 @@ export function EtherealSmokeShader({
     <div
       ref={containerRef}
       className={cn(
-        "relative w-full h-full min-h-[380px] overflow-hidden rounded-xl bg-[#020307] select-none",
+        "relative w-full h-full min-h-[380px] overflow-hidden rounded-xl select-none",
         className
       )}
-      style={style}
+      style={
+        prefersReducedMotion
+          ? { background: `linear-gradient(135deg, ${effBg} 0%, ${effAtmo} 50%, ${effSmoke} 100%)` }
+          : undefined
+      }
       {...props}
     >
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block z-0" />
-      {children && (
-        <div className="relative z-10 w-full h-full pointer-events-auto">
-          {children}
-        </div>
+      {!prefersReducedMotion && (
+        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block z-0" />
+      )}
+      {prefersReducedMotion ? (
+        <div className="absolute inset-0 z-0" />
+      ) : (
+        children && (
+          <div className="relative z-10 w-full h-full pointer-events-auto">
+            {children}
+          </div>
+        )
       )}
     </div>
   );

@@ -112,6 +112,7 @@ export async function PATCH(
       description: typeof body.description === 'string' ? body.description : existing.description,
       category: typeof body.category === 'string' && body.category ? body.category : existing.category,
       version: typeof body.version === 'string' && body.version ? body.version : existing.version,
+      logoUrl: typeof body.logoUrl === 'string' ? body.logoUrl : existing.logoUrl,
       websiteUrl: typeof body.websiteUrl === 'string' ? body.websiteUrl : existing.websiteUrl,
       githubUrl: typeof body.githubUrl === 'string' ? body.githubUrl : existing.githubUrl,
       docsUrl: typeof body.docsUrl === 'string' ? body.docsUrl : existing.docsUrl,

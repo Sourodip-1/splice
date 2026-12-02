@@ -8,6 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { McpPickerModal } from '@/components/McpPickerModal';
+import { BundleToolSelector, type BundleTool } from '@/components/BundleToolSelector';
 import { ThemedSelect } from '@/components/ui/themed-select';
 import { MARKETPLACE_CATEGORIES } from '@/components/marketplace/MarketplaceCategoryFilter';
 
@@ -38,7 +39,9 @@ export default function EditBundlePage() {
   const [mcps, setMcps] = useState<string[]>([]);
   const [systemInstructions, setSystemInstructions] = useState('');
   const [requiredEnvText, setRequiredEnvText] = useState('');
+  const [logoUrl, setLogoUrl] = useState('');
   const [isDraft, setIsDraft] = useState(false);
+  const [bundleTools, setBundleTools] = useState<BundleTool[]>([]);
 
   useEffect(() => {
     async function load() {
@@ -63,6 +66,7 @@ export default function EditBundlePage() {
         setMcps(Array.isArray(b.mcps) ? b.mcps : []);
         setSystemInstructions(b.systemInstructions || '');
         setRequiredEnvText(Array.isArray(b.requiredEnv) ? b.requiredEnv.join(', ') : '');
+        setLogoUrl(b.logoUrl || '');
         setIsDraft(Boolean(b.isDraft));
       } catch {
         setError('Failed to load bundle details.');
@@ -100,6 +104,8 @@ export default function EditBundlePage() {
           version: version.trim() || '1.0.0',
           changelog: changelog.trim() || 'Updated bundle configuration',
           mcps,
+          tools: bundleTools,
+          logoUrl: logoUrl.trim(),
           systemInstructions: systemInstructions.trim(),
           requiredEnv,
           isDraft,
@@ -222,6 +228,9 @@ export default function EditBundlePage() {
         </div>
       </div>
 
+      {/* Bundled tools */}
+      <BundleToolSelector mcps={mcps} onChange={setBundleTools} />
+
       {/* Metadata */}
       <div className="p-6 rounded-2xl border border-achromatic-border bg-achromatic-surface space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -295,6 +304,19 @@ export default function EditBundlePage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className="w-full p-3 rounded-xl border border-achromatic-border bg-achromatic-bg font-sans text-xs text-achromatic-ink focus:outline-none focus:border-saffron/60 leading-relaxed"
+          />
+        </div>
+
+        <div>
+          <label className="block font-sans text-xs font-medium text-achromatic-muted mb-1.5">
+            Logo Image URL <span className="text-achromatic-muted/70">(optional)</span>
+          </label>
+          <input
+            type="url"
+            value={logoUrl}
+            onChange={(e) => setLogoUrl(e.target.value)}
+            placeholder="https://example.com/logo.png"
+            className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg font-mono text-xs text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60"
           />
         </div>
 

@@ -15,6 +15,8 @@
   --border: #D4CFC4;
   --accent: #E85D2A;
   --accent-subtle: rgba(232, 93, 42, 0.10);
+  --rupee: #652817;
+  --rupee-subtle: rgba(101, 40, 23, 0.10);
   --banner-wash: #FAF9F6;
   --banner-wash-soft: rgba(250, 249, 246, 0.85);
 
@@ -82,6 +84,8 @@
   --border: #262626;
   --accent: #E85D2A;
   --accent-subtle: rgba(232, 93, 42, 0.14);
+  --rupee: #FDE68A;
+  --rupee-subtle: rgba(250, 230, 138, 0.15);
   --banner-wash: #0E0C0A;
   --banner-wash-soft: rgba(14, 12, 10, 0.7);
 }

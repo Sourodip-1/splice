@@ -195,10 +195,10 @@ function buildMcpRows() {
       };
 
       const tags = [baseSlug, varKey, category.toLowerCase().split(' ')[0], 'mcp', 'code-mode'];
-      const ratingAvg = Number((4.65 + ((rows.length * 7) % 34) / 100).toFixed(2));
-      const ratingCount = 12 + ((rows.length * 13) % 95);
-      const savesCount = 24 + ((rows.length * 19) % 380);
-      const viewsCount = 180 + ((rows.length * 47) % 4500);
+    const ratingAvg = 0
+    const ratingCount = 0
+      const savesCount = 0;
+    const viewsCount = 0
 
       rows.push({
         id: `mcp_${slug}`,
@@ -309,10 +309,10 @@ async function run() {
       `Automate ${category.toLowerCase()} workflows with zero token bloat`,
     ];
     const tags = [category.toLowerCase().split(' ')[0], ...mcps.slice(0, 3), 'cowork'];
-    const ratingAvg = Number((4.78 + (i % 20) / 100).toFixed(2));
-    const ratingCount = 18 + ((i * 7) % 60);
-    const savesCount = 45 + ((i * 23) % 410);
-    const viewsCount = 320 + ((i * 61) % 5200);
+    const ratingAvg = 0
+    const ratingCount = 0
+    const savesCount = 0;
+    const viewsCount = 0
 
     await sql`
       INSERT INTO marketplace_bundles (

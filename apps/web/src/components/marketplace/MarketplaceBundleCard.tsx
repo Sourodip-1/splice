@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bookmark, Check, Copy, Layers } from 'lucide-react';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
+import { McpLogo } from '@/components/marketplace/McpLogo';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
 import type { DbMarketplaceBundle } from '@splice-mcp/store';
@@ -154,7 +155,13 @@ export function MarketplaceBundleCard({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <Link href={`/cowork/bundle/${bundle.id}`} className="shrink-0" aria-label={bundle.title}>
-                  <Layers className="w-5 h-5 text-saffron shrink-0" />
+                  <McpLogo
+                    logoUrl={bundle.logoUrl}
+                    slug={bundle.slug}
+                    name={bundle.title}
+                    className="w-5 h-5"
+                    fallback={<Layers className="w-5 h-5 text-saffron shrink-0" />}
+                  />
                 </Link>
                 <div className="min-w-0">
                   <Link href={`/cowork/bundle/${bundle.id}`} className="block">
@@ -167,7 +174,7 @@ export function MarketplaceBundleCard({
                       @{publisherDisplay}
                     </Link>
                     <span>·</span>
-                    <span>{mcpsList.length} tools</span>
+                    <span>{mcpsList.length} MCPs</span>
                   </div>
                 </div>
               </div>
@@ -227,7 +234,13 @@ export function MarketplaceBundleCard({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <Link href={`/cowork/bundle/${bundle.id}`} className="shrink-0" aria-label={bundle.title}>
-                  <Layers className="w-5 h-5 text-saffron shrink-0" />
+                  <McpLogo
+                    logoUrl={bundle.logoUrl}
+                    slug={bundle.slug}
+                    name={bundle.title}
+                    className="w-5 h-5"
+                    fallback={<Layers className="w-5 h-5 text-saffron shrink-0" />}
+                  />
                 </Link>
                 <div className="min-w-0">
                   <Link href={`/cowork/bundle/${bundle.id}`} className="block">
@@ -240,7 +253,7 @@ export function MarketplaceBundleCard({
                       @{publisherDisplay}
                     </Link>
                     <span>·</span>
-                    <span>{mcpsList.length} tools</span>
+                    <span>{mcpsList.length} MCPs</span>
                   </div>
                 </div>
               </div>
@@ -300,7 +313,13 @@ export function MarketplaceBundleCard({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <Link href={`/cowork/bundle/${bundle.id}`} className="shrink-0" aria-label={bundle.title}>
-                  <Layers className="w-5 h-5 text-saffron shrink-0" />
+                  <McpLogo
+                    logoUrl={bundle.logoUrl}
+                    slug={bundle.slug}
+                    name={bundle.title}
+                    className="w-5 h-5"
+                    fallback={<Layers className="w-5 h-5 text-saffron shrink-0" />}
+                  />
                 </Link>
 
                 <div className="min-w-0">

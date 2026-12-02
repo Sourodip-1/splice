@@ -30,7 +30,7 @@ export function McpDetailDrawer({
   const [isReportOpen, setIsReportOpen] = useState(false);
   const [reviews, setReviews] = useState<DbReview[]>([]);
   const [resolvedId, setResolvedId] = useState<string>('');
-  const [ratingAvg, setRatingAvg] = useState<number>(5.0);
+  const [ratingAvg, setRatingAvg] = useState<number>(0);
   const [ratingCount, setRatingCount] = useState<number>(0);
 
   // Fetch live ratings & reviews for the selected MCP
@@ -42,7 +42,7 @@ export function McpDetailDrawer({
     setDrawerTab('config');
     setResolvedId(`mcp_${cleanSlug}`);
     setReviews([]);
-    setRatingAvg(5.0);
+    setRatingAvg(0);
     setRatingCount(0);
 
     fetch(`/api/marketplace/mcps/${encodeURIComponent(cleanSlug)}`)
@@ -50,7 +50,7 @@ export function McpDetailDrawer({
       .then((payload) => {
         if (payload?.mcp?.id) {
           setResolvedId(payload.mcp.id);
-          setRatingAvg(Number(payload.mcp.ratingAvg || 5.0));
+          setRatingAvg(Number(payload.mcp.ratingAvg || 0));
           setRatingCount(Number(payload.mcp.ratingCount || 0));
         }
         if (Array.isArray(payload?.reviews)) {
@@ -298,7 +298,11 @@ export function McpDetailDrawer({
             </div>
 
             <div className="text-[11px] font-mono text-[#57554F] dark:text-[#A1A1AA]">
-              Score: <strong className="text-saffron">{ratingAvg.toFixed(1)}</strong> / 5.0
+              Score:{' '}
+              <strong className="text-saffron">
+                {ratingCount > 0 ? ratingAvg.toFixed(1) : '—'}
+              </strong>{' '}
+              / 5.0
             </div>
           </div>
 

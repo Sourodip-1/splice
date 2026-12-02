@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { listMarketplaceMcps, upsertMarketplaceMcp, logUserActivity } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
+import { validateMcpSubmission } from '@/lib/mcp-submission';
 
 export async function GET(req: NextRequest) {
   try {
@@ -37,60 +38,46 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const {
-      name,
-      slug,
-      shortDescription,
-      description,
-      logoUrl,
-      websiteUrl,
-      githubUrl,
-      docsUrl,
-      category,
-      tags = [],
-      searchKeywords = [],
-      transports = ['stdio'],
-      manifest = {},
-      version = '1.0.0',
-      isPublic = true,
-      isDraft = false,
-    } = body;
+    const { isPublic = true, isDraft = false } = body ?? {};
 
-    if (!name || !shortDescription) {
-      return NextResponse.json({ error: 'Name and short description are required' }, { status: 400 });
+    const validation = validateMcpSubmission(body);
+    if (!validation.ok || !validation.value) {
+      return NextResponse.json(
+        {
+          error: 'The MCP submission did not pass validation.',
+          details: validation.errors,
+        },
+        { status: 400 }
+      );
     }
 
-    const cleanSlug = (slug || name)
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9_-]/g, '-')
-      .replace(/^-+|-+$/g, '');
-
-    // Mandatory tags check
-    const finalTags = Array.isArray(tags) && tags.length > 0 ? tags : [category ? category.toLowerCase() : 'developer-tools'];
+    const submission = validation.value;
 
     const mcp = await upsertMarketplaceMcp({
       userId: session.id,
-      name: name.trim(),
-      slug: cleanSlug,
-      shortDescription: shortDescription.trim(),
-      description: description || '',
-      logoUrl: logoUrl || '',
-      websiteUrl: websiteUrl || '',
-      githubUrl: githubUrl || '',
-      docsUrl: docsUrl || '',
-      category: category || 'Developer Tools',
-      tags: finalTags,
-      searchKeywords: Array.isArray(searchKeywords) ? searchKeywords : [],
-      transports: Array.isArray(transports) ? transports : ['stdio'],
-      manifest: manifest || {},
-      version: version || '1.0.0',
+      name: submission.name,
+      slug: submission.slug,
+      shortDescription: submission.shortDescription,
+      description: submission.description,
+      logoUrl: submission.logoUrl || '',
+      websiteUrl: submission.websiteUrl || '',
+      githubUrl: submission.githubUrl || '',
+      docsUrl: submission.docsUrl || '',
+      category: submission.category,
+      tags: submission.tags,
+      searchKeywords: submission.tags,
+      transports: submission.transports,
+      manifest: submission.manifest,
+      version: submission.version,
       isPublic: isPublic !== false,
       isDraft: Boolean(isDraft),
     });
 
     if (!mcp) {
-      return NextResponse.json({ error: 'Failed to create MCP server' }, { status: 500 });
+      return NextResponse.json(
+        { error: 'Failed to store the MCP server. Please retry.' },
+        { status: 500 }
+      );
     }
 
     await logUserActivity(
@@ -102,10 +89,9 @@ export async function POST(req: NextRequest) {
       { slug: mcp.slug, version: mcp.version }
     );
 
-    return NextResponse.json({ mcp }, { status: 201 });
+    return NextResponse.json({ mcp, warnings: validation.warnings }, { status: 201 });
   } catch (err: any) {
     console.error('Error creating marketplace mcp:', err);
     return NextResponse.json({ error: err.message || 'Internal error' }, { status: 500 });
   }
 }
-

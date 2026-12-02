@@ -135,6 +135,11 @@ export default function HomePage() {
               <code className="font-mono text-xs text-achromatic-ink">.env</code> while agents call tools in under 1,500 tokens.
             </p>
 
+            <div className="flex items-center gap-1.5 mt-1.5">
+              <span className="text-[10px] text-achromatic-muted">Built for</span>
+              <span className="text-[10px] font-bold text-saffron">🇮🇳 India</span>
+            </div>
+
             {/* Clean Hairline Spec Strip (Zero generic stat boxes) */}
             <div className="pt-5 border-t border-achromatic-border grid grid-cols-2 gap-6 font-mono text-xs">
               <div>

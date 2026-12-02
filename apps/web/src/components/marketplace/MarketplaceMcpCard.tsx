@@ -3,22 +3,36 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bookmark } from 'lucide-react';
-import { getMcpIcon } from '@/components/svg/McpBrandIcons';
+import { McpLogo } from '@/components/marketplace/McpLogo';
 import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
 import { useAuth } from '@/context/AuthContext';
 import type { DbMarketplaceMcp } from '@splice-mcp/store';
+import type { BentoVariant } from '@/components/bento/DynamicBentoGrid';
 import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
+
+function cleanDescriptionText(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 interface MarketplaceMcpCardProps {
   mcp: DbMarketplaceMcp;
   isSavedInitial?: boolean;
   onToggleSave?: (id: string, saved: boolean) => void;
+  variant?: BentoVariant;
 }
 
 export function MarketplaceMcpCard({
   mcp,
   isSavedInitial = false,
   onToggleSave,
+  variant = 'compact',
 }: MarketplaceMcpCardProps) {
   const { isAuthenticated } = useAuth();
   const [isSaved, setIsSaved] = useState(isSavedInitial);
@@ -61,7 +75,12 @@ export function MarketplaceMcpCard({
   };
 
   const publisherDisplay = mcp.publisherUsername || mcp.publisherName || 'splice';
-  const iconKey = mcp.slug || (mcp.name.toLowerCase().includes('docker') ? 'docker' : 'mcp');
+  const manifest = mcp.manifest || {};
+  const toolCount = Array.isArray(manifest.tools)
+    ? manifest.tools.length
+    : Array.isArray(manifest.capabilities?.tools)
+      ? manifest.capabilities.tools.length
+      : 0;
 
   const handleCopyCli = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -90,8 +109,24 @@ export function MarketplaceMcpCard({
     setTimeout(() => setCopiedPrompt(false), 1800);
   };
 
+  const isFeatured = variant === 'featured';
+  const isWide = variant === 'wide';
+  const isTall = variant === 'tall';
+  const rawTools: any[] = Array.isArray(mcp.manifest?.tools)
+    ? mcp.manifest.tools
+    : Array.isArray(mcp.manifest?.capabilities?.tools)
+      ? mcp.manifest.capabilities.tools
+      : [];
+  const toolPreviewNames: string[] = rawTools
+    .slice(0, isTall ? 4 : isFeatured ? 3 : 0)
+    .map((t: any) => String(t?.name || t || '').trim())
+    .filter(Boolean);
+  const cleanDesc = cleanDescriptionText(
+    mcp.shortDescription || mcp.description || 'Model Context Protocol server for AI coding environments.'
+  );
+
   return (
-    <div className="group relative flex flex-col justify-between p-6 rounded-2xl border border-achromatic-border bg-achromatic-surface hover:border-saffron/40 hover:-translate-y-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xs hover:shadow-md">
+    <div className="group relative h-full flex flex-col justify-between p-6 rounded-2xl border border-achromatic-border bg-achromatic-surface hover:border-saffron/40 hover:-translate-y-0.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-2xs hover:shadow-md">
       {/* Top row: Icon, Name, Publisher, Save button */}
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
@@ -101,7 +136,13 @@ export function MarketplaceMcpCard({
               className="w-9 h-9 rounded-xl border border-achromatic-border bg-achromatic-bg flex items-center justify-center shrink-0 p-1.5 group-hover:border-saffron/40 transition"
               aria-label={mcp.name}
             >
-              {getMcpIcon(iconKey, 'w-5 h-5')}
+              <McpLogo
+                logoUrl={mcp.logoUrl}
+                slug={mcp.slug}
+                name={mcp.name}
+                className="w-5 h-5"
+                iconClassName="w-5 h-5"
+              />
             </Link>
 
             <div className="min-w-0">
@@ -138,16 +179,42 @@ export function MarketplaceMcpCard({
 
         {/* Short Description */}
         <Link href={`/cowork/mcp/${mcp.slug}`} className="block">
-          <p className="font-sans text-xs text-achromatic-muted line-clamp-2 leading-relaxed min-h-[36px]">
-            {mcp.shortDescription || 'Model Context Protocol server for AI coding environments.'}
+          <p
+            className={`font-sans text-xs text-achromatic-muted leading-relaxed min-h-[36px] ${
+              isTall ? 'line-clamp-5' : isFeatured || isWide ? 'line-clamp-3' : 'line-clamp-2'
+            }`}
+          >
+            {cleanDesc}
           </p>
         </Link>
 
-        {/* Category */}
-        <div>
+        {/* Tool previews on tall / featured cards */}
+        {toolPreviewNames.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {toolPreviewNames.map((tName) => (
+              <span
+                key={tName}
+                className="px-2 py-0.5 rounded-md text-[10px] font-mono border border-achromatic-border bg-achromatic-bg text-achromatic-muted truncate max-w-[140px]"
+              >
+                {tName}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Category + tool count */}
+        <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-achromatic-border bg-achromatic-bg text-achromatic-muted">
             {mcp.category || 'Developer Tools'}
           </span>
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-achromatic-border bg-achromatic-bg text-achromatic-muted">
+            {toolCount} tool{toolCount === 1 ? '' : 's'}
+          </span>
+          {mcp.version && (
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono border border-achromatic-border bg-achromatic-bg text-achromatic-muted">
+              v{mcp.version}
+            </span>
+          )}
         </div>
       </div>
 

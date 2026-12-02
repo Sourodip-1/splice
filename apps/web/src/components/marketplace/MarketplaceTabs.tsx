@@ -11,6 +11,7 @@ interface MarketplaceTabsProps {
   onChange: (tab: MarketplaceTab) => void;
   counts?: {
     bundles?: number;
+    mcps?: number;
   };
 }
 
@@ -49,9 +50,9 @@ export function MarketplaceTabs({ activeTab, onChange, counts }: MarketplaceTabs
             <Icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-saffron' : ''}`} />
             <span className="relative z-10">{tab.label}</span>
 
-            {tab.id === 'discover' && typeof counts?.bundles === 'number' && (
+            {tab.id === 'discover' && (
               <span className="relative z-10 text-[10px] opacity-75">
-                ({counts.bundles})
+                ({(counts?.mcps ?? 0) + (counts?.bundles ?? 0)})
               </span>
             )}
           </button>

@@ -15,10 +15,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/google-gemini/gemini-mcp',
     docsUrl: 'https://ai.google.dev/docs',
     version: '2.5.0',
-    savesCount: 540,
-    viewsCount: 6820,
-    ratingAvg: 4.96,
-    ratingCount: 124,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -40,10 +40,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/google/stitch-mcp',
     docsUrl: 'https://m3.material.io',
     version: '1.2.0',
-    savesCount: 388,
-    viewsCount: 4210,
-    ratingAvg: 4.92,
-    ratingCount: 86,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -65,10 +65,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/googleworkspace/drive-mcp',
     docsUrl: 'https://developers.google.com/drive',
     version: '1.4.0',
-    savesCount: 412,
-    viewsCount: 5120,
-    ratingAvg: 4.88,
-    ratingCount: 92,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -90,10 +90,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/googleworkspace/sheets-mcp',
     docsUrl: 'https://developers.google.com/sheets',
     version: '1.3.0',
-    savesCount: 320,
-    viewsCount: 3950,
-    ratingAvg: 4.89,
-    ratingCount: 71,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -114,10 +114,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/GoogleCloudPlatform/gcp-mcp',
     docsUrl: 'https://cloud.google.com/docs',
     version: '2.0.0',
-    savesCount: 460,
-    viewsCount: 5780,
-    ratingAvg: 4.93,
-    ratingCount: 110,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -139,10 +139,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/googlemaps/google-maps-mcp',
     docsUrl: 'https://developers.google.com/maps',
     version: '1.1.0',
-    savesCount: 295,
-    viewsCount: 3410,
-    ratingAvg: 4.87,
-    ratingCount: 64,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -164,10 +164,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/googleworkspace/workspace-mcp',
     docsUrl: 'https://developers.google.com/workspace',
     version: '1.3.2',
-    savesCount: 475,
-    viewsCount: 5640,
-    ratingAvg: 4.91,
-    ratingCount: 104,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -189,10 +189,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/google-deepmind/antigravity-mcp',
     docsUrl: 'https://ai.google.dev/antigravity',
     version: '2.0.0',
-    savesCount: 512,
-    viewsCount: 6180,
-    ratingAvg: 4.97,
-    ratingCount: 130,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -215,10 +215,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/elevenlabs/elevenlabs-mcp',
     docsUrl: 'https://elevenlabs.io/docs',
     version: '1.4.0',
-    savesCount: 620,
-    viewsCount: 7420,
-    ratingAvg: 4.95,
-    ratingCount: 148,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -240,10 +240,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/canva/canva-mcp',
     docsUrl: 'https://www.canva.dev',
     version: '1.1.0',
-    savesCount: 480,
-    viewsCount: 5690,
-    ratingAvg: 4.89,
-    ratingCount: 98,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -267,10 +267,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/openai/openai-mcp',
     docsUrl: 'https://platform.openai.com/docs',
     version: '2.1.0',
-    savesCount: 710,
-    viewsCount: 8940,
-    ratingAvg: 4.96,
-    ratingCount: 190,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -291,10 +291,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/anthropics/anthropic-mcp',
     docsUrl: 'https://docs.anthropic.com',
     version: '2.0.0',
-    savesCount: 685,
-    viewsCount: 8200,
-    ratingAvg: 4.97,
-    ratingCount: 175,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -314,10 +314,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/awslabs/aws-mcp',
     docsUrl: 'https://docs.aws.amazon.com',
     version: '2.2.0',
-    savesCount: 520,
-    viewsCount: 6340,
-    ratingAvg: 4.90,
-    ratingCount: 115,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -339,10 +339,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/cloudflare/cloudflare-mcp',
     docsUrl: 'https://developers.cloudflare.com',
     version: '1.5.0',
-    savesCount: 440,
-    viewsCount: 5410,
-    ratingAvg: 4.92,
-    ratingCount: 95,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -364,10 +364,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/supabase/supabase-mcp',
     docsUrl: 'https://supabase.com/docs',
     version: '1.4.0',
-    savesCount: 560,
-    viewsCount: 6810,
-    ratingAvg: 4.94,
-    ratingCount: 128,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -388,10 +388,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/vercel/vercel-mcp',
     docsUrl: 'https://vercel.com/docs',
     version: '1.3.1',
-    savesCount: 495,
-    viewsCount: 5980,
-    ratingAvg: 4.91,
-    ratingCount: 112,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -412,10 +412,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/figma/figma-mcp',
     docsUrl: 'https://www.figma.com/developers',
     version: '2.0.0',
-    savesCount: 530,
-    viewsCount: 6510,
-    ratingAvg: 4.93,
-    ratingCount: 120,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -436,10 +436,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/makenotion/notion-mcp',
     docsUrl: 'https://developers.notion.com',
     version: '1.5.0',
-    savesCount: 510,
-    viewsCount: 6220,
-    ratingAvg: 4.90,
-    ratingCount: 114,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -460,10 +460,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/databricks/databricks-mcp',
     docsUrl: 'https://docs.databricks.com',
     version: '1.2.0',
-    savesCount: 375,
-    viewsCount: 4480,
-    ratingAvg: 4.89,
-    ratingCount: 78,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -484,10 +484,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/snowflakedb/snowflake-mcp',
     docsUrl: 'https://docs.snowflake.com',
     version: '1.1.2',
-    savesCount: 350,
-    viewsCount: 4190,
-    ratingAvg: 4.87,
-    ratingCount: 69,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -507,10 +507,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/atlassian/jira-mcp',
     docsUrl: 'https://developer.atlassian.com',
     version: '1.4.0',
-    savesCount: 465,
-    viewsCount: 5620,
-    ratingAvg: 4.90,
-    ratingCount: 102,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -531,10 +531,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/twilio/twilio-mcp',
     docsUrl: 'https://www.twilio.com/docs',
     version: '1.2.0',
-    savesCount: 340,
-    viewsCount: 4050,
-    ratingAvg: 4.88,
-    ratingCount: 74,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -554,10 +554,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/resend/resend-mcp',
     docsUrl: 'https://resend.com/docs',
     version: '1.3.0',
-    savesCount: 390,
-    viewsCount: 4620,
-    ratingAvg: 4.93,
-    ratingCount: 88,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -577,10 +577,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/shopify/shopify-mcp',
     docsUrl: 'https://shopify.dev',
     version: '1.2.1',
-    savesCount: 360,
-    viewsCount: 4280,
-    ratingAvg: 4.89,
-    ratingCount: 76,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -601,10 +601,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/redis/redis-mcp',
     docsUrl: 'https://redis.io/docs',
     version: '1.4.0',
-    savesCount: 480,
-    viewsCount: 5740,
-    ratingAvg: 4.94,
-    ratingCount: 110,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -625,10 +625,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/pinecone-io/pinecone-mcp',
     docsUrl: 'https://docs.pinecone.io',
     version: '1.2.0',
-    savesCount: 425,
-    viewsCount: 5120,
-    ratingAvg: 4.92,
-    ratingCount: 92,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -648,10 +648,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/kubernetes/k8s-mcp',
     docsUrl: 'https://kubernetes.io/docs',
     version: '1.3.0',
-    savesCount: 410,
-    viewsCount: 4980,
-    ratingAvg: 4.91,
-    ratingCount: 89,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -672,10 +672,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/perplexityai/perplexity-mcp',
     docsUrl: 'https://docs.perplexity.ai',
     version: '1.2.0',
-    savesCount: 590,
-    viewsCount: 7100,
-    ratingAvg: 4.96,
-    ratingCount: 140,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -695,10 +695,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/wolfram/wolfram-mcp',
     docsUrl: 'https://products.wolframalpha.com/api',
     version: '1.1.0',
-    savesCount: 380,
-    viewsCount: 4520,
-    ratingAvg: 4.94,
-    ratingCount: 84,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -718,10 +718,10 @@ export const ENTERPRISE_MCPS = [
     githubUrl: 'https://github.com/huggingface/huggingface-mcp',
     docsUrl: 'https://huggingface.co/docs',
     version: '1.3.0',
-    savesCount: 520,
-    viewsCount: 6290,
-    ratingAvg: 4.93,
-    ratingCount: 118,
+    savesCount: 0,
+    viewsCount: 0,
+    ratingAvg: 0,
+    ratingCount: 0,
     manifest: {
       transport: 'stdio',
       tools: [
@@ -817,10 +817,9 @@ export async function runIngestion() {
         { name: 'execute', description: `Run command or action on ${c.title}`, inputSchema: { type: 'object', properties: { command: { type: 'string' } } } }
       ]
     };
-
-    const ratingAvg = Number((4.6 + Math.random() * 0.38).toFixed(2));
-    const ratingCount = Math.floor(10 + Math.random() * 45);
-    const viewsCount = Math.floor(120 + Math.random() * 1800);
+    const ratingAvg = 0
+    const ratingCount = 0
+    const viewsCount = 0
     const savesCount = c.stars || Math.floor(15 + Math.random() * 120);
 
     await sql`

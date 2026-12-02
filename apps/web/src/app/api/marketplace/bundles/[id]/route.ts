@@ -112,6 +112,7 @@ export async function PATCH(
       version: typeof body.version === 'string' && body.version ? body.version : existing.version,
       changelog: typeof body.changelog === 'string' ? body.changelog : existing.changelog,
       mcps: Array.isArray(body.mcps) ? body.mcps : existing.mcps,
+      tools: Array.isArray(body.tools) ? body.tools : existing.tools,
       tags: Array.isArray(body.tags) ? body.tags : existing.tags,
       systemInstructions:
         typeof body.systemInstructions === 'string'

@@ -144,6 +144,25 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
 
   for (let i = 0; i < rawTools.length; i++) {
     const t = rawTools[i];
+
+    // Tools may be stored as plain "mcp.tool_name" strings or as objects.
+    if (typeof t === 'string') {
+      const raw = t.trim();
+      if (!raw) continue;
+      const dotIndex = raw.indexOf('.');
+      const svc = dotIndex > 0 ? raw.slice(0, dotIndex) : mcps[0] || bundle.slug || 'bundle';
+      const name = dotIndex > 0 ? raw.slice(dotIndex + 1) : raw;
+      tools.push({
+        id: raw,
+        service: svc,
+        name,
+        description: `Execute ${name}`,
+        inputSchema: { type: 'object', properties: {} },
+      });
+      continue;
+    }
+
+    if (!t || typeof t !== 'object') continue;
     const svc = t.mcp || mcps[0] || bundle.slug || 'bundle';
     const name = t.name || `tool_${i}`;
     tools.push({

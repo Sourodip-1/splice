@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Cpu, Plus, Trash2, ExternalLink, Bookmark, Search, AlertCircle, Pencil } from 'lucide-react';
-import { getMcpIcon } from '@/components/svg/McpBrandIcons';
+import { McpLogo } from '@/components/marketplace/McpLogo';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { MandalaPlusButton } from '@/components/CraftButtons';
 import type { DbMarketplaceMcp } from '@splice-mcp/store';
@@ -141,7 +141,13 @@ export default function MyMcpsPage() {
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-10 h-10 rounded-xl border border-achromatic-border bg-achromatic-bg flex items-center justify-center shrink-0">
-                  {getMcpIcon(mcp.slug, 'w-5 h-5')}
+                  <McpLogo
+                    logoUrl={mcp.logoUrl}
+                    slug={mcp.slug}
+                    name={mcp.name}
+                    className="w-5 h-5"
+                    iconClassName="w-5 h-5"
+                  />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -175,9 +181,7 @@ export default function MyMcpsPage() {
                   <span className="flex items-center gap-1">
                     <Bookmark className="w-3 h-3" /> {mcp.savesCount || 0}
                   </span>
-                  <span>
-                    {(mcp.ratingAvg || 5.0).toFixed(1)} / 5
-                  </span>
+                  <span>{mcp.ratingCount > 0 ? `${Number(mcp.ratingAvg).toFixed(1)} / 5` : 'Unrated'}</span>
                 </div>
 
                 <div className="flex items-center gap-2">

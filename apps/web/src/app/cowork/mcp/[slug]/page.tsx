@@ -21,9 +21,10 @@ import {
   Share2,
   Pencil
 } from 'lucide-react';
-import { getMcpIcon } from '@/components/svg/McpBrandIcons';
+import { McpLogo } from '@/components/marketplace/McpLogo';
 import { ItemReviewsSection } from '@/components/marketplace/ItemReviewsSection';
 import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
+import { buildCliCommand, buildIdeConfig, deriveInstallSpec, ideConfigPath } from '@/lib/mcp-install';
 import { ReportAbuseModal } from '@/components/marketplace/ReportAbuseModal';
 import { SpliceLoader } from '@/components/SpliceLoader';
 import { useAuth } from '@/context/AuthContext';
@@ -140,72 +141,25 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
 
   const publisher = mcp.publisherUsername || mcp.publisherName || 'splice';
   const manifest = mcp.manifest || {};
-  const tools = manifest.tools || manifest.capabilities?.tools || [];
-  const transports = Array.isArray(mcp.transports) ? mcp.transports : ['stdio'];
-  const requiredEnv: string[] = Array.isArray(manifest.auth?.requiredEnv)
-    ? manifest.auth.requiredEnv
-    : [];
-  const envPlaceholderMap = Object.fromEntries(
-    requiredEnv.map((key: string) => [key, `\${${key}}`])
-  );
+  const tools = Array.isArray(manifest.tools)
+    ? manifest.tools
+    : Array.isArray(manifest.capabilities?.tools)
+      ? manifest.capabilities.tools
+      : [];
+  const transports = Array.isArray(mcp.transports) && mcp.transports.length > 0
+    ? mcp.transports
+    : [manifest.transport || 'stdio'];
 
-  // IDE Config Generator
+  // Install instructions are derived from the submitted manifest, not hardcoded.
+  const installSpec = deriveInstallSpec(manifest, mcp.slug);
+  const requiredEnv = installSpec.requiredEnv;
+  const cliCommand = buildCliCommand(installSpec, mcp.slug);
+
   const ideConfigs: Record<string, string> = {
-    cursor: JSON.stringify(
-      {
-        mcpServers: {
-          [mcp.slug]: {
-            command: 'npx',
-            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
-            env: envPlaceholderMap,
-          },
-        },
-      },
-      null,
-      2
-    ),
-    claude: JSON.stringify(
-      {
-        mcpServers: {
-          [mcp.slug]: {
-            command: 'npx',
-            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
-            env: envPlaceholderMap,
-          },
-        },
-      },
-      null,
-      2
-    ),
-    antigravity: JSON.stringify(
-      {
-        mcp: {
-          servers: {
-            [mcp.slug]: {
-              command: 'npx',
-              args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
-              ...(requiredEnv.length > 0 ? { env: envPlaceholderMap } : {}),
-            },
-          },
-        },
-      },
-      null,
-      2
-    ),
-    vscode: JSON.stringify(
-      {
-        'mcp.servers': {
-          [mcp.slug]: {
-            type: transports[0] || 'stdio',
-            command: 'npx',
-            args: ['-y', `@splice-mcp/splice`, 'run', mcp.slug],
-            ...(requiredEnv.length > 0 ? { env: envPlaceholderMap } : {}),
-          },
-        },
-      },
-      null,
-      2
-    ),
+    cursor: buildIdeConfig(installSpec, mcp.slug, 'cursor'),
+    claude: buildIdeConfig(installSpec, mcp.slug, 'claude'),
+    antigravity: buildIdeConfig(installSpec, mcp.slug, 'antigravity'),
+    vscode: buildIdeConfig(installSpec, mcp.slug, 'vscode'),
   };
 
   const copyIdeConfig = () => {
@@ -215,7 +169,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
   };
 
   const copyCliCommand = () => {
-    const cli = `npx @splice-mcp/splice add ${mcp.slug}`;
+    const cli = cliCommand;
     navigator.clipboard.writeText(cli);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
@@ -289,7 +243,13 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
         <div className="py-8 flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-achromatic-border">
           <div className="flex items-start gap-4 sm:gap-5 min-w-0">
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-achromatic-border bg-achromatic-surface flex items-center justify-center shrink-0 p-3 shadow-2xs">
-              {getMcpIcon(mcp.slug, 'w-10 h-10 sm:w-12 sm:h-12')}
+              <McpLogo
+                logoUrl={mcp.logoUrl}
+                slug={mcp.slug}
+                name={mcp.name}
+                className="w-10 h-10 sm:w-12 sm:h-12"
+                iconClassName="w-10 h-10 sm:w-12 sm:h-12"
+              />
             </div>
 
             <div className="min-w-0">
@@ -488,7 +448,14 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
                   <div className="flex items-center justify-between">
                     <span className="text-achromatic-muted">Community Rating:</span>
                     <span className="text-achromatic-ink font-semibold flex items-center gap-1">
-                      {(mcp.ratingAvg || 5.0).toFixed(1)} / 5 <span className="text-achromatic-muted text-[10px]">({mcp.ratingCount || 0})</span>
+                      {mcp.ratingCount > 0 ? (
+                        <>
+                          {Number(mcp.ratingAvg).toFixed(1)} / 5{' '}
+                          <span className="text-achromatic-muted text-[10px]">({mcp.ratingCount})</span>
+                        </>
+                      ) : (
+                        <span className="text-achromatic-muted font-normal">Not rated yet</span>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -604,10 +571,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
               <div className="relative rounded-2xl border border-achromatic-border bg-black/90 text-white p-5 font-mono text-xs">
                 <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3 text-white/50 text-[11px]">
                   <span>
-                    {activeIde === 'cursor' && '~/.cursor/mcp.json'}
-                    {activeIde === 'claude' && 'claude_desktop_config.json'}
-                    {activeIde === 'antigravity' && '~/.gemini/antigravity/config.json'}
-                    {activeIde === 'vscode' && '.vscode/settings.json'}
+                    {ideConfigPath(activeIde)}
                   </span>
                   <button
                     type="button"
@@ -637,9 +601,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
               <div className="p-4 rounded-xl border border-achromatic-border bg-achromatic-surface flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-mono text-achromatic-muted block">Or via CLI</span>
-                  <code className="text-xs font-mono text-achromatic-ink">
-                    npx @splice-mcp/splice add {mcp.slug}
-                  </code>
+                  <code className="text-xs font-mono text-achromatic-ink break-all">{cliCommand}</code>
                 </div>
                 <button
                   type="button"
@@ -668,7 +630,9 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
                   </span>
                 </div>
                 <p className="font-sans text-xs text-achromatic-muted">
-                  Official community release with structured MCP tool schemas and Splice Code Mode support.
+                  {mcp.description
+                    ? mcp.description.slice(0, 280)
+                    : 'Published MCP specification with structured tool schemas.'}
                 </p>
               </div>
             </div>

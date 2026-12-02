@@ -8,29 +8,11 @@ import { getMcpIcon } from './svg/McpBrandIcons';
 interface CatalogItem {
   slug: string;
   title: string;
-  type: 'splice' | 'community';
+  type: 'splice' | 'community' | 'marketplace';
   tokens: number;
   description: string;
+  toolCount?: number;
 }
-
-const POPULAR_SLUGS = [
-  'github',
-  'stripe',
-  'slack',
-  'postgres',
-  'neon',
-  'docker',
-  'supabase',
-  'linear',
-  'resend',
-  '1password',
-  'gitlab',
-  'ably',
-  'notion',
-  'sentry',
-  'twilio',
-  'httpbin',
-];
 
 export function McpPickerModal({
   isOpen,
@@ -105,10 +87,8 @@ export function McpPickerModal({
     });
 
     if (!q) {
-      // Prioritize popular items when query is empty
-      const popular = uniqueCatalog.filter((item) => POPULAR_SLUGS.includes(item.slug));
-      const rest = uniqueCatalog.filter((item) => !POPULAR_SLUGS.includes(item.slug)).slice(0, 40);
-      return [...popular, ...rest];
+      // The catalog endpoint already returns records ordered by real engagement data.
+      return uniqueCatalog.slice(0, 60);
     }
     return uniqueCatalog
       .filter(
@@ -161,7 +141,7 @@ export function McpPickerModal({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 autoFocus
-                placeholder="Search 1,028+ MCPs (e.g. GitHub, Stripe, Postgres, Linear, Docker)..."
+                placeholder="Search the MCP catalog (e.g. GitHub, Stripe, Postgres, Linear, Docker)..."
                 className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-mono border border-achromatic-border bg-achromatic-surface text-achromatic-ink rounded-xl focus:outline-none focus:border-saffron transition"
               />
             </div>

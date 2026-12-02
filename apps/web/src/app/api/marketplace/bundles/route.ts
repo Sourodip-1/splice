@@ -70,6 +70,30 @@ export async function POST(req: NextRequest) {
 
     const finalTags = Array.isArray(tags) && tags.length > 0 ? tags : [category ? category.toLowerCase() : 'developer-tools'];
 
+    // Env variables are stored as names only — never as values.
+    const envNames = Array.isArray(requiredEnv)
+      ? requiredEnv
+          .map((v: unknown) => (typeof v === 'string' ? v.trim() : ''))
+          .filter((v: string) => v.length > 0)
+          .filter((v: string) => !v.includes('=') && !/^(sk-|ghp_|gho_|xox[baprs]-|AIza|Bearer\s)/i.test(v))
+          .map((v: string) => v.toUpperCase().replace(/[^A-Z0-9_]/g, '_'))
+      : [];
+
+    const cleanMcps = Array.isArray(mcps)
+      ? mcps
+          .map((m: unknown) => (typeof m === 'string' ? m.trim().toLowerCase() : ''))
+          .filter((m: string) => m.length > 0)
+      : [];
+
+    if (!isDraft && cleanMcps.length === 0) {
+      return NextResponse.json(
+        { error: 'Select at least one MCP server for this bundle.' },
+        { status: 400 }
+      );
+    }
+
+    const cleanTools = Array.isArray(tools) ? tools : [];
+
     const bundle = await upsertMarketplaceBundle({
       userId: session.id,
       title: title.trim(),
@@ -80,11 +104,11 @@ export async function POST(req: NextRequest) {
       category: category || 'Developer Tools',
       tags: finalTags,
       searchKeywords: Array.isArray(searchKeywords) ? searchKeywords : [],
-      mcps: Array.isArray(mcps) ? mcps : [],
-      tools: Array.isArray(tools) ? tools : [],
+      mcps: cleanMcps,
+      tools: cleanTools,
       systemInstructions: systemInstructions || '',
       exampleUseCases: Array.isArray(exampleUseCases) ? exampleUseCases : [],
-      requiredEnv: Array.isArray(requiredEnv) ? requiredEnv : [],
+      requiredEnv: envNames,
       version: version || '1.0.0',
       changelog: changelog || 'Initial release',
       forkedFromId: forkedFromId || undefined,

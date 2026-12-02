@@ -3,64 +3,36 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  Layers,
-  Bot,
-  Check,
-  Plus,
-  Save,
-  ArrowLeft,
-  X,
-  Code2,
-  Key,
-  Terminal,
-  ShieldCheck,
-  RotateCcw
-} from 'lucide-react';
+import { Layers, Bot, Check, Plus, Save, ArrowLeft, X, AlertCircle } from 'lucide-react';
 import { McpPickerModal } from '@/components/McpPickerModal';
+import { BundleToolSelector, type BundleTool } from '@/components/BundleToolSelector';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
 import { ChakraWeaveButton } from '@/components/CraftButtons';
-
-type CreationMode = 'ai-loom' | 'manual';
-
-const PRESET_IDEAS = [
-  {
-    label: 'Docker + Slack Ops',
-    prompt: 'Monitor Docker containers on our production host and post incident alerts to Slack in #infra',
-  },
-  {
-    label: 'Billing & Repo Triage',
-    prompt: 'Track Stripe failed charges, cross-reference customer GitHub issues, and alert on Slack',
-  },
-  {
-    label: 'SecOps Key Rotation',
-    prompt: 'Audit 1Password vault credentials, update GitLab CI/CD protected variables, and broadcast rotation signal over Ably',
-  },
-];
 
 export default function CreateBundlePage() {
   const router = useRouter();
 
-  const [mode, setMode] = useState<CreationMode>('ai-loom');
+  const [mode, setMode] = useState<'ai' | 'manual'>('manual');
 
   // AI-Assisted inputs
-  const [prompt, setPrompt] = useState<string>('Monitor Docker containers on our production host and post incident alerts to Slack in #infra');
+  const [prompt, setPrompt] = useState<string>('');
   const [isSynthesizing, setIsSynthesizing] = useState<boolean>(false);
 
-  // Bundle Fields
-  const [title, setTitle] = useState<string>('Docker & Slack Incident Responder');
-  const [slug, setSlug] = useState<string>('docker-slack-ops');
-  const [shortDescription, setShortDescription] = useState<string>('Inspects container health, restarts crashed containers, and posts triage reports to Slack in 1 turn.');
-  const [description, setDescription] = useState<string>('Autonomous operations bundle linking Docker runtime inspection with Slack team notifications. Avoids 80k context bloat by executing multi-API inspection loops in an isolated sandbox.');
-  const [category, setCategory] = useState<string>('DevOps & Cloud');
-  const [activeMcps, setActiveMcps] = useState<string[]>(['docker', 'slack']);
-  const [systemInstructions, setSystemInstructions] = useState<string>('You have access to Docker and Slack Code Mode tools. Use search to find container and messaging methods, and execute to query both in 1 turn.');
-  const [sampleCapabilities, setSampleCapabilities] = useState<string[]>([
-    'Inspect container status and filter exited containers',
-    'Restart exited container and post log snippet to Slack #infra',
-  ]);
-  const [requiredEnv, setRequiredEnv] = useState<string[]>(['DOCKER_HOST', 'SLACK_BOT_TOKEN']);
-  const [tagsInput, setTagsInput] = useState<string>('docker, slack, devops, incidents');
+  // Bundle fields — intentionally empty until the user (or the AI) fills them.
+  const [title, setTitle] = useState<string>('');
+  const [slug, setSlug] = useState<string>('');
+  const [shortDescription, setShortDescription] = useState<string>('');
+  const [description, setDescription] = useState<string>('');
+  const [category, setCategory] = useState<string>('Developer Tools');
+  const [activeMcps, setActiveMcps] = useState<string[]>([]);
+  const [systemInstructions, setSystemInstructions] = useState<string>('');
+  const [sampleCapabilities, setSampleCapabilities] = useState<string[]>([]);
+  const [requiredEnvInput, setRequiredEnvInput] = useState<string>('');
+  const [tagsInput, setTagsInput] = useState<string>('');
+  const [logoUrl, setLogoUrl] = useState<string>('');
+
+  // Tools
+  const [bundleTools, setBundleTools] = useState<BundleTool[]>([]);
 
   // Manual picker modal
   const [isPickerOpen, setIsPickerOpen] = useState<boolean>(false);
@@ -69,7 +41,6 @@ export default function CreateBundlePage() {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
 
-  // Call Splice Loom AI Synthesis (Mistral Large)
   const handleSynthesize = async () => {
     if (!prompt.trim()) return;
     setIsSynthesizing(true);
@@ -82,28 +53,35 @@ export default function CreateBundlePage() {
         body: JSON.stringify({ prompt: prompt.trim() }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.title) setTitle(data.title);
-        if (data.slug) setSlug(data.slug);
-        if (data.description) {
-          setShortDescription(data.description);
-          setDescription(data.description);
-        }
-        if (data.mcps && Array.isArray(data.mcps)) setActiveMcps(data.mcps);
-        if (data.systemInstructions) setSystemInstructions(data.systemInstructions);
-        if (data.sampleCapabilities && Array.isArray(data.sampleCapabilities)) {
-          setSampleCapabilities(data.sampleCapabilities);
-        }
-        if (data.requiredEnv && Array.isArray(data.requiredEnv)) {
-          setRequiredEnv(data.requiredEnv);
-        }
-        if (data.mcps && Array.isArray(data.mcps)) {
-          setTagsInput([...data.mcps, 'bundle', 'codemode'].join(', '));
-        }
-      } else {
-        const err = await res.json();
-        setErrorMessage(err.error || 'Splice Loom synthesis failed');
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrorMessage(data.error || 'Splice Loom synthesis failed');
+        return;
+      }
+
+      const bundle = data.bundle;
+      if (!bundle) {
+        setErrorMessage('Splice Loom returned no bundle data.');
+        return;
+      }
+
+      if (bundle.title) setTitle(bundle.title);
+      if (bundle.slug) setSlug(bundle.slug);
+      if (bundle.shortDescription) setShortDescription(bundle.shortDescription);
+      if (bundle.description) setDescription(bundle.description);
+      if (Array.isArray(bundle.mcps) && bundle.mcps.length > 0) {
+        setActiveMcps(bundle.mcps);
+      }
+      if (bundle.systemInstructions) setSystemInstructions(bundle.systemInstructions);
+      if (Array.isArray(bundle.sampleCapabilities)) {
+        setSampleCapabilities(bundle.sampleCapabilities);
+      }
+      if (Array.isArray(bundle.requiredEnv)) {
+        setRequiredEnvInput(bundle.requiredEnv.join(', '));
+      }
+      if (Array.isArray(bundle.mcps) && bundle.mcps.length > 0) {
+        setTagsInput([...bundle.mcps, 'bundle'].join(', '));
       }
     } catch {
       setErrorMessage('Network error communicating with Splice Loom AI');
@@ -112,22 +90,23 @@ export default function CreateBundlePage() {
     }
   };
 
-  // Add / Remove MCP strands
   const handleToggleMcp = (mcpSlug: string) => {
     setActiveMcps((prev) =>
       prev.includes(mcpSlug) ? prev.filter((s) => s !== mcpSlug) : [...prev, mcpSlug]
     );
   };
 
-  // Submission
   const handleSubmit = async (isDraft: boolean) => {
     if (!title.trim()) {
-      alert('Bundle title is required.');
+      setErrorMessage('Bundle title is required.');
       return;
     }
-
+    if (!shortDescription.trim()) {
+      setErrorMessage('Bundle short description is required.');
+      return;
+    }
     if (activeMcps.length === 0) {
-      alert('Please braid at least one MCP server into this bundle.');
+      setErrorMessage('Select at least one MCP server for this bundle.');
       return;
     }
 
@@ -135,6 +114,12 @@ export default function CreateBundlePage() {
       .split(',')
       .map((t) => t.trim().toLowerCase())
       .filter((t) => t.length > 0);
+
+    const requiredEnv = requiredEnvInput
+      .split(',')
+      .map((v) => v.trim())
+      .filter(Boolean)
+      .map((v) => v.toUpperCase().replace(/[^A-Z0-9_]/g, '_'));
 
     setIsSubmitting(true);
     setErrorMessage('');
@@ -145,13 +130,15 @@ export default function CreateBundlePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: title.trim(),
-          slug: slug.trim(),
+          slug: slug.trim() || title.trim(),
           shortDescription: shortDescription.trim(),
           description: description.trim(),
           category,
+          logoUrl: logoUrl.trim(),
           tags: tags.length > 0 ? tags : activeMcps,
           searchKeywords: [...tags, ...activeMcps],
           mcps: activeMcps,
+          tools: bundleTools,
           systemInstructions,
           exampleUseCases: sampleCapabilities,
           requiredEnv,
@@ -160,16 +147,17 @@ export default function CreateBundlePage() {
         }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        if (isDraft) {
-          router.push('/dashboard/drafts');
-        } else {
-          router.push(`/cowork/bundle/${data.bundle?.id || ''}`);
-        }
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrorMessage(data.error || 'Failed to create bundle');
+        return;
+      }
+
+      if (isDraft) {
+        router.push('/dashboard/bundles');
       } else {
-        const err = await res.json();
-        setErrorMessage(err.error || 'Failed to create bundle');
+        router.push(`/cowork/bundle/${data.bundle?.slug || data.bundle?.id || ''}`);
       }
     } catch {
       setErrorMessage('Network error creating bundle');
@@ -180,7 +168,6 @@ export default function CreateBundlePage() {
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto pb-16">
-      {/* Top Header */}
       <div className="flex items-center justify-between pb-6 border-b border-achromatic-border">
         <div>
           <Link
@@ -190,36 +177,16 @@ export default function CreateBundlePage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to My Bundles</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <h1 className="font-editorial text-3xl sm:text-4xl text-achromatic-ink font-normal tracking-tight">
-              Create Splice Bundle
-            </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-saffron/40 bg-saffron/10 text-saffron text-xs font-mono font-semibold">
-              <Layers className="w-3 h-3" />
-              <span>Splice Loom</span>
-            </span>
-          </div>
+          <h1 className="font-editorial text-3xl sm:text-4xl text-achromatic-ink font-normal tracking-tight">
+            Create Bundle
+          </h1>
           <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-1">
-            Braid multiple MCP specifications into one sub-1.5k token Code Mode meta-server for Cursor, Claude, Antigravity, and VS Code.
+            Combine MCP servers into one bundle for Cursor, Claude, Antigravity, and VS Code.
           </p>
         </div>
       </div>
 
-      {/* Creation Mode Tabs */}
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setMode('ai-loom')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition cursor-pointer border ${
-            mode === 'ai-loom'
-              ? 'bg-saffron text-white border-saffron shadow-xs'
-              : 'bg-achromatic-surface text-achromatic-muted border-achromatic-border hover:border-achromatic-ink/40'
-          }`}
-        >
-          <Bot className="w-3.5 h-3.5" />
-          <span>AI-Assisted (Splice Loom)</span>
-        </button>
-
         <button
           type="button"
           onClick={() => setMode('manual')}
@@ -232,10 +199,22 @@ export default function CreateBundlePage() {
           <Layers className="w-3.5 h-3.5" />
           <span>Manual MCP Selector</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setMode('ai')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition cursor-pointer border ${
+            mode === 'ai'
+              ? 'bg-saffron text-white border-saffron shadow-xs'
+              : 'bg-achromatic-surface text-achromatic-muted border-achromatic-border hover:border-achromatic-ink/40'
+          }`}
+        >
+          <Bot className="w-3.5 h-3.5" />
+          <span>AI-Assisted (Splice Loom)</span>
+        </button>
       </div>
 
-      {/* MODE 1: Splice Loom Prompt Box */}
-      {mode === 'ai-loom' && (
+      {mode === 'ai' && (
         <div className="p-6 rounded-2xl border border-saffron/30 bg-achromatic-surface space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -244,9 +223,7 @@ export default function CreateBundlePage() {
                 Splice Loom AI Architect
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-emerald-500">
-              Powered by Mistral Large
-            </span>
+            <span className="text-[11px] font-mono text-achromatic-muted">Powered by Mistral</span>
           </div>
 
           <p className="font-sans text-xs text-achromatic-muted">
@@ -257,24 +234,9 @@ export default function CreateBundlePage() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             rows={3}
-            placeholder="e.g. Audit 1Password vault credentials, update GitLab CI/CD variables, and alert on Ably..."
+            placeholder="e.g. Audit our vault credentials, update CI/CD variables, and alert the team..."
             className="w-full p-3.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-sans text-achromatic-ink focus:outline-none focus:border-saffron/60 resize-none"
           />
-
-          {/* Quick Idea Presets */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-mono text-achromatic-muted">Try prompt:</span>
-            {PRESET_IDEAS.map((idea) => (
-              <button
-                key={idea.label}
-                type="button"
-                onClick={() => setPrompt(idea.prompt)}
-                className="px-2.5 py-1 rounded-lg border border-achromatic-border bg-achromatic-bg hover:border-saffron/40 text-[11px] font-mono text-achromatic-muted hover:text-achromatic-ink transition cursor-pointer"
-              >
-                {idea.label}
-              </button>
-            ))}
-          </div>
 
           <div className="pt-2">
             <ChakraWeaveButton
@@ -294,10 +256,10 @@ export default function CreateBundlePage() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-achromatic-ink">
-              Braided MCP Strands ({activeMcps.length})
+              Included MCP Servers ({activeMcps.length})
             </h3>
             <p className="font-sans text-xs text-achromatic-muted mt-0.5">
-              These servers will be compiled together into a unified QuickJS isolate.
+              These servers are compiled together into a single Code Mode bundle.
             </p>
           </div>
 
@@ -313,20 +275,20 @@ export default function CreateBundlePage() {
 
         {activeMcps.length === 0 ? (
           <div className="p-8 text-center rounded-xl border border-dashed border-achromatic-border text-xs font-mono text-achromatic-muted">
-            No MCPs selected. Click &ldquo;Add MCP from Catalog&rdquo; or use Splice Loom above.
+            No MCPs selected. Add MCPs from the catalog or use Splice Loom.
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2.5">
-            {activeMcps.map((slug) => (
+            {activeMcps.map((mcpSlug) => (
               <div
-                key={slug}
+                key={mcpSlug}
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink"
               >
-                {getMcpIcon(slug, 'w-4 h-4')}
-                <span className="font-bold">{slug}</span>
+                {getMcpIcon(mcpSlug, 'w-4 h-4')}
+                <span className="font-bold">{mcpSlug}</span>
                 <button
                   type="button"
-                  onClick={() => handleToggleMcp(slug)}
+                  onClick={() => handleToggleMcp(mcpSlug)}
                   className="text-achromatic-muted hover:text-red-500 transition cursor-pointer ml-1"
                   title="Remove MCP"
                 >
@@ -338,21 +300,8 @@ export default function CreateBundlePage() {
         )}
       </div>
 
-      {/* Context Footprint Summary */}
-      <div className="p-4 rounded-xl border border-achromatic-border bg-achromatic-surface space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <span className="text-achromatic-ink font-semibold flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-saffron" />
-            <span>Context Footprint: ~1,150 tokens</span>
-          </span>
-          <span className="text-achromatic-muted">
-            vs ~84,000 raw schema tokens
-          </span>
-        </div>
-        <div className="w-full h-1 rounded-full bg-achromatic-border overflow-hidden">
-          <div className="h-full bg-saffron w-[98.9%] rounded-full" />
-        </div>
-      </div>
+      {/* Tool selection */}
+      <BundleToolSelector mcps={activeMcps} onChange={setBundleTools} />
 
       {/* Bundle Metadata Form */}
       <div className="p-6 rounded-2xl border border-achromatic-border bg-achromatic-surface space-y-4">
@@ -370,7 +319,7 @@ export default function CreateBundlePage() {
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
-                setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '-'));
+                setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/^-+|-+$/g, ''));
               }}
               className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink focus:outline-none focus:border-saffron/60"
               required
@@ -378,9 +327,7 @@ export default function CreateBundlePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
-              URL Slug *
-            </label>
+            <label className="block text-xs font-mono text-achromatic-muted mb-1.5">URL Slug *</label>
             <input
               type="text"
               value={slug}
@@ -406,6 +353,57 @@ export default function CreateBundlePage() {
 
         <div>
           <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
+            Detailed Description
+          </label>
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={3}
+            className="w-full p-3 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-sans text-achromatic-ink focus:outline-none focus:border-saffron/60 resize-none"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-mono text-achromatic-muted mb-1.5">Category</label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-sans text-achromatic-ink focus:outline-none focus:border-saffron/60"
+            >
+              {[
+                'Developer Tools',
+                'DevOps & Cloud',
+                'Security & Auth',
+                'Databases',
+                'Communication',
+                'AI & ML',
+                'Productivity',
+                'Monitoring',
+              ].map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
+              Tags (comma separated)
+            </label>
+            <input
+              type="text"
+              value={tagsInput}
+              onChange={(e) => setTagsInput(e.target.value)}
+              placeholder="docker, slack, devops"
+              className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
             Compiled System Instructions
           </label>
           <textarea
@@ -418,25 +416,57 @@ export default function CreateBundlePage() {
 
         <div>
           <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
-            Mandatory Tags (Comma separated) *
+            Sample Capabilities (one per line)
+          </label>
+          <textarea
+            value={sampleCapabilities.join('\n')}
+            onChange={(e) =>
+              setSampleCapabilities(
+                e.target.value
+                  .split('\n')
+                  .map((v) => v.trim())
+                  .filter(Boolean)
+              )
+            }
+            rows={3}
+            className="w-full p-3 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-sans text-achromatic-ink focus:outline-none focus:border-saffron/60 resize-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
+            Logo Image URL <span className="text-achromatic-muted">(optional)</span>
+          </label>
+          <input
+            type="url"
+            value={logoUrl}
+            onChange={(e) => setLogoUrl(e.target.value)}
+            placeholder="https://example.com/logo.png"
+            className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-mono text-achromatic-muted mb-1.5">
+            Required Env Variable Names (comma separated)
           </label>
           <input
             type="text"
-            value={tagsInput}
-            onChange={(e) => setTagsInput(e.target.value)}
-            className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink focus:outline-none focus:border-saffron/60"
-            required
+            value={requiredEnvInput}
+            onChange={(e) => setRequiredEnvInput(e.target.value)}
+            placeholder="STRIPE_API_KEY, GITHUB_TOKEN"
+            className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg text-xs font-mono text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60"
           />
         </div>
       </div>
 
       {errorMessage && (
-        <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs font-mono text-red-500">
-          {errorMessage}
+        <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs font-mono text-red-500 flex items-center gap-2">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <span>{errorMessage}</span>
         </div>
       )}
 
-      {/* Action Buttons */}
       <div className="pt-4 border-t border-achromatic-border flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/dashboard/bundles"
@@ -468,7 +498,6 @@ export default function CreateBundlePage() {
         </div>
       </div>
 
-      {/* Catalog Selector Modal */}
       <McpPickerModal
         isOpen={isPickerOpen}
         onClose={() => setIsPickerOpen(false)}

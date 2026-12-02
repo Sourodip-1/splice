@@ -44,10 +44,20 @@ export default async function StorePage() {
             <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-1.5 max-w-xl leading-relaxed">
               1,400+ pre-compiled and community MCP servers compiled down to sub-1.5k tokens.
             </p>
+
+            <span className="inline-flex items-center mt-2 text-[10px] bg-saffron/10 text-saffron px-2.5 py-0.5 rounded-full font-mono ml-2">
+              Free Forever · ₹0
+            </span>
           </div>
 
           {/* Action */}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/cowork"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-achromatic-border text-xs font-mono text-achromatic-ink hover:border-achromatic-ink transition"
+            >
+              Publisher Marketplace
+            </Link>
             <MandalaPlusButton href="/dashboard/mcps/new">
               Submit MCP
             </MandalaPlusButton>

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { MarketplaceHeader } from '@/components/marketplace/MarketplaceHeader';
 import { MarketplaceSearchBar } from '@/components/marketplace/MarketplaceSearchBar';
@@ -9,11 +8,16 @@ import { MarketplaceTabs, MarketplaceTab } from '@/components/marketplace/Market
 import { MarketplaceCategoryFilter, MARKETPLACE_CATEGORIES } from '@/components/marketplace/MarketplaceCategoryFilter';
 import { MarketplaceSortSelect, MarketplaceSort } from '@/components/marketplace/MarketplaceSortSelect';
 import { MarketplaceBundleCard } from '@/components/marketplace/MarketplaceBundleCard';
+import { MarketplaceMcpCard } from '@/components/marketplace/MarketplaceMcpCard';
 import { MarketplaceSkeleton } from '@/components/marketplace/MarketplaceSkeleton';
 import { MarketplaceEmptyState } from '@/components/marketplace/MarketplaceEmptyState';
 import { DynamicBentoGrid, type BentoSignal } from '@/components/bento/DynamicBentoGrid';
-import { Layers, Grid, ArrowRight, TrendingUp, Clock } from 'lucide-react';
-import type { DbMarketplaceBundle } from '@splice-mcp/store';
+import { Cpu, ArrowRight } from 'lucide-react';
+import type { DbMarketplaceBundle, DbMarketplaceMcp } from '@splice-mcp/store';
+
+type MarketplaceItem =
+  | { kind: 'mcp'; data: DbMarketplaceMcp }
+  | { kind: 'bundle'; data: DbMarketplaceBundle };
 
 function CoworkMarketplaceContent() {
   const router = useRouter();
@@ -34,36 +38,49 @@ function CoworkMarketplaceContent() {
   const [sortOption, setSortOption] = useState<MarketplaceSort>(initialSort);
 
   // Data states
+  const [mcps, setMcps] = useState<DbMarketplaceMcp[]>([]);
   const [bundles, setBundles] = useState<DbMarketplaceBundle[]>([]);
   const [savedItemIds, setSavedItemIds] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
-  // Fetch bundles catalog
+  // Fetch the published marketplace catalog (real database records)
   const fetchData = useCallback(async () => {
     setIsLoading(true);
+    setErrorMessage('');
     try {
-      const bundleParams = new URLSearchParams();
+      const params = new URLSearchParams();
 
       if (selectedCategory) {
-        bundleParams.set('category', selectedCategory);
+        params.set('category', selectedCategory);
       }
       if (searchQuery) {
-        bundleParams.set('search', searchQuery);
+        params.set('search', searchQuery);
       }
 
       let currentSort = sortOption;
       if (activeTab === 'trending') currentSort = 'trending';
       if (activeTab === 'recent') currentSort = 'newest';
 
-      bundleParams.set('sort', currentSort);
+      params.set('sort', currentSort);
 
-      const res = await fetch(`/api/marketplace/bundles?${bundleParams.toString()}`);
-      if (res.ok) {
-        const data = await res.json();
-        setBundles(data.bundles || []);
+      const [mcpRes, bundleRes] = await Promise.all([
+        fetch(`/api/marketplace/mcps?${params.toString()}`),
+        fetch(`/api/marketplace/bundles?${params.toString()}`),
+      ]);
+
+      if (!mcpRes.ok || !bundleRes.ok) {
+        throw new Error('marketplace request failed');
       }
+
+      const [mcpData, bundleData] = await Promise.all([mcpRes.json(), bundleRes.json()]);
+      setMcps(Array.isArray(mcpData?.mcps) ? mcpData.mcps : []);
+      setBundles(Array.isArray(bundleData?.bundles) ? bundleData.bundles : []);
     } catch (err) {
-      console.error('Failed to load bundles catalog:', err);
+      console.error('Failed to load marketplace catalog:', err);
+      setErrorMessage('Could not load the marketplace catalog. Please retry.');
+      setMcps([]);
+      setBundles([]);
     } finally {
       setIsLoading(false);
     }
@@ -97,23 +114,38 @@ function CoworkMarketplaceContent() {
     router.replace('/cowork', { scroll: false });
   };
 
-  // Trending bundles
-  const trendingBundles = useMemo(() => {
-    return [...bundles].sort((a, b) => {
-      const scoreA = (a.savesCount || 0) * 3 + (a.ratingCount || 0) * 2 + (a.viewsCount || 0) * 0.1;
-      const scoreB = (b.savesCount || 0) * 3 + (b.ratingCount || 0) * 2 + (b.viewsCount || 0) * 0.1;
+  const trendingScore = (saves: number, ratings: number, views: number) =>
+    (saves || 0) * 3 + (ratings || 0) * 2 + (views || 0) * 0.1;
+
+  const items = useMemo<MarketplaceItem[]>(() => {
+    const mcpItems: MarketplaceItem[] = mcps.map((data) => ({ kind: 'mcp', data }));
+    const bundleItems: MarketplaceItem[] = bundles.map((data) => ({ kind: 'bundle', data }));
+    return [...mcpItems, ...bundleItems];
+  }, [mcps, bundles]);
+
+  // Trending items
+  const trendingItems = useMemo(() => {
+    return [...items].sort((a, b) => {
+      const scoreA =
+        a.kind === 'mcp'
+          ? trendingScore(a.data.savesCount, a.data.ratingCount, a.data.viewsCount)
+          : trendingScore(a.data.savesCount, a.data.ratingCount, a.data.viewsCount);
+      const scoreB =
+        b.kind === 'mcp'
+          ? trendingScore(b.data.savesCount, b.data.ratingCount, b.data.viewsCount)
+          : trendingScore(b.data.savesCount, b.data.ratingCount, b.data.viewsCount);
       return scoreB - scoreA;
     });
-  }, [bundles]);
+  }, [items]);
 
-  // Recent bundles
-  const recentBundles = useMemo(() => {
-    return [...bundles].sort((a, b) => {
-      const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-      const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+  // Recent items
+  const recentItems = useMemo(() => {
+    return [...items].sort((a, b) => {
+      const timeA = a.data.createdAt ? new Date(a.data.createdAt).getTime() : 0;
+      const timeB = b.data.createdAt ? new Date(b.data.createdAt).getTime() : 0;
       return timeB - timeA;
     });
-  }, [bundles]);
+  }, [items]);
 
   // Category counts
   const categoryStats = useMemo(() => {
@@ -121,40 +153,96 @@ function CoworkMarketplaceContent() {
     MARKETPLACE_CATEGORIES.forEach((cat) => {
       if (cat !== 'All') stats[cat] = 0;
     });
-    bundles.forEach((b) => {
-      if (b.category && stats[b.category] !== undefined) {
-        stats[b.category] += 1;
+    for (const item of items) {
+      const category = item.data.category;
+      if (category && stats[category] !== undefined) {
+        stats[category] += 1;
       }
-    });
+    }
     return stats;
-  }, [bundles]);
+  }, [items]);
 
-  const getBundleBentoSignal = useCallback((bundle: DbMarketplaceBundle): BentoSignal => {
-    const mcpCount = Array.isArray(bundle.mcps) ? bundle.mcps.length : 0;
-    const descLen = (bundle.shortDescription || bundle.description || '').length;
-    const useCaseCount = Array.isArray(bundle.exampleUseCases) ? bundle.exampleUseCases.length : 0;
+  const getItemBentoSignal = useCallback((entry: MarketplaceItem): BentoSignal => {
+    if (entry.kind === 'bundle') {
+      const bundle = entry.data;
+      const mcpCount = Array.isArray(bundle.mcps) ? bundle.mcps.length : 0;
+      const descLen = (bundle.shortDescription || bundle.description || '').length;
+      const useCaseCount = Array.isArray(bundle.exampleUseCases) ? bundle.exampleUseCases.length : 0;
+      const engagement =
+        (bundle.savesCount || 0) * 0.1 +
+        (bundle.viewsCount || 0) * 0.05 +
+        (bundle.ratingCount || 0) * 0.5;
+      return {
+        key: bundle.id,
+        richness:
+          mcpCount * 12 +
+          Math.min(descLen, 200) * 0.2 +
+          useCaseCount * 5 +
+          Math.min(engagement, 40),
+        itemCount: mcpCount,
+        textLength: descLen,
+        featuredEligible: mcpCount >= 4 || engagement >= 15,
+      };
+    }
+
+    const mcp = entry.data;
+    const manifest = mcp.manifest || {};
+    const toolCount = Array.isArray(manifest.tools)
+      ? manifest.tools.length
+      : Array.isArray(manifest.capabilities?.tools)
+        ? manifest.capabilities.tools.length
+        : 0;
+    const descLen = (mcp.shortDescription || mcp.description || '').length;
     const engagement =
-      (bundle.savesCount || 0) * 0.1 +
-      (bundle.viewsCount || 0) * 0.05 +
-      (bundle.ratingCount || 0) * 0.5;
+      (mcp.savesCount || 0) * 0.1 +
+      (mcp.viewsCount || 0) * 0.05 +
+      (mcp.ratingCount || 0) * 0.5;
     return {
-      key: bundle.id,
+      key: mcp.id,
       richness:
-        mcpCount * 12 +
+        toolCount * 10 +
         Math.min(descLen, 200) * 0.2 +
-        useCaseCount * 5 +
-        Math.min(engagement, 40),
-      itemCount: mcpCount,
+        Math.min(engagement, 40) +
+        6,
+      itemCount: toolCount,
       textLength: descLen,
-      featuredEligible: mcpCount >= 4 || engagement >= 15,
+      featuredEligible: toolCount >= 20 || engagement >= 15,
     };
   }, []);
+
+  const renderItem = useCallback(
+    ({ item: entry, variant }: { item: MarketplaceItem; variant: any }) => {
+      if (entry.kind === 'bundle') {
+        return (
+          <MarketplaceBundleCard
+            bundle={entry.data}
+            variant={variant}
+            isSavedInitial={savedItemIds.has(entry.data.id)}
+          />
+        );
+      }
+      return (
+        <MarketplaceMcpCard
+          mcp={entry.data}
+          variant={variant}
+          isSavedInitial={savedItemIds.has(entry.data.id)}
+        />
+      );
+    },
+    [savedItemIds]
+  );
+
+  const totalItems = items.length;
+
+  const renderGrid = (list: MarketplaceItem[]) => (
+    <DynamicBentoGrid items={list} getSignal={getItemBentoSignal} renderItem={renderItem} />
+  );
 
   return (
     <div className="min-h-screen bg-achromatic-bg text-achromatic-ink selection:bg-saffron/20 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
         {/* Marketplace Header */}
-        <MarketplaceHeader totalBundles={bundles.length} />
+        <MarketplaceHeader totalMcps={mcps.length} totalBundles={bundles.length} />
 
         {/* Global Search and Filter Bar */}
         <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -182,7 +270,7 @@ function CoworkMarketplaceContent() {
           <MarketplaceTabs
             activeTab={activeTab}
             onChange={handleTabChange}
-            counts={{ bundles: bundles.length }}
+            counts={{ bundles: bundles.length, mcps: mcps.length }}
           />
         </div>
 
@@ -190,6 +278,17 @@ function CoworkMarketplaceContent() {
         <div className="mt-8">
           {isLoading ? (
             <MarketplaceSkeleton count={6} />
+          ) : errorMessage ? (
+            <div className="py-16 text-center border border-dashed border-red-500/30 rounded-2xl">
+              <p className="font-mono text-sm text-red-500">{errorMessage}</p>
+              <button
+                type="button"
+                onClick={fetchData}
+                className="mt-3 text-xs font-mono text-saffron hover:underline"
+              >
+                Retry
+              </button>
+            </div>
           ) : (
             <>
               {/* DISCOVER TAB */}
@@ -197,28 +296,26 @@ function CoworkMarketplaceContent() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <p className="font-sans text-xs font-medium text-achromatic-muted">
-                      Showing <strong className="text-achromatic-ink tabular-nums">{bundles.length}</strong> multi-tool bundles
+                      Showing{' '}
+                      <strong className="text-achromatic-ink tabular-nums">
+                        {mcps.length}
+                      </strong>{' '}
+                      MCP servers and{' '}
+                      <strong className="text-achromatic-ink tabular-nums">
+                        {bundles.length}
+                      </strong>{' '}
+                      bundles
                     </p>
                   </div>
 
-                  {bundles.length === 0 ? (
+                  {totalItems === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
                       category={selectedCategory}
                       onReset={handleResetFilters}
                     />
                   ) : (
-                    <DynamicBentoGrid
-                      items={bundles}
-                      getSignal={getBundleBentoSignal}
-                      renderItem={({ item: bundle, variant }) => (
-                        <MarketplaceBundleCard
-                          bundle={bundle}
-                          variant={variant}
-                          isSavedInitial={savedItemIds.has(bundle.id)}
-                        />
-                      )}
-                    />
+                    renderGrid(items)
                   )}
                 </div>
               )}
@@ -232,24 +329,14 @@ function CoworkMarketplaceContent() {
                     </p>
                   </div>
 
-                  {trendingBundles.length === 0 ? (
+                  {trendingItems.length === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
                       category={selectedCategory}
                       onReset={handleResetFilters}
                     />
                   ) : (
-                    <DynamicBentoGrid
-                      items={trendingBundles}
-                      getSignal={getBundleBentoSignal}
-                      renderItem={({ item: bundle, variant }) => (
-                        <MarketplaceBundleCard
-                          bundle={bundle}
-                          variant={variant}
-                          isSavedInitial={savedItemIds.has(bundle.id)}
-                        />
-                      )}
-                    />
+                    renderGrid(trendingItems)
                   )}
                 </div>
               )}
@@ -259,28 +346,18 @@ function CoworkMarketplaceContent() {
                 <div className="space-y-6">
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-xs font-mono text-achromatic-muted">
-                      Latest published multi-tool ecosystems
+                      Latest published MCP servers and bundles
                     </p>
                   </div>
 
-                  {recentBundles.length === 0 ? (
+                  {recentItems.length === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
                       category={selectedCategory}
                       onReset={handleResetFilters}
                     />
                   ) : (
-                    <DynamicBentoGrid
-                      items={recentBundles}
-                      getSignal={getBundleBentoSignal}
-                      renderItem={({ item: bundle, variant }) => (
-                        <MarketplaceBundleCard
-                          bundle={bundle}
-                          variant={variant}
-                          isSavedInitial={savedItemIds.has(bundle.id)}
-                        />
-                      )}
-                    />
+                    renderGrid(recentItems)
                   )}
                 </div>
               )}
@@ -293,7 +370,7 @@ function CoworkMarketplaceContent() {
                       Browse by Category
                     </h2>
                     <p className="font-sans text-xs text-achromatic-muted mt-1">
-                      Explore multi-tool MCP ecosystems curated for engineering domains.
+                      Explore MCP servers and multi-tool bundles curated for engineering domains.
                     </p>
                   </div>
 
@@ -317,14 +394,14 @@ function CoworkMarketplaceContent() {
                               <ArrowRight className="w-4 h-4 text-achromatic-muted group-hover:text-saffron transition transform group-hover:translate-x-1" />
                             </div>
                             <p className="font-sans text-xs text-achromatic-muted">
-                              Multi-tool bundles for {cat.toLowerCase()}.
+                              MCP servers and bundles for {cat.toLowerCase()}.
                             </p>
                           </div>
 
                           <div className="pt-3 mt-3 border-t border-achromatic-border flex items-center justify-between text-xs font-mono text-achromatic-muted">
                             <span className="flex items-center gap-1">
-                              <Layers className="w-3.5 h-3.5 text-saffron" />
-                              <strong className="text-achromatic-ink">{count}</strong> Bundles
+                              <Cpu className="w-3.5 h-3.5 text-saffron" />
+                              <strong className="text-achromatic-ink">{count}</strong> Items
                             </span>
                             <span className="text-[11px] text-saffron group-hover:underline">
                               Explore &rarr;

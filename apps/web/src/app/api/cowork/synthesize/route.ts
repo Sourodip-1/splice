@@ -1,5 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
+import {
+  listSpliceBundles,
+  listCommunityMcps,
+  listMarketplaceMcps,
+} from '@splice-mcp/store';
+
+interface CatalogEntry {
+  slug: string;
+  title: string;
+  description: string;
+  toolCount: number;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -11,62 +22,93 @@ export async function POST(req: NextRequest) {
 
     const cleanPrompt = prompt.trim();
 
-    // 1. Load catalog for matching
-    const [bundles, community] = await Promise.all([
+    // 1. Build the catalog from actual database records
+    const [marketplaceMcps, compiledBundles, community] = await Promise.all([
+      listMarketplaceMcps({ isPublicOnly: true, limit: 500 }),
       listSpliceBundles(),
       listCommunityMcps(),
     ]);
 
-    const availableSlugs = Array.from(
-      new Set([
-        ...bundles.map((b) => b.name.toLowerCase().replace(/^[@/]/, '')),
-        ...community.map((c) => c.slug.toLowerCase().replace(/^[@/]/, '')),
-      ])
-    );
+    const catalog = new Map<string, CatalogEntry>();
 
-    // Common MCPs to prioritize in prompt
-    const popularCatalogSample = [
-      'docker (containers, images, compose)',
-      'slack (messages, channels, notifications)',
-      'github (repos, pull requests, issues, commits)',
-      'stripe (charges, customers, subscriptions, refunds)',
-      'postgres (SQL queries, tables, schemas)',
-      'neon (serverless Postgres, branching)',
-      'resend (email delivery, transactional emails)',
-      '1password (vault items, credentials, secrets)',
-      'gitlab (projects, pipelines, variables)',
-      'ably (realtime pub/sub, channels, events)',
-      'linear (issues, cycles, tracking)',
-      'notion (pages, databases, blocks)',
-      'sentry (error logs, issue tracking)',
-      'redis (cache, key-value stores)',
-      'twilio (SMS, telephony, voice)',
-      'supabase (auth, database, storage)',
-      'aws (S3, Lambda, cloud infra)',
-      'httpbin (HTTP testing, webhooks)',
-    ];
+    for (const m of marketplaceMcps) {
+      const slug = m.slug.toLowerCase().replace(/^[@/]/, '');
+      const manifest = m.manifest || {};
+      const toolCount = Array.isArray(manifest.tools)
+        ? manifest.tools.length
+        : Array.isArray(manifest.capabilities?.tools)
+          ? manifest.capabilities.tools.length
+          : 0;
+      catalog.set(slug, {
+        slug,
+        title: m.name,
+        description: (m.shortDescription || m.description || '').slice(0, 220),
+        toolCount,
+      });
+    }
+
+    for (const b of compiledBundles) {
+      const slug = b.name.toLowerCase().replace(/^[@/]/, '');
+      if (!catalog.has(slug)) {
+        catalog.set(slug, {
+          slug,
+          title: b.title || slug,
+          description: (b.description || '').slice(0, 220),
+          toolCount: b.endpoints?.length || b.metrics?.endpointCount || 0,
+        });
+      }
+    }
+
+    for (const c of community) {
+      const slug = c.slug.toLowerCase().replace(/^[@/]/, '');
+      if (!catalog.has(slug)) {
+        catalog.set(slug, {
+          slug,
+          title: c.title || slug,
+          description: (c.description || '').slice(0, 220),
+          toolCount: 0,
+        });
+      }
+    }
+
+    if (catalog.size === 0) {
+      return NextResponse.json(
+        { error: 'The MCP catalog is empty, so no bundle can be synthesized.' },
+        { status: 409 }
+      );
+    }
+
+    const catalogEntries = Array.from(catalog.values());
+    const availableSlugs = new Set(catalogEntries.map((c) => c.slug));
+
+    // Give the model the real catalog so it can only pick servers that exist.
+    const catalogSample = catalogEntries
+      .slice(0, 250)
+      .map((c) => `- ${c.slug}: ${c.title}${c.description ? ` — ${c.description}` : ''} (${c.toolCount} tools)`)
+      .join('\n');
 
     const systemPrompt = `You are an expert Autonomous Multi-Tool Agent Architect for Splice (Model Context Protocol).
-Analyze the developer's natural language goal and synthesize a specialized CoWork Multi-Tool Bundle.
+Analyze the developer's goal and design a CoWork bundle that combines existing MCP servers from the Splice catalog.
 
-Catalog of Top MCP Tools in Splice Store:
-${popularCatalogSample.join('\n')}
-(Plus 1,000+ others like: asana, bitbucket, box, cloudflare, digitalocean, jira, postman, sendgrid, zoom, etc.)
+Catalog of published MCP servers (use these slugs exactly, do not invent new ones):
+${catalogSample}
 
 Instructions:
-1. Select 1 to 4 matching MCP slugs from the store that best satisfy the user's intent. Must be valid lowercase slugs (e.g. ["docker", "slack"] or ["stripe", "github", "slack"]).
-2. Generate an inspiring Title (e.g. "Docker & Slack Incident Responder").
-3. Generate a clean URL slug (e.g. "docker-slack-ops").
-4. Write a concise 1-2 sentence description.
-5. Provide system instructions guiding the AI agent when executing this CoWork bundle in Cursor/Claude/Antigravity. Emphasize that the agent should use Code Mode (search, describe, execute) to query both tools in 1 turn.
-6. Provide 2-3 sample autonomous capabilities / prompts that the agent can execute on the fly.
-7. Identify required environment secret keys (e.g. ["DOCKER_HOST", "SLACK_BOT_TOKEN"]).
+1. Select 1 to 4 slugs from the catalog above that best satisfy the developer's intent. Use the exact slug strings.
+2. Generate an inspiring Title.
+3. Generate a clean URL slug derived from the title (lowercase, dashes).
+4. Write a concise 1-2 sentence short description.
+5. Write a detailed description of what the bundle accomplishes.
+6. Provide system instructions guiding an AI agent to use Code Mode (search, describe, execute) across the selected servers in 1 turn.
+7. Provide 2-3 sample autonomous capabilities the agent can execute.
+8. Identify the environment variables required by the selected MCPs. Only list variable NAMES, never values. Use an empty array when none are required.
 
 Respond ONLY with valid JSON matching this exact structure:
 {
   "title": string,
   "slug": string,
   "mcps": string[],
+  "shortDescription": string,
   "description": string,
   "systemInstructions": string,
   "sampleCapabilities": string[],
@@ -75,97 +117,126 @@ Respond ONLY with valid JSON matching this exact structure:
 
     // 2. Call Mistral NIM Model
     const nvidiaKey = (process.env.NVIDIA_MISTRAL_KEY || process.env.NVIDIA_API_KEY || '').trim();
+    if (!nvidiaKey) {
+      return NextResponse.json(
+        {
+          error:
+            'AI bundle synthesis is not configured on this deployment (NVIDIA_MISTRAL_KEY is missing). Select the MCPs manually instead.',
+        },
+        { status: 503 }
+      );
+    }
+
     const nvidiaUrl = `${process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1'}/chat/completions`;
-    const targetModel = process.env.NVIDIA_MODEL_MISTRAL || 'mistralai/mistral-large-4-1t-a52b';
+    const targetModel =
+      process.env.NVIDIA_MODEL_SYNTHESIZE ||
+      process.env.NVIDIA_MODEL_MISTRAL ||
+      'mistralai/mistral-large-4-1t-a52b';
 
     let synthesis: any = null;
+    let rawContent = '';
 
-    if (nvidiaKey) {
-      try {
-        const response = await fetch(nvidiaUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${nvidiaKey}`,
-          },
-          body: JSON.stringify({
-            model: targetModel,
-            messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: `Developer Intent: "${cleanPrompt}"` },
-            ],
-            temperature: 0.2,
-            max_tokens: 1200,
-          }),
-          signal: AbortSignal.timeout(15000),
-        });
+    try {
+      const response = await fetch(nvidiaUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${nvidiaKey}`,
+        },
+        body: JSON.stringify({
+          model: targetModel,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: `Developer Intent: "${cleanPrompt}"` },
+          ],
+          temperature: 0.2,
+          max_tokens: Number(process.env.NVIDIA_MISTRAL_MAX_TOKENS || 3000),
+          reasoning_effort: process.env.NVIDIA_REASONING_EFFORT || 'low',
+        }),
+        signal: AbortSignal.timeout(Number(process.env.NVIDIA_MISTRAL_TIMEOUT_MS || 240000)),
+      });
 
-        if (response.ok) {
-          const aiJson = await response.json();
-          const rawText = aiJson.choices?.[0]?.message?.content || '';
-          const match = rawText.match(/\{[\s\S]*\}/);
-          if (match) {
-            synthesis = JSON.parse(match[0]);
-          }
-        }
-      } catch (err: any) {
-        console.warn('[Synthesize API] Mistral NIM call failed or timed out:', err.message);
+      if (!response.ok) {
+        const detail = await response.text();
+        console.error('[Synthesize API] upstream error', response.status, detail.slice(0, 500));
+        return NextResponse.json(
+          { error: `Mistral request failed with status ${response.status}. Please retry.` },
+          { status: 502 }
+        );
       }
+
+      const aiJson = await response.json();
+      const content = aiJson?.choices?.[0]?.message?.content;
+      const reasoning = aiJson?.choices?.[0]?.message?.reasoning_content;
+      rawContent = Array.isArray(content)
+        ? content.map((part: any) => (typeof part === 'string' ? part : part?.text || '')).join('')
+        : typeof content === 'string' && content.trim()
+          ? content
+          : typeof reasoning === 'string'
+            ? reasoning
+            : '';
+    } catch (err: any) {
+      console.error('[Synthesize API] Mistral NIM call failed or timed out:', err?.message);
+      return NextResponse.json(
+        { error: `Could not reach the Mistral model: ${err?.message || 'network error'}. Please retry.` },
+        { status: 502 }
+      );
     }
 
-    // 3. Fallback Heuristic Synthesizer (Zero-Failure Guarantee)
-    if (!synthesis || !synthesis.mcps || synthesis.mcps.length === 0) {
-      const lower = cleanPrompt.toLowerCase();
-      const matchedSlugs: string[] = [];
-
-      for (const slug of ['docker', 'slack', 'github', 'stripe', 'postgres', 'neon', 'resend', '1password', 'gitlab', 'ably', 'linear', 'notion', 'sentry', 'redis', 'twilio', 'httpbin']) {
-        if (lower.includes(slug)) {
-          matchedSlugs.push(slug);
-        }
-      }
-
-      if (matchedSlugs.length === 0) {
-        if (lower.includes('container') || lower.includes('image')) matchedSlugs.push('docker');
-        if (lower.includes('message') || lower.includes('alert') || lower.includes('channel')) matchedSlugs.push('slack');
-        if (lower.includes('repo') || lower.includes('issue') || lower.includes('pr')) matchedSlugs.push('github');
-        if (lower.includes('payment') || lower.includes('charge') || lower.includes('billing')) matchedSlugs.push('stripe');
-        if (lower.includes('email') || lower.includes('mail')) matchedSlugs.push('resend');
-        if (lower.includes('database') || lower.includes('sql')) matchedSlugs.push('postgres');
-      }
-
-      const finalSlugs = matchedSlugs.length > 0 ? matchedSlugs.slice(0, 3) : ['github', 'slack'];
-      const titleWords = finalSlugs.map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(' & ');
-
-      synthesis = {
-        title: `${titleWords} CoWork Agent`,
-        slug: finalSlugs.join('-'),
-        mcps: finalSlugs,
-        description: `Autonomous multi-tool agent synthesized for: "${cleanPrompt.slice(0, 100)}..."`,
-        systemInstructions: `You have access to ${finalSlugs.join(', ')} Code Mode tools. Use 'search' to locate endpoints, 'describe' for schemas, and 'execute' to run dynamic TypeScript logic in 1 turn.`,
-        sampleCapabilities: [
-          `Inspect ${finalSlugs[0]} state and cross-reference with ${finalSlugs[1] || 'other services'}`,
-          `Run automated verification and notify team`,
-        ],
-        requiredEnv: finalSlugs.map((s) => `${s.toUpperCase().replace(/[^A-Z0-9]/g, '_')}_TOKEN`),
-      };
+    const match = rawContent.match(/\{[\s\S]*\}/);
+    if (!match) {
+      return NextResponse.json(
+        { error: 'Mistral did not return a JSON bundle. Please retry.' },
+        { status: 502 }
+      );
     }
 
-    // Filter to ensure only valid slugs are passed
-    synthesis.mcps = synthesis.mcps
-      .map((s: string) => s.toLowerCase().trim().replace(/^[@/]/, ''))
-      .filter((s: string) => availableSlugs.includes(s) || s.length > 1);
+    try {
+      synthesis = JSON.parse(match[0]);
+    } catch {
+      return NextResponse.json(
+        { error: 'Mistral returned malformed JSON. Please retry.' },
+        { status: 502 }
+      );
+    }
+
+    // 3. Keep only slugs that really exist in the catalog
+    const requested = Array.isArray(synthesis.mcps) ? synthesis.mcps : [];
+    synthesis.mcps = requested
+      .map((s: unknown) => String(s).toLowerCase().trim().replace(/^[@/]/, ''))
+      .filter((s: string) => availableSlugs.has(s))
+      .slice(0, 4);
 
     if (synthesis.mcps.length === 0) {
-      synthesis.mcps = ['github', 'slack'];
+      return NextResponse.json(
+        {
+          error:
+            'Mistral did not select any MCP that exists in the Splice catalog. Please retry or pick MCPs manually.',
+        },
+        { status: 502 }
+      );
     }
 
-    return NextResponse.json({
-      success: true,
-      bundle: synthesis,
-    });
+    // Required env names are resolved from the real catalog entries
+    const requiredEnv = new Set<string>();
+    for (const entry of synthesis.mcps) {
+      const record = marketplaceMcps.find((m) => m.slug === entry);
+      const manifest: any = record?.manifest || {};
+      const names = [
+        ...(Array.isArray(manifest?.auth?.requiredEnv) ? manifest.auth.requiredEnv : []),
+        ...(Array.isArray(manifest?.requiredEnv) ? manifest.requiredEnv : []),
+      ];
+      for (const name of names) {
+        if (typeof name === 'string' && /^[A-Za-z_][A-Za-z0-9_]*$/.test(name.trim())) {
+          requiredEnv.add(name.trim().toUpperCase());
+        }
+      }
+    }
+    synthesis.requiredEnv = Array.from(requiredEnv);
+
+    return NextResponse.json({ success: true, bundle: synthesis });
   } catch (err: any) {
     console.error('[Synthesize API] Error:', err);
     return NextResponse.json({ error: err.message || 'Synthesis failed' }, { status: 500 });
   }
 }
-

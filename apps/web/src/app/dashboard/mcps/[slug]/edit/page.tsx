@@ -33,6 +33,7 @@ export default function EditMcpPage() {
   const [githubUrl, setGithubUrl] = useState('');
   const [docsUrl, setDocsUrl] = useState('');
   const [websiteUrl, setWebsiteUrl] = useState('');
+  const [logoUrl, setLogoUrl] = useState('');
   const [tagsText, setTagsText] = useState('');
   const [isDraft, setIsDraft] = useState(false);
 
@@ -57,6 +58,7 @@ export default function EditMcpPage() {
         setGithubUrl(m.githubUrl || '');
         setDocsUrl(m.docsUrl || '');
         setWebsiteUrl(m.websiteUrl || '');
+        setLogoUrl(m.logoUrl || '');
         setTagsText(Array.isArray(m.tags) ? m.tags.join(', ') : '');
         setIsDraft(Boolean(m.isDraft));
       } catch {
@@ -96,6 +98,7 @@ export default function EditMcpPage() {
           githubUrl: githubUrl.trim(),
           docsUrl: docsUrl.trim(),
           websiteUrl: websiteUrl.trim(),
+          logoUrl: logoUrl.trim(),
           tags,
           isDraft,
           isPublic: !isDraft,
@@ -210,6 +213,22 @@ export default function EditMcpPage() {
               placeholder="1.0.0"
               className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg font-mono text-xs text-achromatic-ink focus:outline-none focus:border-saffron/60"
             />
+          </div>
+
+          <div>
+            <label className="block font-sans text-xs font-medium text-achromatic-muted mb-1.5">
+              Logo Image URL <span className="text-achromatic-muted/70">(optional)</span>
+            </label>
+            <input
+              type="url"
+              value={logoUrl}
+              onChange={(e) => setLogoUrl(e.target.value)}
+              placeholder="https://example.com/logo.png"
+              className="w-full p-2.5 rounded-xl border border-achromatic-border bg-achromatic-bg font-mono text-xs text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60"
+            />
+            <p className="mt-1.5 font-sans text-[11px] text-achromatic-muted">
+              Paste a publicly hosted image address. Splice never uploads or proxies images.
+            </p>
           </div>
 
           <div>

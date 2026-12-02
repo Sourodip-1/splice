@@ -27,6 +27,11 @@ export default {
           light: "#FDF0EB",
           subtle: "rgba(232, 93, 42, 0.12)",
         },
+        rupee: {
+          DEFAULT: "#652817",
+          light: "#FDE68A",
+          subtle: "rgba(101, 40, 23, 0.1)",
+        },
         // Dynamic achromatic palette mapping directly to CSS custom properties
         achromatic: {
           bg: "var(--background)",

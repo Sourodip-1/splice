@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { listMarketplaceBundles, listMarketplaceMcps } from '@splice-mcp/store';
+import { listMarketplaceSitemapEntries } from '@splice-mcp/store';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://splice.postpipe.in').replace(/\/$/, '');
@@ -22,32 +22,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamicRoutes: MetadataRoute.Sitemap = [];
 
   try {
-    const [bundles, mcpsResult] = await Promise.all([
-      listMarketplaceBundles({ limit: 1000 }),
-      listMarketplaceMcps({ limit: 2500 }),
-    ]);
+    const { bundles, mcps } = await listMarketplaceSitemapEntries();
 
-    for (const b of bundles || []) {
-      if (b.isPublic && !b.isDraft) {
-        dynamicRoutes.push({
-          url: `${baseUrl}/cowork/bundle/${b.id}`,
-          lastModified: b.updatedAt ? new Date(b.updatedAt) : now,
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        });
-      }
+    for (const b of bundles) {
+      dynamicRoutes.push({
+        url: `${baseUrl}/cowork/bundle/${encodeURIComponent(b.id)}`,
+        lastModified: new Date(b.updatedAt),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
     }
 
-    const mcps = Array.isArray(mcpsResult) ? mcpsResult : (mcpsResult as any)?.mcps || [];
     for (const m of mcps) {
-      if (m.isPublic !== false && !m.isDraft && m.slug) {
-        dynamicRoutes.push({
-          url: `${baseUrl}/cowork/mcp/${m.slug}`,
-          lastModified: m.updatedAt ? new Date(m.updatedAt) : now,
-          changeFrequency: 'weekly',
-          priority: 0.7,
-        });
-      }
+      dynamicRoutes.push({
+        url: `${baseUrl}/cowork/mcp/${encodeURIComponent(m.slug)}`,
+        lastModified: new Date(m.updatedAt),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
     }
   } catch {
     // Fallback to static routes if DB is unavailable during build
@@ -55,4 +47,3 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...staticRoutes, ...dynamicRoutes];
 }
-

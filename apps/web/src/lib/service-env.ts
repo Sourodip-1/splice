@@ -109,17 +109,11 @@ export function dispatchEnvSetupGuide(payload: EnvSetupGuidePayload): void {
 }
 
 /**
- * Sample realistic token preview for an env var name (for visual illustration only).
+ * Placeholder shown in the env setup guide. Never render a realistic-looking
+ * credential — users must supply their own value.
  */
 export function getSampleTokenForEnv(envKey: string): string {
-  if (envKey.includes('RESEND')) return 're_9fA2xK8m_49apdK4j5Hbusz';
-  if (envKey.includes('STRIPE')) return 'sk_live_51N9xK2eZvKYlo2C';
-  if (envKey.includes('GITHUB')) return 'ghp_8xK2mN9qR4vW7pL3zT';
-  if (envKey.includes('SENDGRID')) return 'SG.x8K2mN9q.R4vW7pL3zT9';
-  if (envKey.includes('OPENAI')) return 'sk-proj-9fA2xK8mR4vW7p';
-  if (envKey.includes('ANTHROPIC')) return 'sk-ant-api03-9fA2xK8m';
-  if (envKey.includes('SLACK')) return 'xoxb-1234567890-abcdef';
-  if (envKey.includes('DATABASE_URL')) return 'postgres://user:pass@host/db';
-  return 'tok_live_9fA2xK8mR4vW7pL3';
+  if (envKey.includes('DATABASE_URL')) return 'postgres://user:password@host:5432/database';
+  return `<your-${envKey.toLowerCase().replace(/[^a-z0-9_]/g, '_')}>`;
 }
 
