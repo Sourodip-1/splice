@@ -42,6 +42,7 @@ export default function BundleDetailPage({ params }: BundleDetailPageProps) {
   const [reviews, setReviews] = useState<DbReview[]>([]);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [savesCount, setSavesCount] = useState<number>(0);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -82,9 +83,12 @@ export default function BundleDetailPage({ params }: BundleDetailPageProps) {
       window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
       return;
     }
-    if (!bundle) return;
+    if (!bundle || isSaving) return;
 
-    const nextState = !isSaved;
+    const prevSaved = isSaved;
+    const prevCount = savesCount;
+    const nextState = !prevSaved;
+    setIsSaving(true);
     setIsSaved(nextState);
     setSavesCount((prev) => (nextState ? prev + 1 : Math.max(0, prev - 1)));
 
@@ -94,12 +98,25 @@ export default function BundleDetailPage({ params }: BundleDetailPageProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ itemType: 'bundle', itemId: bundle.id }),
       });
+      if (res.status === 401) {
+        window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
-        setIsSaved(data.saved);
+        setIsSaved(Boolean(data.saved));
+        if (typeof data.totalCount === 'number') {
+          setSavesCount(data.totalCount);
+        }
+      } else {
+        setIsSaved(prevSaved);
+        setSavesCount(prevCount);
       }
     } catch {
-      setIsSaved(!nextState);
+      setIsSaved(prevSaved);
+      setSavesCount(prevCount);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -366,9 +383,9 @@ Instructions:
 
               {/* Included MCPs */}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {mcpsList.map((mcpSlug) => (
+                {mcpsList.map((mcpSlug, idx) => (
                   <Link
-                    key={mcpSlug}
+                    key={`${mcpSlug || 'mcp'}-${idx}`}
                     href={`/cowork/mcp/${mcpSlug}`}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-achromatic-border bg-achromatic-surface hover:border-saffron/40 text-xs font-mono text-achromatic-ink transition"
                   >

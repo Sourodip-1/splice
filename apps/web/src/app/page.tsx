@@ -1,289 +1,856 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Terminal, ArrowUpRight, Copy, Check } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useRouter } from 'next/navigation';
+import { motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
 import ProtocolThreeToolsSection from '@/components/ProtocolThreeToolsSection';
-import { HeroLotusDome, HeroLotusStar } from '@/components/svg/HeroLotusDome';
-import { JharokhaMeridianDivider } from '@/components/svg/JharokhaMeridianDivider';
-import { KolamKnotDivider } from '@/components/svg/KolamKnotDivider';
-import { FeaturedSplicesSection } from '@/components/FeaturedSplicesSection';
-import { ZariButton, KolamButton } from '@/components/CraftButtons';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
-import { ToranPavilionCard } from '@/components/svg/ToranPavilionCard';
-import { EtherealSmokeShader } from '@/components/ui/ethereal-smoke-shader';
+import {
+  AnimatedCodeBlock,
+  DEFAULT_CONFIG,
+  type CodeTabItem,
+} from '@/components/ui/animated-code-block';
+import {
+  AgentReasoningTrace,
+  type ReasoningStep,
+} from '@/components/ui/agent-reasoning-trace';
+import {
+  StructuralDiffInspector,
+  type DiffLine,
+} from '@/components/ui/structural-diff';
+import { TokenGauge, type TokenSegment } from '@/components/ui/token-gauge';
+import {
+  BuildWaterfallScrubber,
+  type BuildStage,
+} from '@/components/ui/build-waterfall';
+import {
+  HairlineAccordion,
+  type HairlineAccordionItem,
+} from '@/components/ui/hairline-accordion';
+import { MagneticMeshButton } from '@/components/ui/magnetic-mesh-button';
 import { useAuth } from '@/context/AuthContext';
-import { rubberySpring, bouncySpring, smoothSpring, staggerContainerVariants } from '@/lib/animate-ui';
+
+const ECOSYSTEM_ITEMS = [
+  { name: 'stripe', label: 'Stripe' },
+  { name: 'github', label: 'GitHub' },
+  { name: 'cloudflare', label: 'Cloudflare' },
+  { name: 'linear', label: 'Linear' },
+  { name: 'supabase', label: 'Supabase' },
+  { name: 'neon', label: 'Neon' },
+  { name: 'slack', label: 'Slack' },
+  { name: 'openai', label: 'OpenAI' },
+];
+
+const SPLICE_CODE_TABS: CodeTabItem[] = [
+  {
+    id: 'search',
+    label: 'search.ts',
+    filename: 'search.ts',
+    focusLines: [2, 3, 4, 5],
+    code: `// 01. Filter 486 Stripe endpoints inside the sandbox (~95 tokens)
+const ops = await mcp.call('search', {
+  predicate: "e => e.tags.includes('charges') && e.method === 'get'"
+});
+
+// Returns only matching endpoint IDs — zero schema bloat.
+// [
+//   { id: "stripe.charges.list", method: "GET", path: "/v1/charges" },
+//   { id: "stripe.charges.retrieve", method: "GET", path: "/v1/charges/{id}" },
+//   { id: "stripe.charges.search", method: "GET", path: "/v1/charges/search" }
+// ]`,
+  },
+  {
+    id: 'describe',
+    label: 'describe.ts',
+    filename: 'describe.ts',
+    focusLines: [2, 3, 4],
+    code: `// 02. Hydrate exact schema just-in-time (~140 tokens)
+const spec = await mcp.call('describe', {
+  toolId: 'stripe.charges.list'
+});
+
+// Exact TypeScript signature & JSON Schema loaded on demand.
+// export function listCharges(params?: {
+//   limit?: number;
+//   customer?: string;
+//   starting_after?: string;
+// }): Promise<{ data: Charge[]; has_more: boolean }>;`,
+  },
+  {
+    id: 'execute',
+    label: 'execute.ts',
+    filename: 'execute.ts',
+    focusLines: [2, 3, 4, 5, 6, 7],
+    code: `// 03. Compose multi-API logic in a single LLM turn (~145 tokens)
+const result = await mcp.call('execute', {
+  code: \`
+    const charges = await client.stripe.listCharges({ limit: 10 });
+    const failed = charges.data.filter(c => c.status === 'failed');
+    if (failed.length === 0) return { ok: true, alerts: 0 };
+    return await client.slack.postMessage({
+      channel: '#billing-alerts',
+      text: \`\${failed.length} failed charges detected\`
+    });
+  \`
+});`,
+  },
+];
+
+const SPLICE_TRACE_STEPS: ReasoningStep[] = [
+  {
+    id: 'search',
+    title: 'search() matched 3 relevant operations',
+    detail: 'Filtered 486 Stripe + 158 Slack endpoints in sandbox',
+    kind: 'search',
+    status: 'done',
+    durationMs: 14,
+    snippet: 'predicate: e => e.service === "stripe" || e.id.includes("postMessage")',
+  },
+  {
+    id: 'describe',
+    title: 'describe() hydrated 2 TypeScript signatures',
+    detail: 'Loaded exact inputSchema just in time (140 tokens)',
+    kind: 'think',
+    status: 'done',
+    durationMs: 9,
+    snippet: 'stripe.charges.list, slack.chat.postMessage',
+  },
+  {
+    id: 'execute',
+    title: 'execute() ran cross-API workflow in 1 turn',
+    detail: 'Proxy-injected keys stayed in local .env — never entered context',
+    kind: 'code',
+    status: 'done',
+    durationMs: 184,
+    snippet: 'npx @splice-mcp/splice run billing-ops --stdio',
+  },
+  {
+    id: 'done',
+    title: 'Completed under 380 tokens total',
+    detail: '99.4% context reduction vs. native MCP tool definitions',
+    kind: 'terminal',
+    status: 'done',
+    durationMs: 12,
+    snippet: '380 tok used · 64,120 tok saved',
+  },
+];
+
+const SPLICE_TOKEN_SEGMENTS: TokenSegment[] = [
+  { id: 'files', label: 'Workspace Files', tokens: 22400, color: '#52525B' },
+  { id: 'history', label: 'Chat History', tokens: 14800, color: '#71717A' },
+  { id: 'system', label: 'System Prompt', tokens: 6400, color: '#3F3F46' },
+  { id: 'splice', label: 'Splice 3-Tool Runtime', tokens: 1580, color: '#0070F3' },
+];
+
+const NATIVE_TOKEN_SEGMENTS: TokenSegment[] = [
+  { id: 'stripe', label: 'Stripe MCP (486 tools)', tokens: 21400, color: '#E11D48' },
+  { id: 'github', label: 'GitHub MCP (642 tools)', tokens: 19800, color: '#F97316' },
+  { id: 'slack', label: 'Slack MCP (158 tools)', tokens: 12200, color: '#F59E0B' },
+  { id: 'system', label: 'System & Files', tokens: 6800, color: '#52525B' },
+];
+
+const MCP_DIFF_LINES: DiffLine[] = [
+  { id: 1, oldNum: 1, newNum: 1, type: 'ctx', region: 'header', code: '{' },
+  { id: 2, oldNum: 2, newNum: 2, type: 'ctx', region: 'header', code: '  "mcpServers": {' },
+  { id: 3, oldNum: 3, newNum: null, type: 'del', region: 'grid', code: '    "stripe": { "command": "npx", "args": ["@stripe/mcp"] }, // ~21k tok' },
+  { id: 4, oldNum: 4, newNum: null, type: 'del', region: 'grid', code: '    "github": { "command": "npx", "args": ["@github/mcp"] }, // ~19k tok' },
+  { id: 5, oldNum: 5, newNum: null, type: 'del', region: 'grid', code: '    "slack":  { "command": "npx", "args": ["@slack/mcp"] }   // ~12k tok' },
+  { id: 6, oldNum: null, newNum: 3, type: 'add', region: 'grid', code: '    "splice-ops": {' },
+  { id: 7, oldNum: null, newNum: 4, type: 'add', region: 'grid', code: '      "command": "npx",' },
+  { id: 8, oldNum: null, newNum: 5, type: 'add', region: 'grid', code: '      "args": ["-y", "@splice-mcp/splice", "run", "ops-kit"] // 380 tok' },
+  { id: 9, oldNum: null, newNum: 6, type: 'add', region: 'grid', code: '    }' },
+  { id: 10, oldNum: 6, newNum: 7, type: 'ctx', region: 'footer', code: '  }' },
+  { id: 11, oldNum: 7, newNum: 8, type: 'ctx', region: 'footer', code: '}' },
+];
+
+const SPLICE_WATERFALL_STAGES: BuildStage[] = [
+  { id: 'resolve', label: 'Resolve bundle manifest', uncachedMs: 280, cachedMs: 18, cached: true },
+  { id: 'search', label: 'search() sandbox filter', uncachedMs: 64, cachedMs: 14, cached: true },
+  { id: 'describe', label: 'describe() schema hydrate', uncachedMs: 92, cachedMs: 9, cached: true },
+  { id: 'upstream', label: 'Upstream MCP RPC', uncachedMs: 310, cachedMs: 145, cached: false },
+  { id: 'return', label: 'Structured response', uncachedMs: 42, cachedMs: 12, cached: true },
+];
+
+const FAQ_ITEMS: HairlineAccordionItem[] = [
+  {
+    id: 'tokens',
+    meta: '01',
+    title: 'How does Code Mode stay under 380 tokens per server?',
+    content:
+      'Instead of injecting every endpoint JSON Schema into the model system prompt, Splice exposes exactly three fixed primitives: search(), describe(), and execute(). Schemas are hydrated on demand only for the operation your agent actually calls.',
+  },
+  {
+    id: 'secrets',
+    meta: '02',
+    title: 'How are API keys kept out of LLM context?',
+    content:
+      'Credentials live exclusively in your local .env file or IDE mcp.json env block. When the agent runs a Code Mode call, the local Splice CLI injects headers and spawns upstream stdio or HTTP processes directly — raw keys are never serialized into prompts.',
+  },
+  {
+    id: 'clients',
+    meta: '03',
+    title: 'Does npx @splice-mcp/splice run work with Cursor, Claude, and VS Code?',
+    content:
+      'Yes. Any Splice MCP or CoWork bundle runs as a standard MCP stdio or HTTP server. Use `npx @splice-mcp/splice add <slug>` to merge directly into Cursor, Claude Desktop, Claude Code, Windsurf, VS Code, or Antigravity config files.',
+  },
+  {
+    id: 'wrap',
+    meta: '04',
+    title: 'Can I submit my own MCP JSON config?',
+    content:
+      'Yes. The submission flow accepts canonical Splice manifests, standard IDE `mcpServers` / `servers` JSON configs, and flat top-level MCP JSON objects — automatically normalizing commands, args, HTTP URLs, and env variable names.',
+  },
+];
 
 export default function HomePage() {
+  const router = useRouter();
   const { isAuthenticated } = useAuth();
-  const [copiedCli, setCopiedCli] = useState(false);
   const [isDarkTheme, setIsDarkTheme] = useState(true);
+  const [copiedHeroCli, setCopiedHeroCli] = useState(false);
+  const [copiedBundleCli, setCopiedBundleCli] = useState(false);
+  const [gaugeMode, setGaugeMode] = useState<'splice' | 'native'>('splice');
+  const heroVisualRef = useRef<HTMLDivElement>(null);
+  const glowAngleRef = useRef<number>(135);
+  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
 
   useEffect(() => {
-    const checkTheme = () => {
-      setIsDarkTheme(document.documentElement.classList.contains('dark'));
-    };
-    checkTheme();
-    const observer = new MutationObserver(checkTheme);
+    const sync = () => setIsDarkTheme(document.documentElement.classList.contains('dark'));
+    sync();
+    const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => observer.disconnect();
   }, []);
 
-  const handleCopyCli = () => {
-    navigator.clipboard.writeText('npx @splice-mcp/splice serve ./internal-api.json --port 8080 --safe-only');
-    setCopiedCli(true);
-    setTimeout(() => setCopiedCli(false), 2000);
+  useEffect(() => {
+    const el = heroVisualRef.current;
+    if (!el) return;
+    el.style.setProperty('--glow-angle', `${glowAngleRef.current.toFixed(2)}deg`);
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const PROXIMITY_RADIUS = 230;
+    let rafId = 0;
+    let last = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const pointer = pointerRef.current;
+      const dx = pointer.x - cx;
+      const dy = pointer.y - cy;
+      const dist = Math.hypot(dx, dy);
+      const current = glowAngleRef.current;
+
+      let next: number;
+      if (pointer.active && dist < PROXIMITY_RADIUS && dist > 1) {
+        const targetDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+        const delta = ((targetDeg - current + 540) % 360) - 180;
+        next = current + delta * (1 - Math.exp(-10 * dt));
+      } else {
+        next = current + 24 * dt;
+      }
+
+      glowAngleRef.current = next;
+      el.style.setProperty('--glow-angle', `${next.toFixed(2)}deg`);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const bundleCli = 'npx @splice-mcp/splice run fullstack-nextjs-postgres';
+  const heroCli = 'npx @splice-mcp/splice add stripe';
+
+  const copyCommand = (cmd: string, setCopied: (v: boolean) => void) => {
+    navigator.clipboard?.writeText(cmd);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
+  const eclipseBloomBg = isDarkTheme
+    ? 'conic-gradient(from -70deg at 50% 50%, transparent 0deg, rgba(255,255,255,0.22) 70deg, transparent 140deg, transparent 360deg)'
+    : 'conic-gradient(from -70deg at 50% 50%, transparent 0deg, rgba(23,23,23,0.12) 70deg, transparent 140deg, transparent 360deg)';
+
+  const eclipseCoronaBg = isDarkTheme
+    ? 'conic-gradient(from -62deg at 50% 50%, transparent 0deg, rgba(255,255,255,0.85) 62deg, transparent 124deg, transparent 360deg)'
+    : 'conic-gradient(from -62deg at 50% 50%, transparent 0deg, rgba(23,23,23,0.42) 62deg, transparent 124deg, transparent 360deg)';
+
+  const eclipseRimBg = isDarkTheme
+    ? 'conic-gradient(from -52deg at 50% 50%, transparent 0deg, rgba(255,255,255,1) 52deg, transparent 104deg, transparent 360deg)'
+    : 'conic-gradient(from -52deg at 50% 50%, transparent 0deg, rgba(23,23,23,0.75) 52deg, transparent 104deg, transparent 360deg)';
+
   return (
-    <div className="relative">
-      {/* Editorial Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-10 sm:pt-14 md:pt-16 pb-20 text-center overflow-hidden">
-        {/* Background Spirograph Lotus Dome Framing the Headline */}
-        <div className="absolute inset-x-0 top-0 flex items-start justify-center pointer-events-none overflow-hidden select-none z-0">
-          <HeroLotusDome className="w-full max-w-5xl mx-auto h-auto text-achromatic-ink opacity-65 dark:opacity-75" />
-        </div>
+    <div className="relative bg-achromatic-bg text-achromatic-ink">
+      {/* 1. Original Splice Hero — Atmospheric Monochrome Restraint */}
+      <section
+        onPointerMove={(e) => {
+          pointerRef.current = { x: e.clientX, y: e.clientY, active: true };
+        }}
+        onPointerLeave={() => {
+          pointerRef.current.active = false;
+        }}
+        className="relative overflow-hidden bg-achromatic-bg"
+      >
+        <div className="mx-auto max-w-7xl px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
+          {/* Original 2-Zone Composition: Copy+Actions + Splice Compression Visual */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10 min-h-[360px] sm:min-h-[410px]">
+            {/* Left Column: Headline, Subline, Clean Pills & Inline CLI */}
+            <div className="lg:col-span-5 space-y-6 relative z-10">
+              <h1 className="font-sans text-[44px] sm:text-[56px] lg:text-[62px] font-normal tracking-[-0.045em] leading-[1.04] text-achromatic-ink">
+                Compile any API
+                <br />
+                <span className="text-achromatic-muted">into 3 thin tools.</span>
+              </h1>
 
-        <div className="relative z-10 max-w-5xl mx-auto">
-          <motion.h1
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={smoothSpring}
-            className="font-editorial text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-tight text-achromatic-ink leading-[1.12]"
-          >
-            {/* Perfectly Symmetrical 3-Column Grid guarantees the Star is at EXACTLY 50% dead-center of the Dome Apex */}
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 w-full">
-              <span className="text-right whitespace-nowrap">The Registry</span>
-              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 align-middle shrink-0 mx-auto select-none pointer-events-none">
-                <HeroLotusStar className="w-full h-full" />
+              <p className="max-w-md text-[15px] leading-relaxed text-achromatic-muted">
+                Compress 50,000-token MCP schemas into a 380-token Code Mode server for Cursor, Claude, and VS Code.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <MagneticMeshButton
+                  label="Browse MCP Store"
+                  variant={isDarkTheme ? 'chalk' : 'obsidian'}
+                  onClick={() => router.push('/store')}
+                  className="!h-10 !rounded-full !px-5 !text-[13.5px] !shadow-none"
+                />
+                <Link
+                  href="/cowork"
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-achromatic-border bg-achromatic-surface px-5 text-[13.5px] font-medium text-achromatic-ink transition-all hover:bg-achromatic-elevated active:scale-[0.97]"
+                >
+                  Open CoWork
+                </Link>
               </div>
-              <span className="text-left whitespace-nowrap">Engine for</span>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => copyCommand(heroCli, setCopiedHeroCli)}
+                  className="group inline-flex h-9 items-center gap-2.5 rounded-lg border border-achromatic-border bg-achromatic-surface px-3.5 font-mono text-xs text-achromatic-ink transition-all hover:border-achromatic-ink/30 hover:bg-achromatic-elevated active:scale-[0.97] cursor-pointer"
+                  title="Copy CLI command"
+                >
+                  <span className="text-achromatic-muted select-none">$</span>
+                  <span>{heroCli}</span>
+                  {copiedHeroCli ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 text-achromatic-muted group-hover:text-achromatic-ink transition-colors" />
+                  )}
+                </button>
+              </div>
             </div>
-            <span className="block text-saffron font-editorial font-semibold tracking-[-0.03em] mt-1 text-center">
-              Thin MCPs
-            </span>
-          </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...smoothSpring, delay: 0.1 }}
-            className="mt-6 max-w-2xl mx-auto font-sans text-sm sm:text-base text-achromatic-muted leading-relaxed"
-          >
-            Stop dumping 50,000 tokens of JSON schemas into your model. Splice compiles your entire API into a{' '}
-            <strong className="text-achromatic-ink font-medium">3-tool Code Mode server</strong> consuming{' '}
-            <span className="text-saffron font-medium">under 380 tokens.</span>
-          </motion.p>
+            {/* Center Column: Original Splice Compression Visual */}
+            <div className="lg:col-span-5 relative flex items-center justify-center py-4 lg:py-0 select-none pointer-events-none">
+              <div ref={heroVisualRef} className="relative z-10 w-full max-w-[440px]">
+                {/* Layer 1: Wide Atmospheric Bloom */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[68%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    transform: 'translate(-50%, -50%) rotate(var(--glow-angle, 135deg))',
+                    background: eclipseBloomBg,
+                    maskImage: 'radial-gradient(circle at 50% 50%, black 18%, rgba(0,0,0,0.45) 42%, transparent 72%)',
+                    filter: 'blur(26px)',
+                  }}
+                />
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...smoothSpring, delay: 0.18 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
-          >
-            <ZariButton href="/store">
-              Browse 1,028+ Store
-            </ZariButton>
-            <KolamButton href="/cowork">
-              <span>Open CoWork</span>
-            </KolamButton>
-            <KolamButton href="/docs" className="font-mono">
-              <span className="text-saffron font-bold">&gt;_</span>
-              <span>Documentation</span>
-            </KolamButton>
-          </motion.div>
+                {/* Layer 2: Mid Eclipse Corona Hugging the Square Curves */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[26%] aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[22%]"
+                  style={{ filter: 'blur(11px)' }}
+                >
+                  <div
+                    className="absolute inset-[-60%]"
+                    style={{
+                      transform: 'rotate(var(--glow-angle, 135deg))',
+                      background: eclipseCoronaBg,
+                    }}
+                  />
+                </div>
+
+                {/* Layer 3: Crisp Bright Eclipse Rim Hugging the Exact Square Edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 z-0 w-[24.5%] aspect-square -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[22%]"
+                  style={{ filter: 'blur(2.5px)' }}
+                >
+                  <div
+                    className="absolute inset-[-60%]"
+                    style={{
+                      transform: 'rotate(var(--glow-angle, 135deg))',
+                      background: eclipseRimBg,
+                    }}
+                  />
+                </div>
+
+                <svg
+                  viewBox="0 0 420 260"
+                  className="relative z-10 w-full h-auto block"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="splice-in-line" x1="0" y1="130" x2="155" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0" />
+                      <stop offset="24%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0.06" />
+                      <stop offset="65%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0.22" />
+                      <stop offset="100%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0.36" />
+                    </linearGradient>
+                    <linearGradient id="splice-out-line" x1="255" y1="130" x2="395" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0.7" />
+                      <stop offset="100%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity="0.22" />
+                    </linearGradient>
+                    <linearGradient id="splice-core-border" x1="160" y1="70" x2="260" y2="190" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity={isDarkTheme ? '0.55' : '0.4'} />
+                      <stop offset="100%" stopColor={isDarkTheme ? '#FFFFFF' : '#171717'} stopOpacity={isDarkTheme ? '0.12' : '0.12'} />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Many faint raw endpoint lines converging into the Splice core */}
+                  {[
+                    24, 42, 60, 78, 96, 113, 130, 147, 164, 182, 200, 218, 236,
+                  ].map((y, idx) => (
+                    <path
+                      key={y}
+                      d={`M 0 ${y} C 78 ${y}, 112 130, 160 130`}
+                      stroke="url(#splice-in-line)"
+                      strokeWidth={idx % 3 === 0 ? '1.1' : '0.75'}
+                    />
+                  ))}
+
+                  {/* Small raw endpoints label */}
+                  <text
+                    x="20"
+                    y="14"
+                    fill={isDarkTheme ? '#71717A' : '#71717A'}
+                    fontSize="9.5"
+                    fontFamily="var(--font-mono), monospace"
+                    letterSpacing="0.06em"
+                  >
+                    500+ RAW TOOLS
+                  </text>
+
+                  {/* Central Obsidian Interlocking Splice Core (Splice's own mark, not a triangle) */}
+                  <rect
+                    x="160"
+                    y="80"
+                    width="100"
+                    height="100"
+                    rx="22"
+                    fill={isDarkTheme ? '#050507' : '#FFFFFF'}
+                    stroke="url(#splice-core-border)"
+                    strokeWidth="1.2"
+                  />
+                  <g transform="translate(182 102) scale(1.75)">
+                    <path
+                      d="M5 10.5L13.5 5H21.5L10.5 14.5L17.5 19.5L14 23L5 16.5V10.5Z"
+                      fill={isDarkTheme ? '#FAFAFA' : '#171717'}
+                    />
+                    <path
+                      d="M27 21.5L18.5 27H10.5L21.5 17.5L14.5 12.5L18 9L27 15.5V21.5Z"
+                      fill={isDarkTheme ? '#FAFAFA' : '#171717'}
+                      fillOpacity="0.62"
+                    />
+                  </g>
+
+                  {/* 3 Clean Output Strands: search / describe / execute */}
+                  <path d="M 260 112 C 296 112, 304 82, 338 82" stroke="url(#splice-out-line)" strokeWidth="1.4" />
+                  <path d="M 260 130 L 338 130" stroke="url(#splice-out-line)" strokeWidth="1.4" />
+                  <path d="M 260 148 C 296 148, 304 178, 338 178" stroke="url(#splice-out-line)" strokeWidth="1.4" />
+
+                  <circle cx="338" cy="82" r="2.6" fill={isDarkTheme ? '#EDEDED' : '#171717'} />
+                  <circle cx="338" cy="130" r="2.6" fill={isDarkTheme ? '#EDEDED' : '#171717'} />
+                  <circle cx="338" cy="178" r="2.6" fill={isDarkTheme ? '#EDEDED' : '#171717'} />
+
+                  <text x="348" y="85.5" fill={isDarkTheme ? '#EDEDED' : '#171717'} fontSize="11" fontFamily="var(--font-mono), monospace">
+                    search()
+                  </text>
+                  <text x="348" y="133.5" fill={isDarkTheme ? '#EDEDED' : '#171717'} fontSize="11" fontFamily="var(--font-mono), monospace">
+                    describe()
+                  </text>
+                  <text x="348" y="181.5" fill={isDarkTheme ? '#EDEDED' : '#171717'} fontSize="11" fontFamily="var(--font-mono), monospace">
+                    execute()
+                  </text>
+                </svg>
+
+                {/* Progressive left-side blur overlays so converging lines blend into the background */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-3 top-[9%] -bottom-3 z-20 w-[36%]"
+                  style={{
+                    backdropFilter: 'blur(2.5px)',
+                    maskImage: 'linear-gradient(to right, black 25%, transparent 100%)',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-3 top-[9%] -bottom-3 z-20 w-[22%]"
+                  style={{
+                    backdropFilter: 'blur(6px)',
+                    maskImage: 'linear-gradient(to right, black 20%, transparent 100%)',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Right Column: Hairline-Separated Splice Specs */}
+            <div className="lg:col-span-2 relative z-10 border-t lg:border-t-0 lg:border-l border-achromatic-border pt-6 lg:pt-0 lg:pl-6">
+              <dl className="grid grid-cols-3 lg:grid-cols-1 gap-5">
+                <div>
+                  <dt className="font-mono text-lg font-semibold tracking-tight text-achromatic-ink">
+                    380 tok
+                  </dt>
+                  <dd className="mt-0.5 text-xs leading-snug text-achromatic-muted">
+                    Fixed 3-tool footprint
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-lg font-semibold tracking-tight text-achromatic-ink">
+                    1,028+
+                  </dt>
+                  <dd className="mt-0.5 text-xs leading-snug text-achromatic-muted">
+                    Pre-compiled MCPs
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-lg font-semibold tracking-tight text-achromatic-ink">
+                    Local .env
+                  </dt>
+                  <dd className="mt-0.5 text-xs leading-snug text-achromatic-muted">
+                    Keys stay off-context
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Jharokha Meridian Divider: Hero → Marquee */}
-      <div className="mx-auto max-w-7xl px-6 my-4 sm:my-6">
-        <JharokhaMeridianDivider />
-      </div>
+      {/* 2. Clean Monochrome Ecosystem Strip */}
+      <section className="border-y border-achromatic-border bg-achromatic-bg">
+        <div className="mx-auto max-w-7xl px-6 py-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+            {ECOSYSTEM_ITEMS.map((item) => (
+              <Link
+                key={item.name}
+                href={`/store?q=${item.name}`}
+                className="group inline-flex items-center gap-2.5 text-achromatic-muted transition-all duration-200 hover:-translate-y-0.5 hover:text-achromatic-ink"
+              >
+                <span className="h-4 w-4 flex items-center justify-center grayscale opacity-70 transition-all group-hover:grayscale-0 group-hover:opacity-100">
+                  {getMcpIcon(item.name, 'w-4 h-4')}
+                </span>
+                <span className="font-sans text-[15px] font-semibold tracking-[-0.02em]">
+                  {item.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* Featured Catalog & Pre-Compiled Thin Splices Showcase */}
-      <FeaturedSplicesSection />
+      {/* 3. Live Code Mode & Execution Trace (Kilo UI) */}
+      <section className="mx-auto max-w-7xl px-6 py-14 sm:py-16 border-b border-achromatic-border">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+              Code Mode
+            </p>
+            <h2 className="mt-1.5 font-sans text-2xl sm:text-4xl font-medium tracking-[-0.035em] text-achromatic-ink">
+              Discover, hydrate, execute in one turn.
+            </h2>
+          </div>
+          <Link
+            href="/docs#code-mode"
+            className="inline-flex items-center gap-1 text-[13px] font-medium text-achromatic-muted hover:text-achromatic-ink transition-colors shrink-0"
+          >
+            <span>Read specification</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
-      {/* Kolam Knot Divider — Editorial Chapter Break: Catalog → Protocol */}
-      <div className="mx-auto max-w-7xl px-6 my-4 sm:my-6">
-        <KolamKnotDivider />
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 min-w-0 flex flex-col">
+            <AnimatedCodeBlock
+              tabs={SPLICE_CODE_TABS}
+              config={{
+                ...DEFAULT_CONFIG,
+                chrome: 'Tabs',
+                frame: 'Flat',
+                dots: 'Mono',
+                theme: 'Auto',
+                accentColor: '#0070F3',
+                fontSize: 12.5,
+                radius: 12,
+                autoplay: true,
+                loop: true,
+                lineNumbers: true,
+                copyable: true,
+              }}
+              className="h-full"
+            />
+          </div>
 
-      {/* 3-Tool Protocol Explorer (Modeled after Image 1) */}
-      <section id="protocol" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+          <div className="lg:col-span-5 min-w-0 flex flex-col">
+            <AgentReasoningTrace
+              title="Agent Execution Trace"
+              steps={SPLICE_TRACE_STEPS}
+              variant="timeline"
+              defaultExpanded={true}
+              autoPlay={false}
+              collapsible={false}
+              accentColor={isDarkTheme ? '#3291FF' : '#0070F3'}
+              className="h-full"
+            />
+          </div>
+        </div>
+        </motion.div>
+      </section>
+
+      {/* 4. Interactive Context Budget & Waterfall Telemetry (Kilo UI) */}
+      <section className="mx-auto max-w-7xl px-6 py-14 sm:py-16 border-b border-achromatic-border">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+              Telemetry
+            </p>
+            <h2 className="mt-1.5 font-sans text-2xl sm:text-4xl font-medium tracking-[-0.035em] text-achromatic-ink">
+              Inspect every token and millisecond.
+            </h2>
+            <p className="mt-2 text-sm text-achromatic-muted leading-relaxed">
+              Toggle between Splice and native MCP schemas to compare context usage, or click waterfall rows to simulate cache HIT and MISS timings.
+            </p>
+          </div>
+
+          <div className="inline-flex rounded-lg border border-achromatic-border bg-achromatic-surface p-1 self-start sm:self-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setGaugeMode('splice')}
+              className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] cursor-pointer ${
+                gaugeMode === 'splice'
+                  ? 'text-achromatic-bg'
+                  : 'text-achromatic-muted hover:text-achromatic-ink'
+              }`}
+            >
+              {gaugeMode === 'splice' && (
+                <motion.span
+                  layoutId="telemetry-gauge-mode"
+                  className="absolute inset-0 rounded-md bg-achromatic-ink"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                />
+              )}
+              <span className="relative z-10">Splice (71%)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setGaugeMode('native')}
+              className={`relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors active:scale-[0.97] cursor-pointer ${
+                gaugeMode === 'native'
+                  ? 'text-achromatic-bg'
+                  : 'text-achromatic-muted hover:text-achromatic-ink'
+              }`}
+            >
+              {gaugeMode === 'native' && (
+                <motion.span
+                  layoutId="telemetry-gauge-mode"
+                  className="absolute inset-0 rounded-md bg-achromatic-ink"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                />
+              )}
+              <span className="relative z-10">Native MCP (94%)</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 min-w-0 flex">
+            <TokenGauge
+              segments={gaugeMode === 'splice' ? SPLICE_TOKEN_SEGMENTS : NATIVE_TOKEN_SEGMENTS}
+              maxTokens={64000}
+              variant="bar"
+              className="w-full max-w-none"
+            />
+          </div>
+
+          <div className="lg:col-span-7 min-w-0 flex">
+            <BuildWaterfallScrubber
+              theme={isDarkTheme ? 'dark' : 'light'}
+              initialStages={SPLICE_WATERFALL_STAGES}
+              className="rounded-xl"
+            />
+          </div>
+        </div>
+        </motion.div>
+      </section>
+
+      {/* 5. 3-Tool Protocol Architecture */}
+      <section id="protocol" className="mx-auto max-w-7xl px-6 py-14 sm:py-16 border-b border-achromatic-border">
         <ProtocolThreeToolsSection />
       </section>
 
-      {/* Editorial Hairline Divider */}
-      <div className="mx-auto max-w-7xl px-6 my-4">
-        <div className="border-t border-black/[0.06] dark:border-white/[0.06]" />
-      </div>
-
-      {/* CoWork & Air-Gapped CLI Section — Toran Pavilion Architectural Showcase */}
-      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Direct Engineering Typography */}
-          <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-achromatic-ink leading-[1.12]">
-              Local sandboxes for{' '}
-              <span className="text-saffron font-editorial">multi-API agents.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-achromatic-muted font-sans leading-relaxed max-w-lg">
-              Run Stripe, Slack, and GitHub inside one QuickJS isolate. API keys stay in your local{' '}
-              <code className="font-mono text-xs text-achromatic-ink">.env</code> while agents call tools in under 1,500 tokens.
+      {/* 6. Real mcp.json Diff Inspector (Kilo UI StructuralDiffInspector) */}
+      <section className="mx-auto max-w-7xl px-6 py-14 sm:py-16 border-b border-achromatic-border">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+              Drop-In Migration
             </p>
+            <h2 className="mt-1.5 font-sans text-2xl sm:text-4xl font-medium tracking-[-0.035em] text-achromatic-ink">
+              Replace three bloated servers with one line.
+            </h2>
+          </div>
+        </div>
 
-            <div className="flex items-center gap-1.5 mt-1.5">
-              <span className="text-[10px] text-achromatic-muted">Built for</span>
-              <span className="text-[10px] font-bold text-saffron">🇮🇳 India</span>
+        <StructuralDiffInspector
+          theme={isDarkTheme ? 'dark' : 'light'}
+          fileName=".cursor/mcp.json"
+          lines={MCP_DIFF_LINES}
+          className="rounded-xl"
+        />
+        </motion.div>
+      </section>
+
+      {/* 7. CoWork CLI Runtime + Interactive FAQ (Kilo UI HairlineAccordion) */}
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left: CoWork Terminal Card */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+                CoWork Bundles
+              </p>
+              <h2 className="mt-1.5 font-sans text-2xl sm:text-4xl font-medium tracking-[-0.035em] text-achromatic-ink leading-[1.1]">
+                Local sandboxes for multi-API agents.
+              </h2>
+              <p className="mt-3 text-sm text-achromatic-muted leading-relaxed max-w-lg">
+                Bundle Stripe, Slack, GitHub, or any community MCP behind one unified{' '}
+                <code className="rounded bg-achromatic-elevated border border-achromatic-border px-1.5 py-0.5 font-mono text-xs text-achromatic-ink">
+                  npx
+                </code>{' '}
+                command. API keys stay inside your local{' '}
+                <code className="font-mono text-xs text-achromatic-ink">.env</code>.
+              </p>
             </div>
 
-            {/* Clean Hairline Spec Strip (Zero generic stat boxes) */}
-            <div className="pt-5 border-t border-achromatic-border grid grid-cols-2 gap-6 font-mono text-xs">
-              <div>
-                <span className="text-[10px] uppercase tracking-wider text-achromatic-muted block">Runtime</span>
-                <strong className="text-sm text-achromatic-ink font-semibold mt-1 block">QuickJS Isolate</strong>
-                <span className="text-[11px] text-achromatic-muted">150ms ceiling · 16MB heap</span>
+            <div className="rounded-xl border border-achromatic-border bg-achromatic-surface overflow-hidden">
+              <div className="flex items-center justify-between border-b border-achromatic-border bg-achromatic-elevated px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-3.5 h-3.5 text-achromatic-muted" />
+                  <span className="font-mono text-xs font-medium text-achromatic-ink">
+                    splice-cli — stdio wrapper
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] text-achromatic-muted">v0.1.5</span>
               </div>
-              <div>
-                <span className="text-[10px] uppercase tracking-wider text-achromatic-muted block">Credentials</span>
-                <strong className="text-sm text-achromatic-ink font-semibold mt-1 block">Proxy-Injected</strong>
-                <span className="text-[11px] text-achromatic-muted">Keys never enter LLM context</span>
+
+              <div className="p-5 font-mono text-xs leading-relaxed space-y-2.5 bg-achromatic-bg">
+                <div className="text-achromatic-muted">
+                  <span className="text-achromatic-ink select-none">$ </span>
+                  {bundleCli} --stdio
+                </div>
+                <div className="text-achromatic-muted">
+                  Resolved bundle <span className="text-achromatic-ink">fullstack-kit</span> · 3 MCPs · 14 tools indexed
+                </div>
+                <div className="border-t border-achromatic-border my-3" />
+                <div className="grid grid-cols-3 gap-2 text-[11px]">
+                  <div className="rounded-md border border-achromatic-border bg-achromatic-surface px-2.5 py-2">
+                    <div className="text-achromatic-muted">github</div>
+                    <div className="mt-0.5 text-achromatic-ink font-medium">stdio proxy</div>
+                  </div>
+                  <div className="rounded-md border border-achromatic-border bg-achromatic-surface px-2.5 py-2">
+                    <div className="text-achromatic-muted">neon</div>
+                    <div className="mt-0.5 text-achromatic-ink font-medium">http stream</div>
+                  </div>
+                  <div className="rounded-md border border-achromatic-border bg-achromatic-surface px-2.5 py-2">
+                    <div className="text-achromatic-muted">stripe</div>
+                    <div className="mt-0.5 text-achromatic-ink font-medium">486 endpoints</div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Actions: Direct CoWork Explore + Clean CLI Snippet */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/cowork"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-saffron bg-saffron text-white text-xs font-mono font-medium hover:bg-saffron/90 transition shadow-xs cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-achromatic-ink px-5 text-[13px] font-medium text-achromatic-bg transition-all hover:opacity-90 active:scale-[0.97]"
               >
                 <span>Explore CoWork</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-achromatic-border bg-achromatic-surface text-xs font-mono text-achromatic-ink">
-                <span className="text-saffron font-bold">&gt;</span>
-                <code className="text-achromatic-muted truncate max-w-[200px] sm:max-w-none">
-                  npx @splice-mcp/splice run fullstack-nextjs-postgres
-                </code>
-                <button
-                  type="button"
-                  onClick={handleCopyCli}
-                  className="p-1 hover:text-saffron text-achromatic-muted transition cursor-pointer"
-                  title="Copy command"
-                >
-                  {copiedCli ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => copyCommand(bundleCli, setCopiedBundleCli)}
+                className="inline-flex h-10 items-center gap-2.5 rounded-full border border-achromatic-border bg-achromatic-surface px-4 font-mono text-xs text-achromatic-ink hover:bg-achromatic-elevated active:scale-[0.97] transition-all cursor-pointer"
+                title="Copy command"
+              >
+                <span className="truncate max-w-[210px] sm:max-w-none">{bundleCli}</span>
+                {copiedBundleCli ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5 text-achromatic-muted shrink-0" />
+                )}
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Majestic Toran Pavilion Artwork Card */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[560px] rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl bg-[#E29BA8]/10 group transition-all duration-300 hover:shadow-saffron/5">
-              <ToranPavilionCard className="w-full h-auto object-cover transform transition-transform duration-500 ease-out group-hover:scale-[1.01]" />
+          {/* Right: Kilo UI Hairline Accordion FAQ */}
+          <div className="lg:col-span-6 space-y-5">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+                FAQ
+              </p>
+              <h3 className="mt-1.5 font-sans text-xl sm:text-2xl font-medium tracking-[-0.03em] text-achromatic-ink">
+                How Splice works under the hood
+              </h3>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Wide Bottom CTA Banner with Ethereal Smoke Shader (Bottom-Center Origin) */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 sm:pb-24">
-        <div
-          className={`relative w-full min-h-[340px] sm:min-h-[380px] rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center text-center px-6 py-16 transition-colors duration-300 border ${
-            isDarkTheme
-              ? 'border-white/10 bg-[#090705]'
-              : 'border-[#E7DFD3] bg-[#FFF7ED]'
-          }`}
-        >
-          <div className="absolute inset-0 z-0">
-            <EtherealSmokeShader
-              key={isDarkTheme ? 'smoke-dark' : 'smoke-light'}
-              preset="solar-flare"
-              origin="bottom"
-              originX={0.5}
-              originY={1.0}
-              coreColor={isDarkTheme ? '#fffbeb' : '#ffffff'}
-              smokeColor={isDarkTheme ? '#f59e0b' : '#ea580c'}
-              atmoColor={isDarkTheme ? '#451a03' : '#fed7aa'}
-              bgColor={isDarkTheme ? '#090705' : '#fff7ed'}
-              intensity={1.15}
-              spread={1.5}
-              turbulence={1.1}
-              speed={0.85}
-              mouseSpread={0.95}
-              trailWidth={24}
-              trailLinger={1.6}
-              grain={0.03}
-              vignette={isDarkTheme ? 0.45 : 0.08}
-              interactive={true}
-              className="w-full h-full"
+            <HairlineAccordion
+              items={FAQ_ITEMS}
+              defaultOpenIds={['tokens']}
+              className="max-w-none"
             />
           </div>
-
-          {/* Subtle center radial scrim so text stays crisp in both light & dark themes */}
-          <div
-            className="pointer-events-none absolute inset-0 z-[1]"
-            style={{
-              background: isDarkTheme
-                ? 'radial-gradient(ellipse 62% 58% at 50% 48%, rgba(9,7,5,0.42) 0%, rgba(9,7,5,0.18) 55%, rgba(9,7,5,0) 100%)'
-                : 'radial-gradient(ellipse 62% 58% at 50% 48%, rgba(255,247,237,0.68) 0%, rgba(255,247,237,0.28) 58%, rgba(255,247,237,0) 100%)',
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5 pointer-events-none">
-            <h2
-              className={`font-editorial text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.12] ${
-                isDarkTheme
-                  ? 'text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]'
-                  : 'text-[#141413]'
-              }`}
-            >
-              Copy any MCP.{' '}
-              <span className={isDarkTheme ? 'text-amber-300' : 'text-saffron'}>
-                Ship in seconds.
-              </span>
-            </h2>
-
-            <p
-              className={`text-sm sm:text-base font-sans max-w-lg mx-auto ${
-                isDarkTheme
-                  ? 'text-zinc-100/95 drop-shadow-[0_1px_10px_rgba(0,0,0,0.9)]'
-                  : 'text-[#3F3D38]'
-              }`}
-            >
-              No signup required to browse or copy CLI configs. Sign in to publish servers and compose CoWork bundles.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-              <Link
-                href={isAuthenticated ? '/dashboard' : '/signup?redirect=/dashboard'}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-saffron bg-saffron text-white text-xs font-mono font-semibold hover:bg-saffron/90 transition shadow-lg cursor-pointer"
-              >
-                <span>{isAuthenticated ? 'Open Dashboard' : 'Join Splice'}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-
-              <Link
-                href="/store"
-                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-full border backdrop-blur-md text-xs font-mono font-medium transition cursor-pointer shadow-lg ${
-                  isDarkTheme
-                    ? 'border-white/25 bg-black/50 text-white hover:bg-black/70'
-                    : 'border-black/15 bg-white/80 text-[#141413] hover:bg-white'
-                }`}
-              >
-                <span>Explore MCP Store</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
         </div>
+        </motion.div>
       </section>
-
     </div>
   );
 }

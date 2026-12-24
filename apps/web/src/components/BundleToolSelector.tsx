@@ -14,6 +14,7 @@ const toolKey = (mcp: string, name: string) => `${mcp}::${name}`;
 
 interface BundleToolSelectorProps {
   mcps: string[];
+  initialTools?: BundleTool[];
   onChange: (tools: BundleTool[]) => void;
 }
 
@@ -22,10 +23,11 @@ interface BundleToolSelectorProps {
  * choose which tools the bundle exposes. Everything is fetched from the
  * marketplace records — nothing is hardcoded per provider.
  */
-export function BundleToolSelector({ mcps, onChange }: BundleToolSelectorProps) {
+export function BundleToolSelector({ mcps, initialTools, onChange }: BundleToolSelectorProps) {
   const [availableTools, setAvailableTools] = useState<McpToolOption[]>([]);
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasAppliedInitial, setHasAppliedInitial] = useState(false);
 
   const mcpKey = mcps.join(',');
 
@@ -71,11 +73,21 @@ export function BundleToolSelector({ mcps, onChange }: BundleToolSelectorProps) 
       if (cancelled) return;
 
       setAvailableTools(collected);
-      const allKeys = collected.map((t) => toolKey(t.mcp, t.name));
-      setSelectedKeys(allKeys);
-      onChange(
-        collected.map((t) => ({ mcp: t.mcp, name: t.name, description: t.description }))
-      );
+
+      let nextKeys: string[];
+      if (!hasAppliedInitial && Array.isArray(initialTools) && initialTools.length > 0) {
+        const initialKeySet = new Set(initialTools.map((t) => toolKey(t.mcp, t.name)));
+        const matched = collected
+          .map((t) => toolKey(t.mcp, t.name))
+          .filter((k) => initialKeySet.has(k));
+        nextKeys = matched.length > 0 ? matched : collected.map((t) => toolKey(t.mcp, t.name));
+        setHasAppliedInitial(true);
+      } else {
+        nextKeys = collected.map((t) => toolKey(t.mcp, t.name));
+      }
+
+      setSelectedKeys(nextKeys);
+      setIsLoading(false);
     }
 
     load();
@@ -95,9 +107,10 @@ export function BundleToolSelector({ mcps, onChange }: BundleToolSelectorProps) 
   );
 
   useEffect(() => {
+    if (isLoading) return;
     onChange(selectedTools);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedTools]);
+  }, [selectedTools, isLoading]);
 
   const toggleTool = (mcp: string, name: string) => {
     const key = toolKey(mcp, name);

@@ -43,11 +43,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/splice-tab.png', type: 'image/png', sizes: '271x276' },
-      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/splice.svg?v=2', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/splice-tab.png?v=2', type: 'image/png', sizes: '256x256' },
     ],
-    shortcut: '/splice-tab.png',
-    apple: '/splice-tab.png',
+    shortcut: '/favicon.ico?v=2',
+    apple: '/splice-tab.png?v=2',
   },
   openGraph: {
     title: 'Splice by Postpipe — MCP Store, MCP Market & Code Mode Registry',
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     url: APP_URL,
     siteName: 'Splice by Postpipe',
     locale: 'en_US',
-    images: [{ url: '/splice-tab.png', width: 271, height: 276, alt: 'Splice by Postpipe Logo' }],
+    images: [{ url: '/splice-tab.png', width: 256, height: 256, alt: 'Splice by Postpipe Logo' }],
     type: 'website',
   },
   twitter: {
@@ -76,9 +77,6 @@ export default function RootLayout({
   return (
     <html lang="en" data-font="sharp" suppressHydrationWarning>
       <head>
-        <link rel="icon" type="image/png" href="/splice-tab.png" />
-        <link rel="shortcut icon" href="/splice-tab.png" />
-        <link rel="apple-touch-icon" href="/splice-tab.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -153,7 +151,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-achromatic-bg text-achromatic-ink antialiased selection:bg-saffron selection:text-white">
+      <body className="min-h-screen flex flex-col bg-achromatic-bg text-achromatic-ink antialiased selection:bg-achromatic-ink selection:text-achromatic-bg">
         <AuthProvider>
           <MotionProvider>
             <SmoothScroll />

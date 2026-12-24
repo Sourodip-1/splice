@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   getMarketplaceBundleByIdOrSlug,
+  getMarketplaceMcpByIdOrSlug,
   upsertMarketplaceBundle,
   deleteMarketplaceBundle,
   getItemReviews,
@@ -35,9 +36,14 @@ export async function GET(
     }
 
     const reviews = await getItemReviews('bundle', bundle.id);
+    const mcpSlugs = Array.isArray(bundle.mcps) ? bundle.mcps : [];
+    const componentMcps = (
+      await Promise.all(mcpSlugs.map((slug) => getMarketplaceMcpByIdOrSlug(slug)))
+    ).filter((m): m is NonNullable<typeof m> => Boolean(m));
 
     return NextResponse.json({
       bundle,
+      componentMcps,
       reviews,
       isSaved: saved,
     });

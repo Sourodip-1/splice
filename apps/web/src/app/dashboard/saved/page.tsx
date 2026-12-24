@@ -138,7 +138,7 @@ export default function SavedItemsPage() {
             const item = entry.item || {};
             const isMcp = entry.itemType === 'mcp';
             const title = item.name || item.title || 'Untitled';
-            const linkHref = isMcp ? `/cowork/mcp/${item.slug}` : `/cowork/bundle/${item.id}`;
+            const linkHref = isMcp ? `/cowork/mcp/${item.slug || item.id}` : `/cowork/bundle/${item.slug || item.id}`;
 
             return (
               <div

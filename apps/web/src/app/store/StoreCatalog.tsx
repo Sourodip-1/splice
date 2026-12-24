@@ -1,17 +1,40 @@
 'use client';
 
-import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
-import { X, Compass, TrendingUp, Clock, Layers, Cpu, Search } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
+import { X, Search, Check } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@splice-mcp/core';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
-import { MandapaPlinthCard } from '@/components/MandapaPlinthCard';
-import { LotusButton, BinduMorphButton } from '@/components/CraftButtons';
-import { DynamicBentoGrid, type BentoSignal } from '@/components/bento/DynamicBentoGrid';
+import { McpIcon } from '@/components/svg/McpBrandIcons';
+import {
+  SpliceRegistryCard,
+  CliInjectionModal,
+  type CliInjectionModalItem,
+} from '@/components/ui/splice-registry-card';
+import { dispatchEnvSetupGuide, getRequiredEnvVars } from '@/lib/service-env';
 
 export type StoreTab = 'discover' | 'trending' | 'recent' | 'splices' | 'community';
 
 // Curated Popularity Priorities: Famous/useful services appear first
+const CURATED_SAMPLE_ROUTES: Record<string, string[]> = {
+  stripe: ['POST /v1/payment_intents', 'GET /v1/customers/{id}', 'POST /v1/refunds'],
+  github: ['GET /repos/{owner}/{repo}/pulls', 'POST /repos/{owner}/{repo}/issues', 'GET /user/repos'],
+  linear: ['POST /graphql · issueCreate', 'GET /graphql · teamCycles', 'GET /graphql · viewer'],
+  resend: ['POST /emails', 'GET /emails/{id}/events', 'POST /audiences'],
+  supabase: ['GET /v1/projects/{ref}/branches', 'POST /v1/projects/{ref}/database/query', 'GET /v1/projects'],
+  slack: ['POST /chat.postMessage', 'GET /conversations.list', 'GET /users.info'],
+  neon: ['GET /projects/{id}/branches', 'POST /projects/{id}/endpoints', 'GET /projects'],
+  postgres: ['POST /query', 'GET /schemas/tables', 'POST /explain'],
+  docker: ['GET /containers/json', 'POST /containers/create', 'GET /images/json'],
+  cloudflare: ['GET /zones/{zone_id}/dns_records', 'POST /zones/{zone_id}/purge_cache', 'GET /zones'],
+  twilio: ['POST /Accounts/{sid}/Messages.json', 'GET /Accounts/{sid}/Calls.json', 'GET /Accounts/{sid}'],
+  notion: ['POST /v1/databases/{id}/query', 'POST /v1/pages', 'GET /v1/blocks/{id}/children'],
+  sentry: ['GET /projects/{org}/{proj}/issues/', 'GET /issues/{id}/events/', 'PUT /issues/{id}/'],
+  openai: ['POST /v1/responses', 'POST /v1/embeddings', 'GET /v1/models'],
+  gitlab: ['GET /projects/{id}/merge_requests', 'POST /projects/{id}/issues', 'GET /projects'],
+  asana: ['GET /projects/{gid}/tasks', 'POST /tasks', 'PUT /tasks/{gid}'],
+};
+
 const FAMOUS_PRIORITY: Record<string, number> = {
   stripe: 100,
   github: 99,
@@ -57,7 +80,12 @@ function getPopularityScore(slug: string, title: string = ''): number {
   const clean = slug.toLowerCase().replace(/^[@/]/, '');
   const t = title.toLowerCase();
   for (const [key, score] of Object.entries(FAMOUS_PRIORITY)) {
-    if (clean === key || clean.startsWith(`${key}-`) || clean.endsWith(`-${key}`) || clean.includes(key)) {
+    if (
+      clean === key ||
+      clean.startsWith(`${key}-`) ||
+      clean.endsWith(`-${key}`) ||
+      clean.includes(key)
+    ) {
       return score;
     }
     if (t.includes(key)) {
@@ -69,15 +97,97 @@ function getPopularityScore(slug: string, title: string = ''): number {
 
 function getBundleCategory(b: SpliceBundle): string {
   const text = `${b.name} ${b.title} ${b.description || ''}`.toLowerCase();
-  if (text.includes('stripe') || text.includes('payment') || text.includes('billing') || text.includes('finance') || text.includes('adyen') || text.includes('bank')) return 'Payments & Finance';
-  if (text.includes('github') || text.includes('gitlab') || text.includes('git') || text.includes('docker') || text.includes('developer') || text.includes('cli') || text.includes('postman') || text.includes('api')) return 'Developer Tools';
-  if (text.includes('slack') || text.includes('twilio') || text.includes('resend') || text.includes('mail') || text.includes('sms') || text.includes('chat') || text.includes('message')) return 'Communication';
-  if (text.includes('cloud') || text.includes('aws') || text.includes('azure') || text.includes('digitalocean') || text.includes('server') || text.includes('deploy') || text.includes('devops')) return 'Cloud & DevOps';
-  if (text.includes('database') || text.includes('sql') || text.includes('postgres') || text.includes('neon') || text.includes('storage') || text.includes('data')) return 'Database & Storage';
-  if (text.includes('ai') || text.includes('model') || text.includes('bot') || text.includes('automation') || text.includes('agent')) return 'AI & Automation';
-  if (text.includes('asana') || text.includes('jira') || text.includes('atlassian') || text.includes('task') || text.includes('project') || text.includes('notion')) return 'Productivity';
-  if (text.includes('auth') || text.includes('security') || text.includes('pass') || text.includes('key')) return 'Security & Auth';
+  if (
+    text.includes('stripe') ||
+    text.includes('payment') ||
+    text.includes('billing') ||
+    text.includes('finance') ||
+    text.includes('adyen') ||
+    text.includes('bank')
+  ) {
+    return 'Payments & Finance';
+  }
+  if (
+    text.includes('github') ||
+    text.includes('gitlab') ||
+    text.includes('git') ||
+    text.includes('docker') ||
+    text.includes('developer') ||
+    text.includes('cli') ||
+    text.includes('postman') ||
+    text.includes('api')
+  ) {
+    return 'Developer Tools';
+  }
+  if (
+    text.includes('slack') ||
+    text.includes('twilio') ||
+    text.includes('resend') ||
+    text.includes('mail') ||
+    text.includes('sms') ||
+    text.includes('chat') ||
+    text.includes('message')
+  ) {
+    return 'Communication';
+  }
+  if (
+    text.includes('cloud') ||
+    text.includes('aws') ||
+    text.includes('azure') ||
+    text.includes('digitalocean') ||
+    text.includes('server') ||
+    text.includes('deploy') ||
+    text.includes('devops')
+  ) {
+    return 'Cloud & DevOps';
+  }
+  if (
+    text.includes('database') ||
+    text.includes('sql') ||
+    text.includes('postgres') ||
+    text.includes('neon') ||
+    text.includes('storage') ||
+    text.includes('data')
+  ) {
+    return 'Database & Storage';
+  }
+  if (
+    text.includes('ai') ||
+    text.includes('model') ||
+    text.includes('bot') ||
+    text.includes('automation') ||
+    text.includes('agent')
+  ) {
+    return 'AI & Automation';
+  }
+  if (
+    text.includes('asana') ||
+    text.includes('jira') ||
+    text.includes('atlassian') ||
+    text.includes('task') ||
+    text.includes('project') ||
+    text.includes('notion')
+  ) {
+    return 'Productivity';
+  }
+  if (
+    text.includes('auth') ||
+    text.includes('security') ||
+    text.includes('pass') ||
+    text.includes('key')
+  ) {
+    return 'Security & Auth';
+  }
   return 'Ecosystem';
+}
+
+function cleanDescription(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 type StoreGridItem =
@@ -95,9 +205,22 @@ export default function StoreCatalog({
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [search, setSearch] = useState('');
   const [displayLimit, setDisplayLimit] = useState<number>(48);
+  const [layoutMode, setLayoutMode] = useState<'bento' | 'uniform'>('bento');
   const [selectedItem, setSelectedItem] = useState<DetailItem | null>(null);
+  const [modalItem, setModalItem] = useState<CliInjectionModalItem | null>(null);
   const [rawModeCards, setRawModeCards] = useState<Record<string, boolean>>({});
+  const [toast, setToast] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const showToast = useCallback((label: string) => {
+    setToast(`Copied ${label}`);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -144,15 +267,14 @@ export default function StoreCatalog({
     setDisplayLimit(48);
   };
 
-  const toggleRawMode = (slug: string, e: React.MouseEvent) => {
+  const toggleRawMode = (slug: string, raw: boolean, e: React.MouseEvent) => {
     e.stopPropagation();
     setRawModeCards((prev) => ({
       ...prev,
-      [slug]: !prev[slug],
+      [slug]: raw,
     }));
   };
 
-  // Sort famous/popular CLIs first for discover & trending, newest for recent
   const sortedBundles = useMemo(() => {
     if (activeTab === 'recent') {
       return [...bundles].reverse();
@@ -181,7 +303,6 @@ export default function StoreCatalog({
     });
   }, [communityMcps, activeTab]);
 
-  // Filter thin splices
   const filteredSplices = sortedBundles.filter((b) => {
     const q = search.toLowerCase();
     const matchesSearch =
@@ -193,7 +314,6 @@ export default function StoreCatalog({
     return matchesSearch && matchesCategory;
   });
 
-  // Filter community mcps
   const filteredCommunity = sortedCommunity.filter((c) => {
     const q = search.toLowerCase();
     const matchesSearch =
@@ -209,14 +329,16 @@ export default function StoreCatalog({
     (isBoth || activeTab === 'splices' ? filteredSplices.length : 0) +
     (isBoth || activeTab === 'community' ? filteredCommunity.length : 0);
 
-  const displayedSplices = (isBoth || activeTab === 'splices')
-    ? filteredSplices.slice(0, displayLimit)
-    : [];
+  const displayedSplices =
+    isBoth || activeTab === 'splices' ? filteredSplices.slice(0, displayLimit) : [];
 
   const remainingLimit = Math.max(0, displayLimit - displayedSplices.length);
-  const displayedCommunity = (isBoth || activeTab === 'community')
-    ? (activeTab === 'community' ? filteredCommunity.slice(0, displayLimit) : filteredCommunity.slice(0, remainingLimit))
-    : [];
+  const displayedCommunity =
+    isBoth || activeTab === 'community'
+      ? activeTab === 'community'
+        ? filteredCommunity.slice(0, displayLimit)
+        : filteredCommunity.slice(0, remainingLimit)
+      : [];
 
   const storeGridItems = useMemo(() => {
     const items: StoreGridItem[] = [];
@@ -233,189 +355,297 @@ export default function StoreCatalog({
     return items;
   }, [isBoth, activeTab, displayedSplices, displayedCommunity]);
 
-  const getStoreBentoSignal = useCallback((entry: StoreGridItem): BentoSignal => {
-    if (entry.kind === 'splice') {
-      const b = entry.data;
-      const endpointCount = b.metrics?.endpointCount ?? b.endpoints?.length ?? 0;
-      const descLen = (b.description || '').length;
-      const pop = getPopularityScore(b.name, b.title);
-      return {
-        key: `splice-${b.name}`,
-        richness:
-          pop * 0.65 +
-          Math.min(endpointCount, 200) * 0.22 +
-          Math.min(descLen, 220) * 0.14 +
-          14,
-        itemCount: endpointCount >= 40 ? 4 : endpointCount >= 10 ? 3 : 1,
-        textLength: descLen,
-        featuredEligible: pop >= 85 || endpointCount >= 25,
-      };
-    }
-
-    const c = entry.data;
-    const descLen = (c.description || '').length;
-    const pop = getPopularityScore(c.slug, c.title);
-    const stars = Math.min(c.stars || 0, 5000);
-    return {
-      key: `comm-${c.slug}`,
-      richness: pop * 0.5 + stars / 90 + Math.min(descLen, 220) * 0.16 + (c.githubUrl ? 5 : 0),
-      itemCount: stars >= 1000 ? 3 : 1,
-      textLength: descLen,
-      featuredEligible: pop >= 80 || stars >= 800,
-    };
-  }, []);
+  const tabs: { id: StoreTab; label: string; count?: number }[] = [
+    { id: 'discover', label: 'Discover', count: bundles.length + communityMcps.length },
+    { id: 'trending', label: 'Trending' },
+    { id: 'recent', label: 'Recent' },
+    { id: 'splices', label: 'Thin Splices', count: bundles.length },
+    { id: 'community', label: 'Community', count: communityMcps.length },
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* Top Controls: Smooth Animated Tab Switcher & Search Spotlight */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pt-2">
-        <div className="relative inline-flex items-center gap-1 overflow-x-auto rounded-xl border border-[#D4CFC4] dark:border-[#262626] bg-white dark:bg-[#121212] p-1.5 shadow-xs self-start max-w-full no-scrollbar">
-          {[
-            { id: 'discover' as const, label: 'Discover', icon: Compass, count: bundles.length + communityMcps.length },
-            { id: 'trending' as const, label: 'Trending', icon: TrendingUp },
-            { id: 'recent' as const, label: 'Recently Added', icon: Clock },
-            { id: 'splices' as const, label: 'Thin Splices', icon: Layers, count: bundles.length },
-            { id: 'community' as const, label: 'Community', icon: Cpu, count: communityMcps.length },
-          ].map((tab) => {
+    <div className="space-y-5 pt-6">
+      {/* Minimal Toolbar: Tabs + Search + Layout Switcher */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-0.5 overflow-x-auto rounded-lg border border-achromatic-border bg-achromatic-surface p-0.5 self-start max-w-full no-scrollbar">
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
-            const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative px-3.5 py-1.5 font-sans text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer select-none whitespace-nowrap ${
+                className={`relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors active:scale-[0.97] cursor-pointer ${
                   isActive
-                    ? 'text-[#EA580C] font-semibold'
-                    : 'text-[#3F3E39] dark:text-[#A1A1AA] hover:text-[#111110] dark:hover:text-[#F5F5F4]'
+                    ? 'text-achromatic-ink'
+                    : 'text-achromatic-muted hover:text-achromatic-ink'
                 }`}
               >
                 {isActive && (
-                  <motion.div
-                    layoutId="activeTabIndicatorStore"
-                    className="absolute inset-0 rounded-lg bg-[#F4F1EA] dark:bg-[#1C1C1A] border border-[#D4CFC4] dark:border-[#2A2A2A] shadow-xs"
-                    transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
+                  <motion.span
+                    layoutId="store-tab-active"
+                    className="absolute inset-0 rounded-md bg-achromatic-elevated"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                   />
                 )}
-                <Icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-[#EA580C]' : ''}`} />
                 <span className="relative z-10">{tab.label}</span>
                 {typeof tab.count === 'number' && (
-                  <span className="relative z-10 text-[11px] opacity-75 tabular-nums">({tab.count})</span>
+                  <span className="relative z-10 font-mono text-[10.5px] tabular-nums opacity-65">
+                    {tab.count}
+                  </span>
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* Search Spotlight */}
-        <div className="relative w-full md:w-96">
-          <div className="relative flex items-center rounded-xl border border-[#D4CFC4] dark:border-[#262626] bg-white dark:bg-[#121212] px-3.5 py-2 text-[#111110] dark:text-[#F5F5F4] shadow-xs focus-within:border-[#EA580C] focus-within:ring-1 focus-within:ring-[#EA580C]/20 transition-all">
-            <Search className="h-3.5 w-3.5 text-[#4A4843] dark:text-[#A1A1AA] shrink-0 mr-2.5" />
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Search Input */}
+          <div className="relative flex-1 sm:w-64 sm:flex-initial">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-achromatic-muted" />
             <input
               ref={searchInputRef}
               type="text"
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder={`Search ${bundles.length + communityMcps.length}+ MCP servers...`}
-              className="w-full bg-transparent font-sans text-xs text-[#111110] dark:text-[#F5F5F4] placeholder:text-[#4A4843] dark:placeholder:text-[#A1A1AA] focus:outline-none"
+              placeholder="Filter MCP servers..."
+              className="h-8 w-full rounded-lg border border-achromatic-border bg-achromatic-surface pl-8 pr-8 text-xs text-achromatic-ink placeholder:text-achromatic-muted transition-colors focus:border-achromatic-ink/35 focus:outline-none"
             />
             {search ? (
               <button
                 type="button"
                 onClick={() => handleSearchChange('')}
-                className="px-1 text-xs text-[#4A4843] dark:text-[#A1A1AA] hover:text-[#111110] dark:hover:text-[#F5F5F4] transition-colors"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
                 title="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <div className="flex items-center font-mono text-[10px] text-[#4A4843] dark:text-[#A1A1AA]">
-                <span className="border border-[#D4CFC4] dark:border-[#262626] px-1.5 py-0.5 rounded-xs bg-[#F4F1EA] dark:bg-[#1A1A1A]">
-                  /
-                </span>
-              </div>
+              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-achromatic-border bg-achromatic-bg px-1.5 py-0.2 font-mono text-[10px] text-achromatic-muted">
+                /
+              </kbd>
             )}
+          </div>
+
+          {/* Bento / Uniform Toggle */}
+          <div className="inline-flex h-8 items-center rounded-lg border border-achromatic-border bg-achromatic-surface p-0.5">
+            {(['bento', 'uniform'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setLayoutMode(mode)}
+                className={`relative h-full rounded-md px-2.5 font-mono text-[11px] capitalize transition-colors active:scale-[0.96] cursor-pointer ${
+                  layoutMode === mode
+                    ? 'text-achromatic-ink'
+                    : 'text-achromatic-muted hover:text-achromatic-ink'
+                }`}
+              >
+                {layoutMode === mode && (
+                  <motion.span
+                    layoutId="store-layout-active"
+                    className="absolute inset-0 rounded-md bg-achromatic-elevated"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                  />
+                )}
+                <span className="relative z-10">{mode}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Category Filter Matrix */}
-      <div className="relative">
-        <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none whitespace-nowrap">
-          {categories.map((cat) => (
-            <BinduMorphButton
+      {/* Category Filter Pills */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar whitespace-nowrap">
+        {categories.map((cat) => {
+          const isSelected = activeCategory === cat;
+          return (
+            <button
               key={cat}
-              active={activeCategory === cat}
+              type="button"
               onClick={() => handleCategoryChange(cat)}
+              className={`h-7 rounded-full border px-3 text-[11.5px] font-medium transition-all active:scale-[0.96] cursor-pointer shrink-0 ${
+                isSelected
+                  ? 'border-achromatic-ink bg-achromatic-ink text-achromatic-bg'
+                  : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:border-achromatic-ink/30 hover:text-achromatic-ink'
+              }`}
             >
               {cat}
-            </BinduMorphButton>
-          ))}
-        </div>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Dynamic Bento Grid of Results — Data-driven & screen-adaptive */}
-      {storeGridItems.length > 0 && (
-        <DynamicBentoGrid
-          items={storeGridItems}
-          getSignal={getStoreBentoSignal}
-          renderItem={({ item: entry, variant }) => {
+      {/* Registry Grid */}
+      {storeGridItems.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 pt-1">
+          {storeGridItems.map((entry, idx) => {
+            const isFeatured = layoutMode === 'bento' && idx === 0;
+
             if (entry.kind === 'splice') {
               const bundle = entry.data;
-              const endpointsCount = bundle.metrics?.endpointCount ?? bundle.endpoints?.length ?? 0;
-              const sampleTools = (bundle.endpoints || [])
-                .slice(0, 5)
-                .map((ep) => ep.id || `${ep.method.toUpperCase()} ${ep.path}`);
+              const endpointsCount =
+                bundle.metrics?.endpointCount ??
+                (Array.isArray(bundle.endpoints) ? bundle.endpoints.length : 0);
+              const sampleRoutes = Array.isArray(bundle.endpoints)
+                ? bundle.endpoints
+                    .filter(
+                      (ep): ep is NonNullable<typeof ep> =>
+                        Boolean(
+                          ep &&
+                            typeof ep.method === 'string' &&
+                            typeof ep.path === 'string'
+                        )
+                    )
+                    .slice(0, 3)
+                    .map((ep) => `${ep.method.toUpperCase()} ${ep.path}`)
+                : [];
+              const curatedRoutes = CURATED_SAMPLE_ROUTES[bundle.name.toLowerCase()];
+              const fallbackRoutes = ['POST /search', 'GET /describe', 'POST /execute'];
+              const baseRoutes =
+                sampleRoutes.length > 0
+                  ? sampleRoutes
+                  : curatedRoutes && curatedRoutes.length > 0
+                    ? curatedRoutes
+                    : fallbackRoutes;
+              const resolvedRoutes =
+                endpointsCount > baseRoutes.length
+                  ? [
+                      ...baseRoutes,
+                      `+${(endpointsCount - baseRoutes.length).toLocaleString()} more endpoints`,
+                    ]
+                  : baseRoutes;
+              const category = getBundleCategory(bundle);
+              const cliCommand = `npx @splice-mcp/splice add ${bundle.name}`;
+              const iconEl = <McpIcon slug={bundle.name} className="h-5 w-5" />;
 
               return (
-                <MandapaPlinthCard
-                  id={`splice-${bundle.name}`}
+                <SpliceRegistryCard
+                  key={`splice-${bundle.name || 'item'}-${idx}`}
                   title={bundle.title}
-                  slug={`/${bundle.name}`}
-                  description={
+                  slug={bundle.name}
+                  subtitle={category.split(' ')[0]}
+                  stageHeaderLeft={isFeatured ? category : `/${bundle.name}`}
+                  metricLabel={`${endpointsCount.toLocaleString()} ops`}
+                  stageFooterRight="OpenAPI 3.1 · Code Mode"
+                  description={cleanDescription(
                     bundle.description ||
-                    `Autonomously compiled Splice Code Mode MCP for ${bundle.title}.`
-                  }
-                  cli={`npx @splice-mcp/splice add ${bundle.name}`}
-                  category={getBundleCategory(bundle)}
-                  variant={variant}
-                  endpointsCount={endpointsCount}
-                  sampleTools={sampleTools}
+                      `Pre-compiled Splice Code Mode MCP server for ${bundle.title}.`
+                  )}
+                  icon={iconEl}
+                  sampleItems={resolvedRoutes}
+                  cliCommand={cliCommand}
+                  displayCommand={isFeatured ? cliCommand : `splice add ${bundle.name}`}
+                  promptText={`Install and configure the ${bundle.title} MCP server via Splice using \`${cliCommand}\`, then verify connectivity against /${bundle.name}.`}
+                  featured={isFeatured}
+                  forceCompact={layoutMode === 'uniform'}
                   onInspect={() => setSelectedItem({ type: 'splice', data: bundle })}
+                  onCopyCli={() => {
+                    showToast(`CLI command (${bundle.name})`);
+                    dispatchEnvSetupGuide({
+                      slug: bundle.name,
+                      title: bundle.title,
+                      cli: cliCommand,
+                      requiredEnv: getRequiredEnvVars(bundle.name),
+                    });
+                  }}
+                  onCopyPrompt={() => showToast(`${bundle.title} prompt`)}
+                  onCliInjection={() =>
+                    setModalItem({
+                      name: bundle.title,
+                      slug: bundle.name,
+                      metricLabel: `${endpointsCount.toLocaleString()} ops`,
+                      icon: <McpIcon slug={bundle.name} className="h-4 w-4" />,
+                      mode: 'add',
+                    })
+                  }
                 />
               );
             }
 
             const mcp = entry.data;
-            const isRawMode = !!rawModeCards[mcp.slug];
+            const isRawMode = Boolean(rawModeCards[mcp.slug]);
             const rawCmd = mcp.installCmd || `npx -y ${mcp.slug}`;
             const codeModeCmd = `npx @splice-mcp/splice wrap ${rawCmd}`;
-            const displayedCmd = isRawMode ? rawCmd : codeModeCmd;
+            const cliCommand = isRawMode ? rawCmd : codeModeCmd;
+            const metricLabel = mcp.stars ? `${mcp.stars.toLocaleString()} ★` : 'Community';
 
             return (
-              <MandapaPlinthCard
-                id={`comm-${mcp.slug}`}
+              <SpliceRegistryCard
+                key={`comm-${mcp.slug || 'item'}-${idx}`}
                 title={mcp.title}
-                slug={`@${mcp.slug}`}
-                description={mcp.description || 'Community Model Context Protocol server.'}
-                cli={displayedCmd}
-                githubUrl={mcp.githubUrl}
-                category={mcp.category}
-                variant={variant}
-                isCommunity={true}
-                isRawMode={isRawMode}
-                onToggleMode={(e) => toggleRawMode(mcp.slug, e)}
+                slug={mcp.slug}
+                subtitle={mcp.category ? mcp.category.split(' ')[0] : 'Community'}
+                stageHeaderLeft={isFeatured ? mcp.category || 'Community' : `@${mcp.slug}`}
+                metricLabel={metricLabel}
+                stageFooterRight={isRawMode ? 'Raw MCP · stdio' : 'Code Mode · Wrapped'}
+                description={cleanDescription(
+                  mcp.description || 'Community Model Context Protocol server.'
+                )}
+                icon={<McpIcon slug={mcp.slug} className="h-5 w-5" />}
+                sampleItems={['search()', 'describe()', 'execute()']}
+                cliCommand={cliCommand}
+                displayCommand={isRawMode ? rawCmd : `splice wrap ${mcp.slug}`}
+                promptText={`Install and configure the ${mcp.title} MCP server via Splice using \`${cliCommand}\`.`}
+                externalUrl={undefined}
+                featured={isFeatured}
+                forceCompact={layoutMode === 'uniform'}
                 onInspect={() => setSelectedItem({ type: 'community', data: mcp })}
+                onCopyCli={() => {
+                  showToast(`CLI command (${mcp.slug})`);
+                  dispatchEnvSetupGuide({
+                    slug: mcp.slug,
+                    title: mcp.title,
+                    cli: cliCommand,
+                    requiredEnv: getRequiredEnvVars(mcp.slug),
+                  });
+                }}
+                onCopyPrompt={() => showToast(`${mcp.title} prompt`)}
+                onCliInjection={() =>
+                  setModalItem({
+                    name: mcp.title,
+                    slug: mcp.slug,
+                    metricLabel,
+                    icon: <McpIcon slug={mcp.slug} className="h-4 w-4" />,
+                    mode: 'wrap',
+                    rawCommand: rawCmd,
+                  })
+                }
+                extraControl={
+                  <div
+                    className="inline-flex w-full rounded-[8px] border border-achromatic-border bg-achromatic-bg p-0.5 font-mono text-[10.5px]"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => toggleRawMode(mcp.slug, false, e)}
+                      className={`flex-1 rounded-[6px] py-1 transition-colors cursor-pointer ${
+                        !isRawMode
+                          ? 'bg-achromatic-elevated text-achromatic-ink'
+                          : 'text-achromatic-muted hover:text-achromatic-ink'
+                      }`}
+                    >
+                      Code Mode
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => toggleRawMode(mcp.slug, true, e)}
+                      className={`flex-1 rounded-[6px] py-1 transition-colors cursor-pointer ${
+                        isRawMode
+                          ? 'bg-achromatic-elevated text-achromatic-ink'
+                          : 'text-achromatic-muted hover:text-achromatic-ink'
+                      }`}
+                    >
+                      Raw
+                    </button>
+                  </div>
+                }
               />
             );
-          }}
-        />
-      )}
-
-      {/* Empty State */}
-      {totalVisible === 0 && (
-        <div className="text-center py-16 border border-dashed border-[#E5DFD5] dark:border-[#262626] rounded-2xl p-8">
-          <p className="font-mono text-sm text-[#57554F] dark:text-[#A1A1AA]">
+          })}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-dashed border-achromatic-border bg-achromatic-surface py-16 text-center">
+          <p className="font-mono text-xs text-achromatic-muted">
             No MCP servers found matching &ldquo;{search}&rdquo;.
           </p>
           <button
@@ -424,30 +654,55 @@ export default function StoreCatalog({
               setSearch('');
               setActiveCategory('All');
             }}
-            className="mt-3 text-xs font-mono text-[#EA580C] hover:underline"
+            className="mt-3 text-xs font-medium text-achromatic-ink underline underline-offset-4 hover:opacity-80 cursor-pointer"
           >
-            Reset Filters
+            Reset filters
           </button>
         </div>
       )}
 
       {/* Pagination Controls */}
       {totalVisible > displayLimit && (
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <LotusButton
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
             onClick={() => setDisplayLimit((prev) => prev + 48)}
-            className="btn-lotus-compact text-xs font-mono"
+            className="inline-flex h-9 items-center justify-center rounded-md bg-achromatic-ink px-4 text-xs font-medium text-achromatic-bg transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer"
           >
-            Load More (+48)
-          </LotusButton>
-          <BinduMorphButton onClick={() => setDisplayLimit(99999)}>
-            Show All ({totalVisible})
-          </BinduMorphButton>
+            Load more (+48)
+          </button>
+          <button
+            type="button"
+            onClick={() => setDisplayLimit(99999)}
+            className="inline-flex h-9 items-center justify-center rounded-md border border-achromatic-border bg-achromatic-surface px-4 text-xs font-medium text-achromatic-ink transition-all hover:bg-achromatic-elevated active:scale-[0.97] cursor-pointer"
+          >
+            Show all ({totalVisible})
+          </button>
         </div>
       )}
 
-      {/* Detail Modal */}
+      {/* Detail Drawer */}
       <McpDetailDrawer item={selectedItem} onClose={() => setSelectedItem(null)} />
+
+      {/* CLI Injection Modal */}
+      <CliInjectionModal
+        item={modalItem}
+        onClose={() => setModalItem(null)}
+        onCopySuccess={(label) => showToast(label)}
+      />
+
+      {/* Minimal Bottom Toast */}
+      <div
+        aria-live="polite"
+        className={`pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-200 ${
+          toast ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+        }`}
+      >
+        <div className="flex items-center gap-2 rounded-lg border border-achromatic-border bg-achromatic-surface px-3.5 py-2 font-mono text-[11.5px] text-achromatic-ink shadow-lg">
+          <Check className="h-3.5 w-3.5 text-emerald-500" />
+          <span>{toast}</span>
+        </div>
+      </div>
     </div>
   );
 }

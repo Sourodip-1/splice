@@ -378,6 +378,18 @@ program
     const runtime = compiledBundle ? new SpliceRuntime(compiledBundle) : null;
     const fallbackHandler = runtime ? null : createMarketplaceCodeModeHandler(artifact);
 
+    const cleanup = () => {
+      fallbackHandler?.close?.();
+    };
+    process.once('SIGINT', () => {
+      cleanup();
+      process.exit(0);
+    });
+    process.once('SIGTERM', () => {
+      cleanup();
+      process.exit(0);
+    });
+
     const handleRpc = async (rpc: any) => {
       if (runtime && compiledBundle) {
         if (rpc.method === 'initialize') {

@@ -296,6 +296,111 @@ function deriveTags(name: string, tools: McpToolSubmission[], manifest: McpManif
   return uniqueStrings(tags).slice(0, MAX_TAGS);
 }
 
+const FLAT_MANIFEST_KEYS = [
+  'transport',
+  'command',
+  'args',
+  'url',
+  'env',
+  'headers',
+  'requiredEnv',
+  'required_env',
+  'auth',
+  'tools',
+  'resources',
+  'prompts',
+  'dependencies',
+  'exampleUseCases',
+  'example_use_cases',
+  'capabilities',
+] as const;
+
+function unwrapIdeConfig(raw: Record<string, unknown>): {
+  normalized: Record<string, unknown>;
+  extractedFromIdeConfig: boolean;
+} {
+  const serverMap =
+    (raw.mcpServers && typeof raw.mcpServers === 'object' && !Array.isArray(raw.mcpServers)
+      ? (raw.mcpServers as Record<string, unknown>)
+      : undefined) ??
+    (raw.servers && typeof raw.servers === 'object' && !Array.isArray(raw.servers)
+      ? (raw.servers as Record<string, unknown>)
+      : undefined) ??
+    (raw.mcp &&
+    typeof raw.mcp === 'object' &&
+    !Array.isArray(raw.mcp) &&
+    (raw.mcp as Record<string, unknown>).servers &&
+    typeof (raw.mcp as Record<string, unknown>).servers === 'object' &&
+    !Array.isArray((raw.mcp as Record<string, unknown>).servers)
+      ? ((raw.mcp as Record<string, unknown>).servers as Record<string, unknown>)
+      : undefined);
+
+  if (!serverMap) {
+    return { normalized: raw, extractedFromIdeConfig: false };
+  }
+
+  const entries = Object.entries(serverMap).filter(
+    ([key, val]) => key.trim().length > 0 && val && typeof val === 'object' && !Array.isArray(val)
+  );
+  if (entries.length === 0) {
+    return { normalized: raw, extractedFromIdeConfig: false };
+  }
+
+  const [serverKey, serverVal] = entries[0];
+  const entry = serverVal as Record<string, unknown>;
+  const existingManifest =
+    raw.manifest && typeof raw.manifest === 'object' && !Array.isArray(raw.manifest)
+      ? (raw.manifest as Record<string, unknown>)
+      : {};
+
+  const entryUrl = asTrimmedString(entry.url);
+  const rawType = asTrimmedString(entry.transport) || asTrimmedString(entry.type);
+  const inferredTransport = rawType
+    ? rawType.toLowerCase() === 'http' && entryUrl
+      ? 'streamable-http'
+      : rawType.toLowerCase()
+    : entryUrl
+      ? 'streamable-http'
+      : 'stdio';
+
+  const manifest: Record<string, unknown> = {
+    ...entry,
+    ...existingManifest,
+  };
+  if (manifest.transport === undefined) {
+    manifest.transport = inferredTransport;
+  }
+
+  const transports =
+    raw.transports !== undefined
+      ? raw.transports
+      : rawType
+        ? [rawType.toLowerCase() === 'http' ? 'streamable-http' : rawType.toLowerCase()]
+        : entryUrl
+          ? ['streamable-http']
+          : ['stdio'];
+
+  const displayName = asTrimmedString(raw.name) || asTrimmedString(raw.title) || serverKey.trim();
+  const shortDescription =
+    asTrimmedString(raw.shortDescription) ||
+    asTrimmedString(raw.short_description) ||
+    asTrimmedString(entry.description) ||
+    (asTrimmedString(raw.description) ? '' : `Model Context Protocol server: ${displayName}.`);
+
+  const normalized: Record<string, unknown> = {
+    ...raw,
+    name: displayName,
+    slug: asTrimmedString(raw.slug) || serverKey.trim(),
+    transports,
+    manifest,
+  };
+  if (shortDescription) {
+    normalized.shortDescription = shortDescription;
+  }
+
+  return { normalized, extractedFromIdeConfig: true };
+}
+
 /**
  * Validates and normalizes an arbitrary parsed JSON payload into the exact
  * shape persisted by `POST /api/marketplace/mcps`.
@@ -308,17 +413,34 @@ export function validateMcpSubmission(input: unknown): McpValidationResult {
     return { ok: false, errors: ['Submission must be a single JSON object.'], warnings };
   }
 
-  const raw = input as Record<string, unknown>;
+  const inputObj = input as Record<string, unknown>;
+  const { normalized: raw, extractedFromIdeConfig } = unwrapIdeConfig(inputObj);
+  if (extractedFromIdeConfig) {
+    warnings.push('Imported from IDE MCP config JSON (mcpServers / servers format).');
+  }
 
   const secretFindings = findSecretIn(raw);
   if (secretFindings.length > 0) {
     errors.push(...secretFindings);
   }
 
-  const rawManifest =
+  const explicitManifest =
     raw.manifest && typeof raw.manifest === 'object' && !Array.isArray(raw.manifest)
       ? (raw.manifest as Record<string, unknown>)
       : {};
+
+  // Merge flat top-level MCP fields into manifest when callers omit the `manifest` wrapper.
+  const flatManifestFields: Record<string, unknown> = {};
+  for (const key of FLAT_MANIFEST_KEYS) {
+    if (raw[key] !== undefined && explicitManifest[key] === undefined) {
+      flatManifestFields[key] = raw[key];
+    }
+  }
+
+  const rawManifest: Record<string, unknown> = {
+    ...flatManifestFields,
+    ...explicitManifest,
+  };
 
   const tools = collectTools(rawManifest);
 

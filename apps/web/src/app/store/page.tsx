@@ -1,8 +1,6 @@
 import Link from 'next/link';
-import { MandalaPlusButton } from '@/components/CraftButtons';
 import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
 import StoreCatalog from './StoreCatalog';
-import { SpliceSplashScreen } from '@/components/SpliceSplashScreen';
 import { buildRouteMetadata } from '@/lib/seo';
 
 export const metadata = buildRouteMetadata({
@@ -28,45 +26,47 @@ export default async function StorePage() {
     listCommunityMcps(),
   ]);
 
+  const totalCount = bundles.length + communityMcps.length;
+
   return (
-    <>
-      {/* Animated Splash Screen for /store */}
-      <SpliceSplashScreen />
-
+    <div className="min-h-screen bg-achromatic-bg text-achromatic-ink">
       <div className="mx-auto max-w-7xl px-6 py-8 sm:py-10">
-        {/* Clean, Minimal Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pb-6 border-b border-achromatic-border">
-          <div>
-            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-achromatic-ink tracking-[-0.03em]">
-              MCP Store
-            </h1>
+        {/* Minimal Vercel Geist Header */}
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-achromatic-border">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-sans text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-achromatic-ink">
+                MCP Store
+              </h1>
+              <span className="rounded-md border border-achromatic-border bg-achromatic-surface px-2 py-0.5 font-mono text-[11px] tabular-nums text-achromatic-muted">
+                {totalCount.toLocaleString()} servers
+              </span>
+            </div>
 
-            <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-1.5 max-w-xl leading-relaxed">
-              1,400+ pre-compiled and community MCP servers compiled down to sub-1.5k tokens.
+            <p className="mt-1.5 max-w-xl text-sm text-achromatic-muted leading-relaxed">
+              Pre-compiled and community MCP servers compressed to sub-1.5k tokens.
             </p>
-
-            <span className="inline-flex items-center mt-2 text-[10px] bg-saffron/10 text-saffron px-2.5 py-0.5 rounded-full font-mono ml-2">
-              Free Forever · ₹0
-            </span>
           </div>
 
-          {/* Action */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/cowork"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-achromatic-border text-xs font-mono text-achromatic-ink hover:border-achromatic-ink transition"
+              className="inline-flex h-8 items-center justify-center rounded-md border border-achromatic-border bg-achromatic-surface px-3 text-xs font-medium text-achromatic-ink transition-colors hover:bg-achromatic-elevated"
             >
-              Publisher Marketplace
+              CoWork
             </Link>
-            <MandalaPlusButton href="/dashboard/mcps/new">
+            <Link
+              href="/dashboard/mcps/new"
+              className="inline-flex h-8 items-center justify-center rounded-md bg-achromatic-ink px-3.5 text-xs font-medium text-achromatic-bg transition-opacity hover:opacity-90"
+            >
               Submit MCP
-            </MandalaPlusButton>
+            </Link>
           </div>
-        </div>
+        </header>
 
         {/* Interactive Catalog */}
         <StoreCatalog bundles={bundles} communityMcps={communityMcps} />
       </div>
-    </>
+    </div>
   );
 }

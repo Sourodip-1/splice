@@ -22,15 +22,15 @@ export default {
         muted: "var(--muted)",
         ink: "var(--foreground)",
         saffron: {
-          DEFAULT: "#E85D2A",
-          hover: "#D24F1F",
-          light: "#FDF0EB",
-          subtle: "rgba(232, 93, 42, 0.12)",
+          DEFAULT: "#0070F3",
+          hover: "#0060DF",
+          light: "#EBF5FF",
+          subtle: "rgba(0, 112, 243, 0.10)",
         },
         rupee: {
-          DEFAULT: "#652817",
-          light: "#FDE68A",
-          subtle: "rgba(101, 40, 23, 0.1)",
+          DEFAULT: "#52525B",
+          light: "#F4F4F5",
+          subtle: "rgba(82, 82, 91, 0.10)",
         },
         // Dynamic achromatic palette mapping directly to CSS custom properties
         achromatic: {
@@ -43,9 +43,9 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Playfair Display", "Instrument Serif", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "Plus Jakarta Sans", "Inter", "-apple-system", "sans-serif"],
-        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        serif: ["var(--font-serif)", "Geist", "Inter", "-apple-system", "sans-serif"],
+        sans: ["var(--font-sans)", "Geist", "Inter", "-apple-system", "sans-serif"],
+        mono: ["var(--font-mono)", "Geist Mono", "JetBrains Mono", "monospace"],
       },
     },
   },

@@ -9,7 +9,14 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Authentication required' }, { status: 401 });
     }
 
-    const items = await getUserSavedItems(session.id);
+    const rawItems = await getUserSavedItems(session.id);
+    const items = rawItems.map((row: any) => ({
+      id: row.saveId || `${row.itemType}_${row.id}`,
+      itemType: row.itemType,
+      itemId: row.id,
+      savedAt: row.savedAt,
+      item: row,
+    }));
     return NextResponse.json({ items });
   } catch (err: any) {
     console.error('Error listing saved items:', err);

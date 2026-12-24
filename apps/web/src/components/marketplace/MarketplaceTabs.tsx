@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Compass, TrendingUp, Clock, Grid } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export type MarketplaceTab = 'discover' | 'trending' | 'recent' | 'categories';
@@ -15,18 +14,19 @@ interface MarketplaceTabsProps {
   };
 }
 
-const TABS: { id: MarketplaceTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'discover', label: 'Discover', icon: Compass },
-  { id: 'trending', label: 'Trending', icon: TrendingUp },
-  { id: 'recent', label: 'Recently Added', icon: Clock },
-  { id: 'categories', label: 'Categories', icon: Grid },
+const TABS: { id: MarketplaceTab; label: string }[] = [
+  { id: 'discover', label: 'Discover' },
+  { id: 'trending', label: 'Trending' },
+  { id: 'recent', label: 'Recent' },
+  { id: 'categories', label: 'Categories' },
 ];
 
 export function MarketplaceTabs({ activeTab, onChange, counts }: MarketplaceTabsProps) {
+  const totalCount = (counts?.mcps ?? 0) + (counts?.bundles ?? 0);
+
   return (
-    <div className="relative inline-flex items-center gap-1 overflow-x-auto rounded-xl border border-achromatic-border bg-achromatic-surface p-1.5 shadow-xs max-w-full no-scrollbar">
+    <div className="inline-flex items-center gap-0.5 overflow-x-auto rounded-lg border border-achromatic-border bg-achromatic-surface p-0.5 max-w-full no-scrollbar">
       {TABS.map((tab) => {
-        const Icon = tab.icon;
         const isActive = activeTab === tab.id;
 
         return (
@@ -34,25 +34,23 @@ export function MarketplaceTabs({ activeTab, onChange, counts }: MarketplaceTabs
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`relative px-3.5 py-1.5 font-sans text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer select-none whitespace-nowrap ${
+            className={`relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors active:scale-[0.97] cursor-pointer select-none ${
               isActive
-                ? 'text-saffron font-semibold'
+                ? 'text-achromatic-ink'
                 : 'text-achromatic-muted hover:text-achromatic-ink'
             }`}
           >
             {isActive && (
-              <motion.div
-                layoutId="activeTabIndicatorCowork"
-                className="absolute inset-0 rounded-lg bg-achromatic-bg border border-achromatic-border shadow-2xs"
-                transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
+              <motion.span
+                layoutId="cowork-tab-active"
+                className="absolute inset-0 rounded-md bg-achromatic-elevated"
+                transition={{ type: 'spring', stiffness: 460, damping: 34 }}
               />
             )}
-            <Icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-saffron' : ''}`} />
             <span className="relative z-10">{tab.label}</span>
-
             {tab.id === 'discover' && (
-              <span className="relative z-10 text-[10px] opacity-75">
-                ({(counts?.mcps ?? 0) + (counts?.bundles ?? 0)})
+              <span className="relative z-10 font-mono text-[10.5px] tabular-nums opacity-65">
+                {totalCount}
               </span>
             )}
           </button>
@@ -61,4 +59,3 @@ export function MarketplaceTabs({ activeTab, onChange, counts }: MarketplaceTabs
     </div>
   );
 }
-

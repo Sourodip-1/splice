@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'motion/react';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
-import { rubberySpring } from '@/lib/animate-ui';
 
 interface SpliceItem {
   name: string;
@@ -38,8 +36,7 @@ const ROW_2: SpliceItem[] = [
 
 export function FeaturedSplicesSection() {
   return (
-    <section id="featured-catalog" className="relative w-full py-12 sm:py-16 overflow-hidden">
-      {/* Smooth GPU Marquee Keyframes */}
+    <section id="featured-catalog" className="relative w-full py-14 sm:py-16 overflow-hidden border-b border-achromatic-border">
       <style>{`
         @keyframes spliceMarqueeLeft {
           0% { transform: translate3d(0, 0, 0); }
@@ -53,19 +50,13 @@ export function FeaturedSplicesSection() {
           display: flex;
           width: max-content;
           will-change: transform;
-          backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
-          transform: translate3d(0, 0, 0);
-          animation: spliceMarqueeLeft 40s linear infinite;
+          animation: spliceMarqueeLeft 44s linear infinite;
         }
         .animate-splice-right {
           display: flex;
           width: max-content;
           will-change: transform;
-          backface-visibility: hidden;
-          -webkit-backface-visibility: hidden;
-          transform: translate3d(0, 0, 0);
-          animation: spliceMarqueeRight 46s linear infinite;
+          animation: spliceMarqueeRight 50s linear infinite;
         }
         .animate-splice-left:hover,
         .animate-splice-right:hover {
@@ -73,72 +64,75 @@ export function FeaturedSplicesSection() {
         }
       `}</style>
 
-      {/* Clean, Non-Overwhelming Editorial Header */}
       <div className="mx-auto max-w-7xl px-6 mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.06] dark:border-white/[0.06]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-achromatic-ink tracking-tight">
-              Pre-Compiled Thin Splices
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-achromatic-muted">
+              Registry Catalog
+            </p>
+            <h2 className="mt-1.5 font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-achromatic-ink">
+              Pre-compiled Thin Splices
             </h2>
-            <p className="text-xs sm:text-sm text-achromatic-muted mt-1.5 font-mono">
-              Ready-to-use Code Mode servers running in under 380 tokens.
+            <p className="mt-1 text-sm text-achromatic-muted">
+              Ready-to-run Code Mode servers compressed under 380 tokens each.
             </p>
           </div>
 
-          <motion.div whileHover={{ x: 2, transition: rubberySpring }}>
-            <Link
-              href="/store"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-saffron hover:underline shrink-0"
-            >
-              <span>Explore all 1,028+ in Store</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </motion.div>
+          <Link
+            href="/store"
+            className="inline-flex items-center gap-1 text-[13px] font-medium text-achromatic-ink hover:text-saffron transition-colors shrink-0"
+          >
+            <span>Browse all 1,028+ servers</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
 
-      {/* Calm, Dual-Row Infinite Marquee - Minimalist, Clutter-Free Badges */}
-      <div className="relative w-full space-y-3 overflow-hidden">
-        {/* Row 1: Leftward Ambient Drift */}
-        <div className="overflow-hidden py-1">
-          <div className="animate-splice-left gap-3 sm:gap-4">
+      <div
+        className="relative w-full space-y-2.5 overflow-hidden"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+        }}
+      >
+        <div className="overflow-hidden py-0.5">
+          <div className="animate-splice-left gap-2.5">
             {[...ROW_1, ...ROW_1].map((splice, idx) => (
               <Link
                 key={`r1-${splice.name}-${idx}`}
                 href={`/store?q=${splice.name}`}
-                className="inline-flex items-center gap-3 px-3.5 py-2.5 border border-black/[0.08] dark:border-white/[0.08] bg-achromatic-surface/90 hover:border-saffron/70 dark:hover:border-saffron/70 transition-all select-none shrink-0 group"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-achromatic-border bg-achromatic-surface px-3.5 py-2 transition-colors hover:border-achromatic-ink/30 hover:bg-achromatic-elevated shrink-0"
               >
-                <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                  {getMcpIcon(splice.name, "w-4 h-4")}
-                </div>
-                <span className="font-sans font-medium text-xs sm:text-sm text-achromatic-ink group-hover:text-saffron transition-colors whitespace-nowrap">
+                <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                  {getMcpIcon(splice.name, 'w-4 h-4')}
+                </span>
+                <span className="font-sans text-[13px] font-medium text-achromatic-ink whitespace-nowrap">
                   {splice.title}
                 </span>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 border border-saffron/30 bg-saffron/10 text-saffron whitespace-nowrap">
-                  {splice.reduction}
+                <span className="rounded bg-achromatic-elevated border border-achromatic-border px-1.5 py-0.5 font-mono text-[10px] font-medium text-achromatic-muted whitespace-nowrap">
+                  -{splice.reduction}
                 </span>
               </Link>
             ))}
           </div>
         </div>
 
-        {/* Row 2: Rightward Ambient Drift */}
-        <div className="overflow-hidden py-1">
-          <div className="animate-splice-right gap-3 sm:gap-4">
+        <div className="overflow-hidden py-0.5">
+          <div className="animate-splice-right gap-2.5">
             {[...ROW_2, ...ROW_2].map((splice, idx) => (
               <Link
                 key={`r2-${splice.name}-${idx}`}
                 href={`/store?q=${splice.name}`}
-                className="inline-flex items-center gap-3 px-3.5 py-2.5 border border-black/[0.08] dark:border-white/[0.08] bg-achromatic-surface/90 hover:border-saffron/70 dark:hover:border-saffron/70 transition-all select-none shrink-0 group"
+                className="inline-flex items-center gap-2.5 rounded-lg border border-achromatic-border bg-achromatic-surface px-3.5 py-2 transition-colors hover:border-achromatic-ink/30 hover:bg-achromatic-elevated shrink-0"
               >
-                <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                  {getMcpIcon(splice.name, "w-4 h-4")}
-                </div>
-                <span className="font-sans font-medium text-xs sm:text-sm text-achromatic-ink group-hover:text-saffron transition-colors whitespace-nowrap">
+                <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                  {getMcpIcon(splice.name, 'w-4 h-4')}
+                </span>
+                <span className="font-sans text-[13px] font-medium text-achromatic-ink whitespace-nowrap">
                   {splice.title}
                 </span>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 border border-saffron/30 bg-saffron/10 text-saffron whitespace-nowrap">
-                  {splice.reduction}
+                <span className="rounded bg-achromatic-elevated border border-achromatic-border px-1.5 py-0.5 font-mono text-[10px] font-medium text-achromatic-muted whitespace-nowrap">
+                  -{splice.reduction}
                 </span>
               </Link>
             ))}

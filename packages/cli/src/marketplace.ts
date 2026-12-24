@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { SpliceRuntime, type SpliceBundle } from '@splice-mcp/core';
+import { McpProcessClient, SpliceRuntime, type SpliceBundle } from '@splice-mcp/core';
 import {
   getSpliceBundle,
   getMarketplaceBundleByIdOrSlug,
@@ -15,6 +15,15 @@ export interface MarketplaceToolEntry {
   inputSchema?: Record<string, unknown>;
 }
 
+export interface UpstreamServerSpec {
+  slug: string;
+  transport?: string;
+  command?: string;
+  args?: string[];
+  url?: string;
+  requiredEnv: string[];
+}
+
 export interface ResolvedMarketplaceArtifact {
   kind: 'bundle' | 'mcp';
   slug: string;
@@ -23,6 +32,7 @@ export interface ResolvedMarketplaceArtifact {
   mcps: string[];
   tools: MarketplaceToolEntry[];
   requiredEnv: string[];
+  upstreams: Record<string, UpstreamServerSpec>;
 }
 
 /**
@@ -103,6 +113,34 @@ function inferRequiredEnv(slug: string, explicitEnv?: string[]): string[] {
   return [];
 }
 
+function extractUpstreamSpec(mcp: any): UpstreamServerSpec {
+  const manifest = mcp?.manifest || {};
+  const slug = String(mcp?.slug || mcp?.name || 'mcp').trim();
+  const explicitEnv: string[] = Array.isArray(manifest.auth?.requiredEnv)
+    ? manifest.auth.requiredEnv
+    : Array.isArray(manifest.requiredEnv)
+      ? manifest.requiredEnv
+      : [];
+  const command = typeof manifest.command === 'string' && manifest.command.trim() ? manifest.command.trim() : undefined;
+  const args = Array.isArray(manifest.args)
+    ? manifest.args.filter((a: unknown): a is string => typeof a === 'string')
+    : undefined;
+  const url =
+    typeof manifest.url === 'string' && /^https?:\/\//i.test(manifest.url.trim())
+      ? manifest.url.trim()
+      : undefined;
+  const transport = typeof manifest.transport === 'string' ? manifest.transport.trim() : undefined;
+
+  return {
+    slug,
+    transport,
+    command,
+    args,
+    url,
+    requiredEnv: inferRequiredEnv(slug, explicitEnv),
+  };
+}
+
 function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
   const manifest = mcp.manifest || {};
   const rawTools: any[] = Array.isArray(manifest.tools)
@@ -120,11 +158,7 @@ function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
     inputSchema: t.inputSchema || { type: 'object', properties: {} },
   }));
 
-  const explicitEnv: string[] = Array.isArray(manifest.auth?.requiredEnv)
-    ? manifest.auth.requiredEnv
-    : Array.isArray(manifest.requiredEnv)
-      ? manifest.requiredEnv
-      : [];
+  const upstream = extractUpstreamSpec(mcp);
 
   return {
     kind: 'mcp',
@@ -133,7 +167,10 @@ function normalizeMcpToArtifact(mcp: any): ResolvedMarketplaceArtifact {
     description: mcp.shortDescription || mcp.short_description || mcp.description || '',
     mcps: [serviceName],
     tools,
-    requiredEnv: inferRequiredEnv(serviceName, explicitEnv),
+    requiredEnv: upstream.requiredEnv,
+    upstreams: {
+      [serviceName]: upstream,
+    },
   };
 }
 
@@ -141,6 +178,7 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
   const mcps: string[] = Array.isArray(bundle.mcps) ? bundle.mcps : [];
   const rawTools: any[] = Array.isArray(bundle.tools) ? bundle.tools : [];
   const tools: MarketplaceToolEntry[] = [];
+  const upstreams: Record<string, UpstreamServerSpec> = {};
 
   for (let i = 0; i < rawTools.length; i++) {
     const t = rawTools[i];
@@ -175,10 +213,20 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
   }
 
   for (const cm of componentMcps) {
+    const upstream = extractUpstreamSpec(cm);
+    upstreams[upstream.slug] = upstream;
+
     const norm = normalizeMcpToArtifact(cm);
     for (const t of norm.tools) {
-      if (!tools.some((existing) => existing.id === t.id)) {
+      const existing = tools.find((item) => item.id === t.id);
+      if (!existing) {
         tools.push(t);
+      } else if (
+        (!existing.inputSchema ||
+          Object.keys((existing.inputSchema as any)?.properties || {}).length === 0) &&
+        t.inputSchema
+      ) {
+        existing.inputSchema = t.inputSchema;
       }
     }
   }
@@ -192,7 +240,7 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
   );
   for (const cm of componentMcps) {
     const cmSlug = cm?.slug || cm?.name || '';
-    const explicit: string[] = cm?.manifest?.auth?.requiredEnv || [];
+    const explicit: string[] = cm?.manifest?.auth?.requiredEnv || cm?.manifest?.requiredEnv || [];
     const inferred = explicit.length > 0 ? explicit : inferRequiredEnv(cmSlug);
     for (const e of inferred) requiredEnvSet.add(e);
   }
@@ -208,6 +256,7 @@ function normalizeBundleToArtifact(bundle: any, componentMcps: any[] = []): Reso
     mcps,
     tools,
     requiredEnv: Array.from(requiredEnvSet),
+    upstreams,
   };
 }
 
@@ -229,7 +278,26 @@ export async function resolveMarketplaceTarget(
     if (res.ok) {
       const data = await res.json();
       if (data?.bundle) {
-        return normalizeBundleToArtifact(data.bundle, data.componentMcps || []);
+        let componentMcps: any[] = Array.isArray(data.componentMcps) ? data.componentMcps : [];
+        const bundleMcps: string[] = Array.isArray(data.bundle.mcps) ? data.bundle.mcps : [];
+        if (componentMcps.length === 0 && bundleMcps.length > 0) {
+          const fetched = await Promise.all(
+            bundleMcps.map(async (slug) => {
+              try {
+                const mcpRes = await fetch(`${apiUrl}/api/marketplace/mcps/${encodeURIComponent(slug)}`, {
+                  signal: AbortSignal.timeout(4000),
+                });
+                if (!mcpRes.ok) return null;
+                const mcpData = await mcpRes.json();
+                return mcpData?.mcp || null;
+              } catch {
+                return null;
+              }
+            })
+          );
+          componentMcps = fetched.filter(Boolean);
+        }
+        return normalizeBundleToArtifact(data.bundle, componentMcps);
       }
     }
   } catch {
@@ -329,6 +397,7 @@ export async function resolveMarketplaceTarget(
         inputSchema: { type: 'object', properties: {} },
       })),
       requiredEnv: inferRequiredEnv(localBundle.name),
+      upstreams: {},
     };
   }
 
@@ -395,11 +464,286 @@ export async function resolveCompiledBundle(slugOrService: string): Promise<Spli
   return null;
 }
 
+function parseJsonRpcResponse(text: string): any {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    throw new Error('Empty response from upstream MCP server.');
+  }
+  if (trimmed.startsWith('{')) {
+    return JSON.parse(trimmed);
+  }
+  // Parse Server-Sent Events (text/event-stream) payloads from Streamable HTTP MCP servers.
+  const dataLines = trimmed
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('data:'))
+    .map((line) => line.slice(5).trim())
+    .filter((line) => line && line !== '[DONE]');
+  for (let i = dataLines.length - 1; i >= 0; i--) {
+    try {
+      const parsed = JSON.parse(dataLines[i]);
+      if (parsed && typeof parsed === 'object') {
+        return parsed;
+      }
+    } catch {
+      // keep scanning earlier SSE events
+    }
+  }
+  throw new Error(`Unable to parse upstream MCP response: ${trimmed.slice(0, 200)}`);
+}
+
+class HttpMcpSession {
+  private sessionId?: string;
+  private initialized = false;
+  private nextId = 1;
+
+  constructor(private url: string) {}
+
+  private async send(method: string, params: Record<string, unknown>, isNotification = false): Promise<any> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+    };
+    if (this.sessionId) {
+      headers['mcp-session-id'] = this.sessionId;
+    }
+
+    const body: Record<string, unknown> = {
+      jsonrpc: '2.0',
+      method,
+      params,
+    };
+    if (!isNotification) {
+      body.id = this.nextId++;
+    }
+
+    const res = await fetch(this.url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(25000),
+    });
+
+    const returnedSession = res.headers.get('mcp-session-id');
+    if (returnedSession) {
+      this.sessionId = returnedSession;
+    }
+
+    if (isNotification && (res.status === 202 || res.status === 204 || res.ok)) {
+      return undefined;
+    }
+
+    const rawText = await res.text();
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} from ${this.url}: ${rawText.slice(0, 300)}`);
+    }
+
+    const rpc = parseJsonRpcResponse(rawText);
+    if (rpc.error) {
+      throw new Error(rpc.error.message || `MCP RPC error ${rpc.error.code}`);
+    }
+    return rpc.result;
+  }
+
+  public async ensureInitialized(): Promise<void> {
+    if (this.initialized) return;
+    await this.send('initialize', {
+      protocolVersion: '2024-11-05',
+      capabilities: {},
+      clientInfo: { name: 'splice-code-mode-wrapper', version: '0.1.5' },
+    });
+    try {
+      await this.send('notifications/initialized', {}, true);
+    } catch {
+      // Some stateless HTTP MCP servers omit notification handling.
+    }
+    this.initialized = true;
+  }
+
+  public async callTool(toolName: string, args: Record<string, unknown> = {}): Promise<any> {
+    await this.ensureInitialized();
+    return this.send('tools/call', {
+      name: toolName,
+      arguments: args,
+    });
+  }
+}
+
+function formatMcpToolResult(res: any): { content: Array<{ type: 'text'; text: string }>; isError?: boolean } {
+  if (res && Array.isArray(res.content)) {
+    return {
+      content: res.content.map((item: any) =>
+        item && item.type === 'text' && typeof item.text === 'string'
+          ? { type: 'text' as const, text: item.text }
+          : { type: 'text' as const, text: JSON.stringify(item, null, 2) }
+      ),
+      ...(res.isError ? { isError: true } : {}),
+    };
+  }
+  return {
+    content: [
+      {
+        type: 'text',
+        text: typeof res === 'string' ? res : JSON.stringify(res, null, 2),
+      },
+    ],
+  };
+}
+
+function extractMcpToolValue(res: any): any {
+  if (res && Array.isArray(res.content)) {
+    const textParts = res.content.map((c: any) => c.text || JSON.stringify(c)).join('\n');
+    if (res.isError) {
+      throw new Error(textParts || 'Upstream MCP tool returned an error.');
+    }
+    try {
+      return JSON.parse(textParts);
+    } catch {
+      return textParts;
+    }
+  }
+  return res;
+}
+
 /**
  * Build a 3-tool Code Mode JSON-RPC handler for any resolved Marketplace MCP or Bundle.
  */
 export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceArtifact) {
   const servicesLabel = artifact.mcps.join(', ') || artifact.slug;
+  const httpSessions = new Map<string, HttpMcpSession>();
+  const stdioClients = new Map<string, McpProcessClient>();
+
+  const getUpstreamForService = (serviceSlug: string): UpstreamServerSpec | undefined => {
+    return artifact.upstreams?.[serviceSlug];
+  };
+
+  const getEnvForService = (serviceSlug: string): string[] => {
+    const upstream = getUpstreamForService(serviceSlug);
+    if (upstream && upstream.requiredEnv.length > 0) return upstream.requiredEnv;
+    return inferRequiredEnv(serviceSlug);
+  };
+
+  const invokeUpstreamTool = async (
+    serviceSlug: string,
+    toolName: string,
+    toolArgs: Record<string, unknown> = {}
+  ): Promise<any> => {
+    const upstream = getUpstreamForService(serviceSlug);
+    if (!upstream || (!upstream.url && !upstream.command)) {
+      return { handled: false };
+    }
+
+    const serviceEnv = getEnvForService(serviceSlug);
+    const { missing } = checkRequiredEnv(serviceEnv);
+    if (missing.length > 0) {
+      console.error(
+        `⚠️  [${serviceSlug}] Missing env vars: ${missing.join(', ')} — attempting upstream call anyway.`
+      );
+    }
+
+    const errors: string[] = [];
+
+    if (upstream.url && /^https?:\/\//i.test(upstream.url)) {
+      try {
+        let session = httpSessions.get(serviceSlug);
+        if (!session) {
+          session = new HttpMcpSession(upstream.url);
+          httpSessions.set(serviceSlug, session);
+        }
+        const result = await session.callTool(toolName, toolArgs);
+        return { handled: true, result };
+      } catch (err: any) {
+        errors.push(`HTTP (${upstream.url}): ${err?.message || String(err)}`);
+      }
+    }
+
+    if (upstream.command) {
+      try {
+        let client = stdioClients.get(serviceSlug);
+        if (!client) {
+          const childEnv: Record<string, string> = {};
+          for (const [k, v] of Object.entries(process.env)) {
+            if (typeof v === 'string') childEnv[k] = v;
+          }
+          client = new McpProcessClient(upstream.command, upstream.args || [], childEnv);
+          await client.start();
+          await client.initialize();
+          stdioClients.set(serviceSlug, client);
+        }
+        const result = await client.request('tools/call', {
+          name: toolName,
+          arguments: toolArgs,
+        });
+        return { handled: true, result };
+      } catch (err: any) {
+        errors.push(`stdio (${upstream.command} ${(upstream.args || []).join(' ')}): ${err?.message || String(err)}`);
+      }
+    }
+
+    const missingHint =
+      missing.length > 0
+        ? ` Missing env vars that may be required: ${missing.join(', ')}. Set them in .env or IDE mcp.json.`
+        : '';
+    throw new Error(`Upstream MCP '${serviceSlug}' failed for tool '${toolName}'. ${errors.join(' | ')}${missingHint}`);
+  };
+
+  const invokeCompiledTool = async (
+    serviceSlug: string,
+    toolName: string,
+    toolArgs: Record<string, unknown> = {}
+  ): Promise<any> => {
+    const compiled =
+      (await resolveCompiledBundle(serviceSlug)) ||
+      (artifact.kind === 'mcp' ? await resolveCompiledBundle(artifact.slug) : null);
+    if (!compiled) return { handled: false };
+
+    const serviceEnv = getEnvForService(serviceSlug);
+    const envToCheck = serviceEnv.length > 0 ? serviceEnv : inferRequiredEnv(compiled.name);
+    const { missing } = checkRequiredEnv(envToCheck);
+    if (missing.length > 0) {
+      return {
+        handled: true,
+        result: {
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(
+                {
+                  ok: false,
+                  error: `Missing required environment variables for '${serviceSlug}': ${missing.join(', ')}`,
+                  hint: 'Set these variables in your .env file or IDE mcp.json env block (raw value, without ${...} braces).',
+                },
+                null,
+                2
+              ),
+            },
+          ],
+          isError: true,
+        },
+      };
+    }
+
+    const runtime = new SpliceRuntime(compiled);
+    const apiKey = resolvePrimaryApiKey(envToCheck);
+    const execCode = `return await client[${JSON.stringify(toolName)}](${JSON.stringify(toolArgs)});`;
+    const result = await runtime.execute(execCode, {
+      apiKey,
+      baseUrlOverride: process.env.SPLICE_BASE_URL,
+      timeoutMs: 25000,
+    });
+    return { handled: true, result };
+  };
+
+  const close = () => {
+    for (const client of stdioClients.values()) {
+      try {
+        client.stop();
+      } catch {
+        // ignore cleanup failures
+      }
+    }
+    stdioClients.clear();
+    httpSessions.clear();
+  };
 
   const codeModeTools = [
     {
@@ -446,7 +790,7 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           },
           code: {
             type: 'string',
-            description: 'Optional JavaScript Code Mode snippet using client.<operationId>(args) or fetch(url, init).',
+            description: 'Optional JavaScript Code Mode snippet using client.<operationId>(args), client["service"].<tool>(args), or fetch(url, init).',
           },
         },
       },
@@ -459,7 +803,7 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: `splice-${artifact.slug}`, version: '0.1.4' },
+          serverInfo: { name: `splice-${artifact.slug}`, version: '0.1.5' },
         },
       };
     }
@@ -535,7 +879,7 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
                     service: found.service,
                     description: found.description,
                     inputSchema: found.inputSchema || { type: 'object', properties: {} },
-                    requiredEnv: artifact.requiredEnv,
+                    requiredEnv: getEnvForService(found.service),
                   },
                   null,
                   2
@@ -559,13 +903,103 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           };
         }
 
-        const found = targetId
-          ? artifact.tools.find(
-              (t) => t.id === targetId || t.name === targetId || t.id.endsWith(`.${targetId}`)
-            )
-          : undefined;
+        // Code Mode snippet execution across all services in the bundle/MCP
+        if (codeSnippet && !targetId) {
+          const callToolByRef = async (serviceSlug: string, toolName: string, callArgs: Record<string, unknown> = {}) => {
+            const upstream = await invokeUpstreamTool(serviceSlug, toolName, callArgs);
+            if (upstream.handled) {
+              return extractMcpToolValue(upstream.result);
+            }
+            const compiled = await invokeCompiledTool(serviceSlug, toolName, callArgs);
+            if (compiled.handled) {
+              return extractMcpToolValue(compiled.result);
+            }
+            throw new Error(`No live upstream MCP or compiled HTTP runtime found for '${serviceSlug}'.`);
+          };
 
-        if (targetId && !found) {
+          const serviceProxies: Record<string, any> = {};
+          const flatTools: Record<string, (a?: any) => Promise<any>> = {};
+
+          for (const svc of artifact.mcps) {
+            serviceProxies[svc] = new Proxy(
+              {},
+              {
+                get(_t, prop: string) {
+                  return (callArgs: Record<string, unknown> = {}) => callToolByRef(svc, String(prop), callArgs);
+                },
+              }
+            );
+          }
+
+          for (const tool of artifact.tools) {
+            const fn = (callArgs: Record<string, unknown> = {}) => callToolByRef(tool.service, tool.name, callArgs);
+            flatTools[tool.id] = fn;
+            if (!flatTools[tool.name]) {
+              flatTools[tool.name] = fn;
+            }
+          }
+
+          const clientProxy = new Proxy(flatTools, {
+            get(target, prop: string) {
+              const key = String(prop);
+              if (key in serviceProxies) return serviceProxies[key];
+              if (key in target) return target[key];
+              const match = artifact.tools.find(
+                (t) =>
+                  t.id === key ||
+                  t.name === key ||
+                  t.id.endsWith(`.${key}`) ||
+                  t.name.toLowerCase().replace(/[^a-z0-9]/g, '') === key.toLowerCase().replace(/[^a-z0-9]/g, '')
+              );
+              if (match) {
+                return (callArgs: Record<string, unknown> = {}) => callToolByRef(match.service, match.name, callArgs);
+              }
+              return () => Promise.reject(new Error(`Tool or service '${key}' not found in ${artifact.title}.`));
+            },
+          });
+
+          try {
+            let preparedCode = codeSnippet;
+            const fenceMatch = preparedCode.match(/```(?:javascript|js|ts)?\s*([\s\S]*?)```/);
+            if (fenceMatch) {
+              preparedCode = fenceMatch[1].trim();
+            }
+            const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+            const runner = new AsyncFunction('client', 'fetch', `
+              "use strict";
+              ${preparedCode}
+            `);
+            const execResult = await Promise.race([
+              runner(clientProxy, fetch),
+              new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Code Mode execution timed out after 30000ms')), 30000)
+              ),
+            ]);
+            return {
+              result: {
+                content: [
+                  {
+                    type: 'text',
+                    text: typeof execResult === 'object' ? JSON.stringify(execResult, null, 2) : String(execResult),
+                  },
+                ],
+              },
+            };
+          } catch (err: any) {
+            return {
+              result: {
+                content: [{ type: 'text', text: `Execution Error: ${err?.message || String(err)}` }],
+                isError: true,
+              },
+            };
+          }
+        }
+
+        const found = artifact.tools.find(
+          (t) => t.id === targetId || t.name === targetId || t.id.endsWith(`.${targetId}`)
+        );
+
+        if (!found) {
           return {
             result: {
               content: [{ type: 'text', text: `Tool '${targetId}' not found in ${artifact.title}.` }],
@@ -574,11 +1008,19 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           };
         }
 
-        const serviceCandidate = found?.service || artifact.mcps[0] || artifact.slug;
-        const serviceEnv = inferRequiredEnv(serviceCandidate);
-        const envToCheck = serviceEnv.length > 0 ? serviceEnv : artifact.requiredEnv;
-        const { missing } = checkRequiredEnv(envToCheck);
-        if (missing.length > 0) {
+        const serviceCandidate = found.service || artifact.mcps[0] || artifact.slug;
+
+        // 1. Prefer live upstream MCP server (HTTP / Streamable HTTP or stdio)
+        try {
+          const upstream = await invokeUpstreamTool(
+            serviceCandidate,
+            found.name,
+            (args?.args && typeof args.args === 'object' ? args.args : {}) as Record<string, unknown>
+          );
+          if (upstream.handled) {
+            return { result: formatMcpToolResult(upstream.result) };
+          }
+        } catch (err: any) {
           return {
             result: {
               content: [
@@ -587,8 +1029,10 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
                   text: JSON.stringify(
                     {
                       ok: false,
-                      error: `Missing required environment variables: ${missing.join(', ')}`,
-                      hint: 'Set these variables in your .env file or IDE mcp.json env block (raw value, without ${...} braces).',
+                      artifact: artifact.slug,
+                      service: serviceCandidate,
+                      tool: found.id,
+                      error: err?.message || String(err),
                     },
                     null,
                     2
@@ -600,26 +1044,14 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
           };
         }
 
-        // Execute live via SpliceRuntime when a compiled OpenAPI bundle exists for this service or artifact
-        const compiled =
-          (await resolveCompiledBundle(serviceCandidate)) ||
-          (await resolveCompiledBundle(artifact.slug));
-
-        if (compiled) {
-          const runtime = new SpliceRuntime(compiled);
-          const apiKey = resolvePrimaryApiKey(
-            envToCheck.length > 0 ? envToCheck : inferRequiredEnv(compiled.name)
-          );
-          const execCode = codeSnippet
-            ? codeSnippet
-            : `return await client[${JSON.stringify(found!.name)}](${JSON.stringify(args?.args || {})});`;
-
-          const res = await runtime.execute(execCode, {
-            apiKey,
-            baseUrlOverride: process.env.SPLICE_BASE_URL,
-            timeoutMs: 25000,
-          });
-          return { result: res };
+        // 2. Fall back to compiled OpenAPI SpliceRuntime when no upstream URL/command exists
+        const compiled = await invokeCompiledTool(
+          serviceCandidate,
+          found.name,
+          (args?.args && typeof args.args === 'object' ? args.args : {}) as Record<string, unknown>
+        );
+        if (compiled.handled) {
+          return { result: compiled.result };
         }
 
         return {
@@ -631,9 +1063,9 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
                   {
                     ok: false,
                     artifact: artifact.slug,
-                    tool: found?.id || null,
-                    error: `No compiled HTTP runtime bundle found for '${serviceCandidate}'.`,
-                    hint: `If '${serviceCandidate}' is a standalone upstream MCP process, run it with 'splice wrap <command>' to execute live tool calls.`,
+                    tool: found.id,
+                    error: `No upstream MCP endpoint/command or compiled HTTP runtime bundle found for '${serviceCandidate}'.`,
+                    hint: `Add a launch command/args or HTTP url to '${serviceCandidate}'s manifest, or run it with 'splice wrap <command>'.`,
                   },
                   null,
                   2
@@ -649,6 +1081,6 @@ export function createMarketplaceCodeModeHandler(artifact: ResolvedMarketplaceAr
     return { error: { code: -32601, message: `Method '${rpc.method}' not found` } };
   };
 
-  return { codeModeTools, handleRpc };
+  return { codeModeTools, handleRpc, close };
 }
 

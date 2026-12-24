@@ -14,7 +14,7 @@ export const MARKETPLACE_CATEGORIES = [
   'Monitoring',
 ] as const;
 
-export type MarketplaceCategory = typeof MARKETPLACE_CATEGORIES[number];
+export type MarketplaceCategory = (typeof MARKETPLACE_CATEGORIES)[number];
 
 interface MarketplaceCategoryFilterProps {
   selectedCategory: string;
@@ -26,7 +26,7 @@ export function MarketplaceCategoryFilter({
   onSelectCategory,
 }: MarketplaceCategoryFilterProps) {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto py-2 no-scrollbar">
+    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar whitespace-nowrap">
       {MARKETPLACE_CATEGORIES.map((cat) => {
         const isSelected = selectedCategory === cat || (cat === 'All' && !selectedCategory);
 
@@ -35,10 +35,10 @@ export function MarketplaceCategoryFilter({
             key={cat}
             type="button"
             onClick={() => onSelectCategory(cat === 'All' ? '' : cat)}
-            className={`px-3.5 py-1.5 rounded-full font-sans text-xs font-medium transition cursor-pointer shrink-0 border ${
+            className={`h-7 rounded-full border px-3 text-[11.5px] font-medium transition-all active:scale-[0.96] cursor-pointer shrink-0 ${
               isSelected
-                ? 'bg-achromatic-ink text-achromatic-bg border-achromatic-ink font-semibold'
-                : 'bg-achromatic-surface text-achromatic-ink/80 border-achromatic-border hover:border-achromatic-ink/50 hover:text-achromatic-ink'
+                ? 'border-achromatic-ink bg-achromatic-ink text-achromatic-bg'
+                : 'border-achromatic-border bg-achromatic-surface text-achromatic-muted hover:border-achromatic-ink/30 hover:text-achromatic-ink'
             }`}
           >
             {cat}
@@ -48,4 +48,3 @@ export function MarketplaceCategoryFilter({
     </div>
   );
 }
-

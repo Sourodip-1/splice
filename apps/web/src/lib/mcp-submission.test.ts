@@ -157,3 +157,85 @@ test('the extraction prompt documents the required discovery work', () => {
     );
   }
 });
+
+test('accepts IDE mcpServers stdio config JSON', () => {
+  const result = validateMcpSubmission({
+    mcpServers: {
+      'kilo-ui': {
+        command: 'npx',
+        args: ['-y', '@kilo-ui/cli', 'mcp'],
+        env: { KILO_MCP_URL: '${KILO_MCP_URL}' },
+      },
+    },
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.value?.name, 'kilo-ui');
+  assert.equal(result.value?.slug, 'kilo-ui');
+  assert.equal(result.value?.shortDescription, 'Model Context Protocol server: kilo-ui.');
+  assert.deepEqual(result.value?.transports, ['stdio']);
+  assert.equal(result.value?.manifest.command, 'npx');
+  assert.deepEqual(result.value?.manifest.args, ['-y', '@kilo-ui/cli', 'mcp']);
+  assert.deepEqual(result.value?.manifest.requiredEnv, ['KILO_MCP_URL']);
+});
+
+test('accepts IDE mcpServers HTTP config JSON', () => {
+  const result = validateMcpSubmission({
+    mcpServers: {
+      'remote-docs': {
+        url: 'https://docs.example.com/mcp',
+        headers: { Authorization: '${DOCS_TOKEN}' },
+      },
+    },
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.value?.name, 'remote-docs');
+  assert.equal(result.value?.slug, 'remote-docs');
+  assert.equal(result.value?.manifest.url, 'https://docs.example.com/mcp');
+  assert.equal(result.value?.manifest.transport, 'streamable-http');
+  assert.deepEqual(result.value?.transports, ['streamable-http']);
+});
+
+test('accepts VS Code servers config JSON', () => {
+  const result = validateMcpSubmission({
+    servers: {
+      github: {
+        type: 'stdio',
+        command: 'npx',
+        args: ['-y', '@modelcontextprotocol/server-github'],
+        env: { GITHUB_PERSONAL_ACCESS_TOKEN: '${GITHUB_PERSONAL_ACCESS_TOKEN}' },
+      },
+    },
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.value?.name, 'github');
+  assert.equal(result.value?.slug, 'github');
+  assert.equal(result.value?.manifest.command, 'npx');
+  assert.deepEqual(result.value?.manifest.requiredEnv, ['GITHUB_PERSONAL_ACCESS_TOKEN']);
+});
+
+test('merges flat top-level MCP fields into manifest', () => {
+  const result = validateMcpSubmission({
+    name: 'Flat MCP',
+    shortDescription: 'Server with fields at the top level.',
+    command: 'node',
+    args: ['dist/index.js'],
+    url: 'https://flat.example.com/mcp',
+    transport: 'streamable-http',
+    env: { FLAT_KEY: '${FLAT_KEY}' },
+    tools: [
+      {
+        name: 'flat_tool',
+        description: 'Does a flat thing',
+        inputSchema: { type: 'object', properties: {} },
+      },
+    ],
+  });
+  assert.equal(result.ok, true, result.errors.join('; '));
+  assert.equal(result.value?.manifest.command, 'node');
+  assert.deepEqual(result.value?.manifest.args, ['dist/index.js']);
+  assert.equal(result.value?.manifest.url, 'https://flat.example.com/mcp');
+  assert.equal(result.value?.manifest.transport, 'streamable-http');
+  assert.deepEqual(result.value?.manifest.requiredEnv, ['FLAT_KEY']);
+  assert.equal(result.value?.manifest.tools?.length, 1);
+  assert.equal(result.value?.manifest.tools?.[0].name, 'flat_tool');
+});

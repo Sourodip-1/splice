@@ -42,6 +42,7 @@ export default function EditBundlePage() {
   const [logoUrl, setLogoUrl] = useState('');
   const [isDraft, setIsDraft] = useState(false);
   const [bundleTools, setBundleTools] = useState<BundleTool[]>([]);
+  const [initialTools, setInitialTools] = useState<BundleTool[]>([]);
 
   useEffect(() => {
     async function load() {
@@ -68,6 +69,11 @@ export default function EditBundlePage() {
         setRequiredEnvText(Array.isArray(b.requiredEnv) ? b.requiredEnv.join(', ') : '');
         setLogoUrl(b.logoUrl || '');
         setIsDraft(Boolean(b.isDraft));
+        const loadedTools: BundleTool[] = Array.isArray(b.tools)
+          ? b.tools.filter((t: any) => t && typeof t === 'object' && t.name)
+          : [];
+        setInitialTools(loadedTools);
+        setBundleTools(loadedTools);
       } catch {
         setError('Failed to load bundle details.');
       } finally {
@@ -229,7 +235,7 @@ export default function EditBundlePage() {
       </div>
 
       {/* Bundled tools */}
-      <BundleToolSelector mcps={mcps} onChange={setBundleTools} />
+      <BundleToolSelector mcps={mcps} initialTools={initialTools} onChange={setBundleTools} />
 
       {/* Metadata */}
       <div className="p-6 rounded-2xl border border-achromatic-border bg-achromatic-surface space-y-4">

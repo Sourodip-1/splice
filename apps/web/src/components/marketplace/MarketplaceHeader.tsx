@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { ChakraWeaveButton } from '@/components/CraftButtons';
 
 export function MarketplaceHeader({
   totalMcps = 0,
@@ -12,38 +12,49 @@ export function MarketplaceHeader({
   totalBundles?: number;
 }) {
   const { isAuthenticated } = useAuth();
+  const totalCount = totalMcps > 0 ? totalMcps + totalBundles : totalBundles;
 
   return (
-    <div className="pb-6 border-b border-achromatic-border">
+    <header className="pb-6 border-b border-achromatic-border">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-achromatic-ink tracking-[-0.03em]">
-            {totalMcps > 0 ? 'MCP Marketplace' : 'CoWork Bundles'}
-          </h1>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="font-sans text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-achromatic-ink">
+              {totalMcps > 0 ? 'MCP Marketplace' : 'CoWork Bundles'}
+            </h1>
+            <span className="rounded-md border border-achromatic-border bg-achromatic-surface px-2 py-0.5 font-mono text-[11px] tabular-nums text-achromatic-muted">
+              {totalCount.toLocaleString()} {totalMcps > 0 ? 'items' : 'bundles'}
+            </span>
+          </div>
 
-          <p className="font-sans text-xs sm:text-sm text-achromatic-muted mt-1.5 max-w-lg">
+          <p className="mt-1.5 max-w-xl text-sm text-achromatic-muted leading-relaxed">
             {totalMcps > 0
-              ? `${totalMcps.toLocaleString()} published MCP servers and ${totalBundles.toLocaleString()} multi-tool bundles, ready for Cursor, Claude, Antigravity, and VS Code.`
-              : `${totalBundles.toLocaleString()} multi-tool CoWork bundles, ready for Cursor, Claude, Antigravity, and VS Code.`}
+              ? 'Published MCP servers and multi-tool bundles ready for Cursor, Claude, and VS Code.'
+              : 'Multi-tool CoWork bundles compiled for Cursor, Claude, Antigravity, and VS Code.'}
           </p>
         </div>
 
-        {/* Action Buttons: Submit MCP + Create Bundle */}
-        <div className="shrink-0 flex items-center gap-3">
+        <div className="shrink-0 flex items-center gap-2">
           {totalMcps > 0 && (
-            <ChakraWeaveButton
-              href={isAuthenticated ? "/dashboard/mcps/new" : "/login?redirect=/dashboard/mcps/new"}
+            <Link
+              href={isAuthenticated ? '/dashboard/mcps/new' : '/login?redirect=/dashboard/mcps/new'}
+              className="inline-flex h-8 items-center justify-center rounded-md border border-achromatic-border bg-achromatic-surface px-3 text-xs font-medium text-achromatic-ink transition-colors hover:bg-achromatic-elevated"
             >
               Submit MCP
-            </ChakraWeaveButton>
+            </Link>
           )}
-          <ChakraWeaveButton
-            href={isAuthenticated ? "/dashboard/bundles/new" : "/login?redirect=/dashboard/bundles/new"}
+          <Link
+            href={
+              isAuthenticated
+                ? '/dashboard/bundles/new'
+                : '/login?redirect=/dashboard/bundles/new'
+            }
+            className="inline-flex h-8 items-center justify-center rounded-md bg-achromatic-ink px-3.5 text-xs font-medium text-achromatic-bg transition-opacity hover:opacity-90"
           >
             Create Bundle
-          </ChakraWeaveButton>
+          </Link>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

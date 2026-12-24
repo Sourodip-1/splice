@@ -45,6 +45,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
   const [reviews, setReviews] = useState<DbReview[]>([]);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [savesCount, setSavesCount] = useState<number>(0);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -83,9 +84,12 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
       window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
       return;
     }
-    if (!mcp) return;
+    if (!mcp || isSaving) return;
 
-    const nextState = !isSaved;
+    const prevSaved = isSaved;
+    const prevCount = savesCount;
+    const nextState = !prevSaved;
+    setIsSaving(true);
     setIsSaved(nextState);
     setSavesCount((prev) => (nextState ? prev + 1 : Math.max(0, prev - 1)));
 
@@ -95,12 +99,25 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ itemType: 'mcp', itemId: mcp.id }),
       });
+      if (res.status === 401) {
+        window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname)}`;
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
-        setIsSaved(data.saved);
+        setIsSaved(Boolean(data.saved));
+        if (typeof data.totalCount === 'number') {
+          setSavesCount(data.totalCount);
+        }
+      } else {
+        setIsSaved(prevSaved);
+        setSavesCount(prevCount);
       }
     } catch {
-      setIsSaved(!nextState);
+      setIsSaved(prevSaved);
+      setSavesCount(prevCount);
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -484,7 +501,7 @@ export default function McpDetailPage({ params }: McpDetailPageProps) {
 
                   return (
                     <div
-                      key={toolName}
+                      key={`${toolName}-${idx}`}
                       className="p-5 rounded-2xl border border-achromatic-border bg-achromatic-surface space-y-3"
                     >
                       <div className="flex items-center justify-between">

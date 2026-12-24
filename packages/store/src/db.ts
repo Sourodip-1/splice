@@ -2454,7 +2454,7 @@ export async function toggleSaveItem(
     return { saved, totalCount };
   } catch (err: any) {
     console.error('[Splice Neon] Failed to toggle save item:', err.message);
-    return { saved: false, totalCount: 0 };
+    throw err;
   }
 }
 

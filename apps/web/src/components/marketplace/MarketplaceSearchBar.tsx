@@ -153,8 +153,8 @@ export function MarketplaceSearchBar({
   return (
     <div className="relative w-full max-w-3xl">
       <div className="relative flex items-center">
-        <div className="absolute left-4 pointer-events-none text-achromatic-muted flex items-center">
-          <Search className="w-4 h-4" />
+        <div className="absolute left-3 pointer-events-none text-achromatic-muted flex items-center">
+          <Search className="w-3.5 h-3.5" />
         </div>
 
         <input
@@ -167,7 +167,7 @@ export function MarketplaceSearchBar({
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full pl-11 pr-24 py-3 bg-achromatic-surface border border-achromatic-border rounded-xl text-sm font-sans text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-saffron/60 focus:ring-1 focus:ring-saffron/20 transition shadow-2xs"
+          className="h-9 w-full pl-9 pr-16 bg-achromatic-surface border border-achromatic-border rounded-lg text-xs font-sans text-achromatic-ink placeholder:text-achromatic-muted focus:outline-none focus:border-achromatic-ink/35 transition-colors"
         />
 
         <div className="absolute right-3.5 flex items-center gap-2">
@@ -218,7 +218,7 @@ export function MarketplaceSearchBar({
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition ${
                     isSelected
-                      ? 'bg-saffron/10 text-saffron'
+                      ? 'bg-achromatic-elevated text-achromatic-ink'
                       : 'hover:bg-achromatic-bg text-achromatic-ink'
                   }`}
                 >
@@ -227,7 +227,7 @@ export function MarketplaceSearchBar({
                       {item.type === 'mcp' ? (
                         getMcpIcon(iconKey, 'w-4 h-4')
                       ) : (
-                        <Layers className="w-4 h-4 text-saffron" />
+                        <Layers className="w-4 h-4 text-achromatic-ink" />
                       )}
                     </div>
 
@@ -251,7 +251,7 @@ export function MarketplaceSearchBar({
                     </div>
                   </div>
 
-                  <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-saffron' : 'text-achromatic-muted'}`} />
+                  <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-achromatic-ink' : 'text-achromatic-muted'}`} />
                 </div>
               );
             })}
@@ -265,7 +265,7 @@ export function MarketplaceSearchBar({
                 setIsOpen(false);
                 onSearchSubmit?.(value);
               }}
-              className="text-saffron hover:underline cursor-pointer"
+              className="text-achromatic-ink hover:underline cursor-pointer"
             >
               View all results
             </button>

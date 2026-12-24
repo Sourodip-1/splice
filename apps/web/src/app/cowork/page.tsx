@@ -2,17 +2,25 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import { motion } from 'motion/react';
+import { ArrowRight, Check, Layers } from 'lucide-react';
 import { MarketplaceHeader } from '@/components/marketplace/MarketplaceHeader';
 import { MarketplaceSearchBar } from '@/components/marketplace/MarketplaceSearchBar';
 import { MarketplaceTabs, MarketplaceTab } from '@/components/marketplace/MarketplaceTabs';
-import { MarketplaceCategoryFilter, MARKETPLACE_CATEGORIES } from '@/components/marketplace/MarketplaceCategoryFilter';
+import {
+  MarketplaceCategoryFilter,
+  MARKETPLACE_CATEGORIES,
+} from '@/components/marketplace/MarketplaceCategoryFilter';
 import { MarketplaceSortSelect, MarketplaceSort } from '@/components/marketplace/MarketplaceSortSelect';
 import { MarketplaceBundleCard } from '@/components/marketplace/MarketplaceBundleCard';
 import { MarketplaceMcpCard } from '@/components/marketplace/MarketplaceMcpCard';
 import { MarketplaceSkeleton } from '@/components/marketplace/MarketplaceSkeleton';
 import { MarketplaceEmptyState } from '@/components/marketplace/MarketplaceEmptyState';
-import { DynamicBentoGrid, type BentoSignal } from '@/components/bento/DynamicBentoGrid';
-import { Cpu, ArrowRight } from 'lucide-react';
+import { McpLogo } from '@/components/marketplace/McpLogo';
+import {
+  CliInjectionModal,
+  type CliInjectionModalItem,
+} from '@/components/ui/splice-registry-card';
 import type { DbMarketplaceBundle, DbMarketplaceMcp } from '@splice-mcp/store';
 
 type MarketplaceItem =
@@ -23,11 +31,12 @@ function CoworkMarketplaceContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // URL state sync (validate against supported tabs so legacy ?tab=bundles falls back to 'discover')
   const rawTab = searchParams.get('tab');
   const VALID_TABS: MarketplaceTab[] = ['discover', 'trending', 'recent', 'categories'];
   const initialTab: MarketplaceTab =
-    rawTab && VALID_TABS.includes(rawTab as MarketplaceTab) ? (rawTab as MarketplaceTab) : 'discover';
+    rawTab && VALID_TABS.includes(rawTab as MarketplaceTab)
+      ? (rawTab as MarketplaceTab)
+      : 'discover';
   const initialCategory = searchParams.get('category') || '';
   const initialSearch = searchParams.get('q') || '';
   const initialSort = (searchParams.get('sort') as MarketplaceSort) || 'popularity';
@@ -36,36 +45,40 @@ function CoworkMarketplaceContent() {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [sortOption, setSortOption] = useState<MarketplaceSort>(initialSort);
+  const [layoutMode, setLayoutMode] = useState<'bento' | 'uniform'>('bento');
 
-  // Data states
   const [mcps, setMcps] = useState<DbMarketplaceMcp[]>([]);
   const [bundles, setBundles] = useState<DbMarketplaceBundle[]>([]);
-  const [savedItemIds, setSavedItemIds] = useState<Set<string>>(new Set());
+  const [savedItemIds] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const [modalItem, setModalItem] = useState<CliInjectionModalItem | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
-  // Fetch the published marketplace catalog (real database records)
+  const showToast = useCallback((label: string) => {
+    setToast(`Copied ${label}`);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     setErrorMessage('');
     try {
       const params = new URLSearchParams();
-
-      if (selectedCategory) {
-        params.set('category', selectedCategory);
-      }
-      if (searchQuery) {
-        params.set('search', searchQuery);
-      }
+      if (selectedCategory) params.set('category', selectedCategory);
+      if (searchQuery) params.set('search', searchQuery);
 
       let currentSort = sortOption;
       if (activeTab === 'trending') currentSort = 'trending';
       if (activeTab === 'recent') currentSort = 'newest';
-
       params.set('sort', currentSort);
 
       const bundleRes = await fetch(`/api/marketplace/bundles?${params.toString()}`);
-
       if (!bundleRes.ok) {
         throw new Error('marketplace request failed');
       }
@@ -87,7 +100,6 @@ function CoworkMarketplaceContent() {
     fetchData();
   }, [fetchData]);
 
-  // Tab switch handler
   const handleTabChange = (tab: MarketplaceTab) => {
     setActiveTab(tab);
     const params = new URLSearchParams(window.location.search);
@@ -118,22 +130,14 @@ function CoworkMarketplaceContent() {
     return bundles.map((data) => ({ kind: 'bundle', data }));
   }, [bundles]);
 
-  // Trending items
   const trendingItems = useMemo(() => {
     return [...items].sort((a, b) => {
-      const scoreA =
-        a.kind === 'mcp'
-          ? trendingScore(a.data.savesCount, a.data.ratingCount, a.data.viewsCount)
-          : trendingScore(a.data.savesCount, a.data.ratingCount, a.data.viewsCount);
-      const scoreB =
-        b.kind === 'mcp'
-          ? trendingScore(b.data.savesCount, b.data.ratingCount, b.data.viewsCount)
-          : trendingScore(b.data.savesCount, b.data.ratingCount, b.data.viewsCount);
+      const scoreA = trendingScore(a.data.savesCount, a.data.ratingCount, a.data.viewsCount);
+      const scoreB = trendingScore(b.data.savesCount, b.data.ratingCount, b.data.viewsCount);
       return scoreB - scoreA;
     });
   }, [items]);
 
-  // Recent items
   const recentItems = useMemo(() => {
     return [...items].sort((a, b) => {
       const timeA = a.data.createdAt ? new Date(a.data.createdAt).getTime() : 0;
@@ -142,7 +146,6 @@ function CoworkMarketplaceContent() {
     });
   }, [items]);
 
-  // Category counts
   const categoryStats = useMemo(() => {
     const stats: Record<string, number> = {};
     MARKETPLACE_CATEGORIES.forEach((cat) => {
@@ -157,102 +160,135 @@ function CoworkMarketplaceContent() {
     return stats;
   }, [items]);
 
-  const getItemBentoSignal = useCallback((entry: MarketplaceItem): BentoSignal => {
-    if (entry.kind === 'bundle') {
-      const bundle = entry.data;
-      const mcpCount = Array.isArray(bundle.mcps) ? bundle.mcps.length : 0;
-      const descLen = (bundle.shortDescription || bundle.description || '').length;
-      const useCaseCount = Array.isArray(bundle.exampleUseCases) ? bundle.exampleUseCases.length : 0;
-      const engagement =
-        (bundle.savesCount || 0) * 0.1 +
-        (bundle.viewsCount || 0) * 0.05 +
-        (bundle.ratingCount || 0) * 0.5;
-      return {
-        key: bundle.id,
-        richness:
-          mcpCount * 12 +
-          Math.min(descLen, 200) * 0.2 +
-          useCaseCount * 5 +
-          Math.min(engagement, 40),
-        itemCount: mcpCount,
-        textLength: descLen,
-        featuredEligible: mcpCount >= 4 || engagement >= 15,
-      };
-    }
+  const renderGrid = (list: MarketplaceItem[]) => (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {list.map((entry, idx) => {
+        const isFeatured = layoutMode === 'bento' && idx === 0;
 
-    const mcp = entry.data;
-    const manifest = mcp.manifest || {};
-    const toolCount = Array.isArray(manifest.tools)
-      ? manifest.tools.length
-      : Array.isArray(manifest.capabilities?.tools)
-        ? manifest.capabilities.tools.length
-        : 0;
-    const descLen = (mcp.shortDescription || mcp.description || '').length;
-    const engagement =
-      (mcp.savesCount || 0) * 0.1 +
-      (mcp.viewsCount || 0) * 0.05 +
-      (mcp.ratingCount || 0) * 0.5;
-    return {
-      key: mcp.id,
-      richness:
-        toolCount * 10 +
-        Math.min(descLen, 200) * 0.2 +
-        Math.min(engagement, 40) +
-        6,
-      itemCount: toolCount,
-      textLength: descLen,
-      featuredEligible: toolCount >= 20 || engagement >= 15,
-    };
-  }, []);
+        if (entry.kind === 'bundle') {
+          const bundle = entry.data;
+          const bundleSlug = bundle.slug || bundle.id;
+          const mcpsList = Array.isArray(bundle.mcps) ? bundle.mcps : [];
+          return (
+            <MarketplaceBundleCard
+              key={`${bundle.id || 'bundle'}-${idx}`}
+              bundle={bundle}
+              featured={isFeatured}
+              forceCompact={layoutMode === 'uniform'}
+              isSavedInitial={savedItemIds.has(bundle.id)}
+              onCopySuccess={(label) => showToast(label)}
+              onCliInjection={() =>
+                setModalItem({
+                  name: bundle.title,
+                  slug: bundleSlug,
+                  metricLabel: `${mcpsList.length} MCP${mcpsList.length === 1 ? '' : 's'}`,
+                  icon: (
+                    <McpLogo
+                      logoUrl={bundle.logoUrl}
+                      slug={bundle.slug}
+                      name={bundle.title}
+                      className="h-4 w-4"
+                      fallback={<Layers className="h-4 w-4 text-achromatic-ink" />}
+                    />
+                  ),
+                  mode: 'run',
+                })
+              }
+            />
+          );
+        }
 
-  const renderItem = useCallback(
-    ({ item: entry, variant }: { item: MarketplaceItem; variant: any }) => {
-      if (entry.kind === 'bundle') {
+        const mcp = entry.data;
+        const manifest = mcp.manifest || {};
+        const toolCount = Array.isArray(manifest.tools)
+          ? manifest.tools.length
+          : Array.isArray(manifest.capabilities?.tools)
+            ? manifest.capabilities.tools.length
+            : 0;
         return (
-          <MarketplaceBundleCard
-            bundle={entry.data}
-            variant={variant}
-            isSavedInitial={savedItemIds.has(entry.data.id)}
+          <MarketplaceMcpCard
+            key={`${mcp.id || 'mcp'}-${idx}`}
+            mcp={mcp}
+            featured={isFeatured}
+            forceCompact={layoutMode === 'uniform'}
+            isSavedInitial={savedItemIds.has(mcp.id)}
+            onCopySuccess={(label) => showToast(label)}
+            onCliInjection={() =>
+              setModalItem({
+                name: mcp.name,
+                slug: mcp.slug,
+                metricLabel: `${toolCount} tool${toolCount === 1 ? '' : 's'}`,
+                icon: (
+                  <McpLogo
+                    logoUrl={mcp.logoUrl}
+                    slug={mcp.slug}
+                    name={mcp.name}
+                    className="h-4 w-4"
+                    iconClassName="h-4 w-4"
+                  />
+                ),
+                mode: 'add',
+              })
+            }
           />
         );
-      }
-      return (
-        <MarketplaceMcpCard
-          mcp={entry.data}
-          variant={variant}
-          isSavedInitial={savedItemIds.has(entry.data.id)}
-        />
-      );
-    },
-    [savedItemIds]
-  );
-
-  const totalItems = items.length;
-
-  const renderGrid = (list: MarketplaceItem[]) => (
-    <DynamicBentoGrid items={list} getSignal={getItemBentoSignal} renderItem={renderItem} />
+      })}
+    </div>
   );
 
   return (
-    <div className="min-h-screen bg-achromatic-bg text-achromatic-ink selection:bg-saffron/20 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
-        {/* Marketplace Header */}
+    <div className="min-h-screen bg-achromatic-bg text-achromatic-ink pb-24">
+      <div className="mx-auto max-w-7xl px-6 py-8 sm:py-10">
+        {/* Minimal Vercel Geist Header */}
         <MarketplaceHeader totalMcps={mcps.length} totalBundles={bundles.length} />
 
-        {/* Global Search and Filter Bar */}
-        <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <MarketplaceSearchBar
-            value={searchQuery}
-            onChange={setSearchQuery}
-            onSearchSubmit={(q) => setSearchQuery(q)}
+        {/* Toolbar: Tabs + Search + Sort + Layout Switcher */}
+        <div className="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <MarketplaceTabs
+            activeTab={activeTab}
+            onChange={handleTabChange}
+            counts={{ bundles: bundles.length, mcps: mcps.length }}
           />
 
-          <div className="flex items-center gap-3 self-end md:self-auto">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex-1 sm:w-64 sm:flex-initial">
+              <MarketplaceSearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onSearchSubmit={(q) => setSearchQuery(q)}
+                placeholder="Filter bundles..."
+              />
+            </div>
+
             <MarketplaceSortSelect value={sortOption} onChange={setSortOption} />
+
+            <div className="inline-flex h-8 items-center rounded-lg border border-achromatic-border bg-achromatic-surface p-0.5">
+              {(['bento', 'uniform'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setLayoutMode(mode)}
+                  className={`relative h-full rounded-md px-2.5 font-mono text-[11px] capitalize transition-colors active:scale-[0.96] cursor-pointer ${
+                    layoutMode === mode
+                      ? 'text-achromatic-ink'
+                      : 'text-achromatic-muted hover:text-achromatic-ink'
+                  }`}
+                >
+                  {layoutMode === mode && (
+                    <motion.span
+                      layoutId="cowork-layout-active"
+                      className="absolute inset-0 rounded-md bg-achromatic-elevated"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{mode}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Category Filter Matrix */}
+        {/* Category Filter Pills */}
         <div className="mt-4">
           <MarketplaceCategoryFilter
             selectedCategory={selectedCategory}
@@ -260,46 +296,26 @@ function CoworkMarketplaceContent() {
           />
         </div>
 
-        {/* Navigation Tabs */}
+        {/* Tab Content */}
         <div className="mt-6">
-          <MarketplaceTabs
-            activeTab={activeTab}
-            onChange={handleTabChange}
-            counts={{ bundles: bundles.length, mcps: mcps.length }}
-          />
-        </div>
-
-        {/* Tab Content Display */}
-        <div className="mt-8">
           {isLoading ? (
             <MarketplaceSkeleton count={6} />
           ) : errorMessage ? (
-            <div className="py-16 text-center border border-dashed border-red-500/30 rounded-2xl">
-              <p className="font-mono text-sm text-red-500">{errorMessage}</p>
+            <div className="rounded-2xl border border-dashed border-achromatic-border bg-achromatic-surface py-16 text-center">
+              <p className="font-mono text-xs text-achromatic-muted">{errorMessage}</p>
               <button
                 type="button"
                 onClick={fetchData}
-                className="mt-3 text-xs font-mono text-saffron hover:underline"
+                className="mt-3 text-xs font-medium text-achromatic-ink underline underline-offset-4 hover:opacity-80 cursor-pointer"
               >
                 Retry
               </button>
             </div>
           ) : (
             <>
-              {/* DISCOVER TAB */}
               {activeTab === 'discover' && (
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <p className="font-sans text-xs font-medium text-achromatic-muted">
-                      Showing{' '}
-                      <strong className="text-achromatic-ink tabular-nums">
-                        {bundles.length}
-                      </strong>{' '}
-                      CoWork bundle{bundles.length === 1 ? '' : 's'}
-                    </p>
-                  </div>
-
-                  {totalItems === 0 ? (
+                  {items.length === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
                       category={selectedCategory}
@@ -311,15 +327,8 @@ function CoworkMarketplaceContent() {
                 </div>
               )}
 
-              {/* TRENDING TAB */}
               {activeTab === 'trending' && (
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-mono text-achromatic-muted">
-                      Ranked by saves, ratings, and usage across IDE environments
-                    </p>
-                  </div>
-
+                <div>
                   {trendingItems.length === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
@@ -332,15 +341,8 @@ function CoworkMarketplaceContent() {
                 </div>
               )}
 
-              {/* RECENTLY ADDED TAB */}
               {activeTab === 'recent' && (
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-mono text-achromatic-muted">
-                      Latest published CoWork bundles
-                    </p>
-                  </div>
-
+                <div>
                   {recentItems.length === 0 ? (
                     <MarketplaceEmptyState
                       query={searchQuery}
@@ -353,59 +355,68 @@ function CoworkMarketplaceContent() {
                 </div>
               )}
 
-              {/* CATEGORIES TAB */}
               {activeTab === 'categories' && (
-                <div>
-                  <div className="mb-6">
-                    <h2 className="font-editorial text-2xl font-normal text-achromatic-ink tracking-tight">
-                      Browse by Category
-                    </h2>
-                    <p className="font-sans text-xs text-achromatic-muted mt-1">
-                      Explore MCP servers and multi-tool bundles curated for engineering domains.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {MARKETPLACE_CATEGORIES.filter((c) => c !== 'All').map((cat) => {
-                      const count = categoryStats[cat] || 0;
-                      return (
-                        <div
-                          key={cat}
-                          onClick={() => {
-                            handleCategorySelect(cat);
-                            handleTabChange('discover');
-                          }}
-                          className="p-5 rounded-2xl border border-achromatic-border bg-achromatic-surface hover:border-saffron/50 transition cursor-pointer group flex flex-col justify-between min-h-[120px]"
-                        >
-                          <div>
-                            <div className="flex items-center justify-between mb-1.5">
-                              <h3 className="font-mono text-sm font-bold text-achromatic-ink group-hover:text-saffron transition">
-                                {cat}
-                              </h3>
-                              <ArrowRight className="w-4 h-4 text-achromatic-muted group-hover:text-saffron transition transform group-hover:translate-x-1" />
-                            </div>
-                            <p className="font-sans text-xs text-achromatic-muted">
-                              MCP servers and bundles for {cat.toLowerCase()}.
-                            </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {MARKETPLACE_CATEGORIES.filter((c) => c !== 'All').map((cat) => {
+                    const count = categoryStats[cat] || 0;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          handleCategorySelect(cat);
+                          handleTabChange('discover');
+                        }}
+                        className="group rounded-2xl border border-achromatic-border bg-achromatic-surface p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-achromatic-ink/25 active:scale-[0.98] flex flex-col justify-between min-h-[124px] cursor-pointer"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-1.5">
+                            <h3 className="font-sans text-[15px] font-medium text-achromatic-ink">
+                              {cat}
+                            </h3>
+                            <ArrowRight className="h-3.5 w-3.5 text-achromatic-muted transition-transform group-hover:translate-x-0.5 group-hover:text-achromatic-ink" />
                           </div>
-
-                          <div className="pt-3 mt-3 border-t border-achromatic-border flex items-center justify-between text-xs font-mono text-achromatic-muted">
-                            <span className="flex items-center gap-1">
-                              <Cpu className="w-3.5 h-3.5 text-saffron" />
-                              <strong className="text-achromatic-ink">{count}</strong> Items
-                            </span>
-                            <span className="text-[11px] text-saffron group-hover:underline">
-                              Explore &rarr;
-                            </span>
-                          </div>
+                          <p className="text-[13px] text-achromatic-muted">
+                            Bundles and MCP servers for {cat.toLowerCase()}.
+                          </p>
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        <div className="mt-4 pt-3 border-t border-achromatic-border flex items-center justify-between font-mono text-[11px] text-achromatic-muted">
+                          <span>
+                            <strong className="text-achromatic-ink tabular-nums">{count}</strong>{' '}
+                            {count === 1 ? 'bundle' : 'bundles'}
+                          </span>
+                          <span className="group-hover:text-achromatic-ink transition-colors">
+                            Explore &rarr;
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </>
           )}
+        </div>
+      </div>
+
+      {/* CLI Injection Modal */}
+      <CliInjectionModal
+        item={modalItem}
+        onClose={() => setModalItem(null)}
+        onCopySuccess={(label) => showToast(label)}
+      />
+
+      {/* Minimal Bottom Toast */}
+      <div
+        aria-live="polite"
+        className={`pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-200 ${
+          toast ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+        }`}
+      >
+        <div className="flex items-center gap-2 rounded-lg border border-achromatic-border bg-achromatic-surface px-3.5 py-2 font-mono text-[11.5px] text-achromatic-ink shadow-lg">
+          <Check className="h-3.5 w-3.5 text-emerald-500" />
+          <span>{toast}</span>
         </div>
       </div>
     </div>
@@ -416,7 +427,7 @@ export default function CoworkMarketplacePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="min-h-screen bg-achromatic-bg text-achromatic-ink max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="min-h-screen bg-achromatic-bg text-achromatic-ink mx-auto max-w-7xl px-6 py-10">
           <MarketplaceSkeleton count={6} />
         </div>
       }
