@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Layers, Bot, Check, Plus, Save, ArrowLeft, X, AlertCircle } from 'lucide-react';
+import { Layers, Bot, Check, Copy, Plus, Save, ArrowLeft, X, AlertCircle, Terminal } from 'lucide-react';
 import { McpPickerModal } from '@/components/McpPickerModal';
 import { BundleToolSelector, type BundleTool } from '@/components/BundleToolSelector';
 import { getMcpIcon } from '@/components/svg/McpBrandIcons';
@@ -40,6 +40,28 @@ export default function CreateBundlePage() {
   // Submission state
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const [publishedBundle, setPublishedBundle] = useState<{
+    title: string;
+    slug: string;
+    addCommand: string;
+    runCommand: string;
+  } | null>(null);
+  const [copiedCli, setCopiedCli] = useState<'add' | 'run' | null>(null);
+
+  const derivedSlug = (slug.trim() || title.trim())
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  const copyCli = async (text: string, kind: 'add' | 'run') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCli(kind);
+      setTimeout(() => setCopiedCli(null), 1800);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleSynthesize = async () => {
     if (!prompt.trim()) return;
@@ -157,7 +179,13 @@ export default function CreateBundlePage() {
       if (isDraft) {
         router.push('/dashboard/bundles');
       } else {
-        router.push(`/cowork/bundle/${data.bundle?.slug || data.bundle?.id || ''}`);
+        const bundleSlug = data.bundle?.slug || data.bundle?.id || derivedSlug;
+        setPublishedBundle({
+          title: data.bundle?.title || title.trim(),
+          slug: bundleSlug,
+          addCommand: data?.cliInjection?.addCommand || `npx @splice-mcp/splice add ${bundleSlug}`,
+          runCommand: data?.cliInjection?.runCommand || `npx @splice-mcp/splice run ${bundleSlug}`,
+        });
       }
     } catch {
       setErrorMessage('Network error creating bundle');
@@ -459,6 +487,76 @@ export default function CreateBundlePage() {
           />
         </div>
       </div>
+
+      {derivedSlug && activeMcps.length > 0 && !publishedBundle && (
+        <div className="p-4 rounded-2xl border border-achromatic-border bg-achromatic-surface space-y-2">
+          <div className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-achromatic-muted">
+            <Terminal className="h-3.5 w-3.5" />
+            <span>Generated Bundle CLI Injection Preview</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-achromatic-border bg-achromatic-bg px-3 py-2 font-mono text-xs text-achromatic-ink">
+            <span className="truncate">$ npx @splice-mcp/splice add {derivedSlug}</span>
+            <button
+              type="button"
+              onClick={() => copyCli(`npx @splice-mcp/splice add ${derivedSlug}`, 'add')}
+              className="shrink-0 text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+              aria-label="Copy bundle add command"
+            >
+              {copiedCli === 'add' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {publishedBundle && (
+        <div className="p-5 rounded-2xl border border-emerald-500/30 bg-achromatic-surface space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-medium text-achromatic-ink">
+              <Check className="h-4 w-4 text-emerald-500" />
+              <span>Bundle Published — CLI Injection Ready</span>
+            </div>
+            <span className="font-mono text-xs text-achromatic-muted">/{publishedBundle.slug}</span>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-achromatic-border bg-achromatic-bg px-3 py-2 font-mono text-xs text-achromatic-ink">
+              <span className="truncate">$ {publishedBundle.addCommand}</span>
+              <button
+                type="button"
+                onClick={() => copyCli(publishedBundle.addCommand, 'add')}
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+              >
+                {copiedCli === 'add' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copiedCli === 'add' ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-achromatic-border bg-achromatic-bg px-3 py-2 font-mono text-xs text-achromatic-ink">
+              <span className="truncate">$ {publishedBundle.runCommand}</span>
+              <button
+                type="button"
+                onClick={() => copyCli(publishedBundle.runCommand, 'run')}
+                className="inline-flex shrink-0 items-center gap-1 text-[11px] text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+              >
+                {copiedCli === 'run' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copiedCli === 'run' ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Link
+              href={`/cowork/bundle/${publishedBundle.slug}`}
+              className="inline-flex h-8 items-center rounded-md bg-achromatic-ink px-3 text-xs font-medium text-achromatic-bg hover:opacity-90"
+            >
+              View Bundle Page
+            </Link>
+            <Link
+              href="/cowork"
+              className="inline-flex h-8 items-center rounded-md border border-achromatic-border bg-achromatic-bg px-3 text-xs font-medium text-achromatic-ink hover:bg-achromatic-elevated"
+            >
+              Browse CoWork
+            </Link>
+          </div>
+        </div>
+      )}
 
       {errorMessage && (
         <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs font-mono text-red-500 flex items-center gap-2">

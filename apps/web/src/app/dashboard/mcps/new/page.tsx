@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check, Copy } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Terminal } from 'lucide-react';
 import {
   buildMcpExtractionPrompt,
   extractJsonObject,
@@ -42,6 +42,23 @@ export default function AddMcpPage() {
   const [copiedPrompt, setCopiedPrompt] = useState<boolean>(false);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [publishedMcp, setPublishedMcp] = useState<{
+    name: string;
+    slug: string;
+    addCommand: string;
+    runCommand: string;
+  } | null>(null);
+  const [copiedCli, setCopiedCli] = useState<'add' | 'run' | 'json' | null>(null);
+
+  const copyCliText = async (text: string, kind: 'add' | 'run' | 'json') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCli(kind);
+      setTimeout(() => setCopiedCli(null), 1800);
+    } catch {
+      // ignore
+    }
+  };
 
   const extractionPrompt = useMemo(() => buildMcpExtractionPrompt(), []);
 
@@ -207,16 +224,25 @@ export default function AddMcpPage() {
       }
 
       const stored = data?.mcp;
+      const finalSlug = stored?.slug || submission.slug;
+      const addCommand = data?.cliInjection?.addCommand || `npx @splice-mcp/splice add ${finalSlug}`;
+      const runCommand = data?.cliInjection?.runCommand || `npx @splice-mcp/splice run ${finalSlug}`;
+
+      setPublishedMcp({
+        name: stored?.name || submission.name,
+        slug: finalSlug,
+        addCommand,
+        runCommand,
+      });
       setFeedback({
         tone: 'success',
         lines: [
           `Published "${stored?.name || submission.name}".`,
           stored?.slug && stored.slug !== submission.slug
             ? `Stored under slug "${stored.slug}" because that slug was already taken.`
-            : `It is now live in the marketplace at /cowork/mcp/${stored?.slug || submission.slug}.`,
+            : `Live at /cowork/mcp/${finalSlug} and indexed in /store.`,
         ],
       });
-      router.push(`/cowork/mcp/${stored?.slug || submission.slug}`);
     } catch {
       setFeedback({ tone: 'error', lines: ['Network error while publishing the MCP server.'] });
     } finally {
@@ -328,6 +354,112 @@ export default function AddMcpPage() {
               {feedback.lines.map((line, index) => (
                 <p key={index}>{line}</p>
               ))}
+            </div>
+          )}
+
+          {preview && !publishedMcp && (
+            <div className="mt-3 rounded-xl border border-achromatic-border bg-achromatic-bg p-3.5 space-y-2">
+              <div className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-wider text-achromatic-muted">
+                <Terminal className="h-3.5 w-3.5" />
+                <span>Generated CLI Injection Preview</span>
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-achromatic-border bg-achromatic-surface px-3 py-2 font-mono text-xs text-achromatic-ink">
+                <span className="truncate">npx @splice-mcp/splice add {preview.slug}</span>
+                <button
+                  type="button"
+                  onClick={() => copyCliText(`npx @splice-mcp/splice add ${preview.slug}`, 'add')}
+                  className="shrink-0 text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+                  aria-label="Copy add command"
+                >
+                  {copiedCli === 'add' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {publishedMcp && (
+            <div className="mt-4 rounded-xl border border-emerald-500/30 bg-achromatic-bg p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-medium text-achromatic-ink">
+                  <Check className="h-4 w-4 text-emerald-500" />
+                  <span>Published — CLI Injection Ready</span>
+                </div>
+                <span className="font-mono text-[11px] text-achromatic-muted">/{publishedMcp.slug}</span>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-achromatic-border bg-achromatic-surface px-3 py-2 font-mono text-xs text-achromatic-ink">
+                  <span className="truncate">$ {publishedMcp.addCommand}</span>
+                  <button
+                    type="button"
+                    onClick={() => copyCliText(publishedMcp.addCommand, 'add')}
+                    className="inline-flex shrink-0 items-center gap-1 text-[11px] text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+                  >
+                    {copiedCli === 'add' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copiedCli === 'add' ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+
+                <div className="relative rounded-lg border border-achromatic-border bg-achromatic-surface p-3 font-mono text-[11px] text-achromatic-muted">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copyCliText(
+                        JSON.stringify(
+                          {
+                            mcpServers: {
+                              [publishedMcp.slug]: {
+                                command: 'npx',
+                                args: ['-y', '@splice-mcp/splice', 'run', publishedMcp.slug],
+                              },
+                            },
+                          },
+                          null,
+                          2
+                        ),
+                        'json'
+                      )
+                    }
+                    className="absolute top-2 right-2 inline-flex items-center gap-1 rounded border border-achromatic-border bg-achromatic-bg px-2 py-0.5 text-[10px] text-achromatic-muted hover:text-achromatic-ink cursor-pointer"
+                  >
+                    {copiedCli === 'json' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                    <span>{copiedCli === 'json' ? 'Copied' : 'Copy mcp.json'}</span>
+                  </button>
+                  <pre className="overflow-x-auto pr-20">{JSON.stringify(
+                    {
+                      mcpServers: {
+                        [publishedMcp.slug]: {
+                          command: 'npx',
+                          args: ['-y', '@splice-mcp/splice', 'run', publishedMcp.slug],
+                        },
+                      },
+                    },
+                    null,
+                    2
+                  )}</pre>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <Link
+                  href={`/cowork/mcp/${publishedMcp.slug}`}
+                  className="inline-flex h-8 items-center rounded-md bg-achromatic-ink px-3 text-xs font-medium text-achromatic-bg hover:opacity-90"
+                >
+                  View MCP Page
+                </Link>
+                <Link
+                  href="/store"
+                  className="inline-flex h-8 items-center rounded-md border border-achromatic-border bg-achromatic-surface px-3 text-xs font-medium text-achromatic-ink hover:bg-achromatic-elevated"
+                >
+                  Browse Store
+                </Link>
+                <Link
+                  href="/dashboard/bundles/new"
+                  className="inline-flex h-8 items-center rounded-md border border-achromatic-border bg-achromatic-surface px-3 text-xs font-medium text-achromatic-ink hover:bg-achromatic-elevated"
+                >
+                  Add to Bundle
+                </Link>
+              </div>
             </div>
           )}
         </div>

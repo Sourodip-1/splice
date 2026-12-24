@@ -452,7 +452,7 @@ export function SpliceRegistryCard({
 /*                       CLI Injection Command Modal                          */
 /* -------------------------------------------------------------------------- */
 
-export type ClientTarget = 'claude' | 'cursor' | 'windsurf' | 'codex';
+export type ClientTarget = 'claude-code' | 'cursor' | 'windsurf' | 'vscode';
 
 export interface CliInjectionModalItem {
   name: string;
@@ -472,7 +472,7 @@ export function CliInjectionModal({
   onClose: () => void;
   onCopySuccess?: (label: string) => void;
 }) {
-  const [target, setTarget] = useState<ClientTarget>('claude');
+  const [target, setTarget] = useState<ClientTarget>('claude-code');
   const [copiedCmd, setCopiedCmd] = useState(false);
 
   useEffect(() => {
@@ -485,36 +485,31 @@ export function CliInjectionModal({
   }, [item, onClose]);
 
   const clientLabels: Record<ClientTarget, string> = {
-    claude: 'Claude Code',
+    'claude-code': 'Claude Code',
     cursor: 'Cursor',
     windsurf: 'Windsurf',
-    codex: 'Codex CLI',
+    vscode: 'VS Code',
   };
 
   const injectionCmd = item
     ? item.mode === 'wrap'
       ? `npx @splice-mcp/splice wrap ${item.rawCommand || `npx -y ${item.slug}`}`
-      : item.mode === 'run'
-        ? `npx @splice-mcp/splice run ${item.slug} --client ${target}`
-        : `npx @splice-mcp/splice add ${item.slug} --client ${target}`
+      : `npx @splice-mcp/splice add ${item.slug} --client ${target}`
     : '';
 
   const jsonSnippet = item
-    ? JSON.stringify(
-        {
-          mcpServers: {
-            [item.slug]: {
-              command: 'npx',
-              args:
-                item.mode === 'run'
-                  ? ['-y', '@splice-mcp/splice', 'run', item.slug]
-                  : ['-y', '@splice-mcp/splice', 'add', item.slug],
-            },
-          },
-        },
-        null,
-        2
-      )
+    ? (() => {
+        const args =
+          item.mode === 'wrap'
+            ? ['-y', '@splice-mcp/splice', 'wrap', ...(item.rawCommand || `npx -y ${item.slug}`).split(/\s+/)]
+            : ['-y', '@splice-mcp/splice', 'run', item.slug];
+        const server = { command: 'npx', args };
+        const config =
+          target === 'vscode'
+            ? { 'mcp.servers': { [item.slug]: server } }
+            : { mcpServers: { [item.slug]: server } };
+        return JSON.stringify(config, null, 2);
+      })()
     : '';
 
   const handleCopyCommand = async () => {

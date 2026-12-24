@@ -1,7 +1,13 @@
 import Link from 'next/link';
-import { listSpliceBundles, listCommunityMcps } from '@splice-mcp/store';
+import {
+  listSpliceBundles,
+  listCommunityMcps,
+  listMarketplaceMcps,
+} from '@splice-mcp/store';
 import StoreCatalog from './StoreCatalog';
 import { buildRouteMetadata } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildRouteMetadata({
   title: 'MCP Store — 1,600+ Model Context Protocol Servers',
@@ -21,12 +27,19 @@ export const metadata = buildRouteMetadata({
 });
 
 export default async function StorePage() {
-  const [bundles, communityMcps] = await Promise.all([
+  const [bundles, communityMcps, marketplaceMcps] = await Promise.all([
     listSpliceBundles(),
     listCommunityMcps(),
+    listMarketplaceMcps({ isPublicOnly: true, limit: 200 }),
   ]);
 
-  const totalCount = bundles.length + communityMcps.length;
+  const marketplaceSlugs = new Set(
+    marketplaceMcps.map((m) => m.slug.toLowerCase().replace(/^[@/]/, ''))
+  );
+  const uniqueCommunityCount = communityMcps.filter(
+    (c) => !marketplaceSlugs.has(c.slug.toLowerCase().replace(/^[@/]/, ''))
+  ).length;
+  const totalCount = bundles.length + marketplaceMcps.length + uniqueCommunityCount;
 
   return (
     <div className="min-h-screen bg-achromatic-bg text-achromatic-ink">
@@ -65,7 +78,11 @@ export default async function StorePage() {
         </header>
 
         {/* Interactive Catalog */}
-        <StoreCatalog bundles={bundles} communityMcps={communityMcps} />
+        <StoreCatalog
+          bundles={bundles}
+          communityMcps={communityMcps}
+          marketplaceMcps={marketplaceMcps}
+        />
       </div>
     </div>
   );

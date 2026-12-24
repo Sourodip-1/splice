@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { listMarketplaceMcps, upsertMarketplaceMcp, logUserActivity } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 import { validateMcpSubmission } from '@/lib/mcp-submission';
@@ -89,7 +90,23 @@ export async function POST(req: NextRequest) {
       { slug: mcp.slug, version: mcp.version }
     );
 
-    return NextResponse.json({ mcp, warnings: validation.warnings }, { status: 201 });
+    revalidatePath('/store');
+    revalidatePath('/cowork');
+
+    const cliInjection = {
+      addCommand: `npx @splice-mcp/splice add ${mcp.slug}`,
+      runCommand: `npx @splice-mcp/splice run ${mcp.slug}`,
+      mcpJson: {
+        mcpServers: {
+          [mcp.slug]: {
+            command: 'npx',
+            args: ['-y', '@splice-mcp/splice', 'run', mcp.slug],
+          },
+        },
+      },
+    };
+
+    return NextResponse.json({ mcp, cliInjection, warnings: validation.warnings }, { status: 201 });
   } catch (err: any) {
     console.error('Error creating marketplace mcp:', err);
     return NextResponse.json({ error: err.message || 'Internal error' }, { status: 500 });

@@ -4,6 +4,7 @@ import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react'
 import { motion } from 'motion/react';
 import { X, Search, Check } from 'lucide-react';
 import { SpliceBundle, CommunityMcp } from '@splice-mcp/core';
+import type { DbMarketplaceMcp } from '@splice-mcp/store';
 import { McpDetailDrawer, DetailItem } from '@/components/McpDetailDrawer';
 import { McpIcon } from '@/components/svg/McpBrandIcons';
 import {
@@ -192,14 +193,17 @@ function cleanDescription(text: string): string {
 
 type StoreGridItem =
   | { kind: 'splice'; data: SpliceBundle }
+  | { kind: 'marketplace'; data: DbMarketplaceMcp }
   | { kind: 'community'; data: CommunityMcp };
 
 export default function StoreCatalog({
   bundles,
   communityMcps = [],
+  marketplaceMcps = [],
 }: {
   bundles: SpliceBundle[];
   communityMcps?: CommunityMcp[];
+  marketplaceMcps?: DbMarketplaceMcp[];
 }) {
   const [activeTab, setActiveTab] = useState<StoreTab>('discover');
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -287,21 +291,46 @@ export default function StoreCatalog({
     });
   }, [bundles, activeTab]);
 
-  const sortedCommunity = useMemo(() => {
+  const marketplaceSlugs = useMemo(
+    () =>
+      new Set(marketplaceMcps.map((m) => m.slug.toLowerCase().replace(/^[@/]/, ''))),
+    [marketplaceMcps]
+  );
+
+  const sortedMarketplace = useMemo(() => {
     if (activeTab === 'recent') {
-      return [...communityMcps].sort((a, b) => {
+      return [...marketplaceMcps].sort((a, b) => {
         const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         return timeB - timeA;
       });
     }
-    return [...communityMcps].sort((a, b) => {
+    return [...marketplaceMcps].sort((a, b) => {
+      const scoreA = getPopularityScore(a.slug, a.name);
+      const scoreB = getPopularityScore(b.slug, b.name);
+      if (scoreA !== scoreB) return scoreB - scoreA;
+      return (b.savesCount || 0) - (a.savesCount || 0);
+    });
+  }, [marketplaceMcps, activeTab]);
+
+  const sortedCommunity = useMemo(() => {
+    const deduped = communityMcps.filter(
+      (c) => !marketplaceSlugs.has(c.slug.toLowerCase().replace(/^[@/]/, ''))
+    );
+    if (activeTab === 'recent') {
+      return [...deduped].sort((a, b) => {
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return timeB - timeA;
+      });
+    }
+    return [...deduped].sort((a, b) => {
       const scoreA = getPopularityScore(a.slug, a.title);
       const scoreB = getPopularityScore(b.slug, b.title);
       if (scoreA !== scoreB) return scoreB - scoreA;
       return a.slug.localeCompare(b.slug);
     });
-  }, [communityMcps, activeTab]);
+  }, [communityMcps, marketplaceSlugs, activeTab]);
 
   const filteredSplices = sortedBundles.filter((b) => {
     const q = search.toLowerCase();
@@ -311,6 +340,17 @@ export default function StoreCatalog({
       (b.description && b.description.toLowerCase().includes(q));
     const cat = getBundleCategory(b);
     const matchesCategory = activeCategory === 'All' || cat === activeCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  const filteredMarketplace = sortedMarketplace.filter((m) => {
+    const q = search.toLowerCase();
+    const matchesSearch =
+      m.slug.toLowerCase().includes(q) ||
+      m.name.toLowerCase().includes(q) ||
+      (m.shortDescription && m.shortDescription.toLowerCase().includes(q)) ||
+      (m.description && m.description.toLowerCase().includes(q));
+    const matchesCategory = activeCategory === 'All' || m.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -327,40 +367,51 @@ export default function StoreCatalog({
   const isBoth = activeTab === 'discover' || activeTab === 'trending' || activeTab === 'recent';
   const totalVisible =
     (isBoth || activeTab === 'splices' ? filteredSplices.length : 0) +
-    (isBoth || activeTab === 'community' ? filteredCommunity.length : 0);
+    (isBoth || activeTab === 'community' ? filteredMarketplace.length + filteredCommunity.length : 0);
 
   const displayedSplices =
     isBoth || activeTab === 'splices' ? filteredSplices.slice(0, displayLimit) : [];
 
-  const remainingLimit = Math.max(0, displayLimit - displayedSplices.length);
-  const displayedCommunity =
+  const remainingAfterSplices = Math.max(0, displayLimit - displayedSplices.length);
+  const displayedMarketplace =
     isBoth || activeTab === 'community'
       ? activeTab === 'community'
-        ? filteredCommunity.slice(0, displayLimit)
-        : filteredCommunity.slice(0, remainingLimit)
+        ? filteredMarketplace.slice(0, displayLimit)
+        : filteredMarketplace.slice(0, remainingAfterSplices)
       : [];
+
+  const remainingLimit = Math.max(
+    0,
+    displayLimit - displayedSplices.length - displayedMarketplace.length
+  );
+  const displayedCommunity =
+    isBoth || activeTab === 'community' ? filteredCommunity.slice(0, remainingLimit) : [];
 
   const storeGridItems = useMemo(() => {
     const items: StoreGridItem[] = [];
+    if (activeTab === 'recent') {
+      for (const mcp of displayedMarketplace) items.push({ kind: 'marketplace', data: mcp });
+      for (const bundle of displayedSplices) items.push({ kind: 'splice', data: bundle });
+      for (const mcp of displayedCommunity) items.push({ kind: 'community', data: mcp });
+      return items;
+    }
     if (isBoth || activeTab === 'splices') {
-      for (const bundle of displayedSplices) {
-        items.push({ kind: 'splice', data: bundle });
-      }
+      for (const bundle of displayedSplices) items.push({ kind: 'splice', data: bundle });
     }
     if (isBoth || activeTab === 'community') {
-      for (const mcp of displayedCommunity) {
-        items.push({ kind: 'community', data: mcp });
-      }
+      for (const mcp of displayedMarketplace) items.push({ kind: 'marketplace', data: mcp });
+      for (const mcp of displayedCommunity) items.push({ kind: 'community', data: mcp });
     }
     return items;
-  }, [isBoth, activeTab, displayedSplices, displayedCommunity]);
+  }, [isBoth, activeTab, displayedSplices, displayedMarketplace, displayedCommunity]);
 
+  const totalCommunityCount = sortedMarketplace.length + sortedCommunity.length;
   const tabs: { id: StoreTab; label: string; count?: number }[] = [
-    { id: 'discover', label: 'Discover', count: bundles.length + communityMcps.length },
+    { id: 'discover', label: 'Discover', count: bundles.length + totalCommunityCount },
     { id: 'trending', label: 'Trending' },
     { id: 'recent', label: 'Recent' },
     { id: 'splices', label: 'Thin Splices', count: bundles.length },
-    { id: 'community', label: 'Community', count: communityMcps.length },
+    { id: 'community', label: 'Community', count: totalCommunityCount },
   ];
 
   return (
@@ -555,6 +606,75 @@ export default function StoreCatalog({
                       slug: bundle.name,
                       metricLabel: `${endpointsCount.toLocaleString()} ops`,
                       icon: <McpIcon slug={bundle.name} className="h-4 w-4" />,
+                      mode: 'add',
+                    })
+                  }
+                />
+              );
+            }
+
+            if (entry.kind === 'marketplace') {
+              const mcp = entry.data;
+              const manifest = mcp.manifest || {};
+              const rawTools: any[] = Array.isArray(manifest.tools)
+                ? manifest.tools
+                : Array.isArray(manifest.capabilities?.tools)
+                  ? manifest.capabilities.tools
+                  : [];
+              const toolCount = rawTools.length;
+              const toolNames: string[] = rawTools
+                .slice(0, 5)
+                .map((t: any) => String(t?.name || t || '').trim())
+                .filter(Boolean);
+              const stageItems =
+                toolNames.length === 0
+                  ? ['search()', 'describe()', 'execute()']
+                  : toolCount > toolNames.length
+                    ? [...toolNames, `+${(toolCount - toolNames.length).toLocaleString()} more tools`]
+                    : toolNames;
+              const cliCommand = `npx @splice-mcp/splice add ${mcp.slug}`;
+              const metricLabel =
+                toolCount > 0 ? `${toolCount} tool${toolCount === 1 ? '' : 's'}` : 'Published';
+
+              return (
+                <SpliceRegistryCard
+                  key={`market-${mcp.id || mcp.slug}-${idx}`}
+                  title={mcp.name}
+                  slug={mcp.slug}
+                  subtitle={`@${mcp.publisherUsername || mcp.publisherName || 'community'}`}
+                  stageHeaderLeft={isFeatured ? mcp.category || 'Published MCP' : `/${mcp.slug}`}
+                  metricLabel={metricLabel}
+                  stageFooterRight={mcp.version ? `v${mcp.version} · Published` : 'Published MCP'}
+                  description={cleanDescription(
+                    mcp.shortDescription || mcp.description || 'Published Model Context Protocol server.'
+                  )}
+                  icon={<McpIcon slug={mcp.slug} className="h-5 w-5" />}
+                  sampleItems={stageItems}
+                  cliCommand={cliCommand}
+                  displayCommand={isFeatured ? cliCommand : `splice add ${mcp.slug}`}
+                  promptText={`Install and configure the ${mcp.name} MCP server via Splice using \`${cliCommand}\`.`}
+                  href={`/cowork/mcp/${mcp.slug}`}
+                  featured={isFeatured}
+                  forceCompact={layoutMode === 'uniform'}
+                  onCopyCli={() => {
+                    showToast(`CLI command (${mcp.slug})`);
+                    dispatchEnvSetupGuide({
+                      slug: mcp.slug,
+                      title: mcp.name,
+                      cli: cliCommand,
+                      requiredEnv: getRequiredEnvVars(
+                        mcp.slug,
+                        (mcp.manifest as any)?.auth?.requiredEnv || (mcp.manifest as any)?.requiredEnv
+                      ),
+                    });
+                  }}
+                  onCopyPrompt={() => showToast(`${mcp.name} prompt`)}
+                  onCliInjection={() =>
+                    setModalItem({
+                      name: mcp.name,
+                      slug: mcp.slug,
+                      metricLabel,
+                      icon: <McpIcon slug={mcp.slug} className="h-4 w-4" />,
                       mode: 'add',
                     })
                   }

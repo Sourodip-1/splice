@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { listMarketplaceBundles, upsertMarketplaceBundle, logUserActivity } from '@splice-mcp/store';
 import { getServerSession } from '@/lib/auth';
 
@@ -129,7 +130,23 @@ export async function POST(req: NextRequest) {
       { slug: bundle.slug, mcps: bundle.mcps }
     );
 
-    return NextResponse.json({ bundle }, { status: 201 });
+    revalidatePath('/cowork');
+
+    const bundleSlug = bundle.slug || bundle.id;
+    const cliInjection = {
+      addCommand: `npx @splice-mcp/splice add ${bundleSlug}`,
+      runCommand: `npx @splice-mcp/splice run ${bundleSlug}`,
+      mcpJson: {
+        mcpServers: {
+          [bundleSlug]: {
+            command: 'npx',
+            args: ['-y', '@splice-mcp/splice', 'run', bundleSlug],
+          },
+        },
+      },
+    };
+
+    return NextResponse.json({ bundle, cliInjection }, { status: 201 });
   } catch (err: any) {
     console.error('Error creating marketplace bundle:', err);
     return NextResponse.json({ error: err.message || 'Internal error' }, { status: 500 });
